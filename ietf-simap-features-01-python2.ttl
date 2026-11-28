@@ -3,6 +3,9 @@
 @prefix ex: <http://www.huawei.com/ontology/> .
 @prefix grpNet: <http://www.huawei.com/ontology/grouping/ietf-network/> .
 @prefix grpNetTop: <http://www.huawei.com/ontology/grouping/ietf-network-topology/> .
+@prefix ietfSiFe: <http://www.huawei.com/ontology/identity/ietf-simap-features/> .
+@prefix ietfSiFe2: <http://www.huawei.com/ontology/ietf-simap-features/> .
+@prefix ietfSiFe3: <http://www.huawei.com/ontology/grouping/ietf-simap-features/> .
 @prefix inetIpVer: <http://www.huawei.com/ontology/types/ietf-inet-types/ip-version/> .
 @prefix inetTypes: <http://www.huawei.com/ontology/types/ietf-inet-types/> .
 @prefix modu: <http://www.huawei.com/ontology/module/> .
@@ -13,8 +16,8 @@
 @prefix netSuppNet: <http://www.huawei.com/ontology/ietf-network/networks/network/supporting-network/> .
 @prefix netSuppNode: <http://www.huawei.com/ontology/ietf-network/networks/network/node/supporting-node/> .
 @prefix netSuppTP: <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/supporting-termination-point/> .
-@prefix netwHi: <http://www.huawei.com/ontology/simap-yang/networks-history/> .
-@prefix netwHi2: <http://www.huawei.com/ontology/simap-yang/networks-history/network-history/> .
+@prefix netwHi: <http://www.huawei.com/ontology/ietf-simap-features/networks-history/network-history/> .
+@prefix netwHi2: <http://www.huawei.com/ontology/ietf-simap-features/networks-history/> .
 @prefix nw: <http://www.huawei.com/ontology/ietf-network/> .
 @prefix nw-node: <http://www.huawei.com/ontology/ietf-network/networks/network/node/> .
 @prefix nw-tp: <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/> .
@@ -26,9 +29,6 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix simaYa: <http://www.huawei.com/ontology/identity/simap-yang/> .
-@prefix simaYa2: <http://www.huawei.com/ontology/simap-yang/> .
-@prefix simaYa3: <http://www.huawei.com/ontology/grouping/simap-yang/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 ex:cableRole a owl:ObjectProperty ;
@@ -38,20 +38,6 @@ ex:cableRole a owl:ObjectProperty ;
 ex:component-ref a owl:ObjectProperty ;
     rdfs:label "component-ref" ;
     rdfs:range nwiComps:component .
-
-ex:description a owl:DatatypeProperty ;
-    rdfs:label "description" ;
-    rdfs:comment "Optional description." ;
-    rdfs:domain netNetworks:network,
-        net:link,
-        net:node,
-        nw-node:termination-point ;
-    rdfs:isDefinedBy modu:simap-yang ;
-    rdfs:range xsd:string ;
-    prov:wasAttributedTo modu:simap-yang ;
-    prov:wasDerivedFrom "nt:link?list/st:description?leaf",
-        "nt:termination-point?list/st:description?leaf",
-        "st:description?leaf" .
 
 ex:dest-node a owl:ObjectProperty ;
     rdfs:label "dest-node" ;
@@ -86,7 +72,7 @@ ex:device-ref a owl:ObjectProperty ;
 
 ex:file-id a owl:DatatypeProperty ;
     rdfs:label "file-id" ;
-    rdfs:domain netwHi:network-history ;
+    rdfs:domain netwHi2:network-history ;
     rdfs:range xsd:anyURI ;
     prov:wasDerivedFrom "st:networks-history?container/st:network-history?list/st:file-id?leaf" .
 
@@ -109,8 +95,8 @@ ex:has_network a owl:ObjectProperty ;
 
 ex:has_network-history a owl:ObjectProperty ;
     rdfs:label "has network-history" ;
-    rdfs:domain simaYa2:networks-history ;
-    rdfs:range netwHi:network-history .
+    rdfs:domain ietfSiFe2:networks-history ;
+    rdfs:range netwHi2:network-history .
 
 ex:has_node a owl:ObjectProperty ;
     rdfs:label "has node" ;
@@ -155,88 +141,38 @@ nwiPassId:internal-cable ex:rolePriority 0 .
 
 nwiPassId:trunk-cable ex:rolePriority 6 .
 
-simaYa:link-direction-bi a owl:Class,
-        owl:NamedIndividual ;
-    rdfs:label "link-direction-bi" ;
-    rdfs:comment "Bidirectional link." ;
-    rdfs:subClassOf simaYa:link-direction ;
-    prov:wasDerivedFrom "st:link-direction-bi?identity" .
-
-simaYa:link-direction-uni a owl:Class,
-        owl:NamedIndividual ;
-    rdfs:label "link-direction-uni" ;
-    rdfs:comment "Unidirectional link." ;
-    rdfs:subClassOf simaYa:link-direction ;
-    prov:wasDerivedFrom "st:link-direction-uni?identity" .
-
-simaYa:link-type-mp2mp a owl:Class,
-        owl:NamedIndividual ;
-    rdfs:label "link-type-mp2mp" ;
-    rdfs:comment "Multi-point to multi-point link." ;
-    rdfs:subClassOf simaYa:link-type ;
-    prov:wasDerivedFrom "st:link-type-mp2mp?identity" .
-
-simaYa:link-type-p2mp a owl:Class,
-        owl:NamedIndividual ;
-    rdfs:label "link-type-p2mp" ;
-    rdfs:comment "Point to multi-point link." ;
-    rdfs:subClassOf simaYa:link-type ;
-    prov:wasDerivedFrom "st:link-type-p2mp?identity" .
-
-simaYa:link-type-p2p a owl:Class,
-        owl:NamedIndividual ;
-    rdfs:label "link-type-p2p" ;
-    rdfs:comment "Point to point link." ;
-    rdfs:subClassOf simaYa:link-type ;
-    prov:wasDerivedFrom "st:link-type-p2p?identity" .
-
-simaYa:network-category-intended a owl:Class,
+ietfSiFe:network-category-intended a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "network-category-intended" ;
-    rdfs:comment "Intended topology, not necessarily discovered." ;
-    rdfs:subClassOf simaYa:network-category ;
+    rdfs:comment """Intended topology, there is optionally 1 instance of
+intended network related to the live network
+instance""" ;
+    rdfs:subClassOf ietfSiFe:network-category ;
     prov:wasDerivedFrom "st:network-category-intended?identity" .
 
-simaYa:network-category-live a owl:Class,
+ietfSiFe:network-category-live a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "network-category-live" ;
-    rdfs:comment "Live topology, typically only one instance." ;
-    rdfs:subClassOf simaYa:network-category ;
+    rdfs:comment """Live topology, there is only 1 instance of the live
+network""" ;
+    rdfs:subClassOf ietfSiFe:network-category ;
     prov:wasDerivedFrom "st:network-category-live?identity" .
 
-simaYa:network-category-none a owl:Class,
+ietfSiFe:network-category-none a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "network-category-none" ;
-    rdfs:comment "Default value when endpoint selection determines category." ;
+    rdfs:comment """This is used when endpoint selection identifies if
+live, potential or intended. This is the default""" ;
     prov:wasDerivedFrom "st:network-category-none?identity" .
 
-simaYa:network-category-potential a owl:Class,
+ietfSiFe:network-category-potential a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "network-category-potential" ;
-    rdfs:comment "Potential topology for what-if scenarios." ;
-    rdfs:subClassOf simaYa:network-category ;
+    rdfs:comment """Potential topology. There may be optionally one or
+multiple instances of the potential network,
+related to the current network""" ;
+    rdfs:subClassOf ietfSiFe:network-category ;
     prov:wasDerivedFrom "st:network-category-potential?identity" .
-
-simaYa:tp-direction-destination a owl:Class,
-        owl:NamedIndividual ;
-    rdfs:label "tp-direction-destination" ;
-    rdfs:comment "TP is the destination in the link." ;
-    rdfs:subClassOf simaYa:tp-direction ;
-    prov:wasDerivedFrom "st:tp-direction-destination?identity" .
-
-simaYa:tp-direction-source a owl:Class,
-        owl:NamedIndividual ;
-    rdfs:label "tp-direction-source" ;
-    rdfs:comment "TP is the source in the link." ;
-    rdfs:subClassOf simaYa:tp-direction ;
-    prov:wasDerivedFrom "st:tp-direction-source?identity" .
-
-simaYa:tp-direction-symmetric a owl:Class,
-        owl:NamedIndividual ;
-    rdfs:label "tp-direction-symmetric" ;
-    rdfs:comment "TP in a bidirectional link." ;
-    rdfs:subClassOf simaYa:tp-direction ;
-    prov:wasDerivedFrom "st:tp-direction-symmetric?identity" .
 
 netNetworks:hasNetwork a owl:ObjectProperty ;
     rdfs:label "hasNetwork" ;
@@ -262,12 +198,6 @@ net:hasNode a owl:ObjectProperty ;
     rdfs:comment "Containment relation" ;
     rdfs:domain netNetworks:network ;
     rdfs:range net:node .
-
-net:hasSubnetwork a owl:ObjectProperty ;
-    rdfs:label "hasSubnetwork" ;
-    rdfs:comment "Containment relation" ;
-    rdfs:domain netNetworks:network ;
-    rdfs:range net:subnetwork .
 
 net:hasSupportingNetwork a owl:ObjectProperty ;
     rdfs:label "hasSupportingNetwork" ;
@@ -295,13 +225,6 @@ netLink:hasSupportingLink a owl:ObjectProperty ;
     rdfs:domain net:link ;
     rdfs:range netLink:supporting-link ;
     prov:wasDerivedFrom "nt:link?list/hasSupportingLink" .
-
-netLink:hasTp a owl:ObjectProperty ;
-    rdfs:label "hasTp" ;
-    rdfs:comment "Containment relation" ;
-    rdfs:domain net:link ;
-    rdfs:range netLink:tp ;
-    prov:wasDerivedFrom "nt:link?list/hasTp" .
 
 nw-node:hasLinkedNode a owl:ObjectProperty ;
     rdfs:label "hasLinkedNode" ;
@@ -335,27 +258,12 @@ nw-tp:hasSupportingTerminationPoint a owl:ObjectProperty ;
     rdfs:range nw-tp:supporting-termination-point ;
     prov:wasDerivedFrom "nt:termination-point?list/hasSupportingTerminationPoint" .
 
-ex:label a owl:DatatypeProperty ;
-    rdfs:label "label" ;
-    rdfs:comment "Optional labels for the instance." ;
-    rdfs:domain netNetworks:network,
-        net:link,
-        net:node,
-        nw-node:termination-point ;
-    rdfs:isDefinedBy modu:simap-yang ;
-    rdfs:range xsd:string ;
-    prov:wasAttributedTo modu:simap-yang ;
-    prov:wasDerivedFrom "nt:link?list/st:label?leaf-list",
-        "nt:termination-point?list/st:label?leaf-list",
-        "st:label?leaf-list" .
-
-ex:link-direction a owl:ObjectProperty ;
-    rdfs:label "link-direction" ;
-    rdfs:domain net:link ;
-    rdfs:isDefinedBy modu:simap-yang ;
-    rdfs:range simaYa:link-direction ;
-    prov:wasAttributedTo modu:simap-yang ;
-    prov:wasDerivedFrom "nt:link?list/st:link-direction?leaf" .
+netwHi2:hasNetworkHistory a owl:ObjectProperty ;
+    rdfs:label "hasNetworkHistory" ;
+    rdfs:comment "Containment relation" ;
+    rdfs:domain ietfSiFe2:networks-history ;
+    rdfs:range netwHi2:network-history ;
+    prov:wasDerivedFrom "st:networks-history?container/hasNetworkHistory" .
 
 ex:link-id a owl:DatatypeProperty ;
     rdfs:label "link-id" ;
@@ -380,19 +288,13 @@ directly or transitively, are not allowed.""" ;
     prov:wasAttributedTo modu:ietf-network-topology ;
     prov:wasDerivedFrom "nt:link?list/nt:supporting-link?list/nt:link-ref?leaf" .
 
-ex:link-type a owl:ObjectProperty ;
-    rdfs:label "link-type" ;
-    rdfs:domain net:link ;
-    rdfs:isDefinedBy modu:simap-yang ;
-    rdfs:range simaYa:link-type ;
-    prov:wasAttributedTo modu:simap-yang ;
-    prov:wasDerivedFrom "nt:link?list/st:link-type?leaf" .
-
 ex:live-network-ref a owl:ObjectProperty ;
     rdfs:label "live-network-ref" ;
     ex:xpathPath "/nw:networks/nw:network/nw:network-id" ;
+    rdfs:comment """Required for potential and intended only to connect to the
+live network instance""" ;
     rdfs:domain netNetworks:network,
-        netwHi:network-history ;
+        netwHi2:network-history ;
     rdfs:range netNetworks:network ;
     prov:wasDerivedFrom "st:live-network-ref?leaf",
         "st:networks-history?container/st:network-history?list/st:live-network-ref?leaf" .
@@ -401,20 +303,6 @@ ex:logicallyConnectedTo a owl:ObjectProperty,
         owl:SymmetricProperty ;
     rdfs:label "logically connected to"^^xsd:string ;
     rdfs:comment "A direct logical relationship between an edge active element (e.g., ONT) and a core active element (e.g., OLT), bypassing physical cabling."^^xsd:string .
-
-ex:name a owl:DatatypeProperty ;
-    rdfs:label "name" ;
-    rdfs:comment "User friendly name." ;
-    rdfs:domain netNetworks:network,
-        net:link,
-        net:node,
-        nw-node:termination-point ;
-    rdfs:isDefinedBy modu:simap-yang ;
-    rdfs:range xsd:string ;
-    prov:wasAttributedTo modu:simap-yang ;
-    prov:wasDerivedFrom "nt:link?list/st:name?leaf",
-        "nt:termination-point?list/st:name?leaf",
-        "st:name?leaf" .
 
 ex:ne-ref a owl:ObjectProperty ;
     rdfs:label "ne-ref" ;
@@ -426,10 +314,12 @@ ex:ne-ref a owl:ObjectProperty ;
 
 ex:network-category a owl:ObjectProperty ;
     rdfs:label "network-category" ;
+    rdfs:comment """The network category: live, potential, intended.
+Default is live.""" ;
     rdfs:domain netNetworks:network ;
-    rdfs:isDefinedBy modu:simap-yang ;
-    rdfs:range simaYa:network-category ;
-    prov:wasAttributedTo modu:simap-yang ;
+    rdfs:isDefinedBy modu:ietf-simap-features ;
+    rdfs:range ietfSiFe:network-category ;
+    prov:wasAttributedTo modu:ietf-simap-features ;
     prov:wasDerivedFrom "st:network-category?leaf" .
 
 ex:network-id a owl:DatatypeProperty ;
@@ -454,24 +344,20 @@ the supporting link is present.""",
         """Used to reference a network -- for example, an underlay
 network.""" ;
     rdfs:domain netLink:supporting-link,
-        netLink:tp,
         nw-node:linked-node,
         nw-node:supporting-node,
         nw-tp:linked-termination-point,
         nw-tp:supporting-termination-point,
-        net:subnetwork,
         net:supporting-network ;
     rdfs:range netNetworks:network,
         nw-node:supporting-node,
         net:supporting-network ;
     prov:wasDerivedFrom "nt:link?list/nt:supporting-link?list/nt:network-ref?leaf",
-        "nt:link?list/st:tp?list/nw:network-ref?leaf",
         "nt:termination-point?list/nt:supporting-termination-point?list/nt:network-ref?leaf",
         "nt:termination-point?list/st:linked-termination-point?list/nw:network-ref?leaf",
         "nw:networks?container/nw:network?list/nw:node?list/nw:supporting-node?list/nw:network-ref?leaf",
         "nw:networks?container/nw:network?list/nw:supporting-network?list/nw:network-ref?leaf",
-        "st:linked-node?list/nw:network-ref?leaf",
-        "st:subnetwork?list/st:network-ref?leaf" .
+        "st:linked-node?list/nw:network-ref?leaf" .
 
 ex:node-id a owl:DatatypeProperty ;
     rdfs:label "node-id" ;
@@ -492,15 +378,13 @@ termination point is present.""",
         """Used to reference a node.
 Nodes are identified relative to the network that
 contains them.""" ;
-    rdfs:domain netLink:tp,
-        nw-node:linked-node,
+    rdfs:domain nw-node:linked-node,
         nw-node:supporting-node,
         nw-tp:linked-termination-point,
         nw-tp:supporting-termination-point ;
     rdfs:range net:node,
         nw-node:supporting-node ;
-    prov:wasDerivedFrom "nt:link?list/st:tp?list/nw:node-ref?leaf",
-        "nt:termination-point?list/nt:supporting-termination-point?list/nt:node-ref?leaf",
+    prov:wasDerivedFrom "nt:termination-point?list/nt:supporting-termination-point?list/nt:node-ref?leaf",
         "nt:termination-point?list/st:linked-termination-point?list/nw:node-ref?leaf",
         "nw:networks?container/nw:network?list/nw:node?list/nw:supporting-node?list/nw:node-ref?leaf",
         "st:linked-node?list/nw:node-ref?leaf" .
@@ -513,13 +397,6 @@ ex:rolePriority a owl:DatatypeProperty ;
     rdfs:label "role priority" ;
     rdfs:comment "Numeric priority for cable role used in upstream-ascending traversal filter. Matches CABLE_RANK_MAP: internal=0, drop=1, access=2, branch=3, aggregation=4, distribution=5, trunk=6." ;
     rdfs:range xsd:integer .
-
-netwHi:hasNetworkHistory a owl:ObjectProperty ;
-    rdfs:label "hasNetworkHistory" ;
-    rdfs:comment "Containment relation" ;
-    rdfs:domain simaYa2:networks-history ;
-    rdfs:range netwHi:network-history ;
-    prov:wasDerivedFrom "st:networks-history?container/hasNetworkHistory" .
 
 ex:source-node a owl:ObjectProperty ;
     rdfs:label "source-node" ;
@@ -544,19 +421,13 @@ and terminates the link.""" ;
 
 ex:timestamp a owl:DatatypeProperty ;
     rdfs:label "timestamp" ;
+    rdfs:comment """Required for potential only to find related  historical
+snapshot""" ;
     rdfs:domain netNetworks:network,
-        netwHi:network-history ;
+        netwHi2:network-history ;
     rdfs:range xsd:dateTime ;
     prov:wasDerivedFrom "st:networks-history?container/st:network-history?list/st:timestamp?leaf",
         "st:timestamp?leaf" .
-
-ex:tp-direction a owl:ObjectProperty ;
-    rdfs:label "tp-direction" ;
-    rdfs:domain netLink:tp ;
-    rdfs:isDefinedBy modu:simap-yang ;
-    rdfs:range simaYa:tp-direction ;
-    prov:wasAttributedTo modu:simap-yang ;
-    prov:wasDerivedFrom "nt:link?list/st:tp?list/st:tp-direction?leaf" .
 
 ex:tp-id a owl:DatatypeProperty ;
     rdfs:label "tp-id" ;
@@ -576,23 +447,13 @@ ex:tp-ref a owl:ObjectProperty ;
 In such a case, a relative path should be used instead.)""",
         """Reference to the underlay node (the underlay node must
 be in a different topology).""" ;
-    rdfs:domain netLink:tp,
-        nw-tp:linked-termination-point,
+    rdfs:domain nw-tp:linked-termination-point,
         nw-tp:supporting-termination-point ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
     rdfs:range nw-node:termination-point ;
     prov:wasAttributedTo modu:ietf-network-topology ;
-    prov:wasDerivedFrom "nt:link?list/st:tp?list/nt:tp-ref?leaf",
-        "nt:termination-point?list/nt:supporting-termination-point?list/nt:tp-ref?leaf",
+    prov:wasDerivedFrom "nt:termination-point?list/nt:supporting-termination-point?list/nt:tp-ref?leaf",
         "nt:termination-point?list/st:linked-termination-point?list/nt:tp-ref?leaf" .
-
-ex:tp-role a owl:ObjectProperty ;
-    rdfs:label "tp-role" ;
-    rdfs:domain netLink:tp ;
-    rdfs:isDefinedBy modu:simap-yang ;
-    rdfs:range simaYa:tp-role ;
-    prov:wasAttributedTo modu:simap-yang ;
-    prov:wasDerivedFrom "nt:link?list/st:tp?list/st:tp-role?leaf" .
 
 inetIpVer:ipv4 a inetTypes:ip-version,
         owl:NamedIndividual ;
@@ -614,23 +475,6 @@ ex:viaCable a owl:ObjectProperty ;
     rdfs:label "via cable" ;
     rdfs:comment "RDF-star annotation on ex:hasUpstreamDevice: the physical cable realising this hop." .
 
-ex:hasUpstreamDevice a owl:ObjectProperty ;
-    rdfs:label "has upstream device" ;
-    rdfs:comment "Materialised shortcut: device at Z-end of a cable -> device at A-end (upstream). Annotated via RDF-star with ex:viaCable and ex:cableRole. Enables: ?device ex:hasUpstreamDevice+ ?odf ." .
-
-simaYa:tp-role a owl:Class,
-        owl:NamedIndividual ;
-    rdfs:label "tp-role" ;
-    rdfs:comment "Base identity for termination point roles." ;
-    prov:wasDerivedFrom "st:tp-role?identity" .
-
-net:network-types a owl:Class ;
-    rdfs:label "network-types" ;
-    rdfs:comment """Serves as an augmentation target.
-The network type is indicated through corresponding
-presence containers augmented into this container.""" ;
-    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:network-types?container" .
-
 grpNetTop:tp-ref a owl:Class ;
     rdfs:label "tp-ref" ;
     rdfs:comment "Grouping definition: tp-ref",
@@ -639,22 +483,16 @@ in a specific node.  Although it is not used in this module,
 it is defined here for the convenience of augmenting
 modules.""" .
 
-nw:networks a owl:Class ;
-    rdfs:label "networks" ;
-    rdfs:comment "Serves as a top-level container for a list of networks." ;
-    prov:wasDerivedFrom "nw:networks?container" .
+ex:hasUpstreamDevice a owl:ObjectProperty ;
+    rdfs:label "has upstream device" ;
+    rdfs:comment "Materialised shortcut: device at Z-end of a cable -> device at A-end (upstream). Annotated via RDF-star with ex:viaCable and ex:cableRole. Enables: ?device ex:hasUpstreamDevice+ ?odf ." .
 
-net:subnetwork a owl:Class ;
-    rdfs:label "subnetwork" ;
-    rdfs:isDefinedBy modu:simap-yang ;
-    prov:wasAttributedTo modu:simap-yang ;
-    prov:wasDerivedFrom "st:subnetwork?list" .
-
-simaYa2:networks-history a owl:Class ;
-    rdfs:label "networks-history" ;
-    ex:isStateData true ;
-    rdfs:comment "Retrieval of historical topology snapshots." ;
-    prov:wasDerivedFrom "st:networks-history?container" .
+net:network-types a owl:Class ;
+    rdfs:label "network-types" ;
+    rdfs:comment """Serves as an augmentation target.
+The network type is indicated through corresponding
+presence containers augmented into this container.""" ;
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:network-types?container" .
 
 grpNet:network-ref a owl:Class ;
     rdfs:label "network-ref" ;
@@ -667,11 +505,15 @@ grpNet:node-ref a owl:Class ;
     rdfs:comment "Contains the information necessary to reference a node.",
         "Grouping definition: node-ref" .
 
-simaYa:link-direction a owl:Class,
-        owl:NamedIndividual ;
-    rdfs:label "link-direction" ;
-    rdfs:comment "Base identity for link directionality." ;
-    prov:wasDerivedFrom "st:link-direction?identity" .
+nw:networks a owl:Class ;
+    rdfs:label "networks" ;
+    rdfs:comment "Serves as a top-level container for a list of networks." ;
+    prov:wasDerivedFrom "nw:networks?container" .
+
+ietfSiFe2:networks-history a owl:Class ;
+    rdfs:label "networks-history" ;
+    ex:isStateData true ;
+    prov:wasDerivedFrom "st:networks-history?container" .
 
 netLink:destination a owl:Class ;
     rdfs:label "destination" ;
@@ -692,37 +534,30 @@ link.""" ;
 nw-node:linked-node a owl:Class ;
     rdfs:label "linked-node" ;
     ex:isStateData true ;
-    rdfs:isDefinedBy modu:simap-yang ;
+    rdfs:comment """This list identifies any linked nodes, added
+optionally for read only for optimized path graph
+traversal""" ;
+    rdfs:isDefinedBy modu:ietf-simap-features ;
     rdfs:subClassOf grpNet:network-ref,
         grpNet:node-ref ;
-    prov:wasAttributedTo modu:simap-yang ;
+    prov:wasAttributedTo modu:ietf-simap-features ;
     prov:wasDerivedFrom "st:linked-node?list" .
 
 inetTypes:ip-version a owl:Class ;
     rdfs:label "ip-version" .
 
-simaYa3:simap-common a owl:Class ;
+ietfSiFe3:simap-common a owl:Class ;
     rdfs:label "simap-common" ;
-    rdfs:comment "Grouping definition: simap-common",
-        "Reusable set of optional extensions." .
+    rdfs:comment """A reusable set of optional extensions for network,
 
-simaYa:link-type a owl:Class,
-        owl:NamedIndividual ;
-    rdfs:label "link-type" ;
-    rdfs:comment "Base identity for internal structure of the link." ;
-    prov:wasDerivedFrom "st:link-type?identity" .
+node, termination point and link""",
+        "Grouping definition: simap-common" .
 
-simaYa:network-category a owl:Class,
+ietfSiFe:network-category a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "network-category" ;
     rdfs:comment "Base identity for the network category" ;
     prov:wasDerivedFrom "st:network-category?identity" .
-
-simaYa:tp-direction a owl:Class,
-        owl:NamedIndividual ;
-    rdfs:label "tp-direction" ;
-    rdfs:comment "Base identity for directionality of the tp." ;
-    prov:wasDerivedFrom "st:tp-direction?identity" .
 
 netLink:supporting-link a owl:Class ;
     rdfs:label "supporting-link" ;
@@ -735,11 +570,14 @@ netLink:supporting-link a owl:Class ;
 nw-tp:linked-termination-point a owl:Class ;
     rdfs:label "linked-termination-point" ;
     ex:isStateData true ;
-    rdfs:isDefinedBy modu:simap-yang ;
+    rdfs:comment """This list identifies any linked termination points, added
+optionally for read only for optimized path graph
+traversal""" ;
+    rdfs:isDefinedBy modu:ietf-simap-features ;
     rdfs:subClassOf grpNetTop:tp-ref,
         grpNet:network-ref,
         grpNet:node-ref ;
-    prov:wasAttributedTo modu:simap-yang ;
+    prov:wasAttributedTo modu:ietf-simap-features ;
     prov:wasDerivedFrom "nt:termination-point?list/st:linked-termination-point?list" .
 
 net:supporting-network a owl:Class ;
@@ -765,19 +603,12 @@ implementing system.""" ;
     prov:wasAttributedTo modu:ietf-network-topology ;
     prov:wasDerivedFrom "nt:termination-point?list/nt:supporting-termination-point?list" .
 
-netwHi:network-history a owl:Class ;
+netwHi2:network-history a owl:Class ;
     rdfs:label "network-history" ;
-    owl:hasKey ( netwHi2:live-network-ref netwHi2:timestamp ) ;
+    rdfs:comment """Historical network. Snapshot is generated for each historical
+instance, network-ref is the reference for the live network""" ;
+    owl:hasKey ( netwHi:live-network-ref netwHi:timestamp ) ;
     prov:wasDerivedFrom "st:networks-history?container/st:network-history?list" .
-
-netLink:tp a owl:Class ;
-    rdfs:label "tp" ;
-    rdfs:isDefinedBy modu:simap-yang ;
-    rdfs:subClassOf grpNetTop:tp-ref,
-        grpNet:network-ref,
-        grpNet:node-ref ;
-    prov:wasAttributedTo modu:simap-yang ;
-    prov:wasDerivedFrom "nt:link?list/st:tp?list" .
 
 nw-node:supporting-node a owl:Class ;
     rdfs:label "supporting-node" ;
@@ -786,16 +617,6 @@ and that supports this node.  Used to represent layering
 structure.""" ;
     owl:hasKey ( netSuppNode:network-ref netSuppNode:node-ref ) ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list/nw:supporting-node?list" .
-
-nw-node:termination-point a owl:Class ;
-    rdfs:label "termination-point" ;
-    rdfs:comment """A termination point can terminate a link.
-Depending on the type of topology, a termination point
-could, for example, refer to a port or an interface.""" ;
-    rdfs:isDefinedBy modu:ietf-network-topology ;
-    rdfs:subClassOf simaYa3:simap-common ;
-    prov:wasAttributedTo modu:ietf-network-topology ;
-    prov:wasDerivedFrom "nt:termination-point?list" .
 
 net:link a owl:Class ;
     rdfs:label "link" ;
@@ -809,14 +630,29 @@ would always know to distinguish between links, every link
 is identified by a dedicated link identifier.  Note that a
 link models a point-to-point link, not a multipoint link.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
-    rdfs:subClassOf simaYa3:simap-common ;
+    rdfs:subClassOf ietfSiFe3:simap-common ;
     prov:wasAttributedTo modu:ietf-network-topology ;
     prov:wasDerivedFrom "nt:link?list" .
+
+nw-node:termination-point a owl:Class ;
+    rdfs:label "termination-point" ;
+    rdfs:comment """A termination point can terminate a link.
+Depending on the type of topology, a termination point
+could, for example, refer to a port or an interface.""" ;
+    rdfs:isDefinedBy modu:ietf-network-topology ;
+    rdfs:subClassOf ietfSiFe3:simap-common ;
+    prov:wasAttributedTo modu:ietf-network-topology ;
+    prov:wasDerivedFrom "nt:termination-point?list" .
+
+modu:ietf-simap-features a owl:Ontology ;
+    rdfs:label "ietf-simap-features" ;
+    rdfs:isDefinedBy modu:ietf-simap-features ;
+    prov:wasAttributedTo modu:ietf-simap-features .
 
 net:node a owl:Class ;
     rdfs:label "node" ;
     rdfs:comment "The inventory of nodes of this network." ;
-    rdfs:subClassOf simaYa3:simap-common ;
+    rdfs:subClassOf ietfSiFe3:simap-common ;
     owl:hasKey ( nw-node:node-id ) ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list" .
 
@@ -826,14 +662,9 @@ netNetworks:network a owl:Class ;
 A network typically contains an inventory of nodes,
 topological information (augmented through the
 network-topology data model), and layering information.""" ;
-    rdfs:subClassOf simaYa3:simap-common ;
+    rdfs:subClassOf ietfSiFe3:simap-common ;
     owl:hasKey ( net:network-id ) ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list" .
-
-modu:simap-yang a owl:Ontology ;
-    rdfs:label "simap-yang" ;
-    rdfs:isDefinedBy modu:simap-yang ;
-    prov:wasAttributedTo modu:simap-yang .
 
 modu:ietf-network-topology a owl:Ontology ;
     rdfs:label "ietf-network-topology" ;

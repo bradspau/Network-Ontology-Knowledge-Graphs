@@ -1,0 +1,259 @@
+// Extracted from draft-havel-nmop-simap-features-yang-01 (section 6) and corrected so it parses:
+//  - added the missing closing brace of list linked-termination-point and list linked-node
+//  - revision date 2025-27-10 corrected to 2025-10-27
+//  - added missing imports of ietf-yang-types (yang:) and ietf-inet-types (inet:)
+module ietf-simap-features {
+  yang-version 1.1;
+  namespace "urn:ietf:params:xml:ns:yang:ietf-simap-features";
+  prefix st;
+
+  import ietf-network {
+    prefix nw;
+    reference
+      "RFC 8345: A YANG Data Model for Network Topologies";
+  }
+
+  import ietf-network-topology {
+    prefix nt;
+    reference
+      "RFC 8345: A YANG Data Model for Network Topologies";
+  }
+
+  import ietf-yang-types {
+    prefix yang;
+    reference
+      "RFC 6991: Common YANG Data Types";
+  }
+
+  import ietf-inet-types {
+    prefix inet;
+    reference
+      "RFC 6991: Common YANG Data Types";
+  }
+
+  organization
+    "Network Management Operations (NMOP) Working Group";
+
+  contact
+    "WG Web:    <https://datatracker.ietf.org/group/nmop/>
+     WG List:   <mailto:nmop@ietf.org>
+
+     Editor:    Olga Havel
+                <mailto:havel.olga@huawei.com>
+
+     Editor:    Nigel Davis
+                <mailto:ndavis@ciena.com>
+
+     Editor:    TODO
+                <mailto:TODO>";
+
+
+  description
+    "This module defines the SIMAP features model based on the
+     requirements defined in
+     https://datatracker.ietf.org/doc/draft-ietf-nmop-simap-concept/.
+
+     Copyright (c) 2025 IETF Trust and the persons identified as
+     authors of the code.  All rights reserved.
+
+     Redistribution and use in source and binary forms, with or
+     without modification, is permitted pursuant to, and subject to
+     the license terms contained in, the Simplified BSD License set
+     forth in Section 4.c of the IETF Trust's Legal Provisions
+     Relating to IETF Documents
+     (https://trustee.ietf.org/license-info).
+
+     This version of this YANG module is part of RFC XXXX
+     (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
+     for full legal notices.
+
+    ";
+
+  revision 2025-10-27 {
+    description
+      "Initial revision.";
+    reference
+      "XXX: A YANG Data Model for SIMAP Features";
+  }
+
+
+  /*
+   * Common SIMAP groupings for optional RFC8345 extensions
+   * Addressing requirements REQ-PROPERTIES as name, label and
+   * description may be important properties that
+   * clarify the topological roles for different layers and
+   * technologies
+   */
+  grouping simap-common {
+    description "A reusable set of optional extensions for network,
+
+                 node, termination point and link";
+     anydata extension {
+      config false;
+      description
+        "The extension point for any other meta info or data or any
+        unknown extensions. Proposed solution for SIMAP requirement
+        REQ-EXTENSIBLE. Any additional info that is topologically
+        significant can also be added this way for requirement
+        REQ-TOPO-ONLY or REQ-PROPERTIES.";
+    }
+  }
+
+  augment "/nw:networks/nw:network" {
+    description
+      "Adding optional common simap extensions";
+    uses st:simap-common;
+  }
+
+  augment "/nw:networks/nw:network/nw:node" {
+    description
+      "Adding optional common simap extensions";
+    uses st:simap-common;
+  }
+
+  augment "/nw:networks/nw:network/nw:node/nt:termination-point" {
+    description
+      "Adding optional common simap extensions";
+    uses st:simap-common;
+  }
+
+  augment "/nw:networks/nw:network/nt:link" {
+    description
+      "Adding optional common simap extensions";
+    uses st:simap-common;
+  }
+
+  /*
+   * Candidate for potential (REQ-POTENTIAL) and intended
+   * (REQ-INTENDED) topology requirement
+   */
+
+   /*
+   * Identities related to type of the network:
+   *  live, potential, intended
+   */
+  identity network-category {
+    description "Base identity for the network category";
+  }
+
+  identity network-category-none {
+    description "This is used when endpoint selection identifies if
+                 live, potential or intended. This is the default";
+  }
+
+  identity network-category-live {
+    base "st:network-category";
+    description "Live topology, there is only 1 instance of the live
+                 network";
+  }
+
+  identity network-category-potential {
+    base "st:network-category";
+    description "Potential topology. There may be optionally one or
+                 multiple instances of the potential network,
+                 related to the current network";
+  }
+
+  identity network-category-intended {
+    base "st:network-category";
+    description "Intended topology, there is optionally 1 instance of
+                 intended network related to the live network
+                 instance";
+  }
+
+  augment "/nw:networks/nw:network" {
+
+    description
+      "Adding optional capability for modelling of potential and
+      intended network";
+
+    leaf network-category {
+      type identityref {
+        base st:network-category;
+      }
+      description
+        "The network category: live, potential, intended.
+        Default is live.";
+    }
+    leaf live-network-ref {
+      description
+        "Required for potential and intended only to connect to the
+        live network instance";
+       type leafref {
+         path "/nw:networks/nw:network/nw:network-id";
+       require-instance false;
+       }
+    }
+
+    leaf timestamp {
+      description
+        "Required for potential only to find related  historical
+        snapshot";
+      type yang:date-and-time;
+    }
+  }
+
+
+  /*
+   * Candidate for graph traversal (REQ-GRAPH-TRAVERSAL)
+   * topology requirement (tp->tp, node->node)
+   */
+  augment "/nw:networks/nw:network/nw:node/nt:termination-point" {
+    description
+      "Adding optional read only link relations between connected
+termination points for optimized graph traversal for paths";
+
+    list linked-termination-point {
+      config false;
+      key "network-ref node-ref tp-ref";
+      description
+            "This list identifies any linked termination points, added
+             optionally for read only for optimized path graph
+             traversal";
+
+      uses nt:tp-ref;
+    }
+  }
+
+  augment "/nw:networks/nw:network/nw:node" {
+    description
+      "Adding optional read only link relations between connected
+nodes for optimized graph traversal for paths";
+
+    list linked-node {
+      config false;
+      key "network-ref node-ref";
+      description
+            "This list identifies any linked nodes, added
+             optionally for read only for optimized path graph
+             traversal";
+
+      uses nw:node-ref;
+    }
+  }
+
+  /*
+   * Networks history, requirement REQ-SNAPSHOT
+   */
+
+  container networks-history {
+    config false;
+    list network-history {
+      key "live-network-ref timestamp";
+      description
+        "Historical network. Snapshot is generated for each historical
+        instance, network-ref is the reference for the live network";
+      leaf live-network-ref {
+         type leafref {
+           path "/nw:networks/nw:network/nw:network-id";
+         }
+      }
+      leaf timestamp {
+        type yang:date-and-time;
+      }
+      leaf file-id {
+        type inet:uri;
+      }
+    }
+  }
+}

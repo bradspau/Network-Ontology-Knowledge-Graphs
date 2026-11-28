@@ -29,7 +29,8 @@ yang/
 ├── layer2-topology/           # RFC 8345 network/topology, RFC 8944 L2 topology, dot1q types
 ├── layer3-network-service/    # RFC 9291 l2vpn-ntw, vpn-common, ethernet-segment, iana-*, netconf-acm
 ├── layer4-customer-service/   # RFC 8466 l2vpn-svc
-└── simap/                     # SIMAP topology module (extension)
+└── simap/                     # SIMAP drafts (extension): ietf-simap-topology (draft-havel-nmop-simap-yang-04),
+                               #   ietf-simap-features (draft-havel-nmop-simap-features-yang-01)
 ```
 
 Layers are a bundling convention: the YANG `import` statements do not link layer 4 to layers 1–3 (that link is made in the data via `prov:wasDerivedFrom`).
@@ -54,10 +55,15 @@ python3 yang4owl.py --yang-root yang --only ietf-network-topology@2018-02-26.yan
     --base-uri http://www.huawei.com/ontology \
     --output ietf-network-topology@2018-02-26-python2.ttl --html ietf-network-topology@2018-02-26.html
 
-# SIMAP topology only
-python3 yang4owl.py --yang-root yang --only simap-yang.yang \
+# SIMAP topology only (draft-havel-nmop-simap-yang-04)
+python3 yang4owl.py --yang-root yang --only ietf-simap-topology.yang \
     --base-uri http://www.huawei.com/ontology \
-    --output ietf-simap-topology-02-python2.ttl --html ietf-simap-topology-02.html
+    --output ietf-simap-topology-04-python2.ttl --html ietf-simap-topology-04.html
+
+# SIMAP additional features only (draft-havel-nmop-simap-features-yang-01)
+python3 yang4owl.py --yang-root yang --only ietf-simap-features.yang \
+    --base-uri http://www.huawei.com/ontology \
+    --output ietf-simap-features-01-python2.ttl --html ietf-simap-features-01.html
 
 # Layers 1-2 only (physical + topology)
 python3 yang4owl.py --yang-root yang --layer 2 --base-uri http://www.huawei.com/ontology --output layer2.ttl
@@ -73,6 +79,8 @@ Layer outputs are close to, but not strictly, additive: leaf properties are name
 
 **Known limitations**
 - `ietf-l2-topology` imports `iana-if-type`, which is not in `yang/`; one identity reference (`identity/iana-if-type/iana-interface-type`) is therefore undefined.
+- `yang/simap/` modules were extracted from the IETF drafts with `xym`-style extraction and then corrected so they parse (see the comment header in each file for the exact changes). The draft text itself contains the errors; re-extract when newer draft revisions are published.
+- SIMAP-only TBoxes still contain a few overlay terms that refer to inventory classes (for example `network-element`), because the semantic overlay is always applied unless `--raw` is used.
 - `ieee802-dot1x-types.yang` in `yang/layer2-topology/` is not imported by any module.
 
 ---
@@ -718,7 +726,8 @@ Network-Ontology-Knowledge-Graphs/
 │   └── power-energy-data.ttl
 ├── ietf-model-python2.{ttl,shacl,html}                  # Generated TBox / SHACL / parse tree
 ├── ietf-network-topology@2018-02-26-python2.{ttl,shacl} # Generated TBox for RFC 8345 topology
-├── ietf-simap-topology-02-python2.{ttl,shacl}           # Generated TBox for SIMAP topology
+├── ietf-simap-topology-04-python2.{ttl,shacl}           # Generated TBox for SIMAP topology (draft -04)
+├── ietf-simap-features-01-python2.{ttl,shacl}           # Generated TBox for SIMAP features (draft -01)
 ├── simap-ontology-python.ttl, ietf124-simap-rdfs-schema.ttl  # SIMAP ontology references
 ├── eurecom/yang2rdf/mapping/    # yang2rdf (KG-Morph) mapping reference
 └── README.md
