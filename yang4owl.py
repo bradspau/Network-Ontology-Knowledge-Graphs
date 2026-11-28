@@ -935,6 +935,7 @@ class YANGToOWL:
                 for sup in ("cable-role", yang_role):
                     if sup and (_nwi_pass_id_ns[sup], RDF.type, OWL.Class) in self.graph:
                         self.graph.add((role_uri, RDFS.subClassOf, _nwi_pass_id_ns[sup]))
+                        self.graph.add((role_uri, RDF.type, _nwi_pass_id_ns[sup]))  # as for YANG identities
                 self.graph.add((role_uri, RDFS.comment, Literal(
                     f"Pragmatic cable role (tier {priority} in CABLE_RANK_MAP)"
                     + (f"; refines YANG identity {yang_role}." if yang_role else "; no YANG cable-role identity."))))
@@ -1237,6 +1238,10 @@ SELECT $this WHERE {{
                 for base_name in base_names:
                     base_uri = self._get_identity_uri(stmt, base_name)
                     self.graph.add((uri, RDFS.subClassOf, base_uri))
+                    # Punning: the identity is also an *instance* of its base. An identityref value is
+                    # the identity IRI, and SHACL sh:class <base> (and ?v a <base>) check rdf:type, so
+                    # the class-level subClassOf alone never matched.
+                    self.graph.add((uri, RDF.type, base_uri))
 
     def _process_choice(self, choice_stmt: Any, parent_path: str, 
                     parent_uri: URIRef, parent_prov: str = "") -> None:

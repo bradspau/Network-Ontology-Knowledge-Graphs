@@ -166,21 +166,24 @@ nwiPassId:trunk-cable a owl:Class,
     ex:rolePriority 6 ;
     rdfs:comment "Pragmatic cable role (tier 6 in CABLE_RANK_MAP); refines YANG identity trunk." .
 
-ietfSiTo:link-direction-bi a owl:Class,
+ietfSiTo:link-direction-bi a ietfSiTo:link-direction,
+        owl:Class,
         owl:NamedIndividual ;
     rdfs:label "link-direction-bi" ;
     rdfs:comment "Bidirectional link" ;
     rdfs:subClassOf ietfSiTo:link-direction ;
     prov:wasDerivedFrom "st:link-direction-bi?identity" .
 
-ietfSiTo:link-direction-uni a owl:Class,
+ietfSiTo:link-direction-uni a ietfSiTo:link-direction,
+        owl:Class,
         owl:NamedIndividual ;
     rdfs:label "link-direction-uni" ;
     rdfs:comment "Unidirectional link" ;
     rdfs:subClassOf ietfSiTo:link-direction ;
     prov:wasDerivedFrom "st:link-direction-uni?identity" .
 
-ietfSiTo:link-type-hybrid a owl:Class,
+ietfSiTo:link-type-hybrid a ietfSiTo:link-type,
+        owl:Class,
         owl:NamedIndividual ;
     rdfs:label "link-type-hybrid" ;
     rdfs:comment """Hybrid links, combination of the other three
@@ -202,42 +205,48 @@ without having to probe that detail.""" ;
     rdfs:subClassOf ietfSiTo:link-type ;
     prov:wasDerivedFrom "st:link-type-hybrid?identity" .
 
-ietfSiTo:link-type-mp2mp a owl:Class,
+ietfSiTo:link-type-mp2mp a ietfSiTo:link-type,
+        owl:Class,
         owl:NamedIndividual ;
     rdfs:label "link-type-mp2mp" ;
     rdfs:comment "Multi-point to multi-point link" ;
     rdfs:subClassOf ietfSiTo:link-type ;
     prov:wasDerivedFrom "st:link-type-mp2mp?identity" .
 
-ietfSiTo:link-type-p2mp a owl:Class,
+ietfSiTo:link-type-p2mp a ietfSiTo:link-type,
+        owl:Class,
         owl:NamedIndividual ;
     rdfs:label "link-type-p2mp" ;
     rdfs:comment "Point to multi-point link" ;
     rdfs:subClassOf ietfSiTo:link-type ;
     prov:wasDerivedFrom "st:link-type-p2mp?identity" .
 
-ietfSiTo:link-type-p2p a owl:Class,
+ietfSiTo:link-type-p2p a ietfSiTo:link-type,
+        owl:Class,
         owl:NamedIndividual ;
     rdfs:label "link-type-p2p" ;
     rdfs:comment "Point to point link" ;
     rdfs:subClassOf ietfSiTo:link-type ;
     prov:wasDerivedFrom "st:link-type-p2p?identity" .
 
-ietfSiTo:tp-direction-destination a owl:Class,
+ietfSiTo:tp-direction-destination a ietfSiTo:tp-direction,
+        owl:Class,
         owl:NamedIndividual ;
     rdfs:label "tp-direction-destination" ;
     rdfs:comment "TP is the destination tp in the link" ;
     rdfs:subClassOf ietfSiTo:tp-direction ;
     prov:wasDerivedFrom "st:tp-direction-destination?identity" .
 
-ietfSiTo:tp-direction-source a owl:Class,
+ietfSiTo:tp-direction-source a ietfSiTo:tp-direction,
+        owl:Class,
         owl:NamedIndividual ;
     rdfs:label "tp-direction-source" ;
     rdfs:comment "TP is the source tp in the link" ;
     rdfs:subClassOf ietfSiTo:tp-direction ;
     prov:wasDerivedFrom "st:tp-direction-source?identity" .
 
-ietfSiTo:tp-direction-symmetric a owl:Class,
+ietfSiTo:tp-direction-symmetric a ietfSiTo:tp-direction,
+        owl:Class,
         owl:NamedIndividual ;
     rdfs:label "tp-direction-symmetric" ;
     rdfs:comment "TP in the bidirectional link" ;
@@ -666,12 +675,6 @@ topologies.""" ;
     owl:hasKey ( netSuppNet:network-ref ) ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:supporting-network?list" .
 
-ietfSiTo:link-direction a owl:Class,
-        owl:NamedIndividual ;
-    rdfs:label "link-direction" ;
-    rdfs:comment "Base identity for the directionality of the link" ;
-    prov:wasDerivedFrom "st:link-direction?identity" .
-
 netLink:destination a owl:Class ;
     rdfs:label "destination" ;
     rdfs:comment """This container holds the logical destination of a
@@ -727,12 +730,6 @@ ietfSiTo2:simap-common a owl:Class ;
 node, termination point and link""",
         "Grouping definition: simap-common" .
 
-ietfSiTo:tp-direction a owl:Class,
-        owl:NamedIndividual ;
-    rdfs:label "tp-direction" ;
-    rdfs:comment "Base identity for the directionality of the tp" ;
-    prov:wasDerivedFrom "st:tp-direction?identity" .
-
 sharedDomain:node-ref a owl:Class ;
     rdfs:label "node-ref domain" ;
     rdfs:comment "Generated superclass of the 3 classes that use node-ref; its single rdfs:domain." .
@@ -741,11 +738,11 @@ sharedRange:network-ref a owl:Class ;
     rdfs:label "network-ref range" ;
     rdfs:comment "Generated superclass of the 3 classes that network-ref can point to; its single rdfs:range." .
 
-ietfSiTo:link-type a owl:Class,
+ietfSiTo:link-direction a owl:Class,
         owl:NamedIndividual ;
-    rdfs:label "link-type" ;
-    rdfs:comment "Base identity for the internal structure of the link" ;
-    prov:wasDerivedFrom "st:link-type?identity" .
+    rdfs:label "link-direction" ;
+    rdfs:comment "Base identity for the directionality of the link" ;
+    prov:wasDerivedFrom "st:link-direction?identity" .
 
 sharedDomain:description a owl:Class ;
     rdfs:label "description domain" ;
@@ -766,6 +763,12 @@ sharedDomain:name a owl:Class ;
 sharedDomain:ne-ref a owl:Class ;
     rdfs:label "ne-ref domain" ;
     rdfs:comment "Generated superclass of the 4 classes that use ne-ref; its single rdfs:domain." .
+
+ietfSiTo:tp-direction a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "tp-direction" ;
+    rdfs:comment "Base identity for the directionality of the tp" ;
+    prov:wasDerivedFrom "st:tp-direction?identity" .
 
 nw-node:termination-point a owl:Class ;
     rdfs:label "termination-point" ;
@@ -794,6 +797,12 @@ net:node a owl:Class ;
         sharedRange:node-ref ;
     owl:hasKey ( nw-node:node-id ) ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list" .
+
+ietfSiTo:link-type a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "link-type" ;
+    rdfs:comment "Base identity for the internal structure of the link" ;
+    prov:wasDerivedFrom "st:link-type?identity" .
 
 netNetworks:network a owl:Class ;
     rdfs:label "network" ;

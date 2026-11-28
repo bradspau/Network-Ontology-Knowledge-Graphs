@@ -121,11 +121,11 @@ Committed in `output/`; every `.ttl`/`.shacl` pair is reproduced exactly by the 
 
 | Output | Source | Triples (TBox / SHACL) |
 |---|---|---|
-| `ietf-model-python2.*` | all layers + `common/` | 13,918 / 8,650 |
+| `ietf-model-python2.*` | all layers + `common/` | 14,647 / 8,650 |
 | `ietf-network-topology@2018-02-26-python2.*` | RFC 8345 network-topology + imports | 423 / 388 |
-| `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 636 / 512 |
-| `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 573 / 567 |
-| `simap-ontology-python.ttl` | same as the SIMAP topology TBox | 636 |
+| `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 645 / 512 |
+| `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 576 / 567 |
+| `simap-ontology-python.ttl` | same as the SIMAP topology TBox | 645 |
 
 The combined TBox has no references to undefined classes, identities or groupings in the ontology namespace.
 
@@ -414,6 +414,8 @@ A key design decision is the use of **OWL 2 punning** to represent YANG `identit
 
 - An `owl:Class` — so instances can be typed with `rdf:type`
 - An `owl:NamedIndividual` — so it can be the *value* of an `owl:ObjectProperty`
+
+A YANG `base` is expressed in both views: `rdfs:subClassOf <base>` for the class, and `rdf:type <base>` for the individual. The individual view is what an `identityref` value needs: its SHACL shape requires `sh:class <base>`, and queries such as `?role a nwiPassId:cable-role` match it. For example, `nwiPassId:access` is `rdfs:subClassOf` and `rdf:type` `nwiPassId:cable-role`.
 
 This dual representation mirrors how YANG identities are used: as both a type taxonomy and as enumerated values on `identityref` leaves. It also applies to RFC 8466 service topology identities such as `l2svcId:point-to-point`, `l2svcId:hub-spoke`, `l2svcId:hub-role`, and `l2svcId:spoke-role`.
 
