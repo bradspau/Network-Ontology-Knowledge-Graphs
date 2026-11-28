@@ -496,6 +496,10 @@ class YANGToOWL:
         # current and deprecated YANG leaves. Record each contributing leaf's status and mark the
         # property owl:deprecated only if all of them are deprecated/obsolete (see _apply_leaf_deprecation).
         self.leaf_deprecation: Dict[URIRef, List[bool]] = {}
+        # Inline (non-typedef) enumerations: (module, leaf name, enum values) -> enum class URI,
+        # and per leaf property the (enum class, SHACL shape) pairs it was given (see _resolve_inline_enum_conflicts).
+        self.inline_enum_classes: Dict[Tuple[str, str, Tuple[str, ...]], URIRef] = {}
+        self.inline_enum_props: Dict[URIRef, Set[Tuple[URIRef, URIRef]]] = {}
         
         # Dual Graph Architecture: Separate standard OWL and SHACL rules
         self.graph = Graph()
@@ -871,6 +875,7 @@ class YANGToOWL:
         # ==========================================
         shacl_file = str(Path(output_file).with_suffix('.shacl'))
 
+        self._resolve_inline_enum_conflicts()
         self._apply_leaf_deprecation()
         self._bind_ontology_prefixes()
         self._autobind_missing_prefixes()
@@ -1158,6 +1163,44 @@ SELECT $this WHERE {{
         self._process_xpath_constraints(stmt, uri)
         return uri
 
+    def _get_inline_enum_class(self, leaf_name: str, type_stmt: Any) -> URIRef:
+        """Enum class for an inline 'type enumeration' on a leaf: types/<module>/<leaf-name>, with one
+        owl:NamedIndividual per enum value. Leaves with the same name and values in a module share it;
+        a clash with a typedef or a different value set gets a numeric suffix."""
+        module = self._get_typedef_module(type_stmt)
+        values = tuple(e.arg for e in type_stmt.search('enum'))
+        key = (module, leaf_name, values)
+        if key in self.inline_enum_classes:
+            return self.inline_enum_classes[key]
+        taken = {str(u) for u in self.inline_enum_classes.values()}
+        class_name, n = leaf_name, 1
+        while (f"{module}:{class_name}" in self.type_resolver.typedefs
+               or str(self.ex[f"types/{module}/{class_name}"]) in taken):
+            n += 1
+            class_name = f"{leaf_name}-{n}"
+        self._create_enumeration_class(class_name, type_stmt, module)
+        uri = self.ex[f"types/{module}/{class_name}"]
+        self.graph.add((uri, RDFS.comment, Literal(f"Inline enumeration of leaf '{leaf_name}' in {module}")))
+        self.inline_enum_classes[key] = uri
+        return uri
+
+    def _resolve_inline_enum_conflicts(self) -> None:
+        """Leaf properties are shared by leaf name, so an inline-enum leaf can share its property with
+        leaves of a scalar type (e.g. 'enabled': boolean elsewhere). A property cannot be both an
+        ObjectProperty and a DatatypeProperty, so in that case keep it a DatatypeProperty and drop the
+        enum range and SHACL class constraint (the enum class and individuals are still generated)."""
+        for uri, pairs in self.inline_enum_props.items():
+            if (uri, RDF.type, OWL.DatatypeProperty) not in self.graph:
+                continue
+            self.graph.remove((uri, RDF.type, OWL.ObjectProperty))
+            for enum_cls, shape in pairs:
+                self.graph.remove((uri, RDFS.range, enum_cls))
+                self.shacl_graph.remove((shape, SH['class'], enum_cls))
+                if (shape, SH['class'], None) not in self.shacl_graph:
+                    self.shacl_graph.remove((shape, SH.nodeKind, SH.IRI))
+            log.warning(f"  ⚠ {uri} is shared by inline-enum and scalar leaves; kept as DatatypeProperty "
+                        f"without the enum range (enum class still generated)")
+
     def _apply_leaf_deprecation(self) -> None:
         """Mark a shared leaf property owl:deprecated only if every YANG leaf mapped to it is
         deprecated/obsolete. Deprecation of a single schema path is carried by its container/list class."""
@@ -1360,6 +1403,13 @@ SELECT $this WHERE {{
             range_uri = self.ex[f"types/{typedef_mod}/{type_name_clean}"]
             self.graph.add((uri, RDF.type, OWL.ObjectProperty))
             self.graph.add((uri, RDFS.range, range_uri))
+        elif getattr(resolved_type_stmt, 'arg', None) == 'enumeration':
+            # Inline enumeration: same treatment as an enumeration typedef (class + individuals,
+            # ObjectProperty ranged to the class), with the class named after the leaf.
+            range_uri = self._get_inline_enum_class(name, resolved_type_stmt)
+            self.graph.add((uri, RDF.type, OWL.ObjectProperty))
+            self.graph.add((uri, RDFS.range, range_uri))
+            self.inline_enum_props.setdefault(uri, set()).add((range_uri, self.ex[f"shapes/{name}"]))
         else:
             range_uri = self.type_resolver.resolve_type(type_stmt, self.current_module_name, self._get_target_module_from_prefix)
             self.graph.add((uri, RDF.type, OWL.DatatypeProperty))
