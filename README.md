@@ -98,7 +98,7 @@ Layer outputs are close to, but not strictly, additive: leaf properties are name
 
 | Output | Source | Triples (TBox / SHACL) |
 |---|---|---|
-| `ietf-model-python2.*` | all layers + `common/` | 12,828 / 6,687 |
+| `ietf-model-python2.*` | all layers + `common/` | 12,810 / 6,642 |
 | `ietf-network-topology@2018-02-26-python2.*` | RFC 8345 network-topology + imports | 371 / 341 |
 | `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 568 / 432 |
 | `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 509 / 515 |
@@ -109,7 +109,6 @@ The combined TBox has no references to undefined classes, identities or grouping
 **Known limitations**
 - `yang/simap/` modules were extracted from the IETF drafts with `xym`-style extraction and then corrected so they parse (see the comment header in each file for the exact changes). The draft text itself contains the errors; re-extract when newer draft revisions are published.
 - SIMAP-only TBoxes still contain a few overlay terms that refer to inventory classes (for example `network-element`), because the semantic overlay is always applied unless `--raw` is used.
-- `ieee802-dot1x-types.yang` in `yang/layer2-topology/` is not imported by any module.
 
 ---
 
