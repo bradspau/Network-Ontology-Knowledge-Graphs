@@ -101,7 +101,9 @@ CABLE_ROLE_YANG_IDENTITY = {
 # the datatype meaning and object-valued leaves move to ex:<name>-ref; names listed here keep the object
 # meaning instead (literal-valued leaves move to ex:<name>-value), because the ABox uses them that way.
 SHARED_LEAF_PROPERTY_KIND = {
-    "class": "object",   # ABox: ex:class ianaHw:port / ianaHw:module (identityref)
+    # ABox: ex:class ianaHw:port / ianaHw:module. Both current 'class' leaves are object-valued (identityref,
+    # union of identityrefs), so no split happens; kept so a future literal 'class' leaf doesn't take the name.
+    "class": "object",
 }
 
 def extract_module_name(filename: str) -> str:
@@ -1397,14 +1399,44 @@ SELECT $this WHERE {{
                 is_enum_typedef = getattr(base, 'arg', '') == 'enumeration'
         return type_stmt, resolved_type_stmt, typedef_stmt, target_mod, type_name_clean, is_enum_typedef
 
-    @staticmethod
-    def _leaf_kind(info: Tuple[Any, Any, Any, str, Optional[str], bool]) -> str:
+    def _leaf_kind(self, info: Tuple[Any, Any, Any, str, Optional[str], bool]) -> str:
         """'object' or 'datatype', mirroring the property typing in _process_leaf."""
         resolved, is_enum_typedef = info[1], info[5]
         arg = getattr(resolved, 'arg', None)
         if arg in ('identityref', 'leafref', 'instance-identifier', 'enumeration') or is_enum_typedef:
             return 'object'
+        if arg == 'union' and self._union_identity_bases(resolved):
+            return 'object'
         return 'datatype'
+
+    def _union_identity_bases(self, union_stmt: Any, depth: int = 0) -> Optional[List[Tuple[Any, str]]]:
+        """If every member of the union (following typedefs and nested unions) is an identityref, the
+        (identityref statement, base name) pairs; otherwise None. Such a union takes identity IRIs, so the
+        leaf is object-valued (e.g. ietf-network-inventory component 'class': hardware-class or
+        non-hardware-component-class)."""
+        if depth > 10:
+            return None
+        bases: List[Tuple[Any, str]] = []
+        for member in union_stmt.search('type'):
+            t = member
+            while getattr(t, 'arg', None) not in ('identityref', 'union'):
+                td = self._lookup_typedef(t)
+                if td is None:
+                    return None          # a built-in non-identity member (string, uint32, ...)
+                t = td[2].search_one('type')
+                if t is None:
+                    return None
+            if t.arg == 'union':
+                inner = self._union_identity_bases(t, depth + 1)
+                if not inner:
+                    return None
+                bases.extend(inner)
+            else:
+                base = t.search_one('base')
+                if base is None:
+                    return None
+                bases.append((t, base.arg))
+        return bases or None
 
     def _leaf_property_name(self, name: str, kind: str) -> str:
         return (self.leaf_kind_split or {}).get((name, kind), name)
@@ -1836,6 +1868,16 @@ SELECT $this WHERE {{
             # Defer to Pass 2 for leafrefs
             self.pending_leafrefs.append((uri, resolved_type_stmt, full_path, parent_uri, prop_name))
             range_uri = None 
+
+        elif is_union and self._union_identity_bases(resolved_type_stmt):
+            # Union of identityrefs: the value is an identity IRI. One rdfs:range per member base
+            # (_unify_shared_domains_ranges merges several into a generated superclass); SHACL gets an
+            # sh:or of sh:class from _add_type_constraints.
+            self.graph.add((uri, RDF.type, OWL.ObjectProperty))
+            for id_stmt, base_name in self._union_identity_bases(resolved_type_stmt):
+                self.identityref_resolved_count += 1
+                self.graph.add((uri, RDFS.range, self._get_identity_uri(id_stmt, base_name)))
+            range_uri = ('union', resolved_type_stmt)
 
         elif is_union:
             # Stardog lacks support for union axioms. We bypass OWL ranges 
