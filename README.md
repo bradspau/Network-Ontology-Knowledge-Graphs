@@ -43,6 +43,8 @@ Layers are a bundling convention: the YANG `import` statements do not link layer
 | `--layer N` | `common/` + layers 1..N |
 | `--only MODULE.yang` | that module plus its transitive imports (searched in every folder, including `simap/`) |
 
+#### Combined ontology (all layers)
+
 ```bash
 # The committed ietf-model-python2.* (single combined ontology, all layers)
 python3 yang4owl.py --yang-root yang --layer all \
@@ -50,24 +52,38 @@ python3 yang4owl.py --yang-root yang --layer all \
     --base-uri http://www.huawei.com/ontology \
     --output ietf-model-python2.ttl --html ietf-model-python2.html
 
+# Layers 1-2 only (physical + topology)
+python3 yang4owl.py --yang-root yang --layer 2 --base-uri http://www.huawei.com/ontology --output layer2.ttl
+```
+
+#### A single module (plus its imports)
+
+```bash
 # RFC 8345 network-topology only (+ ietf-network, ietf-inet-types)
 python3 yang4owl.py --yang-root yang --only ietf-network-topology@2018-02-26.yang \
     --base-uri http://www.huawei.com/ontology \
     --output ietf-network-topology@2018-02-26-python2.ttl --html ietf-network-topology@2018-02-26.html
+```
 
-# SIMAP topology only (draft-havel-nmop-simap-yang-04)
+#### SIMAP ontology
+
+The SIMAP modules are IETF drafts held in `yang/simap/`, outside the four layers, so `--layer` never includes them. Generate a SIMAP ontology explicitly with `--only`; its imports (`ietf-network`, `ietf-network-topology`, `ietf-yang-types`, `ietf-inet-types`) are found automatically in the other folders:
+
+```bash
+# SIMAP core topology (draft-havel-nmop-simap-yang-04)  ->  568 triples
 python3 yang4owl.py --yang-root yang --only ietf-simap-topology.yang \
     --base-uri http://www.huawei.com/ontology \
     --output ietf-simap-topology-04-python2.ttl --html ietf-simap-topology-04.html
 
-# SIMAP additional features only (draft-havel-nmop-simap-features-yang-01)
+# SIMAP additional features (draft-havel-nmop-simap-features-yang-01)  ->  509 triples
 python3 yang4owl.py --yang-root yang --only ietf-simap-features.yang \
     --base-uri http://www.huawei.com/ontology \
     --output ietf-simap-features-01-python2.ttl --html ietf-simap-features-01.html
-
-# Layers 1-2 only (physical + topology)
-python3 yang4owl.py --yang-root yang --layer 2 --base-uri http://www.huawei.com/ontology --output layer2.ttl
 ```
+
+Each SIMAP module is converted on its own, so there is one TBox per module (`--only` takes a single module).
+
+To refresh the SIMAP modules from a newer draft revision, extract the YANG with [`xym`](https://pypi.org/project/xym/) (`mkdir` the destination first; `xym` does not create it). Check which module `xym` wrote: drafts contain an illustrative snippet (with `/* … other statements … */` placeholders) in the early sections as well as the full module in the "YANG Module" section, and `xym` may pick the snippet. Then validate with `pyang -p <dir-with-ietf-network-etc> <module>.yang` and fix any errors before using it.
 
 Each run writes `<name>.ttl`, `<name>.shacl` and, with `--html`, a parse-tree HTML file. `--base-uri` is an input: use the namespace your ABox uses (`http://www.huawei.com/ontology` for the committed data). Output paths may include subdirectories, which are created automatically. Add `--raw` to skip the semantic overlays.
 
@@ -714,20 +730,21 @@ For **AI grounding and automated reasoning**, the enriched OWL knowledge graph i
 
 ```
 Network-Ontology-Knowledge-Graphs/
+├── LICENSE                      # MIT
 ├── yang4owl.py                  # TBox converter + ABox enricher (v4.7.35)
 ├── requirements.txt             # Python dependencies (pyang, rdflib)
 ├── yang/                        # YANG sources by layer (see Running the TBox Converter)
-├── yang-ivy-tree/               # pyang tree output for the inventory/topology modules
+├── yang-ivy-tree/               # pyang tree output for the inventory/topology modules (reference)
 ├── data-sets/                   # ABox instance data (real network build)
 │   ├── ietf-data.ttls           # Main ABox, RDF-star (Turtle-star)
 │   ├── layer2_network_service.ttls  # L2VPN (RFC 9291) / customer service (RFC 8466) data
 │   ├── chassis-instance-data.ttl
 │   ├── rack-row-data.ttl
 │   └── power-energy-data.ttl
-├── ietf-model-python2.{ttl,shacl,html}                  # Generated TBox / SHACL / parse tree
-├── ietf-network-topology@2018-02-26-python2.{ttl,shacl} # Generated TBox for RFC 8345 topology
-├── ietf-simap-topology-04-python2.{ttl,shacl}           # Generated TBox for SIMAP topology (draft -04)
-├── ietf-simap-features-01-python2.{ttl,shacl}           # Generated TBox for SIMAP features (draft -01)
+├── ietf-model-python2.{ttl,shacl,html}                  # Combined TBox (all layers) / SHACL / parse tree
+├── ietf-network-topology@2018-02-26-python2.{ttl,shacl}, ….html  # RFC 8345 topology only
+├── ietf-simap-topology-04-python2.{ttl,shacl}, ….html   # SIMAP core topology (draft -04)
+├── ietf-simap-features-01-python2.{ttl,shacl}, ….html   # SIMAP additional features (draft -01)
 ├── simap-ontology-python.ttl    # SIMAP topology TBox (same content as ietf-simap-topology-04-python2.ttl; shapes are in the .shacl file)
 ├── ietf124-simap-rdfs-schema.ttl  # IETF 124 hackathon RDFS schema (from yang2rdf, not generated by yang4owl.py)
 ├── eurecom/yang2rdf/mapping/    # yang2rdf (KG-Morph) mapping reference
