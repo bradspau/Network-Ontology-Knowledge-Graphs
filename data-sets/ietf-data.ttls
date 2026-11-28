@@ -75,7 +75,7 @@
 @prefix nt-tp:   <http://www.huawei.com/ontology/ietf-network-topology/networks/network/node/termination-point/> .
 @prefix l2tSId: <http://www.huawei.com/ontology/identity/ietf-l2-topology-state/> .
 @prefix nw-node:      <http://www.huawei.com/ontology/ietf-network/networks/network/node/> .
-@prefix nw-s-tp:      <http://www.huawei.com/ontology/ietf-network-state/networks/network/node/termination-point/> .
+@prefix nw-tp:        <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/> .
 @prefix l2nmVpns:     <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/> .
 @prefix l2nmVpn:      <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/> .
 @prefix l2nmNodes:    <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/> .
@@ -75293,7 +75293,7 @@ inv-dev:ATB_501 ex:hasDownstreamDevice inv-dev:enclosure_79 .
 # ── Topology ─────────────────────────────────────────────────────────────────
 @prefix nw-node:      <http://www.huawei.com/ontology/ietf-network/networks/network/node/> .
 @prefix net:          <http://www.huawei.com/ontology/ietf-network/networks/network/> .
-@prefix nw-s-tp:      <http://www.huawei.com/ontology/ietf-network-state/networks/network/node/termination-point/> .
+@prefix nw-tp:        <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/> .
 
 # ── RFC 9291 L2NM — Network implementation ───────────────────────────────────
 @prefix l2nmVpns:     <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/> .
@@ -75360,44 +75360,44 @@ cab:Cable_Switch_BNG_1_EndZ
 
 ex:TP_ONT_UNI a nw-node:termination-point ;
     ex:tp-id "uni_1" ; 
-    nw-s-tp:hasL2TerminationPointAttributes [
-        a nw-s-tp:l2-termination-point-attributes ;
+    nw-tp:hasL2TerminationPointAttributes [
+        a nw-tp:l2-termination-point-attributes ;
         ex:outer-tag "100"          # C-TAG from customer CPE
     ] .
 
 ex:TP_OLT_PON a nw-node:termination-point ;
     ex:tp-id "lt1_pon_1" ;
-    nw-s-tp:hasL2TerminationPointAttributes [
-        a nw-s-tp:l2-termination-point-attributes ;
+    nw-tp:hasL2TerminationPointAttributes [
+        a nw-tp:l2-termination-point-attributes ;
         ex:outer-tag "100"          # C-TAG received from ONT
     ] .   
 
 ex:TP_OLT_Uplink a nw-node:termination-point ;
     ex:tp-id "nt1_uplink_1" ; 
-    nw-s-tp:hasL2TerminationPointAttributes [
-        a nw-s-tp:l2-termination-point-attributes ;
+    nw-tp:hasL2TerminationPointAttributes [
+        a nw-tp:l2-termination-point-attributes ;
         ex:outer-tag "1000" ;       # S-TAG pushed by OLT (Q-in-Q outer)
         ex:inner-tag "100"          # C-TAG preserved inside (Q-in-Q inner)
     ] .   
 
 ex:TP_SW_Port1 a nw-node:termination-point ;
     ex:tp-id "port_1" ;
-    nw-s-tp:hasL2TerminationPointAttributes [
-        a nw-s-tp:l2-termination-point-attributes ;
+    nw-tp:hasL2TerminationPointAttributes [
+        a nw-tp:l2-termination-point-attributes ;
         ex:outer-tag "1000"         # Switch operates on S-TAG only
     ] .   
 
 ex:TP_SW_Port24 a nw-node:termination-point ;
     ex:tp-id "port_24" ;
-    nw-s-tp:hasL2TerminationPointAttributes [
-        a nw-s-tp:l2-termination-point-attributes ;
+    nw-tp:hasL2TerminationPointAttributes [
+        a nw-tp:l2-termination-point-attributes ;
         ex:outer-tag "1000"
     ] .   
 
 ex:TP_BNG_1 a nw-node:termination-point ;
     ex:tp-id "port_1" ;
-    nw-s-tp:hasL2TerminationPointAttributes [
-        a nw-s-tp:l2-termination-point-attributes ;
+    nw-tp:hasL2TerminationPointAttributes [
+        a nw-tp:l2-termination-point-attributes ;
         ex:outer-tag "1000"         # S-TAG received and terminated at BNG
     ] .
 

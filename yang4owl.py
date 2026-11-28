@@ -2025,39 +2025,45 @@ SELECT $this WHERE {{
     def _process_leaf_list(self, stmt: Any, path: str, parent_uri: Optional[URIRef] = None, parent_prov: str = "") -> None:
         self._process_leaf(stmt, path, parent_uri, parent_prov, is_leaf_list=True)
 
+    def _augment_target_path(self, stmt: Any) -> Tuple[str, bool]:
+        """(class path of the augment target, whether that class exists yet). The path is rooted at the
+        module of the target's first node (e.g. /nw:networks/... -> /ietf-network/networks/...,
+        /nw-s:networks/... -> /ietf-network-state/networks/...). If the exact path isn't registered, a
+        registered path *in the same module tree* ending with it is accepted (augment paths can include
+        choice/case nodes, which class paths leave out). Never another module's tree: matching any path that
+        merely ended with the target attached config-tree augments to the -state tree."""
+        raw_path = stmt.arg
+        parts = [p for p in raw_path.split('/') if p]
+        target_module_name = self.current_module_name
+        if parts and ':' in parts[0]:
+            target_module_name = self._get_target_module_from_prefix(stmt, parts[0].split(':')[0])
+        clean_path = re.sub(r'/+', '/', re.sub(r'[a-zA-Z0-9_-]+:', '', raw_path))
+        target_path = clean_path
+        if target_module_name and not clean_path.startswith('/' + target_module_name + '/'):
+            target_path = '/' + target_module_name + clean_path
+        target_path = re.sub(r'/+', '/', target_path)
+        if target_path in self.class_paths:
+            return target_path, True
+        root = '/' + target_module_name + '/'
+        tail = clean_path.rstrip('/').split('/')[-1]
+        cands = [r for r in self.class_paths if r.startswith(root) and r.split('/')[-1] == tail
+                 and self._path_is_subsequence(clean_path, r[len(root) - 1:])]
+        if len(cands) == 1:
+            return cands[0], True
+        return target_path, False
+
+    @staticmethod
+    def _path_is_subsequence(augment_path: str, class_path: str) -> bool:
+        """Every node of the class path appears, in order, in the augment path (which may add choice/case)."""
+        want = [p for p in class_path.split('/') if p]
+        have = iter(p for p in augment_path.split('/') if p)
+        return all(any(h == w for h in have) for w in want)
+
     def _process_augment(self, stmt: Any) -> None:
         if not hasattr(stmt, 'arg'):
             return
 
-        raw_path = stmt.arg
-        parts = [p for p in raw_path.split('/') if p]
-        target_module_name = self.current_module_name
-        
-        if parts:
-            first_part = parts[0]
-            if ':' in first_part:
-                prefix = first_part.split(':')[0]
-                target_module_name = self._get_target_module_from_prefix(stmt, prefix)
-
-        clean_path = re.sub(r'[a-zA-Z0-9_-]+:', '', raw_path)
-        clean_path = re.sub(r'/+', '/', clean_path)
-        
-        target_path = clean_path
-        if target_module_name:
-            if not clean_path.startswith('/' + target_module_name + '/'):
-                target_path = '/' + target_module_name + clean_path
-                
-        target_path = re.sub(r'/+', '/', target_path)
-
-        matched_path = None
-        if target_path not in self.class_paths:
-            for registered_path in self.class_paths:
-                if registered_path == clean_path or registered_path.endswith(clean_path):
-                    matched_path = registered_path
-                    break
-                    
-        if matched_path:
-            target_path = matched_path
+        target_path, _exists = self._augment_target_path(stmt)
 
         target_uri = self.ex[target_path.lstrip('/')]
 
@@ -2240,9 +2246,25 @@ SELECT $this WHERE {{
         self.uses_count += 1
 
     def _process_deferred_augmentations(self) -> None:
-        for module_name, stmt in self.deferred_augments:
-            self.current_module_name = module_name
-            self._process_augment(stmt)
+        """Process augments in dependency order: an augment runs once its target class exists, so an augment
+        of a node that another augment adds (e.g. ietf-l2-topology on /nw:networks/nw:network/nt:link, which
+        ietf-network-topology adds) waits for it. Augments whose target never appears run last and create it."""
+        pending = list(self.deferred_augments)
+        while pending:
+            waiting = []
+            for module_name, stmt in pending:
+                self.current_module_name = module_name
+                if self._augment_target_path(stmt)[1]:
+                    self._process_augment(stmt)
+                else:
+                    waiting.append((module_name, stmt))
+            if len(waiting) == len(pending):
+                for module_name, stmt in waiting:
+                    self.current_module_name = module_name
+                    log.warning(f"  ⚠ augment {stmt.arg} ({module_name}): target not defined by any module; creating it")
+                    self._process_augment(stmt)
+                break
+            pending = waiting
 
     def _process_containers_for_properties(self) -> None:
         """

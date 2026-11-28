@@ -121,7 +121,7 @@ Committed in `output/`; every `.ttl`/`.shacl` pair is reproduced exactly by the 
 
 | Output | Source | Triples (TBox / SHACL) |
 |---|---|---|
-| `ietf-model-python2.*` | all layers + `common/` | 15,295 / 9,348 |
+| `ietf-model-python2.*` | all layers + `common/` | 15,425 / 9,466 |
 | `ietf-network-topology@2018-02-26-python2.*` | RFC 8345 network-topology + imports | 423 / 388 |
 | `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 645 / 512 |
 | `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 581 / 567 |
@@ -220,7 +220,7 @@ The knowledge graph models the network across four distinct layers, each grounde
 │    Termination points, links — base topology model                   │
 │  RFC 8944 (ietf-l2-topology)                                         │
 │    Augments RFC 8345 TPs with L2 attributes: outer-tag, inner-tag   │
-│  nw-node:termination-point  •  nw-s-tp:l2-termination-point-        │
+│  nw-node:termination-point  •  nw-tp:l2-termination-point-          │
 │  attributes  •  ex:outer-tag  •  ex:inner-tag                        │
 │                    ex:ne-ref / cab:hasAEnd / cab:hasZEnd ↓           │
 ├─────────────────────────────────────────────────────────────────────┤
@@ -285,8 +285,8 @@ ONT            OLT PON port      OLT Uplink       Switch        BNG
 
 ```turtle
 ex:TP_OLT_Uplink a nw-node:termination-point ;
-    nw-s-tp:hasL2TerminationPointAttributes [
-        a nw-s-tp:l2-termination-point-attributes ;
+    nw-tp:hasL2TerminationPointAttributes [
+        a nw-tp:l2-termination-point-attributes ;
         ex:outer-tag "1000" ;    # S-TAG pushed by OLT
         ex:inner-tag "100"       # C-TAG preserved inside
     ] .
@@ -816,7 +816,7 @@ Load the TBox into a named graph referred to as `ietf:tbox`.
 
 Load the ABox instance data into a named graph referred to as `ietf:abox`. The ABox should cover all four layers:
 - **Layer 1:** Physical cables, enclosures, racks (`cab:optical-cable`, `nwi:passive-device`)
-- **Layer 2:** Termination points with L2 attributes (`nw-node:termination-point`, `nw-s-tp:l2-termination-point-attributes`)
+- **Layer 2:** Termination points with L2 attributes (`nw-node:termination-point`, `nw-tp:l2-termination-point-attributes`)
 - **Layer 3:** RFC 9291 VPN services (`l2nmVpns:vpn-service`, `l2nmNodes:vpn-node`)
 - **Layer 4:** RFC 8466 customer services (`vpnSe:vpn-service`, `l2svcSites:site`, `l2svcTps:site-network-access`)
 
@@ -1152,8 +1152,9 @@ WHERE {
 | `nw-node:` | `.../ietf-network/networks/network/node/` | RFC 8345 |
 | `net:` | `.../ietf-network/networks/network/` | RFC 8345 |
 | `netLink:` | `.../ietf-network/networks/network/link/` | RFC 8345 |
-| `nw-s-tp:` | `.../ietf-network-state/.../termination-point/` | RFC 8944 |
-| `nw-s-node:` | `.../ietf-network-state/networks/network/node/` | RFC 8944 |
+| `nw-tp:` | `.../ietf-network/networks/network/node/termination-point/` | RFC 8345 (L2 attributes from RFC 8944) |
+| `nw-s-tp:` | `.../ietf-network-state/networks/network/node/termination-point/` | RFC 8345 state tree (`-state` modules) |
+| `nw-s-node:` | `.../ietf-network-state/networks/network/node/` | RFC 8345 state tree (`-state` modules) |
 | `grpL2t:` | `.../grouping/ietf-l2-topology/` | RFC 8944 |
 
 ### Layer 3 — L2VPN Network Management (RFC 9291)
