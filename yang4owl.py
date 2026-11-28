@@ -2457,6 +2457,19 @@ def _yang_module_name(path: Path) -> str:
     m = re.search(r'^\s*(?:sub)?module\s+([\w.-]+)', path.read_text(encoding='utf-8'), re.M)
     return m.group(1) if m else path.stem
 
+def resolve_output_path(path: str, output_dir: str) -> str:
+    """Place a bare file name (no directory part) inside output_dir.
+
+    A path that already has a directory component, or is absolute, is used as given.
+    """
+    if str(path).endswith('/'):
+        return str(path)
+    pth = Path(path)
+    if pth.is_absolute() or pth.parent != Path('.'):
+        return str(pth)
+    return str(Path(output_dir) / pth)
+
+
 def stage_yang_root(root: Path, layer: Optional[int], only: Optional[str], dest: Path) -> List[str]:
     """Copy the selected YANG files from a layered repository into `dest`.
 
@@ -2530,7 +2543,9 @@ def main():
     parser.add_argument('yang_dir',       nargs='?', default=None, help='Directory containing YANG files')
     parser.add_argument('output_file',    nargs='?', default=None, help='Output RDF/Turtle TBox file')
     parser.add_argument('--yang-dir',     dest='yang_dir_opt',    default=None, help='Directory containing YANG files')
-    parser.add_argument('--output',       dest='output_file_opt', default=None, help='Output RDF/Turtle TBox file')
+    parser.add_argument('--output',       dest='output_file_opt', default=None, help='Output RDF/Turtle TBox file (a bare file name is written into --output-dir)')
+    parser.add_argument('--output-dir',   dest='output_dir', default='output',
+                        help="Directory for generated files given as bare names, i.e. --output / --html without a directory part (default: output). A path that includes a directory is used as given.")
     parser.add_argument('--modules',      default='simap-yang.yang', help='Main YANG module to process')
     parser.add_argument('--base-uri',     default='http://example.org/ontology', help='Base URI (namespace) for the generated ontology; must match the namespace used by your ABox data')
     parser.add_argument('--verbose',      action='store_true', help='Enable verbose debug logging')
@@ -2585,13 +2600,16 @@ def main():
         yang_dir = _stage_tmp.name
         if args.only:
             args.modules = args.only
-    output_file = args.output_file_opt or args.output_file or 'simap-ontology.ttl'
+    output_file = resolve_output_path(args.output_file_opt or args.output_file or 'simap-ontology.ttl', args.output_dir)
+    output_is_dir_spec = output_file.endswith('/')
+    if args.html_output:
+        args.html_output = resolve_output_path(args.html_output, args.output_dir)
     output_path = Path(output_file)
 
     if output_path.is_dir():
         log.warning("Output path is a directory; writing file inside it.")
         output_file = str(output_path / 'simap-ontology.ttl')
-    elif str(output_path).endswith('/'):
+    elif output_is_dir_spec:
         output_path.mkdir(parents=True, exist_ok=True)
         output_file = str(output_path / 'simap-ontology.ttl')
     else:
