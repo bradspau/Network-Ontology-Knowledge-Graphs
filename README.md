@@ -730,19 +730,9 @@ Network-Ontology-Knowledge-Graphs/
 
 ## Usage
 
-### Prerequisites
-
-Python 3.9+. The base namespace is an input, not hard-coded: pass `--base-uri` and make sure it matches the namespace used in your ABox (the committed data uses `http://www.huawei.com/ontology`).
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt   # pyang (YANG parser) + rdflib (RDF graph/Turtle)
-```
-
 ### 1. Generate the TBox
 
-See [Running the TBox Converter](#running-the-tbox-converter) for the full set of commands. In short:
+Install the dependencies and generate the TBox as described in [Running the TBox Converter](#running-the-tbox-converter). In short (`--base-uri` must match the namespace used in your ABox; the committed data uses `http://www.huawei.com/ontology`):
 
 ```bash
 python3 yang4owl.py --yang-root yang --layer all \
