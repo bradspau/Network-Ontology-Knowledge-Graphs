@@ -23,13 +23,13 @@
 @prefix exteCoId: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-profiles/valid-provider-identifiers/external-connectivity-identifier/> .
 @prefix extrVp: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/vpn-service/extranet-vpns/> .
 @prefix extrVp2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/vpn-service/extranet-vpns/extranet-vpn/> .
-@prefix filt: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/filters/> .
-@prefix filt2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/filters/filter/> .
+@prefix filt: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/filters/filter/> .
+@prefix filt2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/filters/> .
 @prefix forwPrId: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-profiles/valid-provider-identifiers/forwarding-profile-identifier/> .
-@prefix grou: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/groups/> .
-@prefix grou2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/group/> .
+@prefix grou: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/group/> .
+@prefix grou2: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/groups/group/> .
 @prefix grou3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-diversity/groups/group/> .
-@prefix grou4: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/groups/group/> .
+@prefix grou4: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/groups/> .
 @prefix grou5: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/access-diversity/groups/group/> .
 @prefix grpGeo: <http://www.huawei.com/ontology/grouping/ietf-geo-location/> .
 @prefix grpL2t: <http://www.huawei.com/ontology/grouping/ietf-l2-topology/> .
@@ -55,19 +55,20 @@
 @prefix ianaHw: <http://www.huawei.com/ontology/identity/iana-hardware/> .
 @prefix ianaIfId: <http://www.huawei.com/ontology/identity/iana-if-type/> .
 @prefix ianaPsTy: <http://www.huawei.com/ontology/identity/iana-pseudowire-types/> .
-@prefix ieeeDoTy: <http://www.huawei.com/ontology/grouping/ieee802-dot1q-types/> .
-@prefix ieeeDoTy2: <http://www.huawei.com/ontology/types/ieee802-dot1q-types/> .
-@prefix ieeeDoTy3: <http://www.huawei.com/ontology/identity/ieee802-dot1q-types/> .
+@prefix ieeeDoTy: <http://www.huawei.com/ontology/identity/ieee802-dot1q-types/> .
+@prefix ieeeDoTy2: <http://www.huawei.com/ontology/grouping/ieee802-dot1q-types/> .
+@prefix ieeeDoTy3: <http://www.huawei.com/ontology/types/ieee802-dot1q-types/> .
 @prefix ieeeDoTy4: <http://www.huawei.com/ontology/types/ieee802-dot1x-types/> .
 @prefix ietfEtSe: <http://www.huawei.com/ontology/identity/ietf-ethernet-segment/> .
 @prefix ietfEtSe2: <http://www.huawei.com/ontology/ietf-ethernet-segment/> .
+@prefix ietfIn: <http://www.huawei.com/ontology/identity/ietf-interfaces/> .
 @prefix ietfL2Nt: <http://www.huawei.com/ontology/grouping/ietf-l2vpn-ntw/> .
 @prefix ietfL2Sv: <http://www.huawei.com/ontology/grouping/ietf-l2vpn-svc/> .
-@prefix ietfNeAc: <http://www.huawei.com/ontology/ietf-netconf-acm/> .
-@prefix ietfNeAc2: <http://www.huawei.com/ontology/types/ietf-netconf-acm/> .
-@prefix ietfRoTy: <http://www.huawei.com/ontology/grouping/ietf-routing-types/> .
-@prefix ietfRoTy2: <http://www.huawei.com/ontology/identity/ietf-routing-types/> .
-@prefix ietfRoTy3: <http://www.huawei.com/ontology/types/ietf-routing-types/> .
+@prefix ietfNeAc: <http://www.huawei.com/ontology/types/ietf-netconf-acm/> .
+@prefix ietfNeAc2: <http://www.huawei.com/ontology/ietf-netconf-acm/> .
+@prefix ietfRoTy: <http://www.huawei.com/ontology/identity/ietf-routing-types/> .
+@prefix ietfRoTy2: <http://www.huawei.com/ontology/types/ietf-routing-types/> .
+@prefix ietfRoTy3: <http://www.huawei.com/ontology/grouping/ietf-routing-types/> .
 @prefix ietfVpCo: <http://www.huawei.com/ontology/identity/ietf-vpn-common/> .
 @prefix ietfVpCo2: <http://www.huawei.com/ontology/grouping/ietf-vpn-common/> .
 @prefix inetIpVer: <http://www.huawei.com/ontology/types/ietf-inet-types/ip-version/> .
@@ -166,22 +167,22 @@
 @prefix l2tTypes: <http://www.huawei.com/ontology/types/ietf-l2-topology/> .
 @prefix l2vpNt: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/> .
 @prefix l2vpSv: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/> .
-@prefix lagIn: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/> .
-@prefix lagIn2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/> .
+@prefix lagIn: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/> .
+@prefix lagIn2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/> .
 @prefix linkAcTy: <http://www.huawei.com/ontology/types/ietf-routing-types/link-access-type/> .
-@prefix mac: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/access-control-list/mac/> .
-@prefix mac2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/access-control-list/mac/> .
+@prefix mac: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/access-control-list/mac/> .
+@prefix mac2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/access-control-list/mac/> .
 @prefix memb: <http://www.huawei.com/ontology/ietf-ethernet-segment/ethernet-segments/ethernet-segment/member/> .
-@prefix membLi: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/connection/lag-interface/lacp/member-link-list/member-link/> .
-@prefix membLi2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/lacp/member-links/> .
-@prefix membLi3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/lacp/member-links/member-link/> .
+@prefix membLi: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/lacp/member-links/member-link/> .
+@prefix membLi2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/connection/lag-interface/lacp/member-link-list/member-link/> .
+@prefix membLi3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/lacp/member-links/> .
 @prefix membLiLi: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/connection/lag-interface/lacp/member-link-list/> .
 @prefix modu: <http://www.huawei.com/ontology/module/> .
 @prefix mult: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/multicast/> .
 @prefix mult2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/active-global-parameters-profiles/global-parameters-profile/multicast/> .
-@prefix multGpAdMa: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/service/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
+@prefix multGpAdMa: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
 @prefix multGpAdMa2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
-@prefix multGpAdMa3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
+@prefix multGpAdMa3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/service/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
 @prefix n2UnC: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/ethernet-service-oam/cfm-802.1-ag/n2-uni-c/> .
 @prefix n2UnN: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/ethernet-service-oam/cfm-802.1-ag/n2-uni-n/> .
 @prefix nacm: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/> .
@@ -243,27 +244,27 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix remoTa: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/signaling-option/ldp-or-l2tp/remote-targets/> .
 @prefix routPrId: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-profiles/valid-provider-identifiers/routing-profile-identifier/> .
-@prefix routTa: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/bgp-auto-discovery/vpn-target/route-targets/> .
-@prefix routTa2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/vpn-target/route-targets/> .
+@prefix routTa: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/vpn-target/route-targets/> .
+@prefix routTa2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/bgp-auto-discovery/vpn-target/route-targets/> .
 @prefix routTaTy: <http://www.huawei.com/ontology/types/ietf-routing-types/route-target-type/> .
 @prefix rule: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/rule-list/rule/> .
 @prefix ruleLi: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/rule-list/> .
 @prefix siteDi: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-diversity/> .
 @prefix stat: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/status/> .
-@prefix stat2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/status/> .
-@prefix stat3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/status/> .
+@prefix stat2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/status/> .
+@prefix stat3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/status/> .
 @prefix untaIn: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/untagged-interface/> .
 @prefix valiPrId: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-profiles/valid-provider-identifiers/> .
 @prefix vpn: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/vpn/> .
-@prefix vpnPo: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/> .
-@prefix vpnPo2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/> .
+@prefix vpnPo: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/> .
+@prefix vpnPo2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/> .
 @prefix vpnPr: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-profiles/> .
 @prefix vpnSe: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/> .
 @prefix vpnTa: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/vpn-target/> .
 @prefix vpnTa2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/bgp-auto-discovery/vpn-target/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix y17: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/ethernet-service-oam/y-1731/> .
-@prefix y172: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/oam/y-1731/> .
+@prefix y17: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/oam/y-1731/> .
+@prefix y172: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/ethernet-service-oam/y-1731/> .
 
 ex:access-operations a owl:DatatypeProperty ;
     rdfs:label "access-operations" ;
@@ -313,7 +314,7 @@ request.""" ;
         ruleLi:rule ;
     rdfs:range l2nmId:mac-action,
         l2svcId:mac-action,
-        ietfNeAc2:action-type ;
+        ietfNeAc:action-type ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:service?container/l2vpn-ntw:mac-policies?container/l2vpn-ntw:access-control-list?list/l2vpn-ntw:action?leaf",
         "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:service?container/l2vpn-ntw:mac-policies?container/l2vpn-ntw:mac-addr-limit?container/l2vpn-ntw:action?leaf",
         "l2vpn-ntw:mac-policies?container/l2vpn-ntw:mac-addr-limit?container/l2vpn-ntw:action?leaf",
@@ -1254,7 +1255,7 @@ ex:denied-data-writes a owl:DatatypeProperty ;
     rdfs:comment """Number of times since the server last restarted that a
 protocol operation request to alter
 a configuration datastore was denied.""" ;
-    rdfs:domain ietfNeAc:nacm ;
+    rdfs:domain ietfNeAc2:nacm ;
     rdfs:range xsd:string ;
     prov:wasDerivedFrom "nacm:nacm?container/nacm:denied-data-writes?leaf" .
 
@@ -1264,7 +1265,7 @@ ex:denied-notifications a owl:DatatypeProperty ;
     rdfs:comment """Number of times since the server last restarted that
 a notification was dropped for a subscription because
 access to the event type was denied.""" ;
-    rdfs:domain ietfNeAc:nacm ;
+    rdfs:domain ietfNeAc2:nacm ;
     rdfs:range xsd:string ;
     prov:wasDerivedFrom "nacm:nacm?container/nacm:denied-notifications?leaf" .
 
@@ -1273,7 +1274,7 @@ ex:denied-operations a owl:DatatypeProperty ;
     ex:isStateData true ;
     rdfs:comment """Number of times since the server last restarted that a
 protocol operation request was denied.""" ;
-    rdfs:domain ietfNeAc:nacm ;
+    rdfs:domain ietfNeAc2:nacm ;
     rdfs:range xsd:string ;
     prov:wasDerivedFrom "nacm:nacm?container/nacm:denied-operations?leaf" .
 
@@ -1604,7 +1605,7 @@ ND proxy.""",
 802.3ah link.""" ;
     rdfs:domain l2nmNdEvpn:arp-proxy,
         l2nmNdEvpn:nd-proxy,
-        membLi:oam-802.3ah-link ;
+        membLi2:oam-802.3ah-link ;
     rdfs:range xsd:boolean ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:signaling-option?container/l2vpn-ntw:evpn-policies?container/l2vpn-ntw:arp-proxy?container/l2vpn-ntw:enable?leaf",
         "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:signaling-option?container/l2vpn-ntw:evpn-policies?container/l2vpn-ntw:nd-proxy?container/l2vpn-ntw:enable?leaf",
@@ -1617,8 +1618,8 @@ ex:enable-dm a owl:DatatypeProperty ;
         """Indicates whether or not to enable delay
 measurement.  By default, delay measurement
 is not enabled.""" ;
-    rdfs:domain y17:delay-measurement,
-        y172:delay-measurement ;
+    rdfs:domain y172:delay-measurement,
+        y17:delay-measurement ;
     rdfs:range xsd:boolean ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:ethernet-service-oam?container/l2vpn-ntw:y-1731?list/l2vpn-ntw:delay-measurement?container/l2vpn-ntw:enable-dm?leaf",
         "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:oam?container/l2vpn-svc:y-1731?list/l2vpn-svc:delay-measurement?container/l2vpn-svc:enable-dm?leaf" .
@@ -1630,7 +1631,7 @@ NETCONF transport layer when it assigns the user to a set of
 NACM groups.  If this leaf has the value 'false', any group
 names reported by the transport layer are ignored by the
 server.""" ;
-    rdfs:domain ietfNeAc:nacm ;
+    rdfs:domain ietfNeAc2:nacm ;
     rdfs:range xsd:boolean ;
     prov:wasDerivedFrom "nacm:nacm?container/nacm:enable-external-groups?leaf" .
 
@@ -1640,7 +1641,7 @@ ex:enable-nacm a owl:DatatypeProperty ;
 enforcement.  If 'true', then enforcement
 is enabled.  If 'false', then enforcement
 is disabled.""" ;
-    rdfs:domain ietfNeAc:nacm ;
+    rdfs:domain ietfNeAc2:nacm ;
     rdfs:range xsd:boolean ;
     prov:wasDerivedFrom "nacm:nacm?container/nacm:enable-nacm?leaf" .
 
@@ -1658,9 +1659,9 @@ OAM 802.3ah links.""",
 is set to 'off'.""" ;
     rdfs:domain l2nmGlbProfD:multicast,
         l2nmNdProfD:multicast,
-        lagIn2:lacp,
+        lagIn:lacp,
         l2svcLacp:bfd,
-        membLi3:oam-802.3ah-link,
+        membLi:oam-802.3ah-link,
         l2svcLacp:micro-bfd,
         untaIn:oam-802.3ah-link ;
     rdfs:range rdfs:Literal,
@@ -1848,8 +1849,8 @@ ex:exec-default a owl:ObjectProperty ;
     rdfs:label "exec-default" ;
     rdfs:comment """Controls whether exec access is granted if no appropriate
 rule is found for a particular protocol operation request.""" ;
-    rdfs:domain ietfNeAc:nacm ;
-    rdfs:range ietfNeAc2:action-type ;
+    rdfs:domain ietfNeAc2:nacm ;
+    rdfs:range ietfNeAc:action-type ;
     prov:wasDerivedFrom "nacm:nacm?container/nacm:exec-default?leaf" .
 
 ex:export-policy a owl:DatatypeProperty ;
@@ -1935,7 +1936,7 @@ is supported.""",
         """Indicates whether flow control is
 supported.""" ;
     rdfs:domain l2nmTpLag:lacp,
-        lagIn2:lacp ;
+        lagIn:lacp ;
     rdfs:range xsd:boolean ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:lag-interface?container/l2vpn-ntw:lacp?container/l2vpn-ntw:flow-control?leaf",
         "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list/l2vpn-svc:lacp?container/l2vpn-svc:flow-control?leaf" .
@@ -2056,79 +2057,79 @@ ex:group-name a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:lag-interface?container/l2vpn-ntw:split-horizon?container/l2vpn-ntw:group-name?leaf" .
 
-ieeeDoTy:base-gate-control-entries a owl:Class ;
+ieeeDoTy2:base-gate-control-entries a owl:Class ;
     rdfs:label "base-gate-control-entries" ;
     rdfs:comment "Grouping definition: base-gate-control-entries",
         "Grouping of gate control entries." .
 
-ieeeDoTy:bridge-port-statistics-grouping a owl:Class ;
+ieeeDoTy2:bridge-port-statistics-grouping a owl:Class ;
     rdfs:label "bridge-port-statistics-grouping" ;
     rdfs:comment "Grouping definition: bridge-port-statistics-grouping",
         "Grouping of bridge port statistics." .
 
-ieeeDoTy:dot1q-tag-classifier-grouping a owl:Class ;
+ieeeDoTy2:dot1q-tag-classifier-grouping a owl:Class ;
     rdfs:label "dot1q-tag-classifier-grouping" ;
     rdfs:comment """A grouping which represents an 802.1Q VLAN, matching both the
 EtherType and a single VLAN ID.""",
         "Grouping definition: dot1q-tag-classifier-grouping" .
 
-ieeeDoTy:dot1q-tag-or-any-classifier-grouping a owl:Class ;
+ieeeDoTy2:dot1q-tag-or-any-classifier-grouping a owl:Class ;
     rdfs:label "dot1q-tag-or-any-classifier-grouping" ;
     rdfs:comment """A grouping which represents an 802.1Q VLAN, matching both the
 EtherType and a single VLAN ID or 'any' to match on any VLAN ID.""",
         "Grouping definition: dot1q-tag-or-any-classifier-grouping" .
 
-ieeeDoTy:dot1q-tag-ranges-classifier-grouping a owl:Class ;
+ieeeDoTy2:dot1q-tag-ranges-classifier-grouping a owl:Class ;
     rdfs:label "dot1q-tag-ranges-classifier-grouping" ;
     rdfs:comment """A grouping which represents an 802.1Q VLAN that matches a range of
 VLAN IDs.""",
         "Grouping definition: dot1q-tag-ranges-classifier-grouping" .
 
-ieeeDoTy:dot1q-tag-ranges-or-any-classifier-grouping a owl:Class ;
+ieeeDoTy2:dot1q-tag-ranges-or-any-classifier-grouping a owl:Class ;
     rdfs:label "dot1q-tag-ranges-or-any-classifier-grouping" ;
     rdfs:comment """A grouping which represents an 802.1Q VLAN, matching both the
 EtherType and a single VLAN ID, ordered list of ranges, or 'any' to
 match on any VLAN ID.""",
         "Grouping definition: dot1q-tag-ranges-or-any-classifier-grouping" .
 
-ieeeDoTy:pcp-decoding-table-grouping a owl:Class ;
+ieeeDoTy2:pcp-decoding-table-grouping a owl:Class ;
     rdfs:label "pcp-decoding-table-grouping" ;
     rdfs:comment "Grouping definition: pcp-decoding-table-grouping",
         """The Priority Code Point decoding table enables the decoding of the
 priority and drop-eligible parameters from the PCP.""" .
 
-ieeeDoTy:pcp-encoding-table-grouping a owl:Class ;
+ieeeDoTy2:pcp-encoding-table-grouping a owl:Class ;
     rdfs:label "pcp-encoding-table-grouping" ;
     rdfs:comment "Grouping definition: pcp-encoding-table-grouping",
         """The Priority Code Point encoding table encodes the priority and
 drop-eligible parameters in the PCP field of the VLAN tag.""" .
 
-ieeeDoTy:port-map-grouping a owl:Class ;
+ieeeDoTy2:port-map-grouping a owl:Class ;
     rdfs:label "port-map-grouping" ;
     rdfs:comment """A set of control indicators, one for each Port. A Port Map,
 containing a control element for each outbound Port""",
         "Grouping definition: port-map-grouping" .
 
-ieeeDoTy:priority-regeneration-table-grouping a owl:Class ;
+ieeeDoTy2:priority-regeneration-table-grouping a owl:Class ;
     rdfs:label "priority-regeneration-table-grouping" ;
     rdfs:comment "Grouping definition: priority-regeneration-table-grouping",
         """The priority regeneration table provides the ability to map incoming
 priority values on a per-Port basis, under management control.""" .
 
-ieeeDoTy:service-access-priority-table-grouping a owl:Class ;
+ieeeDoTy2:service-access-priority-table-grouping a owl:Class ;
     rdfs:label "service-access-priority-table-grouping" ;
     rdfs:comment "Grouping definition: service-access-priority-table-grouping",
         """The Service Access Priority Table associates a received priority with
 a service access priority.""" .
 
-ieeeDoTy:traffic-class-table-grouping a owl:Class ;
+ieeeDoTy2:traffic-class-table-grouping a owl:Class ;
     rdfs:label "traffic-class-table-grouping" ;
     rdfs:comment "Grouping definition: traffic-class-table-grouping",
         """The Traffic Class Table models the operations that can be
 performed on, or can inquire about, the current contents of the
 Traffic Class Table (8.6.6) for a given Port.""" .
 
-ieeeDoTy:transmission-selection-table-grouping a owl:Class ;
+ieeeDoTy2:transmission-selection-table-grouping a owl:Class ;
     rdfs:label "transmission-selection-table-grouping" ;
     rdfs:comment "Grouping definition: transmission-selection-table-grouping",
         """The Transmission Selection Algorithm Table models the operations that
@@ -2167,7 +2168,7 @@ grpNet:node-ref a owl:Class ;
     rdfs:comment "Contains the information necessary to reference a node.",
         "Grouping definition: node-ref" .
 
-ietfRoTy:mpls-label-stack a owl:Class ;
+ietfRoTy3:mpls-label-stack a owl:Class ;
     rdfs:label "mpls-label-stack" ;
     rdfs:comment "Grouping definition: mpls-label-stack",
         """This grouping specifies an MPLS label stack.  The label
@@ -2176,7 +2177,7 @@ list key is an identifier that indicates the relative
 ordering of each entry, with the lowest-value identifier
 corresponding to the top of the label stack.""" .
 
-ietfRoTy:vpn-route-targets a owl:Class ;
+ietfRoTy3:vpn-route-targets a owl:Class ;
     rdfs:label "vpn-route-targets" ;
     rdfs:comment """A grouping that specifies Route Target import-export rules
 used in BGP-enabled VPNs.""",
@@ -2356,8 +2357,8 @@ ex:has_encryption-profile-identifier a owl:ObjectProperty ;
 
 ex:has_entries a owl:ObjectProperty ;
     rdfs:label "has entries" ;
-    rdfs:domain vpnPo2:vpn-policy ;
-    rdfs:range vpnPo:entries .
+    rdfs:domain vpnPo:vpn-policy ;
+    rdfs:range vpnPo2:entries .
 
 ex:has_ethernet-segment a owl:ObjectProperty ;
     rdfs:label "has ethernet-segment" ;
@@ -2377,7 +2378,7 @@ ex:has_extranet-vpn a owl:ObjectProperty ;
 ex:has_filter a owl:ObjectProperty ;
     rdfs:label "has filter" ;
     rdfs:domain entr:filters ;
-    rdfs:range filt:filter .
+    rdfs:range filt2:filter .
 
 ex:has_forwarding-profile-identifier a owl:ObjectProperty ;
     rdfs:label "has forwarding-profile-identifier" ;
@@ -2402,12 +2403,12 @@ ex:has_group a owl:ObjectProperty ;
         l2svcSiteDiv:group,
         l2svcTgt:group,
         l2svcAccessDiv:group,
-        grou:group .
+        grou4:group .
 
 ex:has_lag-interface a owl:ObjectProperty ;
     rdfs:label "has lag-interface" ;
     rdfs:domain l2svcTpConn:lag-interfaces ;
-    rdfs:range lagIn:lag-interface .
+    rdfs:range lagIn2:lag-interface .
 
 ex:has_location a owl:ObjectProperty ;
     rdfs:label "has location" ;
@@ -2433,7 +2434,7 @@ ex:has_member-link a owl:ObjectProperty ;
     rdfs:domain l2nmTpLacp:member-link-list,
         l2svcLacp:member-links ;
     rdfs:range membLiLi:member-link,
-        membLi2:member-link .
+        membLi3:member-link .
 
 ex:has_multicast-gp-address-mapping a owl:ObjectProperty ;
     rdfs:label "has multicast-gp-address-mapping" ;
@@ -2557,7 +2558,7 @@ ex:has_rule a owl:ObjectProperty ;
 
 ex:has_rule-list a owl:ObjectProperty ;
     rdfs:label "has rule-list" ;
-    rdfs:domain ietfNeAc:nacm ;
+    rdfs:domain ietfNeAc2:nacm ;
     rdfs:range nacm:rule-list .
 
 ex:has_site a owl:ObjectProperty ;
@@ -2603,7 +2604,7 @@ ex:has_supporting-termination-point a owl:ObjectProperty ;
 
 ex:has_vpn a owl:ObjectProperty ;
     rdfs:label "has vpn" ;
-    rdfs:domain vpnPo:entries ;
+    rdfs:domain vpnPo2:entries ;
     rdfs:range entr:vpn .
 
 ex:has_vpn-network-access a owl:ObjectProperty ;
@@ -2619,7 +2620,7 @@ ex:has_vpn-node a owl:ObjectProperty ;
 ex:has_vpn-policy a owl:ObjectProperty ;
     rdfs:label "has vpn-policy" ;
     rdfs:domain l2svcSite:vpn-policies ;
-    rdfs:range vpnPo2:vpn-policy .
+    rdfs:range vpnPo:vpn-policy .
 
 ex:has_vpn-service a owl:ObjectProperty ;
     rdfs:label "has vpn-service" ;
@@ -2737,7 +2738,7 @@ provider's administrative domain.""",
         l2svcQosPol:rule,
         l2svcTpBum:multicast-gp-address-mapping,
         l2svcTpQos1:rule,
-        vpnPo:entries,
+        vpnPo2:entries,
         nwi:cable,
         cab:child-cable,
         nwiLocs:location,
@@ -3072,6 +3073,2039 @@ to the server.""" ;
     rdfs:subClassOf ianaHw:hardware-class ;
     prov:wasDerivedFrom "ianahw:unknown?identity" .
 
+ianaIfId:a12MppSwitch a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "a12MppSwitch" ;
+    rdfs:comment "Avalon Parallel Processor." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:a12MppSwitch?identity" .
+
+ianaIfId:aal2 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "aal2" ;
+    rdfs:comment "ATM adaptation layer 2." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:aal2?identity" .
+
+ianaIfId:aal5 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "aal5" ;
+    rdfs:comment "AAL5 over ATM." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:aal5?identity" .
+
+ianaIfId:actelisMetaLOOP a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "actelisMetaLOOP" ;
+    rdfs:comment "Acteleis proprietary MetaLOOP High Speed Link." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:actelisMetaLOOP?identity" .
+
+ianaIfId:adsl a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "adsl" ;
+    rdfs:comment "Asymmetric Digital Subscriber Loop." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:adsl?identity" .
+
+ianaIfId:adsl2 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "adsl2" ;
+    rdfs:comment """Asymmetric Digital Subscriber Loop Version 2
+(DEPRECATED/OBSOLETED - please use adsl2plus(238)
+instead).""" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:adsl2?identity" .
+
+ianaIfId:adsl2plus a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "adsl2plus" ;
+    rdfs:comment """Asymmetric Digital Subscriber Loop Version 2 -
+Version 2 Plus and all variants.""" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:adsl2plus?identity" .
+
+ianaIfId:aflane8023 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "aflane8023" ;
+    rdfs:comment "ATM Emulated LAN for 802.3." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:aflane8023?identity" .
+
+ianaIfId:aflane8025 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "aflane8025" ;
+    rdfs:comment "ATM Emulated LAN for 802.5." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:aflane8025?identity" .
+
+ianaIfId:aluELP a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "aluELP" ;
+    rdfs:comment "Alcatel-Lucent Ethernet Link Protection." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:aluELP?identity" .
+
+ianaIfId:aluEpon a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "aluEpon" ;
+    rdfs:comment "Ethernet Passive Optical Networks (E-PON)." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:aluEpon?identity" .
+
+ianaIfId:aluEponLogicalLink a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "aluEponLogicalLink" ;
+    rdfs:comment """The emulation of a point-to-point link over the EPON
+layer.""" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:aluEponLogicalLink?identity" .
+
+ianaIfId:aluEponOnu a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "aluEponOnu" ;
+    rdfs:comment "EPON Optical Network Unit." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:aluEponOnu?identity" .
+
+ianaIfId:aluEponPhysicalUni a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "aluEponPhysicalUni" ;
+    rdfs:comment "EPON physical User to Network interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:aluEponPhysicalUni?identity" .
+
+ianaIfId:aluGponOnu a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "aluGponOnu" ;
+    rdfs:comment "GPON Optical Network Unit." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:aluGponOnu?identity" .
+
+ianaIfId:aluGponPhysicalUni a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "aluGponPhysicalUni" ;
+    rdfs:comment "GPON physical User to Network interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:aluGponPhysicalUni?identity" .
+
+ianaIfId:arap a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "arap" ;
+    rdfs:comment "Appletalk Remote Access Protocol." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:arap?identity" .
+
+ianaIfId:arcnet a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "arcnet" ;
+    rdfs:comment "ARCnet." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:arcnet?identity" .
+
+ianaIfId:arcnetPlus a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "arcnetPlus" ;
+    rdfs:comment "ARCnet Plus." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:arcnetPlus?identity" .
+
+ianaIfId:async a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "async" ;
+    rdfs:comment "Asynchronous Protocol." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:async?identity" .
+
+ianaIfId:atm a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "atm" ;
+    rdfs:comment "ATM cells." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:atm?identity" .
+
+ianaIfId:atmDxi a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "atmDxi" ;
+    rdfs:comment "ATM DXI." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:atmDxi?identity" .
+
+ianaIfId:atmFuni a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "atmFuni" ;
+    rdfs:comment "ATM FUNI." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:atmFuni?identity" .
+
+ianaIfId:atmIma a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "atmIma" ;
+    rdfs:comment "ATM IMA." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:atmIma?identity" .
+
+ianaIfId:atmLogical a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "atmLogical" ;
+    rdfs:comment "ATM Logical Port." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:atmLogical?identity" .
+
+ianaIfId:atmRadio a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "atmRadio" ;
+    rdfs:comment "ATM over radio links." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:atmRadio?identity" .
+
+ianaIfId:atmSubInterface a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "atmSubInterface" ;
+    rdfs:comment "ATM Sub Interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:atmSubInterface?identity" .
+
+ianaIfId:atmVciEndPt a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "atmVciEndPt" ;
+    rdfs:comment "ATM VCI End Point." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:atmVciEndPt?identity" .
+
+ianaIfId:atmVirtual a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "atmVirtual" ;
+    rdfs:comment "ATM Virtual Interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:atmVirtual?identity" .
+
+ianaIfId:atmbond a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "atmbond" ;
+    rdfs:comment "atmbond." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:atmbond?identity" .
+
+ianaIfId:aviciOpticalEther a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "aviciOpticalEther" ;
+    rdfs:comment "Avici Optical Ethernet Aggregate." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:aviciOpticalEther?identity" .
+
+ianaIfId:basicISDN a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "basicISDN" ;
+    rdfs:comment "No longer used.  See also RFC 2127." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:basicISDN?identity" .
+
+ianaIfId:bgppolicyaccounting a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "bgppolicyaccounting" ;
+    rdfs:comment "BGP Policy Accounting." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:bgppolicyaccounting?identity" .
+
+ianaIfId:bits a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "bits" ;
+    rdfs:comment "bitsport." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:bits?identity" .
+
+ianaIfId:bridge a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "bridge" ;
+    rdfs:comment "Transparent bridge interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:bridge?identity" .
+
+ianaIfId:bsc a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "bsc" ;
+    rdfs:comment "Bisynchronous Protocol." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:bsc?identity" .
+
+ianaIfId:cableDownstreamRfPort a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "cableDownstreamRfPort" ;
+    rdfs:comment "CATV downstream RF Port." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:cableDownstreamRfPort?identity" .
+
+ianaIfId:capwapDot11Bss a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "capwapDot11Bss" ;
+    rdfs:comment "WLAN BSS Interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:capwapDot11Bss?identity" .
+
+ianaIfId:capwapDot11Profile a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "capwapDot11Profile" ;
+    rdfs:comment "WLAN Profile Interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:capwapDot11Profile?identity" .
+
+ianaIfId:capwapWtpVirtualRadio a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "capwapWtpVirtualRadio" ;
+    rdfs:comment "WTP Virtual Radio Interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:capwapWtpVirtualRadio?identity" .
+
+ianaIfId:cblVectaStar a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "cblVectaStar" ;
+    rdfs:comment "Cambridge Broadband Networks Limited VectaStar." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:cblVectaStar?identity" .
+
+ianaIfId:cctEmul a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "cctEmul" ;
+    rdfs:comment "ATM Emulated circuit." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:cctEmul?identity" .
+
+ianaIfId:ces a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ces" ;
+    rdfs:comment "Circuit Emulation Service." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ces?identity" .
+
+ianaIfId:channel a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "channel" ;
+    rdfs:comment "Channel." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:channel?identity" .
+
+ianaIfId:ciscoISLvlan a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ciscoISLvlan" ;
+    rdfs:comment "Layer 2 Virtual LAN using Cisco ISL." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ciscoISLvlan?identity" .
+
+ianaIfId:cnr a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "cnr" ;
+    rdfs:comment "Combat Net Radio." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:cnr?identity" .
+
+ianaIfId:coffee a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "coffee" ;
+    rdfs:comment "Coffee pot." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:coffee?identity" .
+
+ianaIfId:compositeLink a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "compositeLink" ;
+    rdfs:comment "Avici Composite Link Interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:compositeLink?identity" .
+
+ianaIfId:dcn a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "dcn" ;
+    rdfs:comment "Data Communications Network." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:dcn?identity" .
+
+ianaIfId:ddnX25 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ddnX25" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ddnX25?identity" .
+
+ianaIfId:digitalPowerline a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "digitalPowerline" ;
+    rdfs:comment "IP over Power Lines." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:digitalPowerline?identity" .
+
+ianaIfId:digitalWrapperOverheadChannel a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "digitalWrapperOverheadChannel" ;
+    rdfs:comment "Digital Wrapper." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:digitalWrapperOverheadChannel?identity" .
+
+ianaIfId:dlsw a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "dlsw" ;
+    rdfs:comment "Data Link Switching." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:dlsw?identity" .
+
+ianaIfId:docsCableDownstream a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "docsCableDownstream" ;
+    rdfs:comment "CATV Downstream interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:docsCableDownstream?identity" .
+
+ianaIfId:docsCableMCmtsDownstream a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "docsCableMCmtsDownstream" ;
+    rdfs:comment "CATV Modular CMTS Downstream Interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:docsCableMCmtsDownstream?identity" .
+
+ianaIfId:docsCableMaclayer a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "docsCableMaclayer" ;
+    rdfs:comment "CATV Mac Layer." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:docsCableMaclayer?identity" .
+
+ianaIfId:docsCableNdf a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "docsCableNdf" ;
+    rdfs:comment "Cable Narrowband Digital Forward." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:docsCableNdf?identity" .
+
+ianaIfId:docsCableNdr a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "docsCableNdr" ;
+    rdfs:comment "Cable Narrowband Digital Return." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:docsCableNdr?identity" .
+
+ianaIfId:docsCableScte55d1FwdOob a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "docsCableScte55d1FwdOob" ;
+    rdfs:comment "Cable SCTE 55-1 OOB Forward Channel." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:docsCableScte55d1FwdOob?identity" .
+
+ianaIfId:docsCableScte55d1RetOob a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "docsCableScte55d1RetOob" ;
+    rdfs:comment "Cable SCTE 55-1 OOB Return Channel." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:docsCableScte55d1RetOob?identity" .
+
+ianaIfId:docsCableScte55d2DsOob a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "docsCableScte55d2DsOob" ;
+    rdfs:comment "Cable SCTE 55-2 OOB Downstream Channel." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:docsCableScte55d2DsOob?identity" .
+
+ianaIfId:docsCableScte55d2UsOob a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "docsCableScte55d2UsOob" ;
+    rdfs:comment "Cable SCTE 55-2 OOB Upstream Channel." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:docsCableScte55d2UsOob?identity" .
+
+ianaIfId:docsCableUpstream a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "docsCableUpstream" ;
+    rdfs:comment "CATV Upstream interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:docsCableUpstream?identity" .
+
+ianaIfId:docsCableUpstreamChannel a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "docsCableUpstreamChannel" ;
+    rdfs:comment "CATV Upstream Channel." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:docsCableUpstreamChannel?identity" .
+
+ianaIfId:docsCableUpstreamRfPort a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "docsCableUpstreamRfPort" ;
+    rdfs:comment "DOCSIS CATV Upstream RF Port." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:docsCableUpstreamRfPort?identity" .
+
+ianaIfId:docsOfdmDownstream a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "docsOfdmDownstream" ;
+    rdfs:comment "CATV Downstream OFDM interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:docsOfdmDownstream?identity" .
+
+ianaIfId:docsOfdmaUpstream a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "docsOfdmaUpstream" ;
+    rdfs:comment "CATV Upstream OFDMA interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:docsOfdmaUpstream?identity" .
+
+ianaIfId:ds0 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ds0" ;
+    rdfs:comment "Digital Signal Level 0." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ds0?identity" .
+
+ianaIfId:ds0Bundle a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ds0Bundle" ;
+    rdfs:comment "Group of ds0s on the same ds1." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ds0Bundle?identity" .
+
+ianaIfId:ds1 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ds1" ;
+    rdfs:comment "DS1-MIB." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ds1?identity" .
+
+ianaIfId:ds1FDL a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ds1FDL" ;
+    rdfs:comment "Facility Data Link (4Kbps) on a DS1." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ds1FDL?identity" .
+
+ianaIfId:ds3 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ds3" ;
+    rdfs:comment "DS3-MIB." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ds3?identity" .
+
+ianaIfId:dtm a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "dtm" ;
+    rdfs:comment "Dynamic synchronous Transfer Mode." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:dtm?identity" .
+
+ianaIfId:dvbAsiIn a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "dvbAsiIn" ;
+    rdfs:comment "DVB-ASI Input." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:dvbAsiIn?identity" .
+
+ianaIfId:dvbAsiOut a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "dvbAsiOut" ;
+    rdfs:comment "DVB-ASI Output." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:dvbAsiOut?identity" .
+
+ianaIfId:dvbRccDownstream a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "dvbRccDownstream" ;
+    rdfs:comment "DVB-RCC Downstream Channel." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:dvbRccDownstream?identity" .
+
+ianaIfId:dvbRccMacLayer a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "dvbRccMacLayer" ;
+    rdfs:comment "DVB-RCC MAC Layer." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:dvbRccMacLayer?identity" .
+
+ianaIfId:dvbRccUpstream a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "dvbRccUpstream" ;
+    rdfs:comment "DVB-RCC Upstream Channel." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:dvbRccUpstream?identity" .
+
+ianaIfId:dvbRcsMacLayer a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "dvbRcsMacLayer" ;
+    rdfs:comment "DVB-RCS MAC Layer." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:dvbRcsMacLayer?identity" .
+
+ianaIfId:dvbRcsTdma a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "dvbRcsTdma" ;
+    rdfs:comment "DVB-RCS TDMA." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:dvbRcsTdma?identity" .
+
+ianaIfId:dvbTdm a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "dvbTdm" ;
+    rdfs:comment "DVB Satellite TDM." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:dvbTdm?identity" .
+
+ianaIfId:e1 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "e1" ;
+    rdfs:comment "Obsolete; see DS1-MIB." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:e1?identity" .
+
+ianaIfId:econet a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "econet" ;
+    rdfs:comment "Acorn Econet." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:econet?identity" .
+
+ianaIfId:eon a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "eon" ;
+    rdfs:comment "CLNP over IP." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:eon?identity" .
+
+ianaIfId:eplrs a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "eplrs" ;
+    rdfs:comment "Ext Pos Loc Report Sys." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:eplrs?identity" .
+
+ianaIfId:escon a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "escon" ;
+    rdfs:comment "IBM Enterprise Systems Connection." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:escon?identity" .
+
+ianaIfId:ethernet3Mbit a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ethernet3Mbit" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ethernet3Mbit?identity" .
+
+ianaIfId:ethernetCsmacd a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ethernetCsmacd" ;
+    rdfs:comment """For all Ethernet-like interfaces, regardless of speed,
+as per RFC 3635.""" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ethernetCsmacd?identity" .
+
+ianaIfId:fast a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "fast" ;
+    rdfs:comment "Fast channel." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:fast?identity" .
+
+ianaIfId:fastEther a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "fastEther" ;
+    rdfs:comment """Obsoleted via RFC 3635.
+ethernetCsmacd(6) should be used instead.""" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:fastEther?identity" .
+
+ianaIfId:fastEtherFX a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "fastEtherFX" ;
+    rdfs:comment """Obsoleted via RFC 3635.
+ethernetCsmacd(6) should be used instead.""" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:fastEtherFX?identity" .
+
+ianaIfId:fastdsl a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "fastdsl" ;
+    rdfs:comment "FastDSL." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:fastdsl?identity" .
+
+ianaIfId:fcipLink a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "fcipLink" ;
+    rdfs:comment "FCIP Link." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:fcipLink?identity" .
+
+ianaIfId:fddi a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "fddi" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:fddi?identity" .
+
+ianaIfId:fibreChannel a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "fibreChannel" ;
+    rdfs:comment "Fibre Channel." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:fibreChannel?identity" .
+
+ianaIfId:frDlciEndPt a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "frDlciEndPt" ;
+    rdfs:comment "Frame Relay DLCI End Point." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:frDlciEndPt?identity" .
+
+ianaIfId:frForward a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "frForward" ;
+    rdfs:comment "Frame Forward Interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:frForward?identity" .
+
+ianaIfId:frameRelay a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "frameRelay" ;
+    rdfs:comment "DTE only." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:frameRelay?identity" .
+
+ianaIfId:frameRelayInterconnect a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "frameRelayInterconnect" ;
+    rdfs:comment """Obsolete; use either
+frameRelay(32) or frameRelayService(44).""" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:frameRelayInterconnect?identity" .
+
+ianaIfId:frameRelayMPI a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "frameRelayMPI" ;
+    rdfs:comment "Multiproto Interconnect over FR." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:frameRelayMPI?identity" .
+
+ianaIfId:frameRelayService a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "frameRelayService" ;
+    rdfs:comment "FRNETSERV-MIB." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:frameRelayService?identity" .
+
+ianaIfId:frf16MfrBundle a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "frf16MfrBundle" ;
+    rdfs:comment "FRF.16 Multilink Frame Relay." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:frf16MfrBundle?identity" .
+
+ianaIfId:g703at2mb a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "g703at2mb" ;
+    rdfs:comment "Obsolete; see DS1-MIB." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:g703at2mb?identity" .
+
+ianaIfId:g703at64k a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "g703at64k" ;
+    rdfs:comment "CCITT G703 at 64Kbps." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:g703at64k?identity" .
+
+ianaIfId:g9981 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "g9981" ;
+    rdfs:comment "G.998.1 bonded interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:g9981?identity" .
+
+ianaIfId:g9982 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "g9982" ;
+    rdfs:comment "G.998.2 bonded interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:g9982?identity" .
+
+ianaIfId:g9983 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "g9983" ;
+    rdfs:comment "G.998.3 bonded interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:g9983?identity" .
+
+ianaIfId:gfast a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "gfast" ;
+    rdfs:comment "G.fast port." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:gfast?identity" .
+
+ianaIfId:gfp a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "gfp" ;
+    rdfs:comment "Generic Framing Procedure (GFP)." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:gfp?identity" .
+
+ianaIfId:ghn a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ghn" ;
+    rdfs:comment "G.hn port." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ghn?identity" .
+
+ianaIfId:gigabitEthernet a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "gigabitEthernet" ;
+    rdfs:comment """Obsoleted via RFC 3635.
+ethernetCsmacd(6) should be used instead.""" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:gigabitEthernet?identity" .
+
+ianaIfId:gpon a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "gpon" ;
+    rdfs:comment """Gigabit-capable passive optical networks (G-PON) as per
+ITU-T G.948.""" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:gpon?identity" .
+
+ianaIfId:gr303IDT a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "gr303IDT" ;
+    rdfs:comment "Integrated Digital Terminal." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:gr303IDT?identity" .
+
+ianaIfId:gr303RDT a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "gr303RDT" ;
+    rdfs:comment "Remote Digital Terminal." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:gr303RDT?identity" .
+
+ianaIfId:gtp a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "gtp" ;
+    rdfs:comment "GTP (GPRS Tunneling Protocol)." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:gtp?identity" .
+
+ianaIfId:h323Gatekeeper a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "h323Gatekeeper" ;
+    rdfs:comment "H323 Gatekeeper." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:h323Gatekeeper?identity" .
+
+ianaIfId:h323Proxy a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "h323Proxy" ;
+    rdfs:comment "H323 Voice and Video Proxy." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:h323Proxy?identity" .
+
+ianaIfId:hdh1822 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "hdh1822" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:hdh1822?identity" .
+
+ianaIfId:hdlc a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "hdlc" ;
+    rdfs:comment "HDLC." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:hdlc?identity" .
+
+ianaIfId:hdsl2 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "hdsl2" ;
+    rdfs:comment "High Bit-Rate DSL - 2nd generation." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:hdsl2?identity" .
+
+ianaIfId:hiperlan2 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "hiperlan2" ;
+    rdfs:comment "HIPERLAN Type 2 Radio Interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:hiperlan2?identity" .
+
+ianaIfId:hippi a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "hippi" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:hippi?identity" .
+
+ianaIfId:hippiInterface a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "hippiInterface" ;
+    rdfs:comment "HIPPI interfaces." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:hippiInterface?identity" .
+
+ianaIfId:homepna a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "homepna" ;
+    rdfs:comment "HomePNA ITU-T G.989." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:homepna?identity" .
+
+ianaIfId:hostPad a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "hostPad" ;
+    rdfs:comment "CCITT-ITU X.29 PAD Protocol." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:hostPad?identity" .
+
+ianaIfId:hssi a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "hssi" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:hssi?identity" .
+
+ianaIfId:hyperchannel a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "hyperchannel" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:hyperchannel?identity" .
+
+ianaIfId:ibm370parChan a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ibm370parChan" ;
+    rdfs:comment "IBM System 360/370 OEMI Channel." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ibm370parChan?identity" .
+
+ianaIfId:idsl a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "idsl" ;
+    rdfs:comment "Digital Subscriber Loop over ISDN." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:idsl?identity" .
+
+ianaIfId:ieee1394 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ieee1394" ;
+    rdfs:comment "IEEE1394 High Performance Serial Bus." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ieee1394?identity" .
+
+ianaIfId:ieee80211 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ieee80211" ;
+    rdfs:comment "Radio spread spectrum." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ieee80211?identity" .
+
+ianaIfId:ieee80212 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ieee80212" ;
+    rdfs:comment "100BaseVG." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ieee80212?identity" .
+
+ianaIfId:ieee802154 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ieee802154" ;
+    rdfs:comment "IEEE 802.15.4 WPAN interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ieee802154?identity" .
+
+ianaIfId:ieee80216WMAN a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ieee80216WMAN" ;
+    rdfs:comment "IEEE 802.16 WMAN interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ieee80216WMAN?identity" .
+
+ianaIfId:ieee8023adLag a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ieee8023adLag" ;
+    rdfs:comment "IEEE 802.3ad Link Aggregate." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ieee8023adLag?identity" .
+
+ianaIfId:if-gsn a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "if-gsn" ;
+    rdfs:comment "HIPPI-6400." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:if-gsn?identity" .
+
+ianaIfId:ifPwType a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ifPwType" ;
+    rdfs:comment "Pseudowire interface type." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ifPwType?identity" .
+
+ianaIfId:ifVfiType a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ifVfiType" ;
+    rdfs:comment "VPLS Forwarding Instance Interface Type." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ifVfiType?identity" .
+
+ianaIfId:ilan a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ilan" ;
+    rdfs:comment "Internal LAN on a bridge per IEEE 802.1ap." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ilan?identity" .
+
+ianaIfId:imt a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "imt" ;
+    rdfs:comment "Inter-Machine Trunks." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:imt?identity" .
+
+ianaIfId:infiniband a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "infiniband" ;
+    rdfs:comment "Infiniband." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:infiniband?identity" .
+
+ianaIfId:interleave a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "interleave" ;
+    rdfs:comment "Interleave channel." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:interleave?identity" .
+
+ianaIfId:ip a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ip" ;
+    rdfs:comment "IP (for APPN HPR in IP networks)." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ip?identity" .
+
+ianaIfId:ipForward a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ipForward" ;
+    rdfs:comment "IP Forwarding Interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ipForward?identity" .
+
+ianaIfId:ipOverAtm a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ipOverAtm" ;
+    rdfs:comment "IBM ipOverAtm." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ipOverAtm?identity" .
+
+ianaIfId:ipOverCdlc a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ipOverCdlc" ;
+    rdfs:comment "IBM ipOverCdlc." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ipOverCdlc?identity" .
+
+ianaIfId:ipOverClaw a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ipOverClaw" ;
+    rdfs:comment "IBM Common Link Access to Workstn." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ipOverClaw?identity" .
+
+ianaIfId:ipSwitch a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ipSwitch" ;
+    rdfs:comment "IP Switching Objects." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ipSwitch?identity" .
+
+ianaIfId:isdn a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "isdn" ;
+    rdfs:comment "ISDN and X.25." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:isdn?identity" .
+
+ianaIfId:isdns a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "isdns" ;
+    rdfs:comment "ISDN S/T interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:isdns?identity" .
+
+ianaIfId:isdnu a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "isdnu" ;
+    rdfs:comment "ISDN U interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:isdnu?identity" .
+
+ianaIfId:iso88022llc a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "iso88022llc" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:iso88022llc?identity" .
+
+ianaIfId:iso88023Csmacd a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "iso88023Csmacd" ;
+    rdfs:comment """Deprecated via RFC 3635.
+Use ethernetCsmacd(6) instead.""" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:iso88023Csmacd?identity" .
+
+ianaIfId:iso88024TokenBus a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "iso88024TokenBus" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:iso88024TokenBus?identity" .
+
+ianaIfId:iso88025CRFPInt a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "iso88025CRFPInt" ;
+    rdfs:comment "ISO 802.5 CRFP." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:iso88025CRFPInt?identity" .
+
+ianaIfId:iso88025Dtr a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "iso88025Dtr" ;
+    rdfs:comment "ISO 802.5r DTR." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:iso88025Dtr?identity" .
+
+ianaIfId:iso88025Fiber a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "iso88025Fiber" ;
+    rdfs:comment "ISO 802.5j Fiber Token Ring." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:iso88025Fiber?identity" .
+
+ianaIfId:iso88025TokenRing a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "iso88025TokenRing" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:iso88025TokenRing?identity" .
+
+ianaIfId:iso88026Man a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "iso88026Man" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:iso88026Man?identity" .
+
+ianaIfId:isup a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "isup" ;
+    rdfs:comment "ISUP." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:isup?identity" .
+
+ianaIfId:l2vlan a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "l2vlan" ;
+    rdfs:comment "Layer 2 Virtual LAN using 802.1Q." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:l2vlan?identity" .
+
+ianaIfId:l3ipvlan a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "l3ipvlan" ;
+    rdfs:comment "Layer 3 Virtual LAN using IP." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:l3ipvlan?identity" .
+
+ianaIfId:l3ipxvlan a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "l3ipxvlan" ;
+    rdfs:comment "Layer 3 Virtual LAN using IPX." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:l3ipxvlan?identity" .
+
+ianaIfId:lapb a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "lapb" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:lapb?identity" .
+
+ianaIfId:lapd a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "lapd" ;
+    rdfs:comment "Link Access Protocol D." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:lapd?identity" .
+
+ianaIfId:lapf a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "lapf" ;
+    rdfs:comment "LAP F." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:lapf?identity" .
+
+ianaIfId:linegroup a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "linegroup" ;
+    rdfs:comment "Interface common to multiple lines." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:linegroup?identity" .
+
+ianaIfId:lmp a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "lmp" ;
+    rdfs:comment "Link Management Protocol." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:lmp?identity" .
+
+ianaIfId:localTalk a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "localTalk" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:localTalk?identity" .
+
+ianaIfId:macSecControlledIF a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "macSecControlledIF" ;
+    rdfs:comment "MACSecControlled." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:macSecControlledIF?identity" .
+
+ianaIfId:macSecUncontrolledIF a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "macSecUncontrolledIF" ;
+    rdfs:comment "MACSecUncontrolled." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:macSecUncontrolledIF?identity" .
+
+ianaIfId:mediaMailOverIp a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "mediaMailOverIp" ;
+    rdfs:comment "Multimedia Mail over IP." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:mediaMailOverIp?identity" .
+
+ianaIfId:mfSigLink a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "mfSigLink" ;
+    rdfs:comment "Multi-frequency signaling link." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:mfSigLink?identity" .
+
+ianaIfId:microwaveCarrierTermination a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "microwaveCarrierTermination" ;
+    rdfs:comment "air interface of a single microwave carrier." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:microwaveCarrierTermination?identity" .
+
+ianaIfId:microwaveRadioLinkTerminal a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "microwaveRadioLinkTerminal" ;
+    rdfs:comment "radio link interface for one or several aggregated microwave carriers." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:microwaveRadioLinkTerminal?identity" .
+
+ianaIfId:miox25 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "miox25" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:miox25?identity" .
+
+ianaIfId:mocaVersion1 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "mocaVersion1" ;
+    rdfs:comment """MultiMedia over Coax Alliance (MoCA) Interface
+as documented in information provided privately to IANA.""" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:mocaVersion1?identity" .
+
+ianaIfId:modem a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "modem" ;
+    rdfs:comment "Generic modem." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:modem?identity" .
+
+ianaIfId:mpc a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "mpc" ;
+    rdfs:comment "IBM multi-protocol channel support." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:mpc?identity" .
+
+ianaIfId:mpegTransport a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "mpegTransport" ;
+    rdfs:comment "MPEG transport interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:mpegTransport?identity" .
+
+ianaIfId:mpls a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "mpls" ;
+    rdfs:comment "MPLS." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:mpls?identity" .
+
+ianaIfId:mplsTunnel a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "mplsTunnel" ;
+    rdfs:comment "MPLS Tunnel Virtual Interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:mplsTunnel?identity" .
+
+ianaIfId:msdsl a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "msdsl" ;
+    rdfs:comment "Multi-rate Symmetric DSL." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:msdsl?identity" .
+
+ianaIfId:mvl a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "mvl" ;
+    rdfs:comment "Multiple Virtual Lines DSL." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:mvl?identity" .
+
+ianaIfId:myrinet a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "myrinet" ;
+    rdfs:comment "Myricom Myrinet." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:myrinet?identity" .
+
+ianaIfId:nfas a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "nfas" ;
+    rdfs:comment "Non-Facility Associated Signaling." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:nfas?identity" .
+
+ianaIfId:nsip a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "nsip" ;
+    rdfs:comment "XNS over IP." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:nsip?identity" .
+
+ianaIfId:opticalChannel a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "opticalChannel" ;
+    rdfs:comment "Optical Channel." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:opticalChannel?identity" .
+
+ianaIfId:opticalChannelGroup a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "opticalChannelGroup" ;
+    rdfs:comment "Optical Channel Group." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:opticalChannelGroup?identity" .
+
+ianaIfId:opticalTransport a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "opticalTransport" ;
+    rdfs:comment "Optical Transport." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:opticalTransport?identity" .
+
+ianaIfId:other a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "other" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:other?identity" .
+
+ianaIfId:otnOdu a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "otnOdu" ;
+    rdfs:comment "OTN Optical Data Unit." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:otnOdu?identity" .
+
+ianaIfId:otnOduc a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "otnOduc" ;
+    rdfs:comment "OTN ODUC." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:otnOduc?identity" .
+
+ianaIfId:otnOtsi a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "otnOtsi" ;
+    rdfs:comment "Optical Tributary Signal." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:otnOtsi?identity" .
+
+ianaIfId:otnOtsig a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "otnOtsig" ;
+    rdfs:comment "OTN OTUC Signal." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:otnOtsig?identity" .
+
+ianaIfId:otnOtu a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "otnOtu" ;
+    rdfs:comment "OTN Optical channel Transport Unit." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:otnOtu?identity" .
+
+ianaIfId:otnOtuc a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "otnOtuc" ;
+    rdfs:comment "OTN OTUCn." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:otnOtuc?identity" .
+
+ianaIfId:para a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "para" ;
+    rdfs:comment "Parallel-port." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:para?identity" .
+
+ianaIfId:pdnEtherLoop1 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "pdnEtherLoop1" ;
+    rdfs:comment "Paradyne EtherLoop 1." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:pdnEtherLoop1?identity" .
+
+ianaIfId:pdnEtherLoop2 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "pdnEtherLoop2" ;
+    rdfs:comment "Paradyne EtherLoop 2." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:pdnEtherLoop2?identity" .
+
+ianaIfId:pip a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "pip" ;
+    rdfs:comment "Provider Instance Port on a bridge per IEEE 802.1ah PBB." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:pip?identity" .
+
+ianaIfId:plc a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "plc" ;
+    rdfs:comment "Power Line Communications." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:plc?identity" .
+
+ianaIfId:pon155 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "pon155" ;
+    rdfs:comment "FSAN 155Mb Symetrical PON interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:pon155?identity" .
+
+ianaIfId:pon622 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "pon622" ;
+    rdfs:comment "FSAN 622Mb Symetrical PON interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:pon622?identity" .
+
+ianaIfId:pos a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "pos" ;
+    rdfs:comment "Packet over SONET/SDH Interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:pos?identity" .
+
+ianaIfId:ppp a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ppp" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ppp?identity" .
+
+ianaIfId:pppMultilinkBundle a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "pppMultilinkBundle" ;
+    rdfs:comment "PPP Multilink Bundle." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:pppMultilinkBundle?identity" .
+
+ianaIfId:primaryISDN a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "primaryISDN" ;
+    rdfs:comment "No longer used.  See also RFC 2127." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:primaryISDN?identity" .
+
+ianaIfId:propAtm a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "propAtm" ;
+    rdfs:comment "Proprietary ATM." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:propAtm?identity" .
+
+ianaIfId:propBWAp2Mp a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "propBWAp2Mp" ;
+    rdfs:comment """PropBroadbandWirelessAccesspt2Multipt (use of this value
+for IEEE 802.16 WMAN interfaces as per IEEE Std 802.16f
+is deprecated, and ieee80216WMAN(237) should be used
+instead).""" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:propBWAp2Mp?identity" .
+
+ianaIfId:propCnls a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "propCnls" ;
+    rdfs:comment "Proprietary Connectionless Protocol." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:propCnls?identity" .
+
+ianaIfId:propDocsWirelessDownstream a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "propDocsWirelessDownstream" ;
+    rdfs:comment "Cisco proprietary Downstream." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:propDocsWirelessDownstream?identity" .
+
+ianaIfId:propDocsWirelessMaclayer a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "propDocsWirelessMaclayer" ;
+    rdfs:comment "Cisco proprietary Maclayer." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:propDocsWirelessMaclayer?identity" .
+
+ianaIfId:propDocsWirelessUpstream a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "propDocsWirelessUpstream" ;
+    rdfs:comment "Cisco proprietary Upstream." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:propDocsWirelessUpstream?identity" .
+
+ianaIfId:propMultiplexor a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "propMultiplexor" ;
+    rdfs:comment "Proprietary multiplexing." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:propMultiplexor?identity" .
+
+ianaIfId:propPointToPointSerial a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "propPointToPointSerial" ;
+    rdfs:comment "Proprietary serial." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:propPointToPointSerial?identity" .
+
+ianaIfId:propVirtual a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "propVirtual" ;
+    rdfs:comment "Proprietary virtual/internal." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:propVirtual?identity" .
+
+ianaIfId:propWirelessP2P a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "propWirelessP2P" ;
+    rdfs:comment "Prop. P2P wireless interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:propWirelessP2P?identity" .
+
+ianaIfId:proteon10Mbit a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "proteon10Mbit" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:proteon10Mbit?identity" .
+
+ianaIfId:proteon80Mbit a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "proteon80Mbit" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:proteon80Mbit?identity" .
+
+ianaIfId:ptm a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ptm" ;
+    rdfs:comment "Packet Transfer Mode." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ptm?identity" .
+
+ianaIfId:q2931 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "q2931" ;
+    rdfs:comment "Q.2931." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:q2931?identity" .
+
+ianaIfId:qam a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "qam" ;
+    rdfs:comment "RF Qam Interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:qam?identity" .
+
+ianaIfId:qllc a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "qllc" ;
+    rdfs:comment "SNA QLLC." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:qllc?identity" .
+
+ianaIfId:radioMAC a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "radioMAC" ;
+    rdfs:comment "MAC layer over radio links." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:radioMAC?identity" .
+
+ianaIfId:radsl a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "radsl" ;
+    rdfs:comment "Rate-Adapt. Digital Subscriber Loop." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:radsl?identity" .
+
+ianaIfId:reachDSL a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "reachDSL" ;
+    rdfs:comment "Long Reach DSL." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:reachDSL?identity" .
+
+ianaIfId:regular1822 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "regular1822" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:regular1822?identity" .
+
+ianaIfId:rfc1483 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "rfc1483" ;
+    rdfs:comment "Multiprotocol over ATM AAL5." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:rfc1483?identity" .
+
+ianaIfId:rfc877x25 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "rfc877x25" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:rfc877x25?identity" .
+
+ianaIfId:rpr a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "rpr" ;
+    rdfs:comment "Resilient Packet Ring Interface Type." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:rpr?identity" .
+
+ianaIfId:rs232 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "rs232" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:rs232?identity" .
+
+ianaIfId:rsrb a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "rsrb" ;
+    rdfs:comment "Remote Source Route Bridging." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:rsrb?identity" .
+
+ianaIfId:sdci a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "sdci" ;
+    rdfs:comment "SDCI (IO-Link)." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:sdci?identity" .
+
+ianaIfId:sdlc a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "sdlc" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:sdlc?identity" .
+
+ianaIfId:sdsl a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "sdsl" ;
+    rdfs:comment "Symmetric Digital Subscriber Loop." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:sdsl?identity" .
+
+ianaIfId:shdsl a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "shdsl" ;
+    rdfs:comment "Multirate HDSL2." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:shdsl?identity" .
+
+ianaIfId:sip a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "sip" ;
+    rdfs:comment "SMDS, coffee." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:sip?identity" .
+
+ianaIfId:sipSig a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "sipSig" ;
+    rdfs:comment "SIP Signaling." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:sipSig?identity" .
+
+ianaIfId:sipTg a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "sipTg" ;
+    rdfs:comment "SIP Trunk Group." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:sipTg?identity" .
+
+ianaIfId:sixToFour a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "sixToFour" ;
+    rdfs:comment "6to4 interface (DEPRECATED)." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:sixToFour?identity" .
+
+ianaIfId:slip a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "slip" ;
+    rdfs:comment "Generic SLIP." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:slip?identity" .
+
+ianaIfId:smdsDxi a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "smdsDxi" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:smdsDxi?identity" .
+
+ianaIfId:smdsIcip a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "smdsIcip" ;
+    rdfs:comment "SMDS InterCarrier Interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:smdsIcip?identity" .
+
+ianaIfId:softwareLoopback a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "softwareLoopback" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:softwareLoopback?identity" .
+
+ianaIfId:sonet a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "sonet" ;
+    rdfs:comment "SONET or SDH." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:sonet?identity" .
+
+ianaIfId:sonetOverheadChannel a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "sonetOverheadChannel" ;
+    rdfs:comment "SONET Overhead Channel." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:sonetOverheadChannel?identity" .
+
+ianaIfId:sonetPath a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "sonetPath" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:sonetPath?identity" .
+
+ianaIfId:sonetVT a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "sonetVT" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:sonetVT?identity" .
+
+ianaIfId:srp a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "srp" ;
+    rdfs:comment "Spatial Reuse Protocol." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:srp?identity" .
+
+ianaIfId:ss7SigLink a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ss7SigLink" ;
+    rdfs:comment "SS7 Signaling Link." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ss7SigLink?identity" .
+
+ianaIfId:stackToStack a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "stackToStack" ;
+    rdfs:comment "IBM stackToStack." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:stackToStack?identity" .
+
+ianaIfId:starLan a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "starLan" ;
+    rdfs:comment """Deprecated via RFC 3635.
+Use ethernetCsmacd(6) instead.""" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:starLan?identity" .
+
+ianaIfId:tdlc a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "tdlc" ;
+    rdfs:comment "IBM twinaxial data link control." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:tdlc?identity" .
+
+ianaIfId:teLink a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "teLink" ;
+    rdfs:comment "TE Link." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:teLink?identity" .
+
+ianaIfId:termPad a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "termPad" ;
+    rdfs:comment "CCITT-ITU X.3 PAD Facility." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:termPad?identity" .
+
+ianaIfId:tr008 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "tr008" ;
+    rdfs:comment "TR008." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:tr008?identity" .
+
+ianaIfId:transpHdlc a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "transpHdlc" ;
+    rdfs:comment "Transp HDLC." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:transpHdlc?identity" .
+
+ianaIfId:tunnel a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "tunnel" ;
+    rdfs:comment "Encapsulation interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:tunnel?identity" .
+
+ianaIfId:ultra a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "ultra" ;
+    rdfs:comment "Ultra Technologies." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:ultra?identity" .
+
+ianaIfId:usb a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "usb" ;
+    rdfs:comment "USB Interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:usb?identity" .
+
+ianaIfId:v11 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "v11" ;
+    rdfs:comment "CCITT V.11/X.21." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:v11?identity" .
+
+ianaIfId:v35 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "v35" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:v35?identity" .
+
+ianaIfId:v36 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "v36" ;
+    rdfs:comment "CCITT V.36." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:v36?identity" .
+
+ianaIfId:v37 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "v37" ;
+    rdfs:comment "V.37." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:v37?identity" .
+
+ianaIfId:vdsl a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "vdsl" ;
+    rdfs:comment "Very H-Speed Digital Subscrib. Loop." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:vdsl?identity" .
+
+ianaIfId:vdsl2 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "vdsl2" ;
+    rdfs:comment """Very high speed digital subscriber line Version 2
+(as per ITU-T Recommendation G.993.2).""" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:vdsl2?identity" .
+
+ianaIfId:virtualIpAddress a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "virtualIpAddress" ;
+    rdfs:comment "IBM VIPA." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:virtualIpAddress?identity" .
+
+ianaIfId:virtualTg a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "virtualTg" ;
+    rdfs:comment "Virtual Trunk Group." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:virtualTg?identity" .
+
+ianaIfId:vmwareNicTeam a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "vmwareNicTeam" ;
+    rdfs:comment "VMware NIC Team." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:vmwareNicTeam?identity" .
+
+ianaIfId:vmwareVirtualNic a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "vmwareVirtualNic" ;
+    rdfs:comment "VMware Virtual Network Interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:vmwareVirtualNic?identity" .
+
+ianaIfId:voiceDID a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "voiceDID" ;
+    rdfs:comment "Voice Direct Inward Dialing." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:voiceDID?identity" .
+
+ianaIfId:voiceEBS a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "voiceEBS" ;
+    rdfs:comment "Voice P-phone EBS physical interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:voiceEBS?identity" .
+
+ianaIfId:voiceEM a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "voiceEM" ;
+    rdfs:comment "Voice recEive and transMit." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:voiceEM?identity" .
+
+ianaIfId:voiceEMFGD a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "voiceEMFGD" ;
+    rdfs:comment "Voice E&M Feature Group D." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:voiceEMFGD?identity" .
+
+ianaIfId:voiceEncap a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "voiceEncap" ;
+    rdfs:comment "Voice encapsulation." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:voiceEncap?identity" .
+
+ianaIfId:voiceFGDEANA a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "voiceFGDEANA" ;
+    rdfs:comment "Voice FGD Exchange Access North American." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:voiceFGDEANA?identity" .
+
+ianaIfId:voiceFGDOS a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "voiceFGDOS" ;
+    rdfs:comment "Voice FGD Operator Services." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:voiceFGDOS?identity" .
+
+ianaIfId:voiceFXO a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "voiceFXO" ;
+    rdfs:comment "Voice Foreign Exchange Office." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:voiceFXO?identity" .
+
+ianaIfId:voiceFXS a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "voiceFXS" ;
+    rdfs:comment "Voice Foreign Exchange Station." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:voiceFXS?identity" .
+
+ianaIfId:voiceOverAtm a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "voiceOverAtm" ;
+    rdfs:comment "Voice over ATM." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:voiceOverAtm?identity" .
+
+ianaIfId:voiceOverCable a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "voiceOverCable" ;
+    rdfs:comment "Voice Over Cable Interface." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:voiceOverCable?identity" .
+
+ianaIfId:voiceOverFrameRelay a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "voiceOverFrameRelay" ;
+    rdfs:comment "Voice Over Frame Relay." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:voiceOverFrameRelay?identity" .
+
+ianaIfId:voiceOverIp a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "voiceOverIp" ;
+    rdfs:comment "Voice over IP encapsulation." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:voiceOverIp?identity" .
+
+ianaIfId:wwanPP a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "wwanPP" ;
+    rdfs:comment "3GPP WWAN." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:wwanPP?identity" .
+
+ianaIfId:wwanPP2 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "wwanPP2" ;
+    rdfs:comment "3GPP2 WWAN." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:wwanPP2?identity" .
+
+ianaIfId:x213 a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "x213" ;
+    rdfs:comment "CCITT-ITU X213." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:x213?identity" .
+
+ianaIfId:x25huntGroup a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "x25huntGroup" ;
+    rdfs:comment "X25 Hunt Group." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:x25huntGroup?identity" .
+
+ianaIfId:x25mlp a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "x25mlp" ;
+    rdfs:comment "Multi-Link Protocol." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:x25mlp?identity" .
+
+ianaIfId:x25ple a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "x25ple" ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:x25ple?identity" .
+
+ianaIfId:x86Laps a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "x86Laps" ;
+    rdfs:comment "LAPS based on ITU-T X.86/Y.1323." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:x86Laps?identity" .
+
+ianaIfId:xboxWireless a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "xboxWireless" ;
+    rdfs:comment "Xbox wireless." ;
+    rdfs:subClassOf ianaIfId:iana-interface-type ;
+    prov:wasDerivedFrom "ianaift:xboxWireless?identity" .
+
 ianaPsTy:atm-aal5 a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "atm-aal5" ;
@@ -3296,60 +5330,60 @@ ianaPsTy:wildcard a owl:Class,
     rdfs:subClassOf ianaPsTy:iana-pw-types ;
     prov:wasDerivedFrom "iana-pw-types:wildcard?identity" .
 
-ieeeDoTy3:asynchronous-traffic-shaping a owl:Class,
+ieeeDoTy:asynchronous-traffic-shaping a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "asynchronous-traffic-shaping" ;
     rdfs:comment "Indicates the asynchronous transmission selection algorithm." ;
-    rdfs:subClassOf ieeeDoTy3:transmission-selection-algorithm ;
+    rdfs:subClassOf ieeeDoTy:transmission-selection-algorithm ;
     prov:wasDerivedFrom "dot1q-types:asynchronous-traffic-shaping?identity" .
 
-ieeeDoTy3:c-vlan a owl:Class,
+ieeeDoTy:c-vlan a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "c-vlan" ;
     rdfs:comment "An 802.1Q Customer VLAN, using the 81-00 EtherType." ;
-    rdfs:subClassOf ieeeDoTy3:dot1q-vlan-type ;
+    rdfs:subClassOf ieeeDoTy:dot1q-vlan-type ;
     prov:wasDerivedFrom "dot1q-types:c-vlan?identity" .
 
-ieeeDoTy3:credit-based-shaper a owl:Class,
+ieeeDoTy:credit-based-shaper a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "credit-based-shaper" ;
     rdfs:comment "Indicates the credit-based shaper transmission selection algorithm." ;
-    rdfs:subClassOf ieeeDoTy3:transmission-selection-algorithm ;
+    rdfs:subClassOf ieeeDoTy:transmission-selection-algorithm ;
     prov:wasDerivedFrom "dot1q-types:credit-based-shaper?identity" .
 
-ieeeDoTy3:enhanced-transmission-selection a owl:Class,
+ieeeDoTy:enhanced-transmission-selection a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "enhanced-transmission-selection" ;
     rdfs:comment "Indicates the enhanced transmission selection algorithm." ;
-    rdfs:subClassOf ieeeDoTy3:transmission-selection-algorithm ;
+    rdfs:subClassOf ieeeDoTy:transmission-selection-algorithm ;
     prov:wasDerivedFrom "dot1q-types:enhanced-transmission-selection?identity" .
 
-ieeeDoTy3:s-vlan a owl:Class,
+ieeeDoTy:s-vlan a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "s-vlan" ;
     rdfs:comment """An 802.1Q Service VLAN, using the 88-A8 EtherType originally
 introduced in 802.1ad, and incorporated into 802.1Q (2011)""" ;
-    rdfs:subClassOf ieeeDoTy3:dot1q-vlan-type ;
+    rdfs:subClassOf ieeeDoTy:dot1q-vlan-type ;
     prov:wasDerivedFrom "dot1q-types:s-vlan?identity" .
 
-ieeeDoTy3:strict-priority a owl:Class,
+ieeeDoTy:strict-priority a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "strict-priority" ;
     rdfs:comment "Indicates the strict priority transmission selection algorithm." ;
-    rdfs:subClassOf ieeeDoTy3:transmission-selection-algorithm ;
+    rdfs:subClassOf ieeeDoTy:transmission-selection-algorithm ;
     prov:wasDerivedFrom "dot1q-types:strict-priority?identity" .
 
-ieeeDoTy3:type-of-operation a owl:Class,
+ieeeDoTy:type-of-operation a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "type-of-operation" ;
     rdfs:comment "Represents the operation type (name)." ;
     prov:wasDerivedFrom "dot1q-types:type-of-operation?identity" .
 
-ieeeDoTy3:vendor-specific a owl:Class,
+ieeeDoTy:vendor-specific a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "vendor-specific" ;
     rdfs:comment "Indicates a vendor specific transmission selection algorithm." ;
-    rdfs:subClassOf ieeeDoTy3:transmission-selection-algorithm ;
+    rdfs:subClassOf ieeeDoTy:transmission-selection-algorithm ;
     prov:wasDerivedFrom "dot1q-types:vendor-specific?identity" .
 
 ietfEtSe:all-active a owl:Class,
@@ -4912,61 +6946,61 @@ for extensibility while maintaining alignment with the IANA
 Power State Set Registry.""" ;
     prov:wasDerivedFrom "eo:power-state?identity" .
 
-ietfRoTy2:entropy-label-indicator a owl:Class,
+ietfRoTy:entropy-label-indicator a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "entropy-label-indicator" ;
     rdfs:comment "This identity represents the Entropy Label Indicator." ;
-    rdfs:subClassOf ietfRoTy2:mpls-label-special-purpose-value ;
+    rdfs:subClassOf ietfRoTy:mpls-label-special-purpose-value ;
     prov:wasDerivedFrom "rt-types:entropy-label-indicator?identity" .
 
-ietfRoTy2:extension-label a owl:Class,
+ietfRoTy:extension-label a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "extension-label" ;
     rdfs:comment "This identity represents the Extension Label." ;
-    rdfs:subClassOf ietfRoTy2:mpls-label-special-purpose-value ;
+    rdfs:subClassOf ietfRoTy:mpls-label-special-purpose-value ;
     prov:wasDerivedFrom "rt-types:extension-label?identity" .
 
-ietfRoTy2:gal-label a owl:Class,
+ietfRoTy:gal-label a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "gal-label" ;
     rdfs:comment """This identity represents the Generic Associated Channel
 (G-ACh) Label (GAL).""" ;
-    rdfs:subClassOf ietfRoTy2:mpls-label-special-purpose-value ;
+    rdfs:subClassOf ietfRoTy:mpls-label-special-purpose-value ;
     prov:wasDerivedFrom "rt-types:gal-label?identity" .
 
-ietfRoTy2:implicit-null-label a owl:Class,
+ietfRoTy:implicit-null-label a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "implicit-null-label" ;
     rdfs:comment "This identity represents the Implicit NULL Label." ;
-    rdfs:subClassOf ietfRoTy2:mpls-label-special-purpose-value ;
+    rdfs:subClassOf ietfRoTy:mpls-label-special-purpose-value ;
     prov:wasDerivedFrom "rt-types:implicit-null-label?identity" .
 
-ietfRoTy2:ipv4-explicit-null-label a owl:Class,
+ietfRoTy:ipv4-explicit-null-label a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "ipv4-explicit-null-label" ;
     rdfs:comment "This identity represents the IPv4 Explicit NULL Label." ;
-    rdfs:subClassOf ietfRoTy2:mpls-label-special-purpose-value ;
+    rdfs:subClassOf ietfRoTy:mpls-label-special-purpose-value ;
     prov:wasDerivedFrom "rt-types:ipv4-explicit-null-label?identity" .
 
-ietfRoTy2:ipv6-explicit-null-label a owl:Class,
+ietfRoTy:ipv6-explicit-null-label a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "ipv6-explicit-null-label" ;
     rdfs:comment "This identity represents the IPv6 Explicit NULL Label." ;
-    rdfs:subClassOf ietfRoTy2:mpls-label-special-purpose-value ;
+    rdfs:subClassOf ietfRoTy:mpls-label-special-purpose-value ;
     prov:wasDerivedFrom "rt-types:ipv6-explicit-null-label?identity" .
 
-ietfRoTy2:oam-alert-label a owl:Class,
+ietfRoTy:oam-alert-label a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "oam-alert-label" ;
     rdfs:comment "This identity represents the OAM Alert Label." ;
-    rdfs:subClassOf ietfRoTy2:mpls-label-special-purpose-value ;
+    rdfs:subClassOf ietfRoTy:mpls-label-special-purpose-value ;
     prov:wasDerivedFrom "rt-types:oam-alert-label?identity" .
 
-ietfRoTy2:router-alert-label a owl:Class,
+ietfRoTy:router-alert-label a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "router-alert-label" ;
     rdfs:comment "This identity represents the Router Alert Label." ;
-    rdfs:subClassOf ietfRoTy2:mpls-label-special-purpose-value ;
+    rdfs:subClassOf ietfRoTy:mpls-label-special-purpose-value ;
     prov:wasDerivedFrom "rt-types:router-alert-label?identity" .
 
 ietfVpCo:admin-down a owl:Class,
@@ -6191,18 +8225,18 @@ l2nmVpn:hasVpnNodes a owl:ObjectProperty ;
     rdfs:domain l2nmVpns:vpn-service ;
     rdfs:range l2nmVpn:vpn-nodes .
 
-stat2:hasAdminStatus a owl:ObjectProperty ;
+stat3:hasAdminStatus a owl:ObjectProperty ;
     rdfs:label "hasAdminStatus" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmVpn:status ;
-    rdfs:range stat2:admin-status ;
+    rdfs:range stat3:admin-status ;
     prov:wasDerivedFrom "vpn-common:status?container/hasAdminStatus" .
 
-stat2:hasOperStatus a owl:ObjectProperty ;
+stat3:hasOperStatus a owl:ObjectProperty ;
     rdfs:label "hasOperStatus" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmVpn:status ;
-    rdfs:range stat2:oper-status ;
+    rdfs:range stat3:oper-status ;
     prov:wasDerivedFrom "vpn-common:status?container/hasOperStatus" .
 
 l2nmNodes:hasVpnNode a owl:ObjectProperty ;
@@ -6386,18 +8420,18 @@ l2nmNdLdp:hasRemoteTargets a owl:ObjectProperty ;
     rdfs:range l2nmNdLdp:remote-targets ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:signaling-option?container/l2vpn-ntw:ldp-or-l2tp?container/hasRemoteTargets" .
 
-stat3:hasAdminStatus a owl:ObjectProperty ;
+stat2:hasAdminStatus a owl:ObjectProperty ;
     rdfs:label "hasAdminStatus" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmNode:status ;
-    rdfs:range stat3:admin-status ;
+    rdfs:range stat2:admin-status ;
     prov:wasDerivedFrom "vpn-common:status?container/hasAdminStatus" .
 
-stat3:hasOperStatus a owl:ObjectProperty ;
+stat2:hasOperStatus a owl:ObjectProperty ;
     rdfs:label "hasOperStatus" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmNode:status ;
-    rdfs:range stat3:oper-status ;
+    rdfs:range stat2:oper-status ;
     prov:wasDerivedFrom "vpn-common:status?container/hasOperStatus" .
 
 l2nmTps:hasVpnNetworkAccess a owl:ObjectProperty ;
@@ -6484,11 +8518,11 @@ membLiLi:hasMemberLink a owl:ObjectProperty ;
     rdfs:range membLiLi:member-link ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:lag-interface?container/l2vpn-ntw:lacp?container/l2vpn-ntw:member-link-list?container/hasMemberLink" .
 
-membLi:hasOam802.3ahLink a owl:ObjectProperty ;
+membLi2:hasOam802.3ahLink a owl:ObjectProperty ;
     rdfs:label "hasOam802.3ahLink" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain membLiLi:member-link ;
-    rdfs:range membLi:oam-802.3ah-link .
+    rdfs:range membLi2:oam-802.3ah-link .
 
 l2nmOam1:hasN2UniC a owl:ObjectProperty ;
     rdfs:label "hasN2UniC" ;
@@ -6518,11 +8552,11 @@ l2nmOam:hasY1731 a owl:ObjectProperty ;
     rdfs:range l2nmOam:y-1731 ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:ethernet-service-oam?container/hasY1731" .
 
-y17:hasDelayMeasurement a owl:ObjectProperty ;
+y172:hasDelayMeasurement a owl:ObjectProperty ;
     rdfs:label "hasDelayMeasurement" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmOam:y-1731 ;
-    rdfs:range y17:delay-measurement .
+    rdfs:range y172:delay-measurement .
 
 l2nmTp:hasConnection a owl:ObjectProperty ;
     rdfs:label "hasConnection" ;
@@ -7063,52 +9097,52 @@ l2svcTpConn:hasUntaggedInterface a owl:ObjectProperty ;
     rdfs:range l2svcTpConn:untagged-interface ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/hasUntaggedInterface" .
 
-lagIn:hasLagInterface a owl:ObjectProperty ;
+lagIn2:hasLagInterface a owl:ObjectProperty ;
     rdfs:label "hasLagInterface" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2svcTpConn:lag-interfaces ;
-    rdfs:range lagIn:lag-interface ;
+    rdfs:range lagIn2:lag-interface ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/hasLagInterface" .
 
-lagIn2:hasLacp a owl:ObjectProperty ;
+lagIn:hasLacp a owl:ObjectProperty ;
     rdfs:label "hasLacp" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain lagIn:lag-interface ;
-    rdfs:range lagIn2:lacp .
+    rdfs:domain lagIn2:lag-interface ;
+    rdfs:range lagIn:lacp .
 
 l2svcLacp:hasBfd a owl:ObjectProperty ;
     rdfs:label "hasBfd" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain lagIn2:lacp ;
+    rdfs:domain lagIn:lacp ;
     rdfs:range l2svcLacp:bfd ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list/l2vpn-svc:lacp?container/hasBfd" .
 
 l2svcLacp:hasMemberLinks a owl:ObjectProperty ;
     rdfs:label "hasMemberLinks" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain lagIn2:lacp ;
+    rdfs:domain lagIn:lacp ;
     rdfs:range l2svcLacp:member-links ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list/l2vpn-svc:lacp?container/hasMemberLinks" .
 
 l2svcLacp:hasMicroBfd a owl:ObjectProperty ;
     rdfs:label "hasMicroBfd" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain lagIn2:lacp ;
+    rdfs:domain lagIn:lacp ;
     rdfs:range l2svcLacp:micro-bfd ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list/l2vpn-svc:lacp?container/hasMicroBfd" .
 
-membLi2:hasMemberLink a owl:ObjectProperty ;
+membLi3:hasMemberLink a owl:ObjectProperty ;
     rdfs:label "hasMemberLink" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2svcLacp:member-links ;
-    rdfs:range membLi2:member-link ;
+    rdfs:range membLi3:member-link ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list/l2vpn-svc:lacp?container/l2vpn-svc:member-links?container/hasMemberLink" .
 
-membLi3:hasOam802.3ahLink a owl:ObjectProperty ;
+membLi:hasOam802.3ahLink a owl:ObjectProperty ;
     rdfs:label "hasOam802.3ahLink" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain membLi2:member-link ;
-    rdfs:range membLi3:oam-802.3ah-link .
+    rdfs:domain membLi3:member-link ;
+    rdfs:range membLi:oam-802.3ah-link .
 
 l2svcOam:hasCfm8021Ag a owl:ObjectProperty ;
     rdfs:label "hasCfm8021Ag" ;
@@ -7124,11 +9158,11 @@ l2svcOam:hasY1731 a owl:ObjectProperty ;
     rdfs:range l2svcOam:y-1731 ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:oam?container/hasY1731" .
 
-y172:hasDelayMeasurement a owl:ObjectProperty ;
+y17:hasDelayMeasurement a owl:ObjectProperty ;
     rdfs:label "hasDelayMeasurement" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2svcOam:y-1731 ;
-    rdfs:range y172:delay-measurement .
+    rdfs:range y17:delay-measurement .
 
 l2svcTagged:hasDot1qVlanTagged a owl:ObjectProperty ;
     rdfs:label "hasDot1qVlanTagged" ;
@@ -7332,37 +9366,37 @@ l2svcSvcBw:hasBandwidth a owl:ObjectProperty ;
     rdfs:range l2svcSvcBw:bandwidth ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:service?container/l2vpn-svc:svc-bandwidth?container/hasBandwidth" .
 
-vpnPo2:hasVpnPolicy a owl:ObjectProperty ;
+vpnPo:hasVpnPolicy a owl:ObjectProperty ;
     rdfs:label "hasVpnPolicy" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2svcSite:vpn-policies ;
-    rdfs:range vpnPo2:vpn-policy ;
+    rdfs:range vpnPo:vpn-policy ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/hasVpnPolicy" .
 
-filt:hasFilter a owl:ObjectProperty ;
+filt2:hasFilter a owl:ObjectProperty ;
     rdfs:label "hasFilter" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain entr:filters ;
-    rdfs:range filt:filter ;
+    rdfs:range filt2:filter ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/l2vpn-svc:vpn-policy?list/l2vpn-svc:entries?list/l2vpn-svc:filters?container/hasFilter" .
 
 entr:hasFilters a owl:ObjectProperty ;
     rdfs:label "hasFilters" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain vpnPo:entries ;
+    rdfs:domain vpnPo2:entries ;
     rdfs:range entr:filters .
 
 entr:hasVpn a owl:ObjectProperty ;
     rdfs:label "hasVpn" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain vpnPo:entries ;
+    rdfs:domain vpnPo2:entries ;
     rdfs:range entr:vpn .
 
-vpnPo:hasEntries a owl:ObjectProperty ;
+vpnPo2:hasEntries a owl:ObjectProperty ;
     rdfs:label "hasEntries" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain vpnPo2:vpn-policy ;
-    rdfs:range vpnPo:entries .
+    rdfs:domain vpnPo:vpn-policy ;
+    rdfs:range vpnPo2:entries .
 
 l2svcVpnProfs:hasValidProviderIdentifiers a owl:ObjectProperty ;
     rdfs:label "hasValidProviderIdentifiers" ;
@@ -7431,24 +9465,24 @@ l2svcVpnSvc:hasFrameDelivery a owl:ObjectProperty ;
     rdfs:domain vpnSe:vpn-service ;
     rdfs:range l2svcVpnSvc:frame-delivery .
 
-grou:hasGroup a owl:ObjectProperty ;
+grou4:hasGroup a owl:ObjectProperty ;
     rdfs:label "hasGroup" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain nacm:groups ;
-    rdfs:range grou:group ;
+    rdfs:range grou4:group ;
     prov:wasDerivedFrom "nacm:nacm?container/nacm:groups?container/hasGroup" .
 
 nacm:hasGroups a owl:ObjectProperty ;
     rdfs:label "hasGroups" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain ietfNeAc:nacm ;
+    rdfs:domain ietfNeAc2:nacm ;
     rdfs:range nacm:groups ;
     prov:wasDerivedFrom "nacm:nacm?container/hasGroups" .
 
 nacm:hasRuleList a owl:ObjectProperty ;
     rdfs:label "hasRuleList" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain ietfNeAc:nacm ;
+    rdfs:domain ietfNeAc2:nacm ;
     rdfs:range nacm:rule-list ;
     prov:wasDerivedFrom "nacm:nacm?container/hasRuleList" .
 
@@ -7792,7 +9826,7 @@ ex:index a owl:DatatypeProperty ;
     rdfs:comment """An index number used to identify the concatenation
 order of the child cables.""",
         "LAG interface index." ;
-    rdfs:domain lagIn:lag-interface,
+    rdfs:domain lagIn2:lag-interface,
         cab:child-cable ;
     rdfs:range xsd:string,
         xsd:unsignedByte ;
@@ -7823,7 +9857,7 @@ ex:inner-tpid a owl:ObjectProperty ;
     rdfs:comment "Identifies a specific 802.1Q tag type of inner VLAN tag." ;
     rdfs:domain nw-s-tp:l2-termination-point-attributes ;
     rdfs:isDefinedBy modu:ietf-l2-topology-state ;
-    rdfs:range ieeeDoTy3:dot1q-vlan-type ;
+    rdfs:range ieeeDoTy:dot1q-vlan-type ;
     prov:wasAttributedTo modu:ietf-l2-topology-state ;
     prov:wasDerivedFrom "l2t:l2-termination-point-attributes?container/l2t:inner-tpid?leaf" .
 
@@ -7998,7 +10032,7 @@ ex:lan-tag a owl:DatatypeProperty ;
     rdfs:comment """List of Ethernet LAN tags to be matched.  An
 Ethernet LAN tag identifies a particular
 broadcast domain in a VPN.""" ;
-    rdfs:domain filt:filter ;
+    rdfs:domain filt2:filter ;
     rdfs:range xsd:unsignedInt ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/l2vpn-svc:vpn-policy?list/l2vpn-svc:entries?list/l2vpn-svc:filters?container/l2vpn-svc:filter?list/l2vpn-svc:lan-tag?leaf-list" .
 
@@ -8012,10 +10046,10 @@ change.""",
         """The time the '/hardware/component' list changed in the
 operational state.""" ;
     rdfs:domain hwRoot:hardware,
-        stat2:admin-status,
-        stat2:oper-status,
         stat3:admin-status,
         stat3:oper-status,
+        stat2:admin-status,
+        stat2:oper-status,
         stat:admin-status,
         stat:oper-status ;
     rdfs:range xsd:dateTime ;
@@ -8083,7 +10117,7 @@ ex:link-mtu a owl:DatatypeProperty ;
     ex:unit "bytes" ;
     rdfs:comment "Link MTU size." ;
     rdfs:domain membLiLi:member-link,
-        membLi2:member-link ;
+        membLi3:member-link ;
     rdfs:range xsd:unsignedInt ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:lag-interface?container/l2vpn-ntw:lacp?container/l2vpn-ntw:member-link-list?container/l2vpn-ntw:member-link?list/l2vpn-ntw:link-mtu?leaf",
         "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list/l2vpn-svc:lacp?container/l2vpn-svc:member-links?container/l2vpn-svc:member-link?list/l2vpn-svc:link-mtu?leaf" .
@@ -8129,7 +10163,7 @@ supported.""",
         "LLDP.  Indicates whether LLDP is supported." ;
     rdfs:domain l2nmTpLag:lacp,
         l2svcTpConn:l2cp-control,
-        lagIn2:lacp,
+        lagIn:lacp,
         l2svcTpConn:untagged-interface ;
     rdfs:range xsd:boolean ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:lag-interface?container/l2vpn-ntw:lacp?container/l2vpn-ntw:lldp?leaf",
@@ -8513,7 +10547,7 @@ link is put into service.""",
 be active before the aggregating link is put
 into service.""" ;
     rdfs:domain l2nmTpLag:lacp,
-        lagIn2:lacp ;
+        lagIn:lacp ;
     rdfs:range xsd:unsignedInt ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:lag-interface?container/l2vpn-ntw:lacp?container/l2vpn-ntw:mini-link-num?leaf",
         "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list/l2vpn-svc:lacp?container/l2vpn-svc:mini-link-num?leaf" .
@@ -8532,8 +10566,8 @@ or half duplex).""",
         "Negotiation mode." ;
     rdfs:domain l2nmTpLag:lacp,
         membLiLi:member-link,
-        lagIn2:lacp,
-        membLi2:member-link,
+        lagIn:lacp,
+        membLi3:member-link,
         l2svcTpConn:untagged-interface ;
     rdfs:range l2nmId:lacp-mode,
         ietfVpCo:neg-mode,
@@ -8633,8 +10667,8 @@ state.""",
         hw:component,
         membLiLi:member-link,
         l2nmTpMac:access-control-list,
-        membLi2:member-link,
-        grou:group,
+        membLi3:member-link,
+        grou4:group,
         nacm:rule-list,
         ruleLi:rule,
         nwi:cable,
@@ -8885,7 +10919,7 @@ ex:outer-tpid a owl:ObjectProperty ;
 tag.""" ;
     rdfs:domain nw-s-tp:l2-termination-point-attributes ;
     rdfs:isDefinedBy modu:ietf-l2-topology-state ;
-    rdfs:range ieeeDoTy3:dot1q-vlan-type ;
+    rdfs:range ieeeDoTy:dot1q-vlan-type ;
     prov:wasAttributedTo modu:ietf-l2-topology-state ;
     prov:wasDerivedFrom "l2t:l2-termination-point-attributes?container/l2t:outer-tpid?leaf" .
 
@@ -9441,8 +11475,8 @@ ex:read-default a owl:ObjectProperty ;
     rdfs:comment """Controls whether read access is granted if
 no appropriate rule is found for a
 particular read request.""" ;
-    rdfs:domain ietfNeAc:nacm ;
-    rdfs:range ietfNeAc2:action-type ;
+    rdfs:domain ietfNeAc2:nacm ;
+    rdfs:range ietfNeAc:action-type ;
     prov:wasDerivedFrom "nacm:nacm?container/nacm:read-default?leaf" .
 
 ex:relative-position a owl:DatatypeProperty ;
@@ -9788,8 +11822,8 @@ is inherited from the L2SM.""",
         "Port speed." ;
     rdfs:domain l2nmTpLag:lacp,
         membLiLi:member-link,
-        lagIn2:lacp,
-        membLi2:member-link,
+        lagIn:lacp,
+        membLi3:member-link,
         l2svcTpConn:untagged-interface ;
     rdfs:range xsd:unsignedInt ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:lag-interface?container/l2vpn-ntw:lacp?container/l2vpn-ntw:member-link-list?container/l2vpn-ntw:member-link?list/l2vpn-ntw:speed?leaf",
@@ -9886,10 +11920,10 @@ ex:status a owl:ObjectProperty ;
     ex:isStateData true ;
     rdfs:comment "Administrative service status.",
         "Operational status." ;
-    rdfs:domain stat2:admin-status,
-        stat2:oper-status,
-        stat3:admin-status,
+    rdfs:domain stat3:admin-status,
         stat3:oper-status,
+        stat2:admin-status,
+        stat2:oper-status,
         stat:admin-status,
         stat:oper-status ;
     rdfs:range ietfVpCo:administrative-status,
@@ -9992,7 +12026,7 @@ system.""",
 The range is from 0 to 65535.
 The default is 32768.""" ;
     rdfs:domain l2nmTpLag:lacp,
-        lagIn2:lacp ;
+        lagIn:lacp ;
     rdfs:range xsd:unsignedShort ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:lag-interface?container/l2vpn-ntw:lacp?container/l2vpn-ntw:system-priority?leaf",
         "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list/l2vpn-svc:lacp?container/l2vpn-svc:system-priority?leaf" .
@@ -10022,7 +12056,7 @@ ex:tag-1-type a owl:ObjectProperty ;
 of tag-1.""" ;
     rdfs:domain dot1:tag-operations,
         qinq:tag-operations ;
-    rdfs:range ieeeDoTy3:dot1q-vlan-type ;
+    rdfs:range ieeeDoTy:dot1q-vlan-type ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:encapsulation?container/l2vpn-ntw:dot1q?container/l2vpn-ntw:tag-operations?container/l2vpn-ntw:tag-1-type?leaf",
         "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:encapsulation?container/l2vpn-ntw:qinq?container/l2vpn-ntw:tag-operations?container/l2vpn-ntw:tag-1-type?leaf" .
 
@@ -10044,7 +12078,7 @@ ex:tag-2-type a owl:ObjectProperty ;
 of tag-2.""" ;
     rdfs:domain dot1:tag-operations,
         qinq:tag-operations ;
-    rdfs:range ieeeDoTy3:dot1q-vlan-type ;
+    rdfs:range ieeeDoTy:dot1q-vlan-type ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:encapsulation?container/l2vpn-ntw:dot1q?container/l2vpn-ntw:tag-operations?container/l2vpn-ntw:tag-2-type?leaf",
         "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:encapsulation?container/l2vpn-ntw:qinq?container/l2vpn-ntw:tag-operations?container/l2vpn-ntw:tag-2-type?leaf" .
 
@@ -10228,8 +12262,8 @@ ex:two-way a owl:DatatypeProperty ;
 one-way measurement is enabled.""",
         """Whether delay measurement is two-way ('true') of one-
 way ('false').""" ;
-    rdfs:domain y17:delay-measurement,
-        y172:delay-measurement ;
+    rdfs:domain y172:delay-measurement,
+        y17:delay-measurement ;
     rdfs:range xsd:boolean ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:ethernet-service-oam?container/l2vpn-ntw:y-1731?list/l2vpn-ntw:delay-measurement?container/l2vpn-ntw:two-way?leaf",
         "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:oam?container/l2vpn-svc:y-1731?list/l2vpn-svc:delay-measurement?container/l2vpn-svc:two-way?leaf" .
@@ -10271,7 +12305,7 @@ PPP.""" ;
         l2svcOam:y-1731,
         l2svcTpConn:tagged-interface,
         l2svcSvcBw:bandwidth,
-        filt:filter,
+        filt2:filter,
         nwiLocs:location ;
     rdfs:range l2svcId:bum-type,
         l2svcId:bw-type,
@@ -10291,47 +12325,47 @@ PPP.""" ;
         "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/l2vpn-svc:vpn-policy?list/l2vpn-svc:entries?list/l2vpn-svc:filters?container/l2vpn-svc:filter?list/l2vpn-svc:type?leaf",
         "nwi:network-inventory?container/nil:locations?container/nil:location?list/nil:type?leaf" .
 
-pcpSeTy:5P3D a ieeeDoTy2:pcp-selection-type,
+pcpSeTy:5P3D a ieeeDoTy3:pcp-selection-type,
         owl:NamedIndividual ;
     rdfs:label "5P3D" ;
     rdfs:comment "5 priorities, 3 drop eligible" .
 
-pcpSeTy:6P2D a ieeeDoTy2:pcp-selection-type,
+pcpSeTy:6P2D a ieeeDoTy3:pcp-selection-type,
         owl:NamedIndividual ;
     rdfs:label "6P2D" ;
     rdfs:comment "6 priorities, 2 drop eligible" .
 
-pcpSeTy:7P1D a ieeeDoTy2:pcp-selection-type,
+pcpSeTy:7P1D a ieeeDoTy3:pcp-selection-type,
         owl:NamedIndividual ;
     rdfs:label "7P1D" ;
     rdfs:comment "7 priorities, 1 drop eligible" .
 
-pcpSeTy:8P0D a ieeeDoTy2:pcp-selection-type,
+pcpSeTy:8P0D a ieeeDoTy3:pcp-selection-type,
         owl:NamedIndividual ;
     rdfs:label "8P0D" ;
     rdfs:comment "8 priorities, 0 drop eligible" .
 
-protFrFoTy:Ethernet a ieeeDoTy2:protocol-frame-format-type,
+protFrFoTy:Ethernet a ieeeDoTy3:protocol-frame-format-type,
         owl:NamedIndividual ;
     rdfs:label "Ethernet" ;
     rdfs:comment "Ethernet frame format" .
 
-protFrFoTy:llcOther a ieeeDoTy2:protocol-frame-format-type,
+protFrFoTy:llcOther a ieeeDoTy3:protocol-frame-format-type,
         owl:NamedIndividual ;
     rdfs:label "llcOther" ;
     rdfs:comment "Other LLC frame format" .
 
-protFrFoTy:rfc1042 a ieeeDoTy2:protocol-frame-format-type,
+protFrFoTy:rfc1042 a ieeeDoTy3:protocol-frame-format-type,
         owl:NamedIndividual ;
     rdfs:label "rfc1042" ;
     rdfs:comment "RFC 1042 frame format" .
 
-protFrFoTy:snap8021H a ieeeDoTy2:protocol-frame-format-type,
+protFrFoTy:snap8021H a ieeeDoTy3:protocol-frame-format-type,
         owl:NamedIndividual ;
     rdfs:label "snap8021H" ;
     rdfs:comment "SNAP 802.1H frame format" .
 
-protFrFoTy:snapOther a ieeeDoTy2:protocol-frame-format-type,
+protFrFoTy:snapOther a ieeeDoTy3:protocol-frame-format-type,
         owl:NamedIndividual ;
     rdfs:label "snapOther" ;
     rdfs:comment "Other SNAP frame format" .
@@ -10694,48 +12728,48 @@ negMo:full-duplex a l2svcTypes:neg-mode,
     rdfs:label "full-duplex" ;
     rdfs:comment "Defines full-duplex mode." .
 
-actiTy:deny a ietfNeAc2:action-type,
+actiTy:deny a ietfNeAc:action-type,
         owl:NamedIndividual ;
     rdfs:label "deny" ;
     rdfs:comment "Requested action is denied." .
 
-actiTy:permit a ietfNeAc2:action-type,
+actiTy:permit a ietfNeAc:action-type,
         owl:NamedIndividual ;
     rdfs:label "permit" ;
     rdfs:comment "Requested action is permitted." .
 
-linkAcTy:broadcast a ietfRoTy3:link-access-type,
+linkAcTy:broadcast a ietfRoTy2:link-access-type,
         owl:NamedIndividual ;
     rdfs:label "broadcast" ;
     rdfs:comment "Specify broadcast multi-access network." .
 
-linkAcTy:non-broadcast-multiaccess a ietfRoTy3:link-access-type,
+linkAcTy:non-broadcast-multiaccess a ietfRoTy2:link-access-type,
         owl:NamedIndividual ;
     rdfs:label "non-broadcast-multiaccess" ;
     rdfs:comment "Specify Non-Broadcast Multi-Access (NBMA) network." .
 
-linkAcTy:point-to-multipoint a ietfRoTy3:link-access-type,
+linkAcTy:point-to-multipoint a ietfRoTy2:link-access-type,
         owl:NamedIndividual ;
     rdfs:label "point-to-multipoint" ;
     rdfs:comment "Specify point-to-multipoint network." .
 
-linkAcTy:point-to-point a ietfRoTy3:link-access-type,
+linkAcTy:point-to-point a ietfRoTy2:link-access-type,
         owl:NamedIndividual ;
     rdfs:label "point-to-point" ;
     rdfs:comment "Specify point-to-point network." .
 
-routTaTy:both a ietfRoTy3:route-target-type,
+routTaTy:both a ietfRoTy2:route-target-type,
         owl:NamedIndividual ;
     rdfs:label "both" ;
     rdfs:comment """The Route Target applies to both route import and
 route export.""" .
 
-routTaTy:export a ietfRoTy3:route-target-type,
+routTaTy:export a ietfRoTy2:route-target-type,
         owl:NamedIndividual ;
     rdfs:label "export" ;
     rdfs:comment "The Route Target applies to route export." .
 
-routTaTy:import a ietfRoTy3:route-target-type,
+routTaTy:import a ietfRoTy2:route-target-type,
         owl:NamedIndividual ;
     rdfs:label "import" ;
     rdfs:comment "The Route Target applies to route import." .
@@ -10837,7 +12871,7 @@ ex:user-name a owl:DatatypeProperty ;
     rdfs:comment """Each entry identifies the username of
 a member of the group associated with
 this entry.""" ;
-    rdfs:domain grou:group ;
+    rdfs:domain grou4:group ;
     rdfs:range xsd:string ;
     prov:wasDerivedFrom "nacm:nacm?container/nacm:groups?container/nacm:group?list/nacm:user-name?leaf-list" .
 
@@ -11112,8 +13146,8 @@ ex:vpn-policy-id a owl:DatatypeProperty,
     rdfs:comment "Reference to a VPN policy.",
         "Unique identifier for the VPN policy." ;
     rdfs:domain l2svcTp:vpn-attachment,
-        vpnPo2:vpn-policy ;
-    rdfs:range vpnPo2:vpn-policy,
+        vpnPo:vpn-policy ;
+    rdfs:range vpnPo:vpn-policy,
         xsd:string ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:vpn-attachment?container/l2vpn-svc:vpn-policy-id?leaf",
         "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/l2vpn-svc:vpn-policy?list/l2vpn-svc:vpn-policy-id?leaf" .
@@ -11190,8 +13224,8 @@ ex:write-default a owl:ObjectProperty ;
     rdfs:comment """Controls whether create, update, or delete access
 is granted if no appropriate rule is found for a
 particular write request.""" ;
-    rdfs:domain ietfNeAc:nacm ;
-    rdfs:range ietfNeAc2:action-type ;
+    rdfs:domain ietfNeAc2:nacm ;
+    rdfs:range ietfNeAc:action-type ;
     prov:wasDerivedFrom "nacm:nacm?container/nacm:write-default?leaf" .
 
 ex:x a owl:DatatypeProperty ;
@@ -11618,7 +13652,7 @@ l2nmConnEncap:priority-tagged a owl:Class ;
     rdfs:comment "Priority tagged container." ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:encapsulation?container/l2vpn-ntw:priority-tagged?container" .
 
-membLi:oam-802.3ah-link a owl:Class ;
+membLi2:oam-802.3ah-link a owl:Class ;
     rdfs:label "oam-802.3ah-link" ;
     rdfs:comment """Container for the OAM 802.3ah
 link.""" ;
@@ -11654,7 +13688,7 @@ l2svcSite:site-diversity a owl:Class ;
     rdfs:comment "The type of diversity constraint." ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-diversity?container" .
 
-membLi3:oam-802.3ah-link a owl:Class ;
+membLi:oam-802.3ah-link a owl:Class ;
     rdfs:label "oam-802.3ah-link" ;
     rdfs:comment "Container for OAM 802.3ah links." ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list/l2vpn-svc:lacp?container/l2vpn-svc:member-links?container/l2vpn-svc:member-link?list/l2vpn-svc:oam-802.3ah-link?container" .
@@ -12029,7 +14063,7 @@ the VPN service.""" ;
 vpnTa:route-targets a owl:Class ;
     rdfs:label "route-targets" ;
     rdfs:comment "List of RTs." ;
-    owl:hasKey ( routTa2:route-target ) ;
+    owl:hasKey ( routTa:route-target ) ;
     prov:wasDerivedFrom "vpn-common:vpn-target?list/vpn-common:route-targets?list" .
 
 l2nmVpn:status a owl:Class ;
@@ -12037,12 +14071,12 @@ l2nmVpn:status a owl:Class ;
     rdfs:comment "Service status." ;
     prov:wasDerivedFrom "vpn-common:status?container" .
 
-stat2:admin-status a owl:Class ;
+stat3:admin-status a owl:Class ;
     rdfs:label "admin-status" ;
     rdfs:comment "Administrative service status." ;
     prov:wasDerivedFrom "vpn-common:status?container/vpn-common:admin-status?container" .
 
-stat2:oper-status a owl:Class ;
+stat3:oper-status a owl:Class ;
     rdfs:label "oper-status" ;
     ex:isStateData true ;
     rdfs:comment "Operational service status." ;
@@ -12080,7 +14114,7 @@ the VPN service.""" ;
 vpnTa2:route-targets a owl:Class ;
     rdfs:label "route-targets" ;
     rdfs:comment "List of RTs." ;
-    owl:hasKey ( routTa:route-target ) ;
+    owl:hasKey ( routTa2:route-target ) ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:bgp-auto-discovery?container/vpn-common:vpn-target?list/vpn-common:route-targets?list" .
 
 l2nmNdLdp:qinq a owl:Class ;
@@ -12098,12 +14132,12 @@ l2nmNode:status a owl:Class ;
     rdfs:comment "Service status." ;
     prov:wasDerivedFrom "vpn-common:status?container" .
 
-stat3:admin-status a owl:Class ;
+stat2:admin-status a owl:Class ;
     rdfs:label "admin-status" ;
     rdfs:comment "Administrative service status." ;
     prov:wasDerivedFrom "vpn-common:status?container/vpn-common:admin-status?container" .
 
-stat3:oper-status a owl:Class ;
+stat2:oper-status a owl:Class ;
     rdfs:label "oper-status" ;
     ex:isStateData true ;
     rdfs:comment "Operational service status." ;
@@ -12120,7 +14154,7 @@ l2nmTpLacp:member-link-list a owl:Class ;
     rdfs:comment "Container of Member link list." ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:lag-interface?container/l2vpn-ntw:lacp?container/l2vpn-ntw:member-link-list?container" .
 
-y17:delay-measurement a owl:Class ;
+y172:delay-measurement a owl:Class ;
     rdfs:label "delay-measurement" ;
     rdfs:comment "Container for delay measurement." ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:ethernet-service-oam?container/l2vpn-ntw:y-1731?list/l2vpn-ntw:delay-measurement?container" .
@@ -12196,7 +14230,7 @@ l2svcSite:access-control-list a owl:Class ;
 acceCoLi:mac a owl:Class ;
     rdfs:label "mac" ;
     rdfs:comment "List of MAC addresses." ;
-    owl:hasKey ( mac:mac-address ) ;
+    owl:hasKey ( mac2:mac-address ) ;
     prov:wasDerivedFrom "l2vpn-svc:access-control-list?container/l2vpn-svc:mac?list" .
 
 l2svcSite:devices a owl:Class ;
@@ -12283,7 +14317,7 @@ l2svcTp:access-control-list a owl:Class ;
 acceCoLi2:mac a owl:Class ;
     rdfs:label "mac" ;
     rdfs:comment "List of MAC addresses." ;
-    owl:hasKey ( mac2:mac-address ) ;
+    owl:hasKey ( mac:mac-address ) ;
     prov:wasDerivedFrom "l2vpn-svc:access-control-list?container/l2vpn-svc:mac?list" .
 
 l2svcTp:access-diversity a owl:Class ;
@@ -12336,7 +14370,7 @@ l2svcLacp:member-links a owl:Class ;
     rdfs:comment "Container of the member link list." ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list/l2vpn-svc:lacp?container/l2vpn-svc:member-links?container" .
 
-y172:delay-measurement a owl:Class ;
+y17:delay-measurement a owl:Class ;
     rdfs:label "delay-measurement" ;
     rdfs:comment "Container for delay measurement." ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:oam?container/l2vpn-svc:y-1731?list/l2vpn-svc:delay-measurement?container" .
@@ -12537,7 +14571,7 @@ l2tTypes:l2-network-event-type a owl:Class ;
 l2svcTypes:neg-mode a owl:Class ;
     rdfs:label "neg-mode" .
 
-ietfRoTy3:route-target-type a owl:Class ;
+ietfRoTy2:route-target-type a owl:Class ;
     rdfs:label "route-target-type" .
 
 ietfL2Nt:bandwidth-parameters a owl:Class ;
@@ -12864,10 +14898,10 @@ l2svcTpBum:bum-rate-per-type a owl:Class ;
     owl:hasKey ( bumRaPeTy:type ) ;
     prov:wasDerivedFrom "l2vpn-svc:broadcast-unknown-unicast-multicast?container/l2vpn-svc:bum-rate-per-type?list" .
 
-lagIn:lag-interface a owl:Class ;
+lagIn2:lag-interface a owl:Class ;
     rdfs:label "lag-interface" ;
     rdfs:comment "List of LAG interfaces." ;
-    owl:hasKey ( lagIn2:index ) ;
+    owl:hasKey ( lagIn:index ) ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list" .
 
 l2svcLacp:bfd a owl:Class ;
@@ -12900,11 +14934,11 @@ l2svcTp:vpn-attachment a owl:Class ;
     rdfs:comment "Defines the VPN attachment of a site." ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:vpn-attachment?container" .
 
-filt:filter a owl:Class ;
+filt2:filter a owl:Class ;
     rdfs:label "filter" ;
     rdfs:comment """List of filters used on the site.  This list can
 be augmented.""" ;
-    owl:hasKey ( filt2:type ) ;
+    owl:hasKey ( filt:type ) ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/l2vpn-svc:vpn-policy?list/l2vpn-svc:entries?list/l2vpn-svc:filters?container/l2vpn-svc:filter?list" .
 
 entr:vpn a owl:Class ;
@@ -12931,12 +14965,12 @@ l2svcBumDel:bum-delivery a owl:Class ;
     owl:hasKey ( bumDe:frame-type ) ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:vpn-services?container/l2vpn-svc:vpn-service?list/l2vpn-svc:frame-delivery?container/l2vpn-svc:bum-deliveries?container/l2vpn-svc:bum-delivery?list" .
 
-grou:group a owl:Class ;
+grou4:group a owl:Class ;
     rdfs:label "group" ;
     rdfs:comment """One NACM group entry.  This list will only contain
 configured entries, not any entries learned from
 any transport protocols.""" ;
-    owl:hasKey ( grou4:name ) ;
+    owl:hasKey ( grou2:name ) ;
     prov:wasDerivedFrom "nacm:nacm?container/nacm:groups?container/nacm:group?list" .
 
 cab:optical-cable a owl:Class ;
@@ -13020,7 +15054,7 @@ modu:ietf-l2-topology a owl:Ontology ;
     rdfs:isDefinedBy modu:ietf-l2-topology ;
     prov:wasAttributedTo modu:ietf-l2-topology .
 
-ieeeDoTy2:pcp-selection-type a owl:Class ;
+ieeeDoTy3:pcp-selection-type a owl:Class ;
     rdfs:label "pcp-selection-type" .
 
 ieeeDoTy4:pae-access-status a owl:Class ;
@@ -13029,10 +15063,10 @@ ieeeDoTy4:pae-access-status a owl:Class ;
 hwTypes:sensor-status a owl:Class ;
     rdfs:label "sensor-status" .
 
-ietfRoTy3:link-access-type a owl:Class ;
+ietfRoTy2:link-access-type a owl:Class ;
     rdfs:label "link-access-type" .
 
-ieeeDoTy3:transmission-selection-algorithm a owl:Class,
+ieeeDoTy:transmission-selection-algorithm a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "transmission-selection-algorithm" ;
     rdfs:comment """Specify the transmission selection algorithms of IEEE Std 802.1Q
@@ -13140,7 +15174,7 @@ l2nmOam:cfm-802.1-ag a owl:Class ;
 l2nmTp:group a owl:Class ;
     rdfs:label "group" ;
     rdfs:comment "List of group-ids." ;
-    owl:hasKey ( grou2:group-id ) ;
+    owl:hasKey ( grou:group-id ) ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:group?list" .
 
 l2nmTpSvc:broadcast-unknown-unicast-multicast a owl:Class ;
@@ -13238,7 +15272,7 @@ implementing system.""" ;
     prov:wasAttributedTo modu:ietf-network-topology ;
     prov:wasDerivedFrom "nt:termination-point?list/nt:supporting-termination-point?list" .
 
-ieeeDoTy2:protocol-frame-format-type a owl:Class ;
+ieeeDoTy3:protocol-frame-format-type a owl:Class ;
     rdfs:label "protocol-frame-format-type" .
 
 hwTypes:admin-state a owl:Class ;
@@ -13253,7 +15287,7 @@ hwTypes:standby-state a owl:Class ;
 hwTypes:usage-state a owl:Class ;
     rdfs:label "usage-state" .
 
-ieeeDoTy3:dot1q-vlan-type a owl:Class,
+ieeeDoTy:dot1q-vlan-type a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "dot1q-vlan-type" ;
     rdfs:comment "Base identity from which all 802.1Q VLAN tag types are derived." ;
@@ -13313,7 +15347,7 @@ l2nmTp:ethernet-service-oam a owl:Class ;
 broaUnUnMu:multicast-gp-address-mapping a owl:Class ;
     rdfs:label "multicast-gp-address-mapping" ;
     rdfs:comment "List of port-to-group mappings." ;
-    owl:hasKey ( multGpAdMa:id ) ;
+    owl:hasKey ( multGpAdMa3:id ) ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:service?container/l2vpn-ntw:broadcast-unknown-unicast-multicast?container/l2vpn-ntw:multicast-gp-address-mapping?list" .
 
 l2nmTpQosPol:rule a owl:Class ;
@@ -13325,7 +15359,7 @@ l2nmTpQosPol:rule a owl:Class ;
 l2svcBum:multicast-gp-address-mapping a owl:Class ;
     rdfs:label "multicast-gp-address-mapping" ;
     rdfs:comment "List of port-to-group mappings." ;
-    owl:hasKey ( multGpAdMa3:id ) ;
+    owl:hasKey ( multGpAdMa:id ) ;
     prov:wasDerivedFrom "l2vpn-svc:broadcast-unknown-unicast-multicast?container/l2vpn-svc:multicast-gp-address-mapping?list" .
 
 l2svcDevs:device a owl:Class ;
@@ -13352,13 +15386,13 @@ l2svcTpQos1:rule a owl:Class ;
     owl:hasKey ( l2svcTpQosRule:id ) ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:service?container/l2vpn-svc:qos?container/l2vpn-svc:qos-classification-policy?container/l2vpn-svc:rule?list" .
 
-vpnPo2:vpn-policy a owl:Class ;
+vpnPo:vpn-policy a owl:Class ;
     rdfs:label "vpn-policy" ;
     rdfs:comment "List of VPN policies." ;
-    owl:hasKey ( vpnPo:vpn-policy-id ) ;
+    owl:hasKey ( vpnPo2:vpn-policy-id ) ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/l2vpn-svc:vpn-policy?list" .
 
-vpnPo:entries a owl:Class ;
+vpnPo2:entries a owl:Class ;
     rdfs:label "entries" ;
     rdfs:comment "List of entries for an export policy." ;
     owl:hasKey ( entr:id ) ;
@@ -13440,7 +15474,7 @@ could, for example, refer to a port or an interface.""" ;
     prov:wasAttributedTo modu:ietf-network-topology ;
     prov:wasDerivedFrom "nt:termination-point?list" .
 
-ietfNeAc2:action-type a owl:Class ;
+ietfNeAc:action-type a owl:Class ;
     rdfs:label "action-type" .
 
 grpNwi:basic-common-entity-attributes a owl:Class ;
@@ -13485,7 +15519,7 @@ hwComp:state a owl:Class ;
 membLiLi:member-link a owl:Class ;
     rdfs:label "member-link" ;
     rdfs:comment "Member link." ;
-    owl:hasKey ( membLi:name ) ;
+    owl:hasKey ( membLi2:name ) ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:lag-interface?container/l2vpn-ntw:lacp?container/l2vpn-ntw:member-link-list?container/l2vpn-ntw:member-link?list" .
 
 l2nmTp:service a owl:Class ;
@@ -13503,10 +15537,10 @@ l2svcTp:broadcast-unknown-unicast-multicast a owl:Class ;
     rdfs:comment "Container of BUM configurations." ;
     prov:wasDerivedFrom "l2vpn-svc:broadcast-unknown-unicast-multicast?container" .
 
-membLi2:member-link a owl:Class ;
+membLi3:member-link a owl:Class ;
     rdfs:label "member-link" ;
     rdfs:comment "Member link." ;
-    owl:hasKey ( membLi3:name ) ;
+    owl:hasKey ( membLi:name ) ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list/l2vpn-svc:lacp?container/l2vpn-svc:member-links?container/l2vpn-svc:member-link?list" .
 
 l2svcTpConn:oam a owl:Class ;
@@ -13557,7 +15591,7 @@ encapsulation types are derived.""" ;
     rdfs:subClassOf ianaIfId:iana-interface-type ;
     prov:wasDerivedFrom "l2t:eth-encapsulation-type?identity" .
 
-ietfRoTy2:mpls-label-special-purpose-value a owl:Class,
+ietfRoTy:mpls-label-special-purpose-value a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "mpls-label-special-purpose-value" ;
     rdfs:comment """Base identity for deriving identities describing
@@ -13771,12 +15805,12 @@ l2svcTpConn:l2cp-control a owl:Class ;
     rdfs:comment "Container of L2CP control configurations." ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:l2cp-control?container" .
 
-lagIn2:lacp a owl:Class ;
+lagIn:lacp a owl:Class ;
     rdfs:label "lacp" ;
     rdfs:comment "LACP." ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list/l2vpn-svc:lacp?container" .
 
-ietfNeAc:nacm a owl:Class ;
+ietfNeAc2:nacm a owl:Class ;
     rdfs:label "nacm" ;
     rdfs:comment "Parameters for NETCONF access control model." ;
     prov:wasDerivedFrom "nacm:nacm?container" .
@@ -13895,13 +15929,13 @@ choice.""" ;
 l2nmOam:y-1731 a owl:Class ;
     rdfs:label "y-1731" ;
     rdfs:comment "List of configured Y-1731 instances." ;
-    owl:hasKey ( y17:maid ) ;
+    owl:hasKey ( y172:maid ) ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:ethernet-service-oam?container/l2vpn-ntw:y-1731?list" .
 
 l2svcOam:y-1731 a owl:Class ;
     rdfs:label "y-1731" ;
     rdfs:comment "List of configured Y-1731 instances." ;
-    owl:hasKey ( y172:maid ) ;
+    owl:hasKey ( y17:maid ) ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:oam?container/l2vpn-svc:y-1731?list" .
 
 vpnSe:vpn-service a owl:Class ;
@@ -14083,4 +16117,12 @@ modu:ietf-ni-location a owl:Ontology ;
     rdfs:label "ietf-ni-location" ;
     rdfs:isDefinedBy modu:ietf-ni-location ;
     prov:wasAttributedTo modu:ietf-ni-location .
+
+ianaIfId:iana-interface-type a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "iana-interface-type" ;
+    rdfs:comment """This identity is used as a base for all interface types
+defined in the 'ifType definitions' registry.""" ;
+    rdfs:subClassOf ietfIn:interface-type ;
+    prov:wasDerivedFrom "ianaift:iana-interface-type?identity" .
 
