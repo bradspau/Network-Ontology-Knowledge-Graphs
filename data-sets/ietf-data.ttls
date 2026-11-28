@@ -74893,6 +74893,7 @@ inv-dev:ATB_501 ex:hasDownstreamDevice inv-dev:enclosure_79 .
 
 # ── Identities ───────────────────────────────────────────────────────────────
 @prefix l2svcId:      <http://www.huawei.com/ontology/identity/ietf-l2vpn-svc/> .
+@prefix ietfVpCo:     <http://www.huawei.com/ontology/identity/ietf-vpn-common/> .
 
 # ── Instance namespaces ───────────────────────────────────────────────────────
 @prefix inv-ne:       <http://www.huawei.com/instances/network-element/> .
@@ -74993,7 +74994,7 @@ ex:TP_BNG_1 a nw-node:termination-point ;
 # ── 3a. Access drop: OLT PON port to OLT uplink (C-TAG 100) ──────────────────
 ex:ACCESS_100_VPN a l2nmVpns:vpn-service ;
     ex:vpn-id "ACCESS-DROP-100" ;
-    ex:vpn-service-topology l2svcId:hub-spoke ;
+    ex:vpn-service-topology ietfVpCo:hub-spoke ;
     l2nmVpn:hasVpnNodes ex:ACCESS_100_Nodes .
 
 ex:ACCESS_100_Nodes a l2nmVpn:vpn-nodes ;
@@ -75011,7 +75012,7 @@ ex:VPN_Node_ONT_UNI a l2nmNodes:vpn-node ;
 # ── 3b. Distribution E-TREE: OLT uplink to Switch (S-TAG 1000) ───────────────
 ex:ETREE_1000_VPN a l2nmVpns:vpn-service ;
     ex:vpn-id "ETREE-DIST-1000" ;
-    ex:vpn-service-topology l2svcId:hub-spoke ;
+    ex:vpn-service-topology ietfVpCo:hub-spoke ;
     l2nmVpn:hasVpnNodes ex:ETREE_1000_Nodes .
 
 ex:ETREE_1000_Nodes a l2nmVpn:vpn-nodes ;
@@ -75029,7 +75030,7 @@ ex:VPN_Node_OLT_Uplink a l2nmNodes:vpn-node ;
 # ── 3c. Core E-LINE: Switch to BNG (S-TAG 1000) ──────────────────────────────
 ex:ELINE_1000_VPN a l2nmVpns:vpn-service ;
     ex:vpn-id "ELINE-CORE-1000" ;
-    ex:vpn-service-topology l2svcId:any-to-any ;
+    ex:vpn-service-topology ietfVpCo:any-to-any ;
     l2nmVpn:hasVpnNodes ex:ELINE_1000_Nodes .
 
 ex:ELINE_1000_Nodes a l2nmVpn:vpn-nodes ;
@@ -75064,7 +75065,7 @@ ex:BB_VpnServices a l2vpSv:vpn-services ;
 
 ex:CustomerELINE_BB_001 a vpnSe:vpn-service ;
     ex:vpn-id "CUSTOMER-BB-ELINE-001" ;
-    ex:vpn-svc-type l2svcId:point-to-point ;
+    ex:vpn-svc-type l2svcId:vpws ;
     prov:wasDerivedFrom ex:ACCESS_100_VPN ,
                         ex:ETREE_1000_VPN ,
                         ex:ELINE_1000_VPN .

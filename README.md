@@ -121,7 +121,7 @@ Committed in `output/`; every `.ttl`/`.shacl` pair is reproduced exactly by the 
 
 | Output | Source | Triples (TBox / SHACL) |
 |---|---|---|
-| `ietf-model-python2.*` | all layers + `common/` | 14,647 / 8,650 |
+| `ietf-model-python2.*` | all layers + `common/` | 14,657 / 8,650 |
 | `ietf-network-topology@2018-02-26-python2.*` | RFC 8345 network-topology + imports | 423 / 388 |
 | `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 645 / 512 |
 | `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 576 / 567 |
@@ -253,7 +253,7 @@ The customer service (Layer 4) carries `prov:wasDerivedFrom` triples pointing to
 ```turtle
 ex:CustomerELINE_BB_001 a vpnSe:vpn-service ;
     ex:vpn-id "CUSTOMER-BB-ELINE-001" ;
-    ex:vpn-svc-type l2svcId:point-to-point ;
+    ex:vpn-svc-type l2svcId:vpws ;
     prov:wasDerivedFrom ex:ACCESS_100_VPN ,   # access drop
                         ex:ETREE_1000_VPN ,   # OLT → Switch
                         ex:ELINE_1000_VPN .   # Switch → BNG
@@ -417,7 +417,7 @@ A key design decision is the use of **OWL 2 punning** to represent YANG `identit
 
 A YANG `base` is expressed in both views: `rdfs:subClassOf <base>` for the class, and `rdf:type <base>` for the individual. The individual view is what an `identityref` value needs: its SHACL shape requires `sh:class <base>`, and queries such as `?role a nwiPassId:cable-role` match it. For example, `nwiPassId:access` is `rdfs:subClassOf` and `rdf:type` `nwiPassId:cable-role`.
 
-This dual representation mirrors how YANG identities are used: as both a type taxonomy and as enumerated values on `identityref` leaves. It also applies to RFC 8466 service topology identities such as `l2svcId:point-to-point`, `l2svcId:hub-spoke`, `l2svcId:hub-role`, and `l2svcId:spoke-role`.
+This dual representation mirrors how YANG identities are used: as both a type taxonomy and as enumerated values on `identityref` leaves. It also applies to the service identities: RFC 9181 VPN topologies such as `ietfVpCo:hub-spoke` and `ietfVpCo:any-to-any` (used by the RFC 9291 `vpn-service-topology`), RFC 8466 service types such as `l2svcId:vpws`, and site roles such as `l2svcId:hub-role` and `l2svcId:spoke-role`.
 
 ### Namespace Prefix Handling (v4.7.35+)
 
@@ -732,7 +732,7 @@ The enriched OWL knowledge graph addresses each of these limitations directly.
 
 **Explicit semantics.** The TBox expresses machine-interpretable facts: `ex:hasDownstreamDevice owl:inverseOf ex:hasUpstreamDevice` means a reasoning engine can infer downstream links from upstream links without them being explicitly stored. Disjoint class declarations, domain/range constraints, and cardinality restrictions allow automatic consistency checking and inference that YANG cannot express.
 
-**Grounded identity.** Cable roles, device types, equipment classes, and service topology types are OWL named individuals with stable IRIs and `rdfs:label`/`rdfs:comment` annotations. An LLM grounded on the TBox understands that `l2svcId:hub-spoke` is the service topology for E-TREE, that `l2svcId:point-to-point` is for E-LINE, and that `nwiPassId:trunk-cable` is the highest-tier cable in the hierarchy (`ex:rolePriority 6`).
+**Grounded identity.** Cable roles, device types, equipment classes, and service topology types are OWL named individuals with stable IRIs and `rdfs:label`/`rdfs:comment` annotations. An LLM grounded on the TBox understands that `ietfVpCo:hub-spoke` is the service topology for E-TREE, that `ietfVpCo:any-to-any` is used for E-LINE and `l2svcId:vpws` is the E-LINE service type, and that `nwiPassId:trunk-cable` is the highest-tier cable in the hierarchy (`ex:rolePriority 6`).
 
 **Cross-layer federation in a single graph.** Because all four layers (physical, topology, network service, customer service) are loaded into the same OWL graph and linked via `prov:wasDerivedFrom`, `ex:source-tp`, `ex:ne-ref`, and `cab:hasAEnd/hasZEnd`, a single SPARQL query can span all layers. No separate protocol sessions or join orchestration required.
 
@@ -1096,7 +1096,7 @@ WHERE {
 PREFIX ex:        <http://www.huawei.com/ontology/>
 PREFIX l2nmVpns:  <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/>
 PREFIX l2nmVpn:   <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/>
-PREFIX l2svcId:   <http://www.huawei.com/ontology/identity/ietf-l2vpn-svc/>
+PREFIX ietfVpCo:  <http://www.huawei.com/ontology/identity/ietf-vpn-common/>
 PREFIX cab:       <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/>
 
 SELECT ?vpnNode ?tp ?tpId
@@ -1104,7 +1104,7 @@ FROM <ietf:abox>
 FROM <ietf:tbox>
 WHERE {
     ?svc a l2nmVpns:vpn-service ;
-         ex:vpn-service-topology l2svcId:hub-spoke ;
+         ex:vpn-service-topology ietfVpCo:hub-spoke ;
          l2nmVpn:hasVpnNodes / ex:has_vpn-node ?vpnNode .
     ?vpnNode ex:source-tp ?tp .
     ?tp ex:tp-id ?tpId .
@@ -1183,11 +1183,11 @@ WHERE {
 
 | Identity | Prefix | Meaning |
 |---|---|---|
-| `l2svcId:point-to-point` | RFC 8466 | E-LINE service topology |
-| `l2svcId:hub-spoke` | RFC 8466 | E-TREE service topology |
+| `l2svcId:vpws` | RFC 8466 | E-LINE (point-to-point) customer service type (`vpn-svc-type`) |
+| `ietfVpCo:hub-spoke` | RFC 9181 | E-TREE service topology (`vpn-service-topology`, RFC 9291) |
 | `l2svcId:hub-role` | RFC 8466 | Root/hub node role (Switch in E-TREE) |
 | `l2svcId:spoke-role` | RFC 8466 | Leaf/spoke node role (OLT in E-TREE) |
-| `l2svcId:any-to-any` | RFC 8466 | Any-to-any topology (used for point-to-point E-LINE in RFC 9291) |
+| `ietfVpCo:any-to-any` | RFC 9181 | Any-to-any topology (used for point-to-point E-LINE in RFC 9291) |
 | `nwiPassId:ODF` | ietf-nwi-passive | Optical Distribution Frame device type |
 | `nwiPassId:aggregation-cable` | ietf-nwi-passive (overlay) | Cable tier 4 — OLT to Switch |
 | `nwiPassId:trunk-cable` | ietf-nwi-passive (overlay) | Cable tier 6 — Switch to BNG |

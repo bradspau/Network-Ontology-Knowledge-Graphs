@@ -1,3 +1,6 @@
+// Hand-corrected: the multiplier-* identities had no 'base unit-multiplier', so they were not
+// valid values of the eo-power-unit-multiplier leaf (identityref { base unit-multiplier; }).
+// Added 'base unit-multiplier;' to multiplier-milli/-none/-kilo/-mega/-giga.
 module ietf-power-and-energy {
   yang-version 1.1;
   
@@ -184,6 +187,7 @@ module ietf-power-and-energy {
   }
 
   identity multiplier-milli {
+    base unit-multiplier;
     description 
       "Represents a multiplier of 10^-3 (0.001) associated with the 
        integer units used to measure the power or energy.";
@@ -192,6 +196,7 @@ module ietf-power-and-energy {
   }
 
   identity multiplier-none {
+    base unit-multiplier;
     description 
       "Represents a multiplier of 10^0 (1) associated with 
        the integer units used to measure the power or energy.";
@@ -200,6 +205,7 @@ module ietf-power-and-energy {
   }
 
   identity multiplier-kilo {
+    base unit-multiplier;
     description 
       "Represents a multiplier of 10^3 (1,000) associated with the 
        integer units used to measure the power or energy.";
@@ -208,6 +214,7 @@ module ietf-power-and-energy {
   }
 
   identity multiplier-mega {
+    base unit-multiplier;
     description
       "Represents a multiplier of 10^6 (1,000,000) associated with 
        the integer units used to measure the power or energy.";
@@ -216,6 +223,7 @@ module ietf-power-and-energy {
   }
 
   identity multiplier-giga {
+    base unit-multiplier;
     description 
       "Represents a multiplier of 10^9 (1,000,000,000) associated 
        with the integer units used to measure the power or energy.";
