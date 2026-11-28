@@ -313,24 +313,20 @@ niLocRack:rack-location a owl:Class ;
 
 ### Running the TBox Converter
 
-`yang4owl.py` loads **every** `.yang` file in `--yang-dir` and writes a single combined ontology. `--modules` only names the "main" module for logging; it does not restrict which modules are converted. Module names in the generated URIs are taken from the **file name** (version suffix removed), not from the `module` statement.
+`yang4owl.py` loads **every** `.yang` file in `--yang-dir` and writes a single combined ontology. `--modules` only names the "main" module for logging; it does not restrict which modules are converted. Module names in the generated URIs are taken from the **file name** (version suffix removed), not from the `module` statement, so keep file names equal to their module names.
 
-The committed `ietf-model-python2.*` was produced from `yang-ivy/` with `ietf-ni-location-txt.yang` staged as `ietf-ni-location.yang`, so the URIs match the ABox (`.../grouping/ietf-ni-location/...`):
+The committed `ietf-model-python2.*` files are produced by:
 
 ```bash
-STAGE=$(mktemp -d)
-cp yang-ivy/*.yang "$STAGE"/
-mv "$STAGE/ietf-ni-location-txt.yang" "$STAGE/ietf-ni-location.yang"
-
 python3 yang4owl.py \
-    --yang-dir "$STAGE" \
+    --yang-dir ./yang-ivy \
     --modules ietf-ni-location.yang \
     --base-uri http://www.huawei.com/ontology \
     --output ietf-model-python2.ttl \
     --html ietf-model-python2.html
 ```
 
-This writes `ietf-model-python2.ttl`, `ietf-model-python2.shacl` and `ietf-model-python2.html`. `--base-uri` is an input: use the namespace your ABox uses (`http://www.huawei.com/ontology` for the committed data). If you run directly against `./yang-ivy`, the location module is named `ietf-ni-location-txt` in the generated URIs.
+This writes `ietf-model-python2.ttl`, `ietf-model-python2.shacl` and `ietf-model-python2.html`. `--base-uri` is an input: use the namespace your ABox uses (`http://www.huawei.com/ontology` for the committed data).
 
 Output files are written to the path specified in `--output`. If a relative path is given, it is relative to the current working directory. Subdirectories are created automatically (e.g. `--output output/ietf-model-python2.ttl` writes into `./output/`).
 
