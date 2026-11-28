@@ -3,12 +3,12 @@
 @prefix acceCoLi3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/service/mac-policies/access-control-list/> .
 @prefix actiTy: <http://www.huawei.com/ontology/types/ietf-netconf-acm/action-type/> .
 @prefix admiSt2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/status/admin-status/> .
-@prefix admiSt3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/status/admin-status/> .
-@prefix admiSt4: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/status/admin-status/> .
+@prefix admiSt3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/status/admin-status/> .
+@prefix admiSt4: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/status/admin-status/> .
 @prefix avai: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/availability/> .
 @prefix band: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/service/svc-bandwidth/bandwidth/> .
-@prefix band2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/service/qos/qos-profile/classes/class/bandwidth/> .
-@prefix band3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/service/qos/qos-profile/classes/class/bandwidth/> .
+@prefix band2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/service/qos/qos-profile/classes/class/bandwidth/> .
+@prefix band3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/service/qos/qos-profile/classes/class/bandwidth/> .
 @prefix bear: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/bearer/> .
 @prefix bfd: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/lacp/bfd/> .
 @prefix bfdPrId: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-profiles/valid-provider-identifiers/bfd-profile-identifier/> .
@@ -25,8 +25,8 @@
 @prefix cabChild: <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/child-cable/> .
 @prefix cabOptical: <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/optical-cable/> .
 @prefix cabZEnd: <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/z-end/> .
-@prefix carr: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/service/carrierscarrier/> .
-@prefix carr2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/service/carrierscarrier/> .
+@prefix carr: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/service/carrierscarrier/> .
+@prefix carr2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/service/carrierscarrier/> .
 @prefix clouAc: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/vpn-service/cloud-accesses/cloud-access/> .
 @prefix contMo: <http://www.huawei.com/ontology/types/ietf-l2vpn-svc/control-mode/> .
 @prefix custTrFl: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/vpn-service/frame-delivery/customer-tree-flavors/> .
@@ -43,22 +43,22 @@
 @prefix entr: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/> .
 @prefix ex: <http://www.huawei.com/ontology/> .
 @prefix exteCoId: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-profiles/valid-provider-identifiers/external-connectivity-identifier/> .
-@prefix extrVp: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/vpn-service/extranet-vpns/extranet-vpn/> .
-@prefix extrVp2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/vpn-service/extranet-vpns/> .
-@prefix filt: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/filters/filter/> .
-@prefix filt2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/filters/> .
+@prefix extrVp: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/vpn-service/extranet-vpns/> .
+@prefix extrVp2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/vpn-service/extranet-vpns/extranet-vpn/> .
+@prefix filt: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/filters/> .
+@prefix filt2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/filters/filter/> .
 @prefix forwPrId: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-profiles/valid-provider-identifiers/forwarding-profile-identifier/> .
-@prefix framDe: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/service/qos/qos-profile/classes/class/frame-delay/> .
-@prefix framDe2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/service/qos/qos-profile/classes/class/frame-delay/> .
-@prefix framJi: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/service/qos/qos-profile/classes/class/frame-jitter/> .
-@prefix framJi2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/service/qos/qos-profile/classes/class/frame-jitter/> .
-@prefix framLo: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/service/qos/qos-profile/classes/class/frame-loss/> .
-@prefix framLo2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/service/qos/qos-profile/classes/class/frame-loss/> .
+@prefix framDe: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/service/qos/qos-profile/classes/class/frame-delay/> .
+@prefix framDe2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/service/qos/qos-profile/classes/class/frame-delay/> .
+@prefix framJi: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/service/qos/qos-profile/classes/class/frame-jitter/> .
+@prefix framJi2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/service/qos/qos-profile/classes/class/frame-jitter/> .
+@prefix framLo: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/service/qos/qos-profile/classes/class/frame-loss/> .
+@prefix framLo2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/service/qos/qos-profile/classes/class/frame-loss/> .
 @prefix geodSy: <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/locations/location/geo-location/reference-frame/geodetic-system/> .
-@prefix grou: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/groups/group/> .
-@prefix grou2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-diversity/groups/group/> .
-@prefix grou3: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/groups/> .
-@prefix grou4: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/group/> .
+@prefix grou: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/groups/> .
+@prefix grou2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/group/> .
+@prefix grou3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-diversity/groups/group/> .
+@prefix grou4: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/groups/group/> .
 @prefix grou5: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/access-diversity/groups/group/> .
 @prefix hw: <http://www.huawei.com/ontology/ietf-hardware/hardware/> .
 @prefix hwAdminSt: <http://www.huawei.com/ontology/types/ietf-hardware/admin-state/> .
@@ -84,11 +84,11 @@
 @prefix ietfEtSe3: <http://www.huawei.com/ontology/typedef/ietf-ethernet-segment/> .
 @prefix ietfHa: <http://www.huawei.com/ontology/typedef/ietf-hardware/> .
 @prefix ietfIn: <http://www.huawei.com/ontology/ietf-interfaces/> .
-@prefix ietfIn2: <http://www.huawei.com/ontology/identity/ietf-interfaces/> .
-@prefix ietfIn3: <http://www.huawei.com/ontology/types/ietf-interfaces/> .
+@prefix ietfIn2: <http://www.huawei.com/ontology/types/ietf-interfaces/> .
+@prefix ietfIn3: <http://www.huawei.com/ontology/identity/ietf-interfaces/> .
 @prefix ietfIn4: <http://www.huawei.com/ontology/typedef/ietf-interfaces/> .
 @prefix ietfInTy: <http://www.huawei.com/ontology/typedef/ietf-inet-types/> .
-@prefix ietfL2Nt: <http://www.huawei.com/ontology/types/ietf-l2vpn-ntw/> .
+@prefix ietfL2Nt2: <http://www.huawei.com/ontology/types/ietf-l2vpn-ntw/> .
 @prefix ietfL2Nt3: <http://www.huawei.com/ontology/typedef/ietf-l2vpn-ntw/> .
 @prefix ietfL2Sv2: <http://www.huawei.com/ontology/typedef/ietf-l2vpn-svc/> .
 @prefix ietfL2To: <http://www.huawei.com/ontology/typedef/ietf-l2-topology/> .
@@ -100,17 +100,17 @@
 @prefix ietfNeTo: <http://www.huawei.com/ontology/typedef/ietf-network-topology/> .
 @prefix ietfNiLo: <http://www.huawei.com/ontology/typedef/ietf-ni-location/> .
 @prefix ietfPoAnEn: <http://www.huawei.com/ontology/typedef/ietf-power-and-energy/> .
-@prefix ietfRoTy: <http://www.huawei.com/ontology/types/ietf-routing-types/> .
-@prefix ietfRoTy2: <http://www.huawei.com/ontology/identity/ietf-routing-types/> .
+@prefix ietfRoTy: <http://www.huawei.com/ontology/identity/ietf-routing-types/> .
+@prefix ietfRoTy3: <http://www.huawei.com/ontology/types/ietf-routing-types/> .
 @prefix ietfRoTy4: <http://www.huawei.com/ontology/typedef/ietf-routing-types/> .
 @prefix ietfVpCo: <http://www.huawei.com/ontology/identity/ietf-vpn-common/> .
 @prefix ietfVpCo3: <http://www.huawei.com/ontology/typedef/ietf-vpn-common/> .
 @prefix ietfYaTy: <http://www.huawei.com/ontology/typedef/ietf-yang-types/> .
 @prefix inetIpVer: <http://www.huawei.com/ontology/types/ietf-inet-types/ip-version/> .
 @prefix inetTypes: <http://www.huawei.com/ontology/types/ietf-inet-types/> .
-@prefix inte: <http://www.huawei.com/ontology/ietf-interfaces/interfaces/interface/> .
-@prefix inte2: <http://www.huawei.com/ontology/ietf-interfaces/interfaces-state/interface/> .
-@prefix inte3: <http://www.huawei.com/ontology/ietf-interfaces/interfaces/> .
+@prefix inte: <http://www.huawei.com/ontology/ietf-interfaces/interfaces-state/interface/> .
+@prefix inte2: <http://www.huawei.com/ontology/ietf-interfaces/interfaces/> .
+@prefix inte3: <http://www.huawei.com/ontology/ietf-interfaces/interfaces/interface/> .
 @prefix inteSt: <http://www.huawei.com/ontology/ietf-interfaces/interfaces-state/> .
 @prefix inveMaAt: <http://www.huawei.com/ontology/ietf-network-state/networks/network/link/inventory-mapping-attributes/> .
 @prefix inveMaAt2: <http://www.huawei.com/ontology/ietf-network-state/networks/network/node/termination-point/inventory-mapping-attributes/> .
@@ -226,29 +226,29 @@
 @prefix lagIn: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/> .
 @prefix lagIn2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/> .
 @prefix linkAcTy: <http://www.huawei.com/ontology/types/ietf-routing-types/link-access-type/> .
-@prefix mac: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/access-control-list/mac/> .
-@prefix mac2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/access-control-list/mac/> .
-@prefix macAdLi: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/active-global-parameters-profiles/global-parameters-profile/mac-policies/mac-addr-limit/> .
-@prefix macAdLi2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/service/mac-policies/mac-addr-limit/> .
-@prefix macAdLi3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/mac-addr-limit/> .
-@prefix macAdLi4: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/mac-policies/mac-addr-limit/> .
+@prefix mac: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/access-control-list/mac/> .
+@prefix mac2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/access-control-list/mac/> .
+@prefix macAdLi: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/service/mac-policies/mac-addr-limit/> .
+@prefix macAdLi2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/mac-addr-limit/> .
+@prefix macAdLi3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/mac-policies/mac-addr-limit/> .
+@prefix macAdLi4: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/active-global-parameters-profiles/global-parameters-profile/mac-policies/mac-addr-limit/> .
 @prefix macLoPr: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/mac-loop-prevention/> .
-@prefix macLoPr2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/mac-loop-prevention/> .
-@prefix macLoPr3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/mac-policies/mac-loop-prevention/> .
-@prefix macLoPr4: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/service/mac-policies/mac-loop-prevention/> .
-@prefix macLoPr5: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/active-global-parameters-profiles/global-parameters-profile/mac-policies/mac-loop-prevention/> .
+@prefix macLoPr2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/active-global-parameters-profiles/global-parameters-profile/mac-policies/mac-loop-prevention/> .
+@prefix macLoPr3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/service/mac-policies/mac-loop-prevention/> .
+@prefix macLoPr4: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/mac-policies/mac-loop-prevention/> .
+@prefix macLoPr5: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/mac-loop-prevention/> .
 @prefix mana: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/management/> .
 @prefix memb: <http://www.huawei.com/ontology/ietf-ethernet-segment/ethernet-segments/ethernet-segment/member/> .
-@prefix membLi: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/connection/lag-interface/lacp/member-link-list/member-link/> .
-@prefix membLi2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/lacp/member-links/member-link/> .
-@prefix membLi3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/lacp/member-links/> .
+@prefix membLi: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/lacp/member-links/> .
+@prefix membLi2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/connection/lag-interface/lacp/member-link-list/member-link/> .
+@prefix membLi3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/lacp/member-links/member-link/> .
 @prefix membLiLi: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/connection/lag-interface/lacp/member-link-list/> .
 @prefix micrBf: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/lacp/micro-bfd/> .
 @prefix mult: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/active-global-parameters-profiles/global-parameters-profile/multicast/> .
 @prefix mult2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/multicast/> .
-@prefix multGpAdMa: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/service/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
-@prefix multGpAdMa2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
-@prefix multGpAdMa3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
+@prefix multGpAdMa: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
+@prefix multGpAdMa2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/service/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
+@prefix multGpAdMa3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
 @prefix n2UnC: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/ethernet-service-oam/cfm-802.1-ag/n2-uni-c/> .
 @prefix n2UnN: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/ethernet-service-oam/cfm-802.1-ag/n2-uni-n/> .
 @prefix nacm: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/> .
@@ -295,17 +295,17 @@
 @prefix nws-link: <http://www.huawei.com/ontology/ietf-network-state/networks/network/link/> .
 @prefix nws-net: <http://www.huawei.com/ontology/ietf-network-state/networks/network/> .
 @prefix oam80Li: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/connection/lag-interface/lacp/member-link-list/member-link/oam-802.3ah-link/> .
-@prefix oam80Li2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/untagged-interface/oam-802.3ah-link/> .
-@prefix oam80Li3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/lacp/member-links/member-link/oam-802.3ah-link/> .
-@prefix operSt2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/status/oper-status/> .
-@prefix operSt3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/status/oper-status/> .
-@prefix operSt4: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/status/oper-status/> .
+@prefix oam80Li2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/lacp/member-links/member-link/oam-802.3ah-link/> .
+@prefix oam80Li3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/untagged-interface/oam-802.3ah-link/> .
+@prefix operSt2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/status/oper-status/> .
+@prefix operSt3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/status/oper-status/> .
+@prefix operSt4: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/status/oper-status/> .
 @prefix paeERoot: <http://www.huawei.com/ontology/ietf-power-and-energy/> .
 @prefix paeEnergy: <http://www.huawei.com/ontology/ietf-power-and-energy/energy-objects/> .
 @prefix paeId: <http://www.huawei.com/ontology/identity/ietf-power-and-energy/> .
 @prefix paePwrEntry: <http://www.huawei.com/ontology/ietf-power-and-energy/energy-objects/power-entry/> .
-@prefix pbb: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/signaling-option/evpn-policies/pbb/> .
-@prefix pbb2: <http://www.huawei.com/ontology/ietf-ethernet-segment/ethernet-segments/ethernet-segment/pbb/> .
+@prefix pbb: <http://www.huawei.com/ontology/ietf-ethernet-segment/ethernet-segments/ethernet-segment/pbb/> .
+@prefix pbb2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/signaling-option/evpn-policies/pbb/> .
 @prefix pcpSeTy: <http://www.huawei.com/ontology/types/ieee802-dot1q-types/pcp-selection-type/> .
 @prefix pdev: <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/passive-device/> .
 @prefix pdevPort: <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/passive-device/passive-port/> .
@@ -328,8 +328,8 @@
 @prefix remoTa: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/signaling-option/ldp-or-l2tp/remote-targets/> .
 @prefix requTy: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/bearer/requested-type/> .
 @prefix routPrId: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-profiles/valid-provider-identifiers/routing-profile-identifier/> .
-@prefix routTa: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/bgp-auto-discovery/vpn-target/route-targets/> .
-@prefix routTa2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/vpn-target/route-targets/> .
+@prefix routTa: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/vpn-target/route-targets/> .
+@prefix routTa2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/bgp-auto-discovery/vpn-target/route-targets/> .
 @prefix routTaTy: <http://www.huawei.com/ontology/types/ietf-routing-types/route-target-type/> .
 @prefix rule: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/rule-list/rule/> .
 @prefix ruleLi: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/rule-list/> .
@@ -339,8 +339,8 @@
 @prefix sour: <http://www.huawei.com/ontology/ietf-network/networks/network/link/source/> .
 @prefix spliHo: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/connection/lag-interface/split-horizon/> .
 @prefix stat: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/status/> .
-@prefix stat2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/status/> .
-@prefix stat3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/status/> .
+@prefix stat2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/status/> .
+@prefix stat3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/status/> .
 @prefix stat4: <http://www.huawei.com/ontology/ietf-interfaces/interfaces/interface/statistics/> .
 @prefix stat5: <http://www.huawei.com/ontology/ietf-interfaces/interfaces-state/interface/statistics/> .
 @prefix tagOp: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/connection/encapsulation/qinq/tag-operations/> .
@@ -353,19 +353,19 @@
 @prefix vplsIn2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/vpls-instance/> .
 @prefix vpn: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/vpn/> .
 @prefix vpnAt: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/vpn-attachment/> .
-@prefix vpnPo: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/> .
-@prefix vpnPo2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/> .
+@prefix vpnPo: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/> .
+@prefix vpnPo2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/> .
 @prefix vpnPo3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/bgp-auto-discovery/vpn-policies/> .
 @prefix vpnPo4: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/vpn-policies/> .
 @prefix vpnPr: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-profiles/> .
 @prefix vpnSe: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/> .
-@prefix vpnTa: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/bgp-auto-discovery/vpn-target/> .
-@prefix vpnTa2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/vpn-target/> .
+@prefix vpnTa: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/vpn-target/> .
+@prefix vpnTa2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/bgp-auto-discovery/vpn-target/> .
 @prefix vxla: <http://www.huawei.com/ontology/ietf-l2-topology-state/ietf-network-state/networks/network/node/termination-point/l2-termination-point-attributes/vxlan/> .
 @prefix vxla2: <http://www.huawei.com/ontology/ietf-l2-topology/ietf-network-state/networks/network/node/termination-point/l2-termination-point-attributes/vxlan/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix y17: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/oam/y-1731/> .
-@prefix y172: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/ethernet-service-oam/y-1731/> .
+@prefix y17: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/ethernet-service-oam/y-1731/> .
+@prefix y172: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/oam/y-1731/> .
 
 l2esDf:shape a sh:NodeShape ;
     rdfs:label "Shape for df-election" ;
@@ -385,14 +385,14 @@ memb:shape a sh:NodeShape ;
     rdfs:label "Shape for member" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "List key 'interface-id' is required" ;
-            sh:minCount 1 ;
-            sh:path memb:interface-id ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
             sh:message "List key 'ne-id' is required" ;
             sh:minCount 1 ;
             sh:path memb:ne-id ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'interface-id' is required" ;
+            sh:minCount 1 ;
+            sh:path memb:interface-id ],
         shapes:interface-id,
         shapes:ne-id ;
     sh:sparql [ a sh:SPARQLConstraint ;
@@ -408,7 +408,7 @@ memb:shape a sh:NodeShape ;
 }""" ] ;
     sh:targetClass l2esSegItem:member .
 
-pbb2:shape a sh:NodeShape ;
+pbb:shape a sh:NodeShape ;
     rdfs:label "Shape for pbb" ;
     sh:property shapes:backbone-src-mac ;
     sh:targetClass l2esSegItem:pbb .
@@ -416,26 +416,26 @@ pbb2:shape a sh:NodeShape ;
 l2esSegItem:shape a sh:NodeShape ;
     rdfs:label "Shape for ethernet-segment" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2esSegItem:df-election ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2esSegItem:hasDfElection ],
-        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'name' is required" ;
             sh:minCount 1 ;
             sh:path l2esSegItem:name ],
         [ a sh:PropertyShape ;
+            sh:class l2esSegItem:pbb ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2esSegItem:hasPbb ],
+        [ a sh:PropertyShape ;
             sh:class l2esSegItem:member ;
             sh:nodeKind sh:IRI ;
             sh:path l2esSegItem:hasMember ],
         [ a sh:PropertyShape ;
+            sh:class l2esSegItem:df-election ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2esSegItem:hasDfElection ],
+        [ a sh:PropertyShape ;
             sh:class l2esSegItem:esi-auto ;
             sh:nodeKind sh:IRI ;
             sh:path l2esSegItem:hasEsiAuto ],
-        [ a sh:PropertyShape ;
-            sh:class l2esSegItem:pbb ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2esSegItem:hasPbb ],
         shapes:esi-redundancy-mode,
         shapes:esi-type,
         shapes:ethernet-segment-identifier,
@@ -475,10 +475,11 @@ hwSensorData:shape a sh:NodeShape ;
 hwComp:shape a sh:NodeShape ;
     rdfs:label "Shape for component" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class hw:component ;
             sh:maxCount 1 ;
-            sh:message "List key 'name' is required" ;
-            sh:minCount 1 ;
-            sh:path hwComp:name ],
+            sh:message "Leafref parent must target an instance of component" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:parent ],
         [ a sh:PropertyShape ;
             sh:class hwComp:sensor-data ;
             sh:nodeKind sh:IRI ;
@@ -490,11 +491,10 @@ hwComp:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path ex:contains-child ],
         [ a sh:PropertyShape ;
-            sh:class hw:component ;
             sh:maxCount 1 ;
-            sh:message "Leafref parent must target an instance of component" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ex:parent ],
+            sh:message "List key 'name' is required" ;
+            sh:minCount 1 ;
+            sh:path hwComp:name ],
         [ a sh:PropertyShape ;
             sh:class hwComp:state ;
             sh:nodeKind sh:IRI ;
@@ -546,29 +546,29 @@ hw:shape a sh:NodeShape ;
         shapes:last-change ;
     sh:targetClass hwRoot:hardware .
 
-inte2:shape a sh:NodeShape ;
+inte:shape a sh:NodeShape ;
     rdfs:label "Shape for interface" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class inte:statistics ;
+            sh:nodeKind sh:IRI ;
+            sh:path inte:hasStatistics ],
+        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'name' is required" ;
             sh:minCount 1 ;
-            sh:path inte2:name ],
-        [ a sh:PropertyShape ;
-            sh:class inteSt:interface ;
-            sh:maxCount 1 ;
-            sh:message "Leafref lower-layer-if must target an instance of interface" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ex:lower-layer-if ],
-        [ a sh:PropertyShape ;
-            sh:class inte2:statistics ;
-            sh:nodeKind sh:IRI ;
-            sh:path inte2:hasStatistics ],
+            sh:path inte:name ],
         [ a sh:PropertyShape ;
             sh:class inteSt:interface ;
             sh:maxCount 1 ;
             sh:message "Leafref higher-layer-if must target an instance of interface" ;
             sh:nodeKind sh:IRI ;
             sh:path ex:higher-layer-if ],
+        [ a sh:PropertyShape ;
+            sh:class inteSt:interface ;
+            sh:maxCount 1 ;
+            sh:message "Leafref lower-layer-if must target an instance of interface" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:lower-layer-if ],
         shapes:admin-status,
         shapes:if-index,
         shapes:last-change,
@@ -604,7 +604,7 @@ stat5:shape a sh:NodeShape ;
         shapes:out-multicast-pkts,
         shapes:out-octets,
         shapes:out-unicast-pkts ;
-    sh:targetClass inte2:statistics .
+    sh:targetClass inte:statistics .
 
 inteSt:shape a sh:NodeShape ;
     rdfs:label "Shape for interfaces-state" ;
@@ -614,29 +614,29 @@ inteSt:shape a sh:NodeShape ;
             sh:path inteSt:hasInterface ] ;
     sh:targetClass ietfIn:interfaces-state .
 
-inte:shape a sh:NodeShape ;
+inte3:shape a sh:NodeShape ;
     rdfs:label "Shape for interface" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'name' is required" ;
             sh:minCount 1 ;
-            sh:path inte:name ],
+            sh:path inte3:name ],
         [ a sh:PropertyShape ;
-            sh:class inte3:interface ;
+            sh:class inte2:interface ;
+            sh:maxCount 1 ;
+            sh:message "Leafref lower-layer-if must target an instance of interface" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:lower-layer-if ],
+        [ a sh:PropertyShape ;
+            sh:class inte2:interface ;
             sh:maxCount 1 ;
             sh:message "Leafref higher-layer-if must target an instance of interface" ;
             sh:nodeKind sh:IRI ;
             sh:path ex:higher-layer-if ],
         [ a sh:PropertyShape ;
-            sh:class inte:statistics ;
+            sh:class inte3:statistics ;
             sh:nodeKind sh:IRI ;
-            sh:path inte:hasStatistics ],
-        [ a sh:PropertyShape ;
-            sh:class inte3:interface ;
-            sh:maxCount 1 ;
-            sh:message "Leafref lower-layer-if must target an instance of interface" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ex:lower-layer-if ],
+            sh:path inte3:hasStatistics ],
         shapes:admin-status,
         shapes:description,
         shapes:enabled,
@@ -657,7 +657,7 @@ inte:shape a sh:NodeShape ;
   ?other <http://www.huawei.com/ontology/ietf-interfaces/interfaces/interface/name> ?k1 .
   FILTER(?other != $this)
 }""" ] ;
-    sh:targetClass inte3:interface .
+    sh:targetClass inte2:interface .
 
 stat4:shape a sh:NodeShape ;
     rdfs:label "Shape for statistics" ;
@@ -675,14 +675,14 @@ stat4:shape a sh:NodeShape ;
         shapes:out-multicast-pkts,
         shapes:out-octets,
         shapes:out-unicast-pkts ;
-    sh:targetClass inte:statistics .
+    sh:targetClass inte3:statistics .
 
-inte3:shape a sh:NodeShape ;
+inte2:shape a sh:NodeShape ;
     rdfs:label "Shape for interfaces" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class inte3:interface ;
+            sh:class inte2:interface ;
             sh:nodeKind sh:IRI ;
-            sh:path inte3:hasInterface ] ;
+            sh:path inte2:hasInterface ] ;
     sh:targetClass ietfIn:interfaces .
 
 vxla:shape a sh:NodeShape ;
@@ -832,10 +832,6 @@ routPrId:shape a sh:NodeShape ;
 valiPrId:shape a sh:NodeShape ;
     rdfs:label "Shape for valid-provider-identifiers" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class valiPrId:qos-profile-identifier ;
-            sh:nodeKind sh:IRI ;
-            sh:path valiPrId:hasQosProfileIdentifier ],
-        [ a sh:PropertyShape ;
             sh:class valiPrId:external-connectivity-identifier ;
             sh:nodeKind sh:IRI ;
             sh:path valiPrId:hasExternalConnectivityIdentifier ],
@@ -844,17 +840,21 @@ valiPrId:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path valiPrId:hasEncryptionProfileIdentifier ],
         [ a sh:PropertyShape ;
-            sh:class valiPrId:routing-profile-identifier ;
+            sh:class valiPrId:forwarding-profile-identifier ;
             sh:nodeKind sh:IRI ;
-            sh:path valiPrId:hasRoutingProfileIdentifier ],
+            sh:path valiPrId:hasForwardingProfileIdentifier ],
         [ a sh:PropertyShape ;
             sh:class valiPrId:bfd-profile-identifier ;
             sh:nodeKind sh:IRI ;
             sh:path valiPrId:hasBfdProfileIdentifier ],
         [ a sh:PropertyShape ;
-            sh:class valiPrId:forwarding-profile-identifier ;
+            sh:class valiPrId:qos-profile-identifier ;
             sh:nodeKind sh:IRI ;
-            sh:path valiPrId:hasForwardingProfileIdentifier ] ;
+            sh:path valiPrId:hasQosProfileIdentifier ],
+        [ a sh:PropertyShape ;
+            sh:class valiPrId:routing-profile-identifier ;
+            sh:nodeKind sh:IRI ;
+            sh:path valiPrId:hasRoutingProfileIdentifier ] ;
     sh:targetClass vpnPr:valid-provider-identifiers .
 
 l2nmVpns:shape a sh:NodeShape ;
@@ -865,14 +865,14 @@ l2nmVpns:shape a sh:NodeShape ;
             sh:path l2nmVpns:hasVpnService ] ;
     sh:targetClass l2vpNt:vpn-services .
 
-macAdLi4:shape a sh:NodeShape ;
+macAdLi3:shape a sh:NodeShape ;
     rdfs:label "Shape for mac-addr-limit" ;
     sh:property shapes:action,
         shapes:limit-number,
         shapes:time-interval ;
     sh:targetClass l2nmGlbMac:mac-addr-limit .
 
-macLoPr3:shape a sh:NodeShape ;
+macLoPr4:shape a sh:NodeShape ;
     rdfs:label "Shape for mac-loop-prevention" ;
     sh:property shapes:frequency,
         shapes:protection-type,
@@ -923,34 +923,34 @@ rdAu2:shape a sh:NodeShape ;
 l2nmGlbProfD:shape a sh:NodeShape ;
     rdfs:label "Shape for global-parameters-profile" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2nmGlbProfD:vpn-policies ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmGlbProfD:hasVpnPolicies ],
-        [ a sh:PropertyShape ;
             sh:class l2nmGlbProfD:multicast ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmGlbProfD:hasMulticast ],
-        [ a sh:PropertyShape ;
-            sh:class l2nmGlbProfD:rd-auto ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmGlbProfD:hasRdAuto ],
-        [ a sh:PropertyShape ;
-            sh:class l2nmGlbProfD:mac-policies ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmGlbProfD:hasMacPolicies ],
-        [ a sh:PropertyShape ;
-            sh:class l2nmGlbProfD:vpn-target ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmGlbProfD:hasVpnTarget ],
         [ a sh:PropertyShape ;
             sh:class l2nmGlbProfD:rd-auto-suffix ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmGlbProfD:hasRdAutoSuffix ],
         [ a sh:PropertyShape ;
+            sh:class l2nmGlbProfD:vpn-target ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmGlbProfD:hasVpnTarget ],
+        [ a sh:PropertyShape ;
+            sh:class l2nmGlbProfD:mac-policies ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmGlbProfD:hasMacPolicies ],
+        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'profile-id' is required" ;
             sh:minCount 1 ;
             sh:path l2nmGlbProfD:profile-id ],
+        [ a sh:PropertyShape ;
+            sh:class l2nmGlbProfD:vpn-policies ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmGlbProfD:hasVpnPolicies ],
+        [ a sh:PropertyShape ;
+            sh:class l2nmGlbProfD:rd-auto ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmGlbProfD:hasRdAuto ],
         shapes:ce-vlan-cos-preservation,
         shapes:ce-vlan-preservation,
         shapes:control-word-negotiation,
@@ -977,13 +977,13 @@ vpnPo4:shape a sh:NodeShape ;
         shapes:import-policy ;
     sh:targetClass l2nmGlbProfD:vpn-policies .
 
-routTa2:shape a sh:NodeShape ;
+routTa:shape a sh:NodeShape ;
     rdfs:label "Shape for route-targets" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'route-target' is required" ;
             sh:minCount 1 ;
-            sh:path routTa2:route-target ],
+            sh:path routTa:route-target ],
         shapes:route-target ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list route-targets" ;
@@ -994,19 +994,19 @@ routTa2:shape a sh:NodeShape ;
   ?other <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/vpn-target/route-targets/route-target> ?k1 .
   FILTER(?other != $this)
 }""" ] ;
-    sh:targetClass vpnTa2:route-targets .
+    sh:targetClass vpnTa:route-targets .
 
-vpnTa2:shape a sh:NodeShape ;
+vpnTa:shape a sh:NodeShape ;
     rdfs:label "Shape for vpn-target" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'id' is required" ;
             sh:minCount 1 ;
-            sh:path vpnTa2:id ],
+            sh:path vpnTa:id ],
         [ a sh:PropertyShape ;
-            sh:class vpnTa2:route-targets ;
+            sh:class vpnTa:route-targets ;
             sh:nodeKind sh:IRI ;
-            sh:path vpnTa2:hasRouteTargets ],
+            sh:path vpnTa:hasRouteTargets ],
         shapes:id,
         shapes:route-target-type ;
     sh:sparql [ a sh:SPARQLConstraint ;
@@ -1031,6 +1031,14 @@ l2nmGlbProf:shape a sh:NodeShape ;
 l2nmVpn:shape a sh:NodeShape ;
     rdfs:label "Shape for vpn-service" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class l2nmVpn:status ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmVpn:hasStatus ],
+        [ a sh:PropertyShape ;
+            sh:class l2nmVpn:underlay-transport ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmVpn:hasUnderlayTransport ],
+        [ a sh:PropertyShape ;
             sh:class l2nmVpn:vpn-nodes ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmVpn:hasVpnNodes ],
@@ -1043,14 +1051,6 @@ l2nmVpn:shape a sh:NodeShape ;
             sh:message "List key 'vpn-id' is required" ;
             sh:minCount 1 ;
             sh:path l2nmVpn:vpn-id ],
-        [ a sh:PropertyShape ;
-            sh:class l2nmVpn:status ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmVpn:hasStatus ],
-        [ a sh:PropertyShape ;
-            sh:class l2nmVpn:underlay-transport ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmVpn:hasUnderlayTransport ],
         shapes:bgp-ad-enabled,
         shapes:customer-name,
         shapes:parent-service-id,
@@ -1071,28 +1071,28 @@ l2nmVpn:shape a sh:NodeShape ;
 }""" ] ;
     sh:targetClass l2nmVpns:vpn-service .
 
-admiSt3:shape a sh:NodeShape ;
+admiSt4:shape a sh:NodeShape ;
     rdfs:label "Shape for admin-status" ;
     sh:property shapes:last-change,
         shapes:status ;
-    sh:targetClass stat2:admin-status .
+    sh:targetClass stat3:admin-status .
 
-operSt3:shape a sh:NodeShape ;
+operSt4:shape a sh:NodeShape ;
     rdfs:label "Shape for oper-status" ;
     sh:property shapes:last-change,
         shapes:status ;
-    sh:targetClass stat2:oper-status .
+    sh:targetClass stat3:oper-status .
 
-stat2:shape a sh:NodeShape ;
+stat3:shape a sh:NodeShape ;
     rdfs:label "Shape for status" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class stat2:admin-status ;
+            sh:class stat3:admin-status ;
             sh:nodeKind sh:IRI ;
-            sh:path stat2:hasAdminStatus ],
+            sh:path stat3:hasAdminStatus ],
         [ a sh:PropertyShape ;
-            sh:class stat2:oper-status ;
+            sh:class stat3:oper-status ;
             sh:nodeKind sh:IRI ;
-            sh:path stat2:hasOperStatus ] ;
+            sh:path stat3:hasOperStatus ] ;
     sh:targetClass l2nmVpn:status .
 
 undeTr:shape a sh:NodeShape ;
@@ -1110,14 +1110,14 @@ l2nmNodes:shape a sh:NodeShape ;
             sh:path l2nmNodes:hasVpnNode ] ;
     sh:targetClass l2nmVpn:vpn-nodes .
 
-macAdLi:shape a sh:NodeShape ;
+macAdLi4:shape a sh:NodeShape ;
     rdfs:label "Shape for mac-addr-limit" ;
     sh:property shapes:action,
         shapes:limit-number,
         shapes:time-interval ;
     sh:targetClass l2nmNdMac:mac-addr-limit .
 
-macLoPr5:shape a sh:NodeShape ;
+macLoPr2:shape a sh:NodeShape ;
     rdfs:label "Shape for mac-loop-prevention" ;
     sh:property shapes:frequency,
         shapes:protection-type,
@@ -1128,13 +1128,13 @@ macLoPr5:shape a sh:NodeShape ;
 l2nmNdMac:shape a sh:NodeShape ;
     rdfs:label "Shape for mac-policies" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2nmNdMac:mac-loop-prevention ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmNdMac:hasMacLoopPrevention ],
-        [ a sh:PropertyShape ;
             sh:class l2nmNdMac:mac-addr-limit ;
             sh:nodeKind sh:IRI ;
-            sh:path l2nmNdMac:hasMacAddrLimit ] ;
+            sh:path l2nmNdMac:hasMacAddrLimit ],
+        [ a sh:PropertyShape ;
+            sh:class l2nmNdMac:mac-loop-prevention ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmNdMac:hasMacLoopPrevention ] ;
     sh:targetClass l2nmNdProfD:mac-policies .
 
 custTrFl2:shape a sh:NodeShape ;
@@ -1154,10 +1154,6 @@ mult:shape a sh:NodeShape ;
 l2nmNdProfD:shape a sh:NodeShape ;
     rdfs:label "Shape for global-parameters-profile" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2nmNdProfD:mac-policies ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmNdProfD:hasMacPolicies ],
-        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'profile-id' is required" ;
             sh:minCount 1 ;
@@ -1166,6 +1162,10 @@ l2nmNdProfD:shape a sh:NodeShape ;
             sh:class l2nmNdProfD:multicast ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmNdProfD:hasMulticast ],
+        [ a sh:PropertyShape ;
+            sh:class l2nmNdProfD:mac-policies ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmNdProfD:hasMacPolicies ],
         [ a sh:PropertyShape ;
             sh:class l2nmGlbProf:global-parameters-profile ;
             sh:maxCount 1 ;
@@ -1213,9 +1213,9 @@ rdAu:shape a sh:NodeShape ;
 bgpAuDi:shape a sh:NodeShape ;
     rdfs:label "Shape for bgp-auto-discovery" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class bgpAuDi:vpn-policies ;
+            sh:class bgpAuDi:vpn-target ;
             sh:nodeKind sh:IRI ;
-            sh:path bgpAuDi:hasVpnPolicies ],
+            sh:path bgpAuDi:hasVpnTarget ],
         [ a sh:PropertyShape ;
             sh:class l2nmVpns:vpn-service ;
             sh:maxCount 1 ;
@@ -1223,17 +1223,17 @@ bgpAuDi:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path ex:evpn-type ],
         [ a sh:PropertyShape ;
-            sh:class bgpAuDi:vpn-target ;
+            sh:class bgpAuDi:vpn-policies ;
             sh:nodeKind sh:IRI ;
-            sh:path bgpAuDi:hasVpnTarget ],
-        [ a sh:PropertyShape ;
-            sh:class bgpAuDi:rd-auto ;
-            sh:nodeKind sh:IRI ;
-            sh:path bgpAuDi:hasRdAuto ],
+            sh:path bgpAuDi:hasVpnPolicies ],
         [ a sh:PropertyShape ;
             sh:class bgpAuDi:rd-auto-suffix ;
             sh:nodeKind sh:IRI ;
             sh:path bgpAuDi:hasRdAutoSuffix ],
+        [ a sh:PropertyShape ;
+            sh:class bgpAuDi:rd-auto ;
+            sh:nodeKind sh:IRI ;
+            sh:path bgpAuDi:hasRdAuto ],
         shapes:auto-route-target,
         shapes:auto-rt-enable,
         shapes:no-rd,
@@ -1248,13 +1248,13 @@ vpnPo3:shape a sh:NodeShape ;
         shapes:import-policy ;
     sh:targetClass bgpAuDi:vpn-policies .
 
-routTa:shape a sh:NodeShape ;
+routTa2:shape a sh:NodeShape ;
     rdfs:label "Shape for route-targets" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'route-target' is required" ;
             sh:minCount 1 ;
-            sh:path routTa:route-target ],
+            sh:path routTa2:route-target ],
         shapes:route-target ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list route-targets" ;
@@ -1265,19 +1265,19 @@ routTa:shape a sh:NodeShape ;
   ?other <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/bgp-auto-discovery/vpn-target/route-targets/route-target> ?k1 .
   FILTER(?other != $this)
 }""" ] ;
-    sh:targetClass vpnTa:route-targets .
+    sh:targetClass vpnTa2:route-targets .
 
-vpnTa:shape a sh:NodeShape ;
+vpnTa2:shape a sh:NodeShape ;
     rdfs:label "Shape for vpn-target" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class vpnTa:route-targets ;
+            sh:class vpnTa2:route-targets ;
             sh:nodeKind sh:IRI ;
-            sh:path vpnTa:hasRouteTargets ],
+            sh:path vpnTa2:hasRouteTargets ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'id' is required" ;
             sh:minCount 1 ;
-            sh:path vpnTa:id ],
+            sh:path vpnTa2:id ],
         shapes:id,
         shapes:route-target-type ;
     sh:sparql [ a sh:SPARQLConstraint ;
@@ -1294,14 +1294,13 @@ vpnTa:shape a sh:NodeShape ;
 l2nmNode:shape a sh:NodeShape ;
     rdfs:label "Shape for vpn-node" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class l2nmNode:status ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmNode:hasStatus ],
+        [ a sh:PropertyShape ;
             sh:class l2nmNode:bgp-auto-discovery ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmNode:hasBgpAutoDiscovery ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'vpn-node-id' is required" ;
-            sh:minCount 1 ;
-            sh:path l2nmNode:vpn-node-id ],
         [ a sh:PropertyShape ;
             sh:class l2nmNode:active-global-parameters-profiles ;
             sh:nodeKind sh:IRI ;
@@ -1311,13 +1310,14 @@ l2nmNode:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmNode:hasVpnNetworkAccesses ],
         [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'vpn-node-id' is required" ;
+            sh:minCount 1 ;
+            sh:path l2nmNode:vpn-node-id ],
+        [ a sh:PropertyShape ;
             sh:class l2nmNode:signaling-option ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmNode:hasSignalingOption ],
-        [ a sh:PropertyShape ;
-            sh:class l2nmNode:status ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmNode:hasStatus ],
         shapes:description,
         shapes:ne-id,
         shapes:role,
@@ -1357,7 +1357,7 @@ ndPr:shape a sh:NodeShape ;
         shapes:nd-suppression ;
     sh:targetClass l2nmNdEvpn:nd-proxy .
 
-pbb:shape a sh:NodeShape ;
+pbb2:shape a sh:NodeShape ;
     rdfs:label "Shape for pbb" ;
     sh:property shapes:backbone-src-mac ;
     sh:targetClass l2nmNdEvpn:pbb .
@@ -1369,13 +1369,13 @@ l2nmNdEvpn:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmNdEvpn:hasNdProxy ],
         [ a sh:PropertyShape ;
-            sh:class l2nmNdEvpn:arp-proxy ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmNdEvpn:hasArpProxy ],
-        [ a sh:PropertyShape ;
             sh:class l2nmNdEvpn:bum-management ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmNdEvpn:hasBumManagement ],
+        [ a sh:PropertyShape ;
+            sh:class l2nmNdEvpn:arp-proxy ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmNdEvpn:hasArpProxy ],
         [ a sh:PropertyShape ;
             sh:class l2nmNdEvpn:pbb ;
             sh:nodeKind sh:IRI ;
@@ -1445,13 +1445,13 @@ remoTa:shape a sh:NodeShape ;
 l2nmNdLdp:shape a sh:NodeShape ;
     rdfs:label "Shape for ldp-or-l2tp" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2nmNdLdp:remote-targets ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmNdLdp:hasRemoteTargets ],
-        [ a sh:PropertyShape ;
             sh:class l2nmNdLdp:qinq ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmNdLdp:hasQinq ],
+        [ a sh:PropertyShape ;
+            sh:class l2nmNdLdp:remote-targets ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmNdLdp:hasRemoteTargets ],
         [ a sh:PropertyShape ;
             sh:class l2nmNdLdp:pw-peer-list ;
             sh:nodeKind sh:IRI ;
@@ -1469,19 +1469,13 @@ l2nmNdLdp:shape a sh:NodeShape ;
 l2nmNdSig:shape a sh:NodeShape ;
     rdfs:label "Shape for signaling-option" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2nmVpns:vpn-service ;
-            sh:maxCount 1 ;
-            sh:message "Leafref signaling-type must target an instance of vpn-service" ;
+            sh:class l2nmNdSig:ldp-or-l2tp ;
             sh:nodeKind sh:IRI ;
-            sh:path ex:signaling-type ],
+            sh:path l2nmNdSig:hasLdpOrL2tp ],
         [ a sh:PropertyShape ;
             sh:class l2nmNdSig:vpls-instance ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmNdSig:hasVplsInstance ],
-        [ a sh:PropertyShape ;
-            sh:class l2nmNdSig:evpn-policies ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmNdSig:hasEvpnPolicies ],
         [ a sh:PropertyShape ;
             sh:class l2nmNode:bgp-auto-discovery ;
             sh:maxCount 1 ;
@@ -1489,9 +1483,15 @@ l2nmNdSig:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path ex:evpn-type ],
         [ a sh:PropertyShape ;
-            sh:class l2nmNdSig:ldp-or-l2tp ;
+            sh:class l2nmNdSig:evpn-policies ;
             sh:nodeKind sh:IRI ;
-            sh:path l2nmNdSig:hasLdpOrL2tp ],
+            sh:path l2nmNdSig:hasEvpnPolicies ],
+        [ a sh:PropertyShape ;
+            sh:class l2nmVpns:vpn-service ;
+            sh:maxCount 1 ;
+            sh:message "Leafref signaling-type must target an instance of vpn-service" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:signaling-type ],
         shapes:advertise-mtu,
         shapes:ce-range,
         shapes:mtu-allow-mismatch,
@@ -1505,28 +1505,28 @@ vplsIn:shape a sh:NodeShape ;
         shapes:vpls-edge-id-range ;
     sh:targetClass l2nmNdSig:vpls-instance .
 
-admiSt4:shape a sh:NodeShape ;
+admiSt3:shape a sh:NodeShape ;
     rdfs:label "Shape for admin-status" ;
     sh:property shapes:last-change,
         shapes:status ;
-    sh:targetClass stat3:admin-status .
+    sh:targetClass stat2:admin-status .
 
-operSt2:shape a sh:NodeShape ;
+operSt3:shape a sh:NodeShape ;
     rdfs:label "Shape for oper-status" ;
     sh:property shapes:last-change,
         shapes:status ;
-    sh:targetClass stat3:oper-status .
+    sh:targetClass stat2:oper-status .
 
-stat3:shape a sh:NodeShape ;
+stat2:shape a sh:NodeShape ;
     rdfs:label "Shape for status" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class stat3:admin-status ;
+            sh:class stat2:admin-status ;
             sh:nodeKind sh:IRI ;
-            sh:path stat3:hasAdminStatus ],
+            sh:path stat2:hasAdminStatus ],
         [ a sh:PropertyShape ;
-            sh:class stat3:oper-status ;
+            sh:class stat2:oper-status ;
             sh:nodeKind sh:IRI ;
-            sh:path stat3:hasOperStatus ] ;
+            sh:path stat2:hasOperStatus ] ;
     sh:targetClass l2nmNode:status .
 
 l2nmTps:shape a sh:NodeShape ;
@@ -1592,32 +1592,32 @@ l2nmConnEncap:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmConnEncap:hasDot1q ],
         [ a sh:PropertyShape ;
-            sh:class l2nmConnEncap:qinq ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmConnEncap:hasQinq ],
-        [ a sh:PropertyShape ;
             sh:class l2nmConnEncap:priority-tagged ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmConnEncap:hasPriorityTagged ],
+        [ a sh:PropertyShape ;
+            sh:class l2nmConnEncap:qinq ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmConnEncap:hasQinq ],
         shapes:encap-type ;
     sh:targetClass l2nmTpConn:encapsulation .
 
 oam80Li:shape a sh:NodeShape ;
     rdfs:label "Shape for oam-802.3ah-link" ;
     sh:property shapes:enable ;
-    sh:targetClass membLi:oam-802.3ah-link .
+    sh:targetClass membLi2:oam-802.3ah-link .
 
-membLi:shape a sh:NodeShape ;
+membLi2:shape a sh:NodeShape ;
     rdfs:label "Shape for member-link" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class membLi:oam-802.3ah-link ;
-            sh:nodeKind sh:IRI ;
-            sh:path membLi:hasOam802.3ahLink ],
-        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'name' is required" ;
             sh:minCount 1 ;
-            sh:path membLi:name ],
+            sh:path membLi2:name ],
+        [ a sh:PropertyShape ;
+            sh:class membLi2:oam-802.3ah-link ;
+            sh:nodeKind sh:IRI ;
+            sh:path membLi2:hasOam802.3ahLink ],
         shapes:link-mtu,
         shapes:mode,
         shapes:name,
@@ -1661,13 +1661,13 @@ l2nmTpLacp:shape a sh:NodeShape ;
 l2nmTpLag:shape a sh:NodeShape ;
     rdfs:label "Shape for lag-interface" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2nmTpLag:lacp ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmTpLag:hasLacp ],
-        [ a sh:PropertyShape ;
             sh:class l2nmTpLag:split-horizon ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmTpLag:hasSplitHorizon ],
+        [ a sh:PropertyShape ;
+            sh:class l2nmTpLag:lacp ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmTpLag:hasLacp ],
         shapes:lag-interface-id ;
     sh:targetClass l2nmTpConn:lag-interface .
 
@@ -1679,13 +1679,13 @@ spliHo:shape a sh:NodeShape ;
 l2nmTpConn:shape a sh:NodeShape ;
     rdfs:label "Shape for connection" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2nmTpConn:lag-interface ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmTpConn:hasLagInterface ],
-        [ a sh:PropertyShape ;
             sh:class l2nmTpConn:encapsulation ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmTpConn:hasEncapsulation ],
+        [ a sh:PropertyShape ;
+            sh:class l2nmTpConn:lag-interface ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmTpConn:hasLagInterface ],
         shapes:bearer-reference,
         shapes:l2-termination-point,
         shapes:local-bridge-reference ;
@@ -1760,13 +1760,13 @@ l2nmOam1:shape a sh:NodeShape ;
 l2nmOam:shape a sh:NodeShape ;
     rdfs:label "Shape for ethernet-service-oam" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2nmOam:y-1731 ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmOam:hasY1731 ],
-        [ a sh:PropertyShape ;
             sh:class l2nmOam:cfm-802.1-ag ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmOam:hasCfm802.1Ag ],
+        [ a sh:PropertyShape ;
+            sh:class l2nmOam:y-1731 ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmOam:hasY1731 ],
         shapes:md-level,
         shapes:md-name ;
     sh:targetClass l2nmTp:ethernet-service-oam .
@@ -1775,19 +1775,19 @@ delaMe:shape a sh:NodeShape ;
     rdfs:label "Shape for delay-measurement" ;
     sh:property shapes:enable-dm,
         shapes:two-way ;
-    sh:targetClass y172:delay-measurement .
+    sh:targetClass y17:delay-measurement .
 
-y172:shape a sh:NodeShape ;
+y17:shape a sh:NodeShape ;
     rdfs:label "Shape for y-1731" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class y172:delay-measurement ;
+            sh:class y17:delay-measurement ;
             sh:nodeKind sh:IRI ;
-            sh:path y172:hasDelayMeasurement ],
+            sh:path y17:hasDelayMeasurement ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'maid' is required" ;
             sh:minCount 1 ;
-            sh:path y172:maid ],
+            sh:path y17:maid ],
         shapes:cos,
         shapes:frame-size,
         shapes:loss-measurement,
@@ -1810,19 +1810,19 @@ y172:shape a sh:NodeShape ;
 }""" ] ;
     sh:targetClass l2nmOam:y-1731 .
 
-grou4:shape a sh:NodeShape ;
+grou2:shape a sh:NodeShape ;
     rdfs:label "Shape for group" ;
     sh:property [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'group-id' is required" ;
+            sh:minCount 1 ;
+            sh:path grou2:group-id ],
+        [ a sh:PropertyShape ;
             sh:class l2esSeg:ethernet-segment ;
             sh:maxCount 1 ;
             sh:message "Leafref ethernet-segment-identifier must target an instance of ethernet-segment" ;
             sh:nodeKind sh:IRI ;
             sh:path ex:ethernet-segment-identifier ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'group-id' is required" ;
-            sh:minCount 1 ;
-            sh:path grou4:group-id ],
         shapes:group-id,
         shapes:precedence ;
     sh:sparql [ a sh:SPARQLConstraint ;
@@ -1836,13 +1836,13 @@ grou4:shape a sh:NodeShape ;
 }""" ] ;
     sh:targetClass l2nmTp:group .
 
-multGpAdMa:shape a sh:NodeShape ;
+multGpAdMa2:shape a sh:NodeShape ;
     rdfs:label "Shape for multicast-gp-address-mapping" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'id' is required" ;
             sh:minCount 1 ;
-            sh:path multGpAdMa:id ],
+            sh:path multGpAdMa2:id ],
         shapes:id,
         shapes:mac-gp-address,
         shapes:port-lag-number,
@@ -1893,14 +1893,14 @@ acceCoLi3:shape a sh:NodeShape ;
 }""" ] ;
     sh:targetClass l2nmTpMac:access-control-list .
 
-macAdLi2:shape a sh:NodeShape ;
+macAdLi:shape a sh:NodeShape ;
     rdfs:label "Shape for mac-addr-limit" ;
     sh:property shapes:action,
         shapes:limit-number,
         shapes:time-interval ;
     sh:targetClass l2nmTpMac:mac-addr-limit .
 
-macLoPr4:shape a sh:NodeShape ;
+macLoPr3:shape a sh:NodeShape ;
     rdfs:label "Shape for mac-loop-prevention" ;
     sh:property shapes:frequency,
         shapes:protection-type,
@@ -1915,13 +1915,13 @@ l2nmTpMac:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmTpMac:hasMacAddrLimit ],
         [ a sh:PropertyShape ;
-            sh:class l2nmTpMac:access-control-list ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmTpMac:hasAccessControlList ],
-        [ a sh:PropertyShape ;
             sh:class l2nmTpMac:mac-loop-prevention ;
             sh:nodeKind sh:IRI ;
-            sh:path l2nmTpMac:hasMacLoopPrevention ] ;
+            sh:path l2nmTpMac:hasMacLoopPrevention ],
+        [ a sh:PropertyShape ;
+            sh:class l2nmTpMac:access-control-list ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmTpMac:hasAccessControlList ] ;
     sh:targetClass l2nmTpSvc:mac-policies .
 
 l2nmTpQosMatch:shape a sh:NodeShape ;
@@ -1971,16 +1971,16 @@ l2nmTpQosPol:shape a sh:NodeShape ;
 qosPr:shape a sh:NodeShape ;
     rdfs:label "Shape for qos-profile" ;
     sh:property [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'profile' is required" ;
+            sh:minCount 1 ;
+            sh:path qosPr:profile ],
+        [ a sh:PropertyShape ;
             sh:class valiPrId:qos-profile-identifier ;
             sh:maxCount 1 ;
             sh:message "Leafref profile must target an instance of qos-profile-identifier" ;
             sh:nodeKind sh:IRI ;
             sh:path ex:profile ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'profile' is required" ;
-            sh:minCount 1 ;
-            sh:path qosPr:profile ],
         shapes:direction ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list qos-profile" ;
@@ -2004,25 +2004,21 @@ l2nmQosProf:shape a sh:NodeShape ;
 l2nmTpQos:shape a sh:NodeShape ;
     rdfs:label "Shape for qos" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2nmTpQos:qos-classification-policy ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmTpQos:hasQosClassificationPolicy ],
-        [ a sh:PropertyShape ;
             sh:class l2nmTpQos:qos-profile ;
             sh:nodeKind sh:IRI ;
-            sh:path l2nmTpQos:hasQosProfile ] ;
+            sh:path l2nmTpQos:hasQosProfile ],
+        [ a sh:PropertyShape ;
+            sh:class l2nmTpQos:qos-classification-policy ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmTpQos:hasQosClassificationPolicy ] ;
     sh:targetClass l2nmTpSvc:qos .
 
 l2nmTpSvc:shape a sh:NodeShape ;
     rdfs:label "Shape for service" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2nmTpSvc:svc-pe-to-ce-bandwidth ;
+            sh:class l2nmTpSvc:broadcast-unknown-unicast-multicast ;
             sh:nodeKind sh:IRI ;
-            sh:path l2nmTpSvc:hasSvcPeToCeBandwidth ],
-        [ a sh:PropertyShape ;
-            sh:class l2nmTpSvc:svc-ce-to-pe-bandwidth ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmTpSvc:hasSvcCeToPeBandwidth ],
+            sh:path l2nmTpSvc:hasBroadcastUnknownUnicastMulticast ],
         [ a sh:PropertyShape ;
             sh:class l2nmTpSvc:qos ;
             sh:nodeKind sh:IRI ;
@@ -2032,9 +2028,13 @@ l2nmTpSvc:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmTpSvc:hasMacPolicies ],
         [ a sh:PropertyShape ;
-            sh:class l2nmTpSvc:broadcast-unknown-unicast-multicast ;
+            sh:class l2nmTpSvc:svc-pe-to-ce-bandwidth ;
             sh:nodeKind sh:IRI ;
-            sh:path l2nmTpSvc:hasBroadcastUnknownUnicastMulticast ],
+            sh:path l2nmTpSvc:hasSvcPeToCeBandwidth ],
+        [ a sh:PropertyShape ;
+            sh:class l2nmTpSvc:svc-ce-to-pe-bandwidth ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmTpSvc:hasSvcCeToPeBandwidth ],
         shapes:mtu ;
     sh:targetClass l2nmTp:service .
 
@@ -2066,14 +2066,14 @@ l2nmCeBwCos:shape a sh:NodeShape ;
 l2nmCePeBw:shape a sh:NodeShape ;
     rdfs:label "Shape for ce-to-pe-bandwidth" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class l2nmCePeBw:cos ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmCePeBw:hasCos ],
+        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'bw-type' is required" ;
             sh:minCount 1 ;
             sh:path l2nmCePeBw:bw-type ],
-        [ a sh:PropertyShape ;
-            sh:class l2nmCePeBw:cos ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmCePeBw:hasCos ],
         shapes:bw-type,
         shapes:cbs,
         shapes:cir,
@@ -2128,14 +2128,14 @@ l2nmPeBwCos:shape a sh:NodeShape ;
 l2nmPeCeBw:shape a sh:NodeShape ;
     rdfs:label "Shape for pe-to-ce-bandwidth" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class l2nmPeCeBw:cos ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmPeCeBw:hasCos ],
+        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'bw-type' is required" ;
             sh:minCount 1 ;
             sh:path l2nmPeCeBw:bw-type ],
-        [ a sh:PropertyShape ;
-            sh:class l2nmPeCeBw:cos ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmPeCeBw:hasCos ],
         shapes:bw-type,
         shapes:cbs,
         shapes:cir,
@@ -2165,34 +2165,29 @@ l2nmSvcPeBw:shape a sh:NodeShape ;
 l2nmTp:shape a sh:NodeShape ;
     rdfs:label "Shape for vpn-network-access" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2nmTp:connection ;
+            sh:class l2nmTp:vpls-instance ;
             sh:nodeKind sh:IRI ;
-            sh:path l2nmTp:hasConnection ],
+            sh:path l2nmTp:hasVplsInstance ],
         [ a sh:PropertyShape ;
             sh:class l2nmTp:service ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmTp:hasService ],
         [ a sh:PropertyShape ;
-            sh:class l2nmTp:status ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmTp:hasStatus ],
-        [ a sh:PropertyShape ;
-            sh:class l2nmTp:group ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmTp:hasGroup ],
-        [ a sh:PropertyShape ;
             sh:class l2nmTp:ethernet-service-oam ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmTp:hasEthernetServiceOam ],
         [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'id' is required" ;
-            sh:minCount 1 ;
-            sh:path l2nmTp:id ],
+            sh:class l2nmTp:status ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmTp:hasStatus ],
         [ a sh:PropertyShape ;
             sh:class l2nmTp:vpws-service-instance ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmTp:hasVpwsServiceInstance ],
+        [ a sh:PropertyShape ;
+            sh:class l2nmTp:connection ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmTp:hasConnection ],
         [ a sh:PropertyShape ;
             sh:class l2nmNdProf:global-parameters-profile ;
             sh:maxCount 1 ;
@@ -2200,9 +2195,14 @@ l2nmTp:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path ex:active-vpn-node-profile ],
         [ a sh:PropertyShape ;
-            sh:class l2nmTp:vpls-instance ;
+            sh:class l2nmTp:group ;
             sh:nodeKind sh:IRI ;
-            sh:path l2nmTp:hasVplsInstance ],
+            sh:path l2nmTp:hasGroup ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'id' is required" ;
+            sh:minCount 1 ;
+            sh:path l2nmTp:id ],
         shapes:ce-id,
         shapes:description,
         shapes:df-preference,
@@ -2226,7 +2226,7 @@ admiSt2:shape a sh:NodeShape ;
         shapes:status ;
     sh:targetClass stat:admin-status .
 
-operSt4:shape a sh:NodeShape ;
+operSt2:shape a sh:NodeShape ;
     rdfs:label "Shape for oper-status" ;
     sh:property shapes:last-change,
         shapes:status ;
@@ -2235,13 +2235,13 @@ operSt4:shape a sh:NodeShape ;
 stat:shape a sh:NodeShape ;
     rdfs:label "Shape for status" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class stat:admin-status ;
-            sh:nodeKind sh:IRI ;
-            sh:path stat:hasAdminStatus ],
-        [ a sh:PropertyShape ;
             sh:class stat:oper-status ;
             sh:nodeKind sh:IRI ;
-            sh:path stat:hasOperStatus ] ;
+            sh:path stat:hasOperStatus ],
+        [ a sh:PropertyShape ;
+            sh:class stat:admin-status ;
+            sh:nodeKind sh:IRI ;
+            sh:path stat:hasAdminStatus ] ;
     sh:targetClass l2nmTp:status .
 
 vplsIn2:shape a sh:NodeShape ;
@@ -2266,13 +2266,13 @@ l2nmVpwsRem:shape a sh:NodeShape ;
 l2nmVpws:shape a sh:NodeShape ;
     rdfs:label "Shape for vpws-service-instance" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2nmVpws:local-vsi-auto ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2nmVpws:hasLocalVsiAuto ],
-        [ a sh:PropertyShape ;
             sh:class l2nmVpws:remote-vsi-auto ;
             sh:nodeKind sh:IRI ;
             sh:path l2nmVpws:hasRemoteVsiAuto ],
+        [ a sh:PropertyShape ;
+            sh:class l2nmVpws:local-vsi-auto ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2nmVpws:hasLocalVsiAuto ],
         shapes:local-vpws-service-instance,
         shapes:remote-vpws-service-instance ;
     sh:targetClass l2nmTp:vpws-service-instance .
@@ -2280,17 +2280,17 @@ l2nmVpws:shape a sh:NodeShape ;
 l2vpSv:shape a sh:NodeShape ;
     rdfs:label "Shape for l2vpn-svc" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2vpSv:sites ;
+            sh:class l2vpSv:vpn-services ;
             sh:nodeKind sh:IRI ;
-            sh:path l2vpSv:hasSites ],
+            sh:path l2vpSv:hasVpnServices ],
         [ a sh:PropertyShape ;
             sh:class l2vpSv:vpn-profiles ;
             sh:nodeKind sh:IRI ;
             sh:path l2vpSv:hasVpnProfiles ],
         [ a sh:PropertyShape ;
-            sh:class l2vpSv:vpn-services ;
+            sh:class l2vpSv:sites ;
             sh:nodeKind sh:IRI ;
-            sh:path l2vpSv:hasVpnServices ] ;
+            sh:path l2vpSv:hasSites ] ;
     sh:targetClass l2svc:l2vpn-svc .
 
 l2svcSites:shape a sh:NodeShape ;
@@ -2301,13 +2301,13 @@ l2svcSites:shape a sh:NodeShape ;
             sh:path l2svcSites:hasSite ] ;
     sh:targetClass l2vpSv:sites .
 
-mac:shape a sh:NodeShape ;
+mac2:shape a sh:NodeShape ;
     rdfs:label "Shape for mac" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'mac-address' is required" ;
             sh:minCount 1 ;
-            sh:path mac:mac-address ],
+            sh:path mac2:mac-address ],
         shapes:mac-address ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list mac" ;
@@ -2348,13 +2348,13 @@ bumRaPeTy2:shape a sh:NodeShape ;
 }""" ] ;
     sh:targetClass l2svcBum:bum-rate-per-type .
 
-multGpAdMa2:shape a sh:NodeShape ;
+multGpAdMa3:shape a sh:NodeShape ;
     rdfs:label "Shape for multicast-gp-address-mapping" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'id' is required" ;
             sh:minCount 1 ;
-            sh:path multGpAdMa2:id ],
+            sh:path multGpAdMa3:id ],
         shapes:id,
         shapes:mac-gp-address,
         shapes:port-lag-number,
@@ -2373,13 +2373,13 @@ multGpAdMa2:shape a sh:NodeShape ;
 l2svcBum:shape a sh:NodeShape ;
     rdfs:label "Shape for broadcast-unknown-unicast-multicast" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2svcBum:bum-rate-per-type ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcBum:hasBumRatePerType ],
-        [ a sh:PropertyShape ;
             sh:class l2svcBum:multicast-gp-address-mapping ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcBum:hasMulticastGpAddressMapping ],
+        [ a sh:PropertyShape ;
+            sh:class l2svcBum:bum-rate-per-type ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcBum:hasBumRatePerType ],
         shapes:bum-overall-rate,
         shapes:multicast-site-type ;
     sh:targetClass l2svcSite:broadcast-unknown-unicast-multicast .
@@ -2398,15 +2398,15 @@ l2svcDev:shape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path l2svcDev:device-id ],
         [ a sh:PropertyShape ;
-            sh:class l2svcDev:management ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcDev:hasManagement ],
-        [ a sh:PropertyShape ;
             sh:class l2svcLocs:location ;
             sh:maxCount 1 ;
             sh:message "Leafref location must target an instance of location" ;
             sh:nodeKind sh:IRI ;
             sh:path ex:location ],
+        [ a sh:PropertyShape ;
+            sh:class l2svcDev:management ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcDev:hasManagement ],
         shapes:device-id ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list device" ;
@@ -2459,7 +2459,7 @@ l2svcLocs:shape a sh:NodeShape ;
             sh:path l2svcLocs:hasLocation ] ;
     sh:targetClass l2svcSite:locations .
 
-macLoPr2:shape a sh:NodeShape ;
+macLoPr5:shape a sh:NodeShape ;
     rdfs:label "Shape for mac-loop-prevention" ;
     sh:property shapes:frequency,
         shapes:protection-type,
@@ -2471,7 +2471,7 @@ mana:shape a sh:NodeShape ;
     sh:property shapes:type ;
     sh:targetClass l2svcSite:management .
 
-carr2:shape a sh:NodeShape ;
+carr:shape a sh:NodeShape ;
     rdfs:label "Shape for carrierscarrier" ;
     sh:property shapes:signaling-type ;
     sh:targetClass l2svcSiteSvc:carrierscarrier .
@@ -2492,14 +2492,14 @@ l2svcSiteQosMatch:shape a sh:NodeShape ;
 l2svcSiteQosRule:shape a sh:NodeShape ;
     rdfs:label "Shape for rule" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class l2svcSiteQosRule:match-flow ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcSiteQosRule:hasMatchFlow ],
+        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'id' is required" ;
             sh:minCount 1 ;
             sh:path l2svcSiteQosRule:id ],
-        [ a sh:PropertyShape ;
-            sh:class l2svcSiteQosRule:match-flow ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcSiteQosRule:hasMatchFlow ],
         shapes:id,
         shapes:match-application,
         shapes:target-class-id ;
@@ -2522,25 +2522,25 @@ l2svcQosPol:shape a sh:NodeShape ;
             sh:path l2svcQosPol:hasRule ] ;
     sh:targetClass l2svcSiteQos:qos-classification-policy .
 
-band2:shape a sh:NodeShape ;
+band3:shape a sh:NodeShape ;
     rdfs:label "Shape for bandwidth" ;
     sh:property shapes:end-to-end,
         shapes:guaranteed-bw-percent ;
     sh:targetClass l2svcSiteBw:bandwidth .
 
-framDe2:shape a sh:NodeShape ;
+framDe:shape a sh:NodeShape ;
     rdfs:label "Shape for frame-delay" ;
     sh:property shapes:delay-bound,
         shapes:use-lowest-latency ;
     sh:targetClass l2svcSiteBw:frame-delay .
 
-framJi2:shape a sh:NodeShape ;
+framJi:shape a sh:NodeShape ;
     rdfs:label "Shape for frame-jitter" ;
     sh:property shapes:delay-bound,
         shapes:use-lowest-jitter ;
     sh:targetClass l2svcSiteBw:frame-jitter .
 
-framLo2:shape a sh:NodeShape ;
+framLo:shape a sh:NodeShape ;
     rdfs:label "Shape for frame-loss" ;
     sh:property shapes:rate ;
     sh:targetClass l2svcSiteBw:frame-loss .
@@ -2548,13 +2548,13 @@ framLo2:shape a sh:NodeShape ;
 l2svcSiteBw:shape a sh:NodeShape ;
     rdfs:label "Shape for class" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2svcSiteBw:frame-loss ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcSiteBw:hasFrameLoss ],
-        [ a sh:PropertyShape ;
             sh:class l2svcSiteBw:bandwidth ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcSiteBw:hasBandwidth ],
+        [ a sh:PropertyShape ;
+            sh:class l2svcSiteBw:frame-jitter ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcSiteBw:hasFrameJitter ],
         [ a sh:PropertyShape ;
             sh:class l2svcSiteBw:frame-delay ;
             sh:nodeKind sh:IRI ;
@@ -2565,9 +2565,9 @@ l2svcSiteBw:shape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path l2svcSiteBw:class-id ],
         [ a sh:PropertyShape ;
-            sh:class l2svcSiteBw:frame-jitter ;
+            sh:class l2svcSiteBw:frame-loss ;
             sh:nodeKind sh:IRI ;
-            sh:path l2svcSiteBw:hasFrameJitter ],
+            sh:path l2svcSiteBw:hasFrameLoss ],
         shapes:byte-offset,
         shapes:class-id,
         shapes:direction,
@@ -2640,30 +2640,9 @@ l2svcSite:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcSite:hasSiteNetworkAccesses ],
         [ a sh:PropertyShape ;
-            sh:class l2svcSite:locations ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcSite:hasLocations ],
-        [ a sh:PropertyShape ;
-            sh:class l2svcSite:vpn-policies ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcSite:hasVpnPolicies ],
-        [ a sh:PropertyShape ;
             sh:class l2svcSite:service ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcSite:hasService ],
-        [ a sh:PropertyShape ;
-            sh:class l2svcSite:access-control-list ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcSite:hasAccessControlList ],
-        [ a sh:PropertyShape ;
-            sh:class l2svcSite:mac-loop-prevention ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcSite:hasMacLoopPrevention ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'site-id' is required" ;
-            sh:minCount 1 ;
-            sh:path l2svcSite:site-id ],
         [ a sh:PropertyShape ;
             sh:class l2svcSite:devices ;
             sh:nodeKind sh:IRI ;
@@ -2673,9 +2652,30 @@ l2svcSite:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcSite:hasManagement ],
         [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'site-id' is required" ;
+            sh:minCount 1 ;
+            sh:path l2svcSite:site-id ],
+        [ a sh:PropertyShape ;
+            sh:class l2svcSite:mac-loop-prevention ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcSite:hasMacLoopPrevention ],
+        [ a sh:PropertyShape ;
+            sh:class l2svcSite:locations ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcSite:hasLocations ],
+        [ a sh:PropertyShape ;
+            sh:class l2svcSite:access-control-list ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcSite:hasAccessControlList ],
+        [ a sh:PropertyShape ;
             sh:class l2svcSite:broadcast-unknown-unicast-multicast ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcSite:hasBroadcastUnknownUnicastMulticast ],
+        [ a sh:PropertyShape ;
+            sh:class l2svcSite:vpn-policies ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcSite:hasVpnPolicies ],
         shapes:actual-site-start,
         shapes:actual-site-stop,
         shapes:bundling-type,
@@ -2693,13 +2693,13 @@ l2svcSite:shape a sh:NodeShape ;
 }""" ] ;
     sh:targetClass l2svcSites:site .
 
-grou2:shape a sh:NodeShape ;
+grou3:shape a sh:NodeShape ;
     rdfs:label "Shape for group" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'group-id' is required" ;
             sh:minCount 1 ;
-            sh:path grou2:group-id ],
+            sh:path grou3:group-id ],
         shapes:group-id ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list group" ;
@@ -2736,13 +2736,13 @@ l2svcTps:shape a sh:NodeShape ;
             sh:path l2svcTps:hasSiteNetworkAccess ] ;
     sh:targetClass l2svcSite:site-network-accesses .
 
-mac2:shape a sh:NodeShape ;
+mac:shape a sh:NodeShape ;
     rdfs:label "Shape for mac" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'mac-address' is required" ;
             sh:minCount 1 ;
-            sh:path mac2:mac-address ],
+            sh:path mac:mac-address ],
         shapes:mac-address ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list mac" ;
@@ -2853,13 +2853,13 @@ l2svcAccessDiv:shape a sh:NodeShape ;
 l2svcDiv:shape a sh:NodeShape ;
     rdfs:label "Shape for access-diversity" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2svcDiv:constraints ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcDiv:hasConstraints ],
-        [ a sh:PropertyShape ;
             sh:class l2svcDiv:groups ;
             sh:nodeKind sh:IRI ;
-            sh:path l2svcDiv:hasGroups ] ;
+            sh:path l2svcDiv:hasGroups ],
+        [ a sh:PropertyShape ;
+            sh:class l2svcDiv:constraints ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcDiv:hasConstraints ] ;
     sh:targetClass l2svcTp:access-diversity .
 
 avai:shape a sh:NodeShape ;
@@ -2905,13 +2905,13 @@ bumRaPeTy:shape a sh:NodeShape ;
 }""" ] ;
     sh:targetClass l2svcTpBum:bum-rate-per-type .
 
-multGpAdMa3:shape a sh:NodeShape ;
+multGpAdMa:shape a sh:NodeShape ;
     rdfs:label "Shape for multicast-gp-address-mapping" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'id' is required" ;
             sh:minCount 1 ;
-            sh:path multGpAdMa3:id ],
+            sh:path multGpAdMa:id ],
         shapes:id,
         shapes:mac-gp-address,
         shapes:port-lag-number,
@@ -2930,13 +2930,13 @@ multGpAdMa3:shape a sh:NodeShape ;
 l2svcTpBum:shape a sh:NodeShape ;
     rdfs:label "Shape for broadcast-unknown-unicast-multicast" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2svcTpBum:multicast-gp-address-mapping ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcTpBum:hasMulticastGpAddressMapping ],
-        [ a sh:PropertyShape ;
             sh:class l2svcTpBum:bum-rate-per-type ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcTpBum:hasBumRatePerType ],
+        [ a sh:PropertyShape ;
+            sh:class l2svcTpBum:multicast-gp-address-mapping ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcTpBum:hasMulticastGpAddressMapping ],
         shapes:bum-overall-rate,
         shapes:multicast-site-type ;
     sh:targetClass l2svcTp:broadcast-unknown-unicast-multicast .
@@ -3014,22 +3014,22 @@ bfd:shape a sh:NodeShape ;
         shapes:fixed-value ;
     sh:targetClass l2svcLacp:bfd .
 
-oam80Li3:shape a sh:NodeShape ;
+oam80Li2:shape a sh:NodeShape ;
     rdfs:label "Shape for oam-802.3ah-link" ;
     sh:property shapes:enabled ;
-    sh:targetClass membLi2:oam-802.3ah-link .
+    sh:targetClass membLi3:oam-802.3ah-link .
 
-membLi2:shape a sh:NodeShape ;
+membLi3:shape a sh:NodeShape ;
     rdfs:label "Shape for member-link" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'name' is required" ;
             sh:minCount 1 ;
-            sh:path membLi2:name ],
+            sh:path membLi3:name ],
         [ a sh:PropertyShape ;
-            sh:class membLi2:oam-802.3ah-link ;
+            sh:class membLi3:oam-802.3ah-link ;
             sh:nodeKind sh:IRI ;
-            sh:path membLi2:hasOam802.3ahLink ],
+            sh:path membLi3:hasOam802.3ahLink ],
         shapes:link-mtu,
         shapes:mode,
         shapes:name,
@@ -3043,14 +3043,14 @@ membLi2:shape a sh:NodeShape ;
   ?other <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/lacp/member-links/member-link/name> ?k1 .
   FILTER(?other != $this)
 }""" ] ;
-    sh:targetClass membLi3:member-link .
+    sh:targetClass membLi:member-link .
 
-membLi3:shape a sh:NodeShape ;
+membLi:shape a sh:NodeShape ;
     rdfs:label "Shape for member-links" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class membLi3:member-link ;
+            sh:class membLi:member-link ;
             sh:nodeKind sh:IRI ;
-            sh:path membLi3:hasMemberLink ] ;
+            sh:path membLi:hasMemberLink ] ;
     sh:targetClass l2svcLacp:member-links .
 
 micrBf:shape a sh:NodeShape ;
@@ -3063,17 +3063,17 @@ micrBf:shape a sh:NodeShape ;
 l2svcLacp:shape a sh:NodeShape ;
     rdfs:label "Shape for lacp" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2svcLacp:bfd ;
+            sh:class l2svcLacp:micro-bfd ;
             sh:nodeKind sh:IRI ;
-            sh:path l2svcLacp:hasBfd ],
+            sh:path l2svcLacp:hasMicroBfd ],
         [ a sh:PropertyShape ;
             sh:class l2svcLacp:member-links ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcLacp:hasMemberLinks ],
         [ a sh:PropertyShape ;
-            sh:class l2svcLacp:micro-bfd ;
+            sh:class l2svcLacp:bfd ;
             sh:nodeKind sh:IRI ;
-            sh:path l2svcLacp:hasMicroBfd ],
+            sh:path l2svcLacp:hasBfd ],
         shapes:enabled,
         shapes:flow-control,
         shapes:lldp,
@@ -3086,14 +3086,14 @@ l2svcLacp:shape a sh:NodeShape ;
 lagIn:shape a sh:NodeShape ;
     rdfs:label "Shape for lag-interface" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class lagIn:lacp ;
+            sh:nodeKind sh:IRI ;
+            sh:path lagIn:hasLacp ],
+        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'index' is required" ;
             sh:minCount 1 ;
             sh:path lagIn:index ],
-        [ a sh:PropertyShape ;
-            sh:class lagIn:lacp ;
-            sh:nodeKind sh:IRI ;
-            sh:path lagIn:hasLacp ],
         shapes:index ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list lag-interface" ;
@@ -3160,19 +3160,19 @@ delaMe2:shape a sh:NodeShape ;
     rdfs:label "Shape for delay-measurement" ;
     sh:property shapes:enable-dm,
         shapes:two-way ;
-    sh:targetClass y17:delay-measurement .
+    sh:targetClass y172:delay-measurement .
 
-y17:shape a sh:NodeShape ;
+y172:shape a sh:NodeShape ;
     rdfs:label "Shape for y-1731" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'maid' is required" ;
             sh:minCount 1 ;
-            sh:path y17:maid ],
+            sh:path y172:maid ],
         [ a sh:PropertyShape ;
-            sh:class y17:delay-measurement ;
+            sh:class y172:delay-measurement ;
             sh:nodeKind sh:IRI ;
-            sh:path y17:hasDelayMeasurement ],
+            sh:path y172:hasDelayMeasurement ],
         shapes:cos,
         shapes:frame-size,
         shapes:loss-measurement,
@@ -3198,10 +3198,6 @@ y17:shape a sh:NodeShape ;
 l2svcTpConn:shape a sh:NodeShape ;
     rdfs:label "Shape for connection" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2svcTpConn:l2cp-control ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcTpConn:hasL2cpControl ],
-        [ a sh:PropertyShape ;
             sh:class l2svcTpConn:untagged-interface ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcTpConn:hasUntaggedInterface ],
@@ -3210,17 +3206,21 @@ l2svcTpConn:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcTpConn:hasLagInterfaces ],
         [ a sh:PropertyShape ;
+            sh:class l2svcTpConn:cvlan-id-to-svc-map ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcTpConn:hasCvlanIdToSvcMap ],
+        [ a sh:PropertyShape ;
             sh:class l2svcTpConn:tagged-interface ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcTpConn:hasTaggedInterface ],
         [ a sh:PropertyShape ;
+            sh:class l2svcTpConn:l2cp-control ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcTpConn:hasL2cpControl ],
+        [ a sh:PropertyShape ;
             sh:class l2svcTpConn:oam ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcTpConn:hasOam ],
-        [ a sh:PropertyShape ;
-            sh:class l2svcTpConn:cvlan-id-to-svc-map ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcTpConn:hasCvlanIdToSvcMap ],
         shapes:encapsulation-type,
         shapes:eth-inf-type ;
     sh:targetClass l2svcTp:connection .
@@ -3260,13 +3260,13 @@ l2svcTagged:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcTagged:hasQinany ],
         [ a sh:PropertyShape ;
-            sh:class l2svcTagged:vxlan ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcTagged:hasVxlan ],
-        [ a sh:PropertyShape ;
             sh:class l2svcTagged:dot1q-vlan-tagged ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcTagged:hasDot1qVlanTagged ],
+        [ a sh:PropertyShape ;
+            sh:class l2svcTagged:vxlan ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcTagged:hasVxlan ],
         [ a sh:PropertyShape ;
             sh:class l2svcTagged:qinq ;
             sh:nodeKind sh:IRI ;
@@ -3303,7 +3303,7 @@ l2svcVxlan:shape a sh:NodeShape ;
         shapes:vni-id ;
     sh:targetClass l2svcTagged:vxlan .
 
-oam80Li2:shape a sh:NodeShape ;
+oam80Li3:shape a sh:NodeShape ;
     rdfs:label "Shape for oam-802.3ah-link" ;
     sh:property shapes:enabled ;
     sh:targetClass untaIn:oam-802.3ah-link .
@@ -3321,7 +3321,7 @@ untaIn:shape a sh:NodeShape ;
         shapes:uni-loop-prevention ;
     sh:targetClass l2svcTpConn:untagged-interface .
 
-macAdLi3:shape a sh:NodeShape ;
+macAdLi2:shape a sh:NodeShape ;
     rdfs:label "Shape for mac-addr-limit" ;
     sh:property shapes:action,
         shapes:limit-number,
@@ -3335,7 +3335,7 @@ macLoPr:shape a sh:NodeShape ;
         shapes:retry-timer ;
     sh:targetClass l2svcTp:mac-loop-prevention .
 
-carr:shape a sh:NodeShape ;
+carr2:shape a sh:NodeShape ;
     rdfs:label "Shape for carrierscarrier" ;
     sh:property shapes:signaling-type ;
     sh:targetClass l2svcTpSvc:carrierscarrier .
@@ -3386,25 +3386,25 @@ l2svcTpQos1:shape a sh:NodeShape ;
             sh:path l2svcTpQos1:hasRule ] ;
     sh:targetClass l2svcTpQosP:qos-classification-policy .
 
-band3:shape a sh:NodeShape ;
+band2:shape a sh:NodeShape ;
     rdfs:label "Shape for bandwidth" ;
     sh:property shapes:end-to-end,
         shapes:guaranteed-bw-percent ;
     sh:targetClass l2svcTpBw:bandwidth .
 
-framDe:shape a sh:NodeShape ;
+framDe2:shape a sh:NodeShape ;
     rdfs:label "Shape for frame-delay" ;
     sh:property shapes:delay-bound,
         shapes:use-lowest-latency ;
     sh:targetClass l2svcTpBw:frame-delay .
 
-framJi:shape a sh:NodeShape ;
+framJi2:shape a sh:NodeShape ;
     rdfs:label "Shape for frame-jitter" ;
     sh:property shapes:delay-bound,
         shapes:use-lowest-jitter ;
     sh:targetClass l2svcTpBw:frame-jitter .
 
-framLo:shape a sh:NodeShape ;
+framLo2:shape a sh:NodeShape ;
     rdfs:label "Shape for frame-loss" ;
     sh:property shapes:rate ;
     sh:targetClass l2svcTpBw:frame-loss .
@@ -3412,18 +3412,14 @@ framLo:shape a sh:NodeShape ;
 l2svcTpBw:shape a sh:NodeShape ;
     rdfs:label "Shape for class" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class l2svcTpBw:bandwidth ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcTpBw:hasBandwidth ],
+        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'class-id' is required" ;
             sh:minCount 1 ;
             sh:path l2svcTpBw:class-id ],
-        [ a sh:PropertyShape ;
-            sh:class l2svcTpBw:frame-loss ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcTpBw:hasFrameLoss ],
-        [ a sh:PropertyShape ;
-            sh:class l2svcTpBw:bandwidth ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcTpBw:hasBandwidth ],
         [ a sh:PropertyShape ;
             sh:class l2svcTpBw:frame-jitter ;
             sh:nodeKind sh:IRI ;
@@ -3432,6 +3428,10 @@ l2svcTpBw:shape a sh:NodeShape ;
             sh:class l2svcTpBw:frame-delay ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcTpBw:hasFrameDelay ],
+        [ a sh:PropertyShape ;
+            sh:class l2svcTpBw:frame-loss ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcTpBw:hasFrameLoss ],
         shapes:byte-offset,
         shapes:class-id,
         shapes:direction,
@@ -3472,22 +3472,18 @@ l2svcTpQos:shape a sh:NodeShape ;
 l2svcTpQosP:shape a sh:NodeShape ;
     rdfs:label "Shape for qos" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2svcTpQosP:qos-classification-policy ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcTpQosP:hasQosClassificationPolicy ],
-        [ a sh:PropertyShape ;
             sh:class l2svcTpQosP:qos-profile ;
             sh:nodeKind sh:IRI ;
-            sh:path l2svcTpQosP:hasQosProfile ] ;
+            sh:path l2svcTpQosP:hasQosProfile ],
+        [ a sh:PropertyShape ;
+            sh:class l2svcTpQosP:qos-classification-policy ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcTpQosP:hasQosClassificationPolicy ] ;
     sh:targetClass l2svcTpSvc:qos .
 
 l2svcTpSvc:shape a sh:NodeShape ;
     rdfs:label "Shape for service" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2svcTpSvc:svc-bandwidth ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcTpSvc:hasSvcBandwidth ],
-        [ a sh:PropertyShape ;
             sh:class l2svcTpSvc:qos ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcTpSvc:hasQos ],
@@ -3495,6 +3491,10 @@ l2svcTpSvc:shape a sh:NodeShape ;
             sh:class l2svcTpSvc:carrierscarrier ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcTpSvc:hasCarrierscarrier ],
+        [ a sh:PropertyShape ;
+            sh:class l2svcTpSvc:svc-bandwidth ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcTpSvc:hasSvcBandwidth ],
         shapes:svc-mtu ;
     sh:targetClass l2svcTp:service .
 
@@ -3544,23 +3544,9 @@ l2svcSvcBw:shape a sh:NodeShape ;
 l2svcTp:shape a sh:NodeShape ;
     rdfs:label "Shape for site-network-access" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2svcLocs:location ;
-            sh:maxCount 1 ;
-            sh:message "Leafref location-reference must target an instance of location" ;
+            sh:class l2svcTp:service ;
             sh:nodeKind sh:IRI ;
-            sh:path ex:location-reference ],
-        [ a sh:PropertyShape ;
-            sh:class l2svcTp:bearer ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcTp:hasBearer ],
-        [ a sh:PropertyShape ;
-            sh:class l2svcTp:access-diversity ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcTp:hasAccessDiversity ],
-        [ a sh:PropertyShape ;
-            sh:class l2svcTp:mac-addr-limit ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcTp:hasMacAddrLimit ],
+            sh:path l2svcTp:hasService ],
         [ a sh:PropertyShape ;
             sh:class l2svcVpnProfs:valid-provider-identifiers ;
             sh:maxCount 1 ;
@@ -3568,17 +3554,19 @@ l2svcTp:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path ex:remote-carrier-name ],
         [ a sh:PropertyShape ;
-            sh:class l2svcTp:vpn-attachment ;
+            sh:class l2svcDevs:device ;
+            sh:maxCount 1 ;
+            sh:message "Leafref device-reference must target an instance of device" ;
             sh:nodeKind sh:IRI ;
-            sh:path l2svcTp:hasVpnAttachment ],
+            sh:path ex:device-reference ],
         [ a sh:PropertyShape ;
-            sh:class l2svcTp:mac-loop-prevention ;
+            sh:class l2svcTp:availability ;
             sh:nodeKind sh:IRI ;
-            sh:path l2svcTp:hasMacLoopPrevention ],
+            sh:path l2svcTp:hasAvailability ],
         [ a sh:PropertyShape ;
-            sh:class l2svcTp:access-control-list ;
+            sh:class l2svcTp:connection ;
             sh:nodeKind sh:IRI ;
-            sh:path l2svcTp:hasAccessControlList ],
+            sh:path l2svcTp:hasConnection ],
         [ a sh:PropertyShape ;
             sh:class l2svcTp:broadcast-unknown-unicast-multicast ;
             sh:nodeKind sh:IRI ;
@@ -3589,23 +3577,35 @@ l2svcTp:shape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path l2svcTp:network-access-id ],
         [ a sh:PropertyShape ;
-            sh:class l2svcTp:connection ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcTp:hasConnection ],
-        [ a sh:PropertyShape ;
-            sh:class l2svcTp:availability ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcTp:hasAvailability ],
-        [ a sh:PropertyShape ;
-            sh:class l2svcDevs:device ;
+            sh:class l2svcLocs:location ;
             sh:maxCount 1 ;
-            sh:message "Leafref device-reference must target an instance of device" ;
+            sh:message "Leafref location-reference must target an instance of location" ;
             sh:nodeKind sh:IRI ;
-            sh:path ex:device-reference ],
+            sh:path ex:location-reference ],
         [ a sh:PropertyShape ;
-            sh:class l2svcTp:service ;
+            sh:class l2svcTp:access-control-list ;
             sh:nodeKind sh:IRI ;
-            sh:path l2svcTp:hasService ],
+            sh:path l2svcTp:hasAccessControlList ],
+        [ a sh:PropertyShape ;
+            sh:class l2svcTp:bearer ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcTp:hasBearer ],
+        [ a sh:PropertyShape ;
+            sh:class l2svcTp:access-diversity ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcTp:hasAccessDiversity ],
+        [ a sh:PropertyShape ;
+            sh:class l2svcTp:mac-loop-prevention ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcTp:hasMacLoopPrevention ],
+        [ a sh:PropertyShape ;
+            sh:class l2svcTp:mac-addr-limit ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcTp:hasMacAddrLimit ],
+        [ a sh:PropertyShape ;
+            sh:class l2svcTp:vpn-attachment ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcTp:hasVpnAttachment ],
         shapes:network-access-id,
         shapes:type ;
     sh:sparql [ a sh:SPARQLConstraint ;
@@ -3622,35 +3622,35 @@ l2svcTp:shape a sh:NodeShape ;
 vpnAt:shape a sh:NodeShape ;
     rdfs:label "Shape for vpn-attachment" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class vpnPo:vpn-policy ;
-            sh:maxCount 1 ;
-            sh:message "Leafref vpn-policy-id must target an instance of vpn-policy" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ex:vpn-policy-id ],
-        [ a sh:PropertyShape ;
             sh:class vpnSe:vpn-service ;
             sh:maxCount 1 ;
             sh:message "Leafref vpn-id must target an instance of vpn-service" ;
             sh:nodeKind sh:IRI ;
             sh:path ex:vpn-id ],
+        [ a sh:PropertyShape ;
+            sh:class vpnPo2:vpn-policy ;
+            sh:maxCount 1 ;
+            sh:message "Leafref vpn-policy-id must target an instance of vpn-policy" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:vpn-policy-id ],
         shapes:site-role ;
     sh:targetClass l2svcTp:vpn-attachment .
 
-vpnPo:shape a sh:NodeShape ;
+vpnPo2:shape a sh:NodeShape ;
     rdfs:label "Shape for vpn-policies" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class vpnPo:vpn-policy ;
+            sh:class vpnPo2:vpn-policy ;
             sh:nodeKind sh:IRI ;
-            sh:path vpnPo:hasVpnPolicy ] ;
+            sh:path vpnPo2:hasVpnPolicy ] ;
     sh:targetClass l2svcSite:vpn-policies .
 
-filt:shape a sh:NodeShape ;
+filt2:shape a sh:NodeShape ;
     rdfs:label "Shape for filter" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'type' is required" ;
             sh:minCount 1 ;
-            sh:path filt:type ],
+            sh:path filt2:type ],
         shapes:lan-tag,
         shapes:type ;
     sh:sparql [ a sh:SPARQLConstraint ;
@@ -3662,19 +3662,24 @@ filt:shape a sh:NodeShape ;
   ?other <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/filters/filter/type> ?k1 .
   FILTER(?other != $this)
 }""" ] ;
-    sh:targetClass filt2:filter .
+    sh:targetClass filt:filter .
 
-filt2:shape a sh:NodeShape ;
+filt:shape a sh:NodeShape ;
     rdfs:label "Shape for filters" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class filt2:filter ;
+            sh:class filt:filter ;
             sh:nodeKind sh:IRI ;
-            sh:path filt2:hasFilter ] ;
+            sh:path filt:hasFilter ] ;
     sh:targetClass entr:filters .
 
 entr:shape a sh:NodeShape ;
     rdfs:label "Shape for entries" ;
     sh:property [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'id' is required" ;
+            sh:minCount 1 ;
+            sh:path entr:id ],
+        [ a sh:PropertyShape ;
             sh:class entr:vpn ;
             sh:nodeKind sh:IRI ;
             sh:path entr:hasVpn ],
@@ -3682,11 +3687,6 @@ entr:shape a sh:NodeShape ;
             sh:class entr:filters ;
             sh:nodeKind sh:IRI ;
             sh:path entr:hasFilters ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'id' is required" ;
-            sh:minCount 1 ;
-            sh:path entr:id ],
         shapes:id ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list entries" ;
@@ -3697,7 +3697,7 @@ entr:shape a sh:NodeShape ;
   ?other <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/id> ?k1 .
   FILTER(?other != $this)
 }""" ] ;
-    sh:targetClass vpnPo2:entries .
+    sh:targetClass vpnPo:entries .
 
 vpn:shape a sh:NodeShape ;
     rdfs:label "Shape for vpn" ;
@@ -3724,17 +3724,17 @@ vpn:shape a sh:NodeShape ;
 }""" ] ;
     sh:targetClass entr:vpn .
 
-vpnPo2:shape a sh:NodeShape ;
+vpnPo:shape a sh:NodeShape ;
     rdfs:label "Shape for vpn-policy" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class vpnPo:entries ;
+            sh:nodeKind sh:IRI ;
+            sh:path vpnPo:hasEntries ],
+        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'vpn-policy-id' is required" ;
             sh:minCount 1 ;
-            sh:path vpnPo2:vpn-policy-id ],
-        [ a sh:PropertyShape ;
-            sh:class vpnPo2:entries ;
-            sh:nodeKind sh:IRI ;
-            sh:path vpnPo2:hasEntries ],
+            sh:path vpnPo:vpn-policy-id ],
         shapes:vpn-policy-id ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list vpn-policy" ;
@@ -3745,7 +3745,7 @@ vpnPo2:shape a sh:NodeShape ;
   ?other <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/vpn-policy-id> ?k1 .
   FILTER(?other != $this)
 }""" ] ;
-    sh:targetClass vpnPo:vpn-policy .
+    sh:targetClass vpnPo2:vpn-policy .
 
 l2svcVpnProfs:shape a sh:NodeShape ;
     rdfs:label "Shape for vpn-profiles" ;
@@ -3774,10 +3774,11 @@ vpnSe:shape a sh:NodeShape ;
 clouAc:shape a sh:NodeShape ;
     rdfs:label "Shape for cloud-access" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class l2svcVpnProfs:valid-provider-identifiers ;
             sh:maxCount 1 ;
-            sh:message "List key 'cloud-identifier' is required" ;
-            sh:minCount 1 ;
-            sh:path clouAc:cloud-identifier ],
+            sh:message "Leafref cloud-identifier must target an instance of valid-provider-identifiers" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:cloud-identifier ],
         [ a sh:PropertyShape ;
             sh:class l2svcSites:site ;
             sh:maxCount 1 ;
@@ -3785,17 +3786,16 @@ clouAc:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path ex:permit-site ],
         [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'cloud-identifier' is required" ;
+            sh:minCount 1 ;
+            sh:path clouAc:cloud-identifier ],
+        [ a sh:PropertyShape ;
             sh:class l2svcSites:site ;
             sh:maxCount 1 ;
             sh:message "Leafref deny-site must target an instance of site" ;
             sh:nodeKind sh:IRI ;
             sh:path ex:deny-site ],
-        [ a sh:PropertyShape ;
-            sh:class l2svcVpnProfs:valid-provider-identifiers ;
-            sh:maxCount 1 ;
-            sh:message "Leafref cloud-identifier must target an instance of valid-provider-identifiers" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ex:cloud-identifier ],
         shapes:permit-any ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list cloud-access" ;
@@ -3816,13 +3816,13 @@ l2svcCloud:shape a sh:NodeShape ;
             sh:path l2svcCloud:hasCloudAccess ] ;
     sh:targetClass l2svcVpnSvc:cloud-accesses .
 
-extrVp:shape a sh:NodeShape ;
+extrVp2:shape a sh:NodeShape ;
     rdfs:label "Shape for extranet-vpn" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'vpn-id' is required" ;
             sh:minCount 1 ;
-            sh:path extrVp:vpn-id ],
+            sh:path extrVp2:vpn-id ],
         shapes:local-sites-role,
         shapes:vpn-id ;
     sh:sparql [ a sh:SPARQLConstraint ;
@@ -3834,14 +3834,14 @@ extrVp:shape a sh:NodeShape ;
   ?other <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/vpn-service/extranet-vpns/extranet-vpn/vpn-id> ?k1 .
   FILTER(?other != $this)
 }""" ] ;
-    sh:targetClass extrVp2:extranet-vpn .
+    sh:targetClass extrVp:extranet-vpn .
 
-extrVp2:shape a sh:NodeShape ;
+extrVp:shape a sh:NodeShape ;
     rdfs:label "Shape for extranet-vpns" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class extrVp2:extranet-vpn ;
+            sh:class extrVp:extranet-vpn ;
             sh:nodeKind sh:IRI ;
-            sh:path extrVp2:hasExtranetVpn ] ;
+            sh:path extrVp:hasExtranetVpn ] ;
     sh:targetClass l2svcVpnSvc:extranet-vpns .
 
 bumDe:shape a sh:NodeShape ;
@@ -3893,22 +3893,22 @@ l2svcFrame:shape a sh:NodeShape ;
 l2svcVpnSvc:shape a sh:NodeShape ;
     rdfs:label "Shape for vpn-service" ;
     sh:property [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'vpn-id' is required" ;
-            sh:minCount 1 ;
-            sh:path l2svcVpnSvc:vpn-id ],
+            sh:class l2svcVpnSvc:frame-delivery ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2svcVpnSvc:hasFrameDelivery ],
         [ a sh:PropertyShape ;
             sh:class l2svcVpnSvc:cloud-accesses ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcVpnSvc:hasCloudAccesses ],
         [ a sh:PropertyShape ;
-            sh:class l2svcVpnSvc:frame-delivery ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2svcVpnSvc:hasFrameDelivery ],
-        [ a sh:PropertyShape ;
             sh:class l2svcVpnSvc:extranet-vpns ;
             sh:nodeKind sh:IRI ;
             sh:path l2svcVpnSvc:hasExtranetVpns ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'vpn-id' is required" ;
+            sh:minCount 1 ;
+            sh:path l2svcVpnSvc:vpn-id ],
         shapes:carrierscarrier,
         shapes:ce-vlan-cos-preservation,
         shapes:ce-vlan-preservation,
@@ -3927,13 +3927,13 @@ l2svcVpnSvc:shape a sh:NodeShape ;
 }""" ] ;
     sh:targetClass vpnSe:vpn-service .
 
-grou:shape a sh:NodeShape ;
+grou4:shape a sh:NodeShape ;
     rdfs:label "Shape for group" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'name' is required" ;
             sh:minCount 1 ;
-            sh:path grou:name ],
+            sh:path grou4:name ],
         shapes:name,
         shapes:user-name ;
     sh:sparql [ a sh:SPARQLConstraint ;
@@ -3945,14 +3945,14 @@ grou:shape a sh:NodeShape ;
   ?other <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/groups/group/name> ?k1 .
   FILTER(?other != $this)
 }""" ] ;
-    sh:targetClass grou3:group .
+    sh:targetClass grou:group .
 
-grou3:shape a sh:NodeShape ;
+grou:shape a sh:NodeShape ;
     rdfs:label "Shape for groups" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class grou3:group ;
+            sh:class grou:group ;
             sh:nodeKind sh:IRI ;
-            sh:path grou3:hasGroup ] ;
+            sh:path grou:hasGroup ] ;
     sh:targetClass nacm:groups .
 
 rule:shape a sh:NodeShape ;
@@ -3984,14 +3984,14 @@ rule:shape a sh:NodeShape ;
 ruleLi:shape a sh:NodeShape ;
     rdfs:label "Shape for rule-list" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class ruleLi:rule ;
-            sh:nodeKind sh:IRI ;
-            sh:path ruleLi:hasRule ],
-        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'name' is required" ;
             sh:minCount 1 ;
             sh:path ruleLi:name ],
+        [ a sh:PropertyShape ;
+            sh:class ruleLi:rule ;
+            sh:nodeKind sh:IRI ;
+            sh:path ruleLi:hasRule ],
         shapes:group,
         shapes:name ;
     sh:sparql [ a sh:SPARQLConstraint ;
@@ -4055,17 +4055,17 @@ nwit-s-bo:shape a sh:NodeShape ;
 cabAEnd:shape a sh:NodeShape ;
     rdfs:label "Shape for a-end" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class nwiNEs:network-element ;
-            sh:maxCount 1 ;
-            sh:message "Leafref ne-ref must target an instance of network-element" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ex:ne-ref ],
-        [ a sh:PropertyShape ;
             sh:class nwiComps:component ;
             sh:maxCount 1 ;
             sh:message "Leafref component-ref must target an instance of component" ;
             sh:nodeKind sh:IRI ;
             sh:path ex:component-ref ],
+        [ a sh:PropertyShape ;
+            sh:class nwiNEs:network-element ;
+            sh:maxCount 1 ;
+            sh:message "Leafref ne-ref must target an instance of network-element" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:ne-ref ],
         shapes:device-id,
         shapes:device-type ;
     sh:targetClass cab:a-end .
@@ -4091,18 +4091,18 @@ cabChAEnd:shape a sh:NodeShape ;
 cabChild:shape a sh:NodeShape ;
     rdfs:label "Shape for child-cable" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class cabChild:z-end ;
-            sh:nodeKind sh:IRI ;
-            sh:path cabChild:hasZEnd ],
+            sh:maxCount 1 ;
+            sh:message "List key 'index' is required" ;
+            sh:minCount 1 ;
+            sh:path cabChild:index ],
         [ a sh:PropertyShape ;
             sh:class cabChild:a-end ;
             sh:nodeKind sh:IRI ;
             sh:path cabChild:hasAEnd ],
         [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'index' is required" ;
-            sh:minCount 1 ;
-            sh:path cabChild:index ],
+            sh:class cabChild:z-end ;
+            sh:nodeKind sh:IRI ;
+            sh:path cabChild:hasZEnd ],
         shapes:id,
         shapes:index,
         shapes:length ;
@@ -4145,13 +4145,13 @@ cabOptical:shape a sh:NodeShape ;
 cab:shape a sh:NodeShape ;
     rdfs:label "Shape for cable" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class cab:z-end ;
-            sh:nodeKind sh:IRI ;
-            sh:path cab:hasZEnd ],
-        [ a sh:PropertyShape ;
             sh:class cab:child-cable ;
             sh:nodeKind sh:IRI ;
             sh:path cab:hasChildCable ],
+        [ a sh:PropertyShape ;
+            sh:class cab:optical-cable ;
+            sh:nodeKind sh:IRI ;
+            sh:path cab:hasOpticalCable ],
         [ a sh:PropertyShape ;
             sh:class cab:a-end ;
             sh:nodeKind sh:IRI ;
@@ -4162,9 +4162,9 @@ cab:shape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path cab:id ],
         [ a sh:PropertyShape ;
-            sh:class cab:optical-cable ;
+            sh:class cab:z-end ;
             sh:nodeKind sh:IRI ;
-            sh:path cab:hasOpticalCable ],
+            sh:path cab:hasZEnd ],
         shapes:alias,
         shapes:cable-role,
         shapes:cable-type,
@@ -4187,17 +4187,17 @@ cab:shape a sh:NodeShape ;
 cabZEnd:shape a sh:NodeShape ;
     rdfs:label "Shape for z-end" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class nwiComps:component ;
-            sh:maxCount 1 ;
-            sh:message "Leafref component-ref must target an instance of component" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ex:component-ref ],
-        [ a sh:PropertyShape ;
             sh:class nwiNEs:network-element ;
             sh:maxCount 1 ;
             sh:message "Leafref ne-ref must target an instance of network-element" ;
             sh:nodeKind sh:IRI ;
             sh:path ex:ne-ref ],
+        [ a sh:PropertyShape ;
+            sh:class nwiComps:component ;
+            sh:maxCount 1 ;
+            sh:message "Leafref component-ref must target an instance of component" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:component-ref ],
         shapes:device-id,
         shapes:device-type ;
     sh:targetClass cab:z-end .
@@ -4222,13 +4222,13 @@ nwiRefFrame:shape a sh:NodeShape ;
 nwiGeo:shape a sh:NodeShape ;
     rdfs:label "Shape for geo-location" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class nwiGeo:velocity ;
-            sh:nodeKind sh:IRI ;
-            sh:path nwiGeo:hasVelocity ],
-        [ a sh:PropertyShape ;
             sh:class nwiGeo:reference-frame ;
             sh:nodeKind sh:IRI ;
             sh:path nwiGeo:hasReferenceFrame ],
+        [ a sh:PropertyShape ;
+            sh:class nwiGeo:velocity ;
+            sh:nodeKind sh:IRI ;
+            sh:path nwiGeo:hasVelocity ],
         shapes:height,
         shapes:latitude,
         shapes:longitude,
@@ -4258,6 +4258,12 @@ niLocPhys:shape a sh:NodeShape ;
 niLocLoc:shape a sh:NodeShape ;
     rdfs:label "Shape for location" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class nwiLocs:location ;
+            sh:maxCount 1 ;
+            sh:message "Leafref parent must target an instance of location" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:parent ],
+        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'id' is required" ;
             sh:minCount 1 ;
@@ -4267,21 +4273,15 @@ niLocLoc:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path niLocLoc:hasGeoLocation ],
         [ a sh:PropertyShape ;
+            sh:class niLocLoc:physical-address ;
+            sh:nodeKind sh:IRI ;
+            sh:path niLocLoc:hasPhysicalAddress ],
+        [ a sh:PropertyShape ;
             sh:class nwiLocs:location ;
             sh:maxCount 1 ;
             sh:message "Leafref child must target an instance of location" ;
             sh:nodeKind sh:IRI ;
             sh:path ex:child ],
-        [ a sh:PropertyShape ;
-            sh:class nwiLocs:location ;
-            sh:maxCount 1 ;
-            sh:message "Leafref parent must target an instance of location" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ex:parent ],
-        [ a sh:PropertyShape ;
-            sh:class niLocLoc:physical-address ;
-            sh:nodeKind sh:IRI ;
-            sh:path niLocLoc:hasPhysicalAddress ],
         shapes:alias,
         shapes:description,
         shapes:id,
@@ -4347,13 +4347,13 @@ niLocRackL:shape a sh:NodeShape ;
 niLocRack:shape a sh:NodeShape ;
     rdfs:label "Shape for rack" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class niLocRack:contained-chassis ;
-            sh:nodeKind sh:IRI ;
-            sh:path niLocRack:hasContainedChassis ],
-        [ a sh:PropertyShape ;
             sh:class niLocRack:rack-location ;
             sh:nodeKind sh:IRI ;
             sh:path niLocRack:hasRackLocation ],
+        [ a sh:PropertyShape ;
+            sh:class niLocRack:contained-chassis ;
+            sh:nodeKind sh:IRI ;
+            sh:path niLocRack:hasContainedChassis ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'id' is required" ;
@@ -4405,6 +4405,11 @@ nwiLocs:shape a sh:NodeShape ;
 nwiComp:shape a sh:NodeShape ;
     rdfs:label "Shape for component" ;
     sh:property [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'component-id' is required" ;
+            sh:minCount 1 ;
+            sh:path nwiComp:component-id ],
+        [ a sh:PropertyShape ;
             sh:class nwiComps:component ;
             sh:maxCount 1 ;
             sh:message "Leafref parent must target an instance of component" ;
@@ -4414,11 +4419,6 @@ nwiComp:shape a sh:NodeShape ;
             sh:class nwiComp:software-rev ;
             sh:nodeKind sh:IRI ;
             sh:path nwiComp:hasSoftwareRev ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'component-id' is required" ;
-            sh:minCount 1 ;
-            sh:path nwiComp:component-id ],
         shapes:alias,
         shapes:asset-id,
         shapes:class,
@@ -4469,14 +4469,14 @@ nwiCompPatch:shape a sh:NodeShape ;
 nwiCompSwRev:shape a sh:NodeShape ;
     rdfs:label "Shape for software-rev" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class nwiCompSwRev:patch ;
+            sh:nodeKind sh:IRI ;
+            sh:path nwiCompSwRev:hasPatch ],
+        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'name' is required" ;
             sh:minCount 1 ;
             sh:path nwiCompSwRev:name ],
-        [ a sh:PropertyShape ;
-            sh:class nwiCompSwRev:patch ;
-            sh:nodeKind sh:IRI ;
-            sh:path nwiCompSwRev:hasPatch ],
         shapes:name,
         shapes:revision ;
     sh:sparql [ a sh:SPARQLConstraint ;
@@ -4521,13 +4521,13 @@ nwiNE:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path nwiNE:hasComponents ],
         [ a sh:PropertyShape ;
-            sh:class nwiNE:locations ;
-            sh:nodeKind sh:IRI ;
-            sh:path nwiNE:hasLocations ],
-        [ a sh:PropertyShape ;
             sh:class nwiNE:software-rev ;
             sh:nodeKind sh:IRI ;
             sh:path nwiNE:hasSoftwareRev ],
+        [ a sh:PropertyShape ;
+            sh:class nwiNE:locations ;
+            sh:nodeKind sh:IRI ;
+            sh:path nwiNE:hasLocations ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'ne-id' is required" ;
@@ -4575,14 +4575,14 @@ nwiSwRevPatch:shape a sh:NodeShape ;
 nwiSwRev:shape a sh:NodeShape ;
     rdfs:label "Shape for software-rev" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class nwiSwRev:patch ;
+            sh:nodeKind sh:IRI ;
+            sh:path nwiSwRev:hasPatch ],
+        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'name' is required" ;
             sh:minCount 1 ;
             sh:path nwiSwRev:name ],
-        [ a sh:PropertyShape ;
-            sh:class nwiSwRev:patch ;
-            sh:nodeKind sh:IRI ;
-            sh:path nwiSwRev:hasPatch ],
         shapes:name,
         shapes:revision ;
     sh:sparql [ a sh:SPARQLConstraint ;
@@ -4632,10 +4632,6 @@ pdevPort:shape a sh:NodeShape ;
 pdev:shape a sh:NodeShape ;
     rdfs:label "Shape for passive-device" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class pdev:passive-port ;
-            sh:nodeKind sh:IRI ;
-            sh:path pdev:hasPassivePort ],
-        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'id' is required" ;
             sh:minCount 1 ;
@@ -4646,6 +4642,10 @@ pdev:shape a sh:NodeShape ;
             sh:message "Leafref location-ref must target an instance of location" ;
             sh:nodeKind sh:IRI ;
             sh:path ex:location-ref ],
+        [ a sh:PropertyShape ;
+            sh:class pdev:passive-port ;
+            sh:nodeKind sh:IRI ;
+            sh:path pdev:hasPassivePort ],
         shapes:alias,
         shapes:custom-tags,
         shapes:description,
@@ -4667,21 +4667,21 @@ pdev:shape a sh:NodeShape ;
 nwi:shape a sh:NodeShape ;
     rdfs:label "Shape for network-inventory" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class nwi:passive-device ;
+            sh:nodeKind sh:IRI ;
+            sh:path nwi:hasPassiveDevice ],
+        [ a sh:PropertyShape ;
             sh:class nwi:network-elements ;
             sh:nodeKind sh:IRI ;
             sh:path nwi:hasNetworkElements ],
-        [ a sh:PropertyShape ;
-            sh:class nwi:locations ;
-            sh:nodeKind sh:IRI ;
-            sh:path nwi:hasLocations ],
         [ a sh:PropertyShape ;
             sh:class nwi:cable ;
             sh:nodeKind sh:IRI ;
             sh:path nwi:hasCable ],
         [ a sh:PropertyShape ;
-            sh:class nwi:passive-device ;
+            sh:class nwi:locations ;
             sh:nodeKind sh:IRI ;
-            sh:path nwi:hasPassiveDevice ] ;
+            sh:path nwi:hasLocations ] ;
     sh:targetClass nwiRoot:network-inventory .
 
 inveMaAt:shape a sh:NodeShape ;
@@ -4702,13 +4702,13 @@ l2LiAt:shape a sh:NodeShape ;
 nws-link:shape a sh:NodeShape ;
     rdfs:label "Shape for link" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class nws-link:inventory-mapping-attributes ;
-            sh:nodeKind sh:IRI ;
-            sh:path nws-link:hasInventoryMappingAttributes ],
-        [ a sh:PropertyShape ;
             sh:class nws-link:l2-link-attributes ;
             sh:nodeKind sh:IRI ;
-            sh:path nws-link:hasL2LinkAttributes ] ;
+            sh:path nws-link:hasL2LinkAttributes ],
+        [ a sh:PropertyShape ;
+            sh:class nws-link:inventory-mapping-attributes ;
+            sh:nodeKind sh:IRI ;
+            sh:path nws-link:hasInventoryMappingAttributes ] ;
     sh:targetClass nws-net:link .
 
 inveMaAt2:shape a sh:NodeShape ;
@@ -4756,13 +4756,13 @@ l2TePoAt:shape a sh:NodeShape ;
 nw-s-tp:shape a sh:NodeShape ;
     rdfs:label "Shape for termination-point" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class nw-s-tp:inventory-mapping-attributes ;
-            sh:nodeKind sh:IRI ;
-            sh:path nw-s-tp:hasInventoryMappingAttributes ],
-        [ a sh:PropertyShape ;
             sh:class nw-s-tp:l2-termination-point-attributes ;
             sh:nodeKind sh:IRI ;
-            sh:path nw-s-tp:hasL2TerminationPointAttributes ] ;
+            sh:path nw-s-tp:hasL2TerminationPointAttributes ],
+        [ a sh:PropertyShape ;
+            sh:class nw-s-tp:inventory-mapping-attributes ;
+            sh:nodeKind sh:IRI ;
+            sh:path nw-s-tp:hasInventoryMappingAttributes ] ;
     sh:targetClass nw-s-node:termination-point .
 
 l2ToAt:shape a sh:NodeShape ;
@@ -4774,22 +4774,26 @@ l2ToAt:shape a sh:NodeShape ;
 dest:shape a sh:NodeShape ;
     rdfs:label "Shape for destination" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class nw-node:termination-point ;
-            sh:maxCount 1 ;
-            sh:message "Leafref dest-tp must target an instance of termination-point" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ex:dest-tp ],
-        [ a sh:PropertyShape ;
             sh:class net:node ;
             sh:maxCount 1 ;
             sh:message "Leafref dest-node must target an instance of node" ;
             sh:nodeKind sh:IRI ;
-            sh:path ex:dest-node ] ;
+            sh:path ex:dest-node ],
+        [ a sh:PropertyShape ;
+            sh:class nw-node:termination-point ;
+            sh:maxCount 1 ;
+            sh:message "Leafref dest-tp must target an instance of termination-point" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:dest-tp ] ;
     sh:targetClass netLink:destination .
 
 netLink:shape a sh:NodeShape ;
     rdfs:label "Shape for link" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class netLink:source ;
+            sh:nodeKind sh:IRI ;
+            sh:path netLink:hasSource ],
+        [ a sh:PropertyShape ;
             sh:class netLink:destination ;
             sh:nodeKind sh:IRI ;
             sh:path netLink:hasDestination ],
@@ -4797,27 +4801,23 @@ netLink:shape a sh:NodeShape ;
             sh:class netLink:supporting-link ;
             sh:nodeKind sh:IRI ;
             sh:path netLink:hasSupportingLink ],
-        [ a sh:PropertyShape ;
-            sh:class netLink:source ;
-            sh:nodeKind sh:IRI ;
-            sh:path netLink:hasSource ],
         shapes:link-id ;
     sh:targetClass net:link .
 
 sour:shape a sh:NodeShape ;
     rdfs:label "Shape for source" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class net:node ;
-            sh:maxCount 1 ;
-            sh:message "Leafref source-node must target an instance of node" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ex:source-node ],
-        [ a sh:PropertyShape ;
             sh:class nw-node:termination-point ;
             sh:maxCount 1 ;
             sh:message "Leafref source-tp must target an instance of termination-point" ;
             sh:nodeKind sh:IRI ;
-            sh:path ex:source-tp ] ;
+            sh:path ex:source-tp ],
+        [ a sh:PropertyShape ;
+            sh:class net:node ;
+            sh:maxCount 1 ;
+            sh:message "Leafref source-node must target an instance of node" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:source-node ] ;
     sh:targetClass netLink:source .
 
 netSuppLink:shape a sh:NodeShape ;
@@ -4828,6 +4828,12 @@ netSuppLink:shape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path netSuppLink:link-ref ],
         [ a sh:PropertyShape ;
+            sh:class nws-net:link ;
+            sh:maxCount 1 ;
+            sh:message "Leafref link-ref must target an instance of link" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:link-ref ],
+        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'network-ref' is required" ;
             sh:minCount 1 ;
@@ -4837,13 +4843,7 @@ netSuppLink:shape a sh:NodeShape ;
             sh:maxCount 1 ;
             sh:message "Leafref network-ref must target an instance of supporting-network" ;
             sh:nodeKind sh:IRI ;
-            sh:path ex:network-ref ],
-        [ a sh:PropertyShape ;
-            sh:class nws-net:link ;
-            sh:maxCount 1 ;
-            sh:message "Leafref link-ref must target an instance of link" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ex:link-ref ] ;
+            sh:path ex:network-ref ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list supporting-link" ;
             sh:select """SELECT $this WHERE {
@@ -4888,19 +4888,6 @@ l2NoAt:shape a sh:NodeShape ;
 nw-node:shape a sh:NodeShape ;
     rdfs:label "Shape for node" ;
     sh:property [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'node-id' is required" ;
-            sh:minCount 1 ;
-            sh:path nw-node:node-id ],
-        [ a sh:PropertyShape ;
-            sh:class nw-node:inventory-mapping-attributes ;
-            sh:nodeKind sh:IRI ;
-            sh:path nw-node:hasInventoryMappingAttributes ],
-        [ a sh:PropertyShape ;
-            sh:class nw-node:l2-node-attributes ;
-            sh:nodeKind sh:IRI ;
-            sh:path nw-node:hasL2NodeAttributes ],
-        [ a sh:PropertyShape ;
             sh:class nw-node:termination-point ;
             sh:nodeKind sh:IRI ;
             sh:path nw-node:hasTerminationPoint ],
@@ -4908,6 +4895,19 @@ nw-node:shape a sh:NodeShape ;
             sh:class nw-node:supporting-node ;
             sh:nodeKind sh:IRI ;
             sh:path nw-node:hasSupportingNode ],
+        [ a sh:PropertyShape ;
+            sh:class nw-node:l2-node-attributes ;
+            sh:nodeKind sh:IRI ;
+            sh:path nw-node:hasL2NodeAttributes ],
+        [ a sh:PropertyShape ;
+            sh:class nw-node:inventory-mapping-attributes ;
+            sh:nodeKind sh:IRI ;
+            sh:path nw-node:hasInventoryMappingAttributes ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'node-id' is required" ;
+            sh:minCount 1 ;
+            sh:path nw-node:node-id ],
         shapes:node-id ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list node" ;
@@ -4969,26 +4969,16 @@ nw-tp:shape a sh:NodeShape ;
 netSuppTP:shape a sh:NodeShape ;
     rdfs:label "Shape for supporting-termination-point" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class nw-node:supporting-node ;
-            sh:maxCount 1 ;
-            sh:message "Leafref network-ref must target an instance of supporting-node" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ex:network-ref ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'network-ref' is required" ;
-            sh:minCount 1 ;
-            sh:path netSuppTP:network-ref ],
-        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'tp-ref' is required" ;
             sh:minCount 1 ;
             sh:path netSuppTP:tp-ref ],
         [ a sh:PropertyShape ;
+            sh:class nw-node:supporting-node ;
             sh:maxCount 1 ;
-            sh:message "List key 'node-ref' is required" ;
-            sh:minCount 1 ;
-            sh:path netSuppTP:node-ref ],
+            sh:message "Leafref network-ref must target an instance of supporting-node" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:network-ref ],
         [ a sh:PropertyShape ;
             sh:class nw-node:supporting-node ;
             sh:maxCount 1 ;
@@ -5000,7 +4990,17 @@ netSuppTP:shape a sh:NodeShape ;
             sh:maxCount 1 ;
             sh:message "Leafref tp-ref must target an instance of termination-point" ;
             sh:nodeKind sh:IRI ;
-            sh:path ex:tp-ref ] ;
+            sh:path ex:tp-ref ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'network-ref' is required" ;
+            sh:minCount 1 ;
+            sh:path netSuppTP:network-ref ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'node-ref' is required" ;
+            sh:minCount 1 ;
+            sh:path netSuppTP:node-ref ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list supporting-termination-point" ;
             sh:select """SELECT $this WHERE {
@@ -5019,30 +5019,30 @@ netSuppTP:shape a sh:NodeShape ;
 net:shape a sh:NodeShape ;
     rdfs:label "Shape for network" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class net:l2-topology-attributes ;
+            sh:class net:supporting-network ;
             sh:nodeKind sh:IRI ;
-            sh:path net:hasL2TopologyAttributes ],
+            sh:path net:hasSupportingNetwork ],
+        [ a sh:PropertyShape ;
+            sh:class net:network-types ;
+            sh:nodeKind sh:IRI ;
+            sh:path net:hasNetworkTypes ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'network-id' is required" ;
             sh:minCount 1 ;
             sh:path net:network-id ],
         [ a sh:PropertyShape ;
-            sh:class net:node ;
+            sh:class net:l2-topology-attributes ;
             sh:nodeKind sh:IRI ;
-            sh:path net:hasNode ],
-        [ a sh:PropertyShape ;
-            sh:class net:network-types ;
-            sh:nodeKind sh:IRI ;
-            sh:path net:hasNetworkTypes ],
+            sh:path net:hasL2TopologyAttributes ],
         [ a sh:PropertyShape ;
             sh:class net:link ;
             sh:nodeKind sh:IRI ;
             sh:path net:hasLink ],
         [ a sh:PropertyShape ;
-            sh:class net:supporting-network ;
+            sh:class net:node ;
             sh:nodeKind sh:IRI ;
-            sh:path net:hasSupportingNetwork ],
+            sh:path net:hasNode ],
         shapes:network-id ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list network" ;
@@ -5134,7 +5134,7 @@ ieeeDoTy4:dot1q-tag-type a sh:NodeShape ;
 ieeeDoTy4:ethertype-type a sh:NodeShape ;
     rdfs:label "ethertype-type" ;
     sh:datatype xsd:string ;
-    sh:pattern "[0-9a-fA-F]{2}-[0-9a-fA-F]{2}" .
+    sh:pattern "^(?:[0-9a-fA-F]{2}-[0-9a-fA-F]{2})$" .
 
 ieeeDoTy4:isid-type a sh:NodeShape ;
     rdfs:label "isid-type" ;
@@ -5193,7 +5193,7 @@ ieeeDoTy4:traffic-class-type a sh:NodeShape ;
 ieeeDoTy4:vid-range-type a sh:NodeShape ;
     rdfs:label "vid-range-type" ;
     sh:datatype xsd:string ;
-    sh:pattern "([1-9][0-9]{0,3}(-[1-9][0-9]{0,3})?(,[1-9][0-9]{0,3}(-[1-9][0-9]{0,3})?)*)" .
+    sh:pattern "^(?:([1-9][0-9]{0,3}(-[1-9][0-9]{0,3})?(,[1-9][0-9]{0,3}(-[1-9][0-9]{0,3})?)*))$" .
 
 ieeeDoTy4:vlan-index-type a sh:NodeShape ;
     rdfs:label "vlan-index-type" ;
@@ -5429,7 +5429,7 @@ ietfPoAnEn:power-factor a sh:NodeShape ;
 ietfRoTy4:bandwidth-ieee-float32 a sh:NodeShape ;
     rdfs:label "bandwidth-ieee-float32" ;
     sh:datatype xsd:string ;
-    sh:pattern "0[xX](0((\\.0?)?[pP](\\+)?0?|(\\.0?))|1(\\.([0-9a-fA-F]{0,5}[02468aAcCeE]?)?)?[pP](\\+)?(12[0-7]|1[01][0-9]|0?[0-9]?[0-9])?)" .
+    sh:pattern "^(?:0[xX](0((\\.0?)?[pP](\\+)?0?|(\\.0?))|1(\\.([0-9a-fA-F]{0,5}[02468aAcCeE]?)?)?[pP](\\+)?(12[0-7]|1[01][0-9]|0?[0-9]?[0-9])?))$" .
 
 ietfRoTy4:generalized-label a sh:NodeShape ;
     rdfs:label "generalized-label" ;
@@ -5450,18 +5450,18 @@ ietfRoTy4:ipv6-multicast-source-address a sh:NodeShape ;
 ietfRoTy4:ipv6-route-origin a sh:NodeShape ;
     rdfs:label "ipv6-route-origin" ;
     sh:datatype xsd:string ;
-    sh:pattern "((([^:]+:){6}(([^:]+:[^:]+)|(.*\\..*)))|((([^:]+:)*[^:]+)?::(([^:]+:)*[^:]+)?)):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0)",
-        "((:|[0-9a-fA-F]{0,4}):)([0-9a-fA-F]{0,4}:){0,5}((([0-9a-fA-F]{0,4}:)?(:|[0-9a-fA-F]{0,4}))|(((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0)" .
+    sh:pattern "^(?:((([^:]+:){6}(([^:]+:[^:]+)|(.*\\..*)))|((([^:]+:)*[^:]+)?::(([^:]+:)*[^:]+)?)):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))$",
+        "^(?:((:|[0-9a-fA-F]{0,4}):)([0-9a-fA-F]{0,4}:){0,5}((([0-9a-fA-F]{0,4}:)?(:|[0-9a-fA-F]{0,4}))|(((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))$" .
 
 ietfRoTy4:ipv6-route-target a sh:NodeShape ;
     rdfs:label "ipv6-route-target" ;
     sh:datatype xsd:string ;
-    sh:pattern "((([^:]+:){6}(([^:]+:[^:]+)|(.*\\..*)))|((([^:]+:)*[^:]+)?::(([^:]+:)*[^:]+)?)):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0)",
-        "((:|[0-9a-fA-F]{0,4}):)([0-9a-fA-F]{0,4}:){0,5}((([0-9a-fA-F]{0,4}:)?(:|[0-9a-fA-F]{0,4}))|(((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0)" .
+    sh:pattern "^(?:((([^:]+:){6}(([^:]+:[^:]+)|(.*\\..*)))|((([^:]+:)*[^:]+)?::(([^:]+:)*[^:]+)?)):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))$",
+        "^(?:((:|[0-9a-fA-F]{0,4}):)([0-9a-fA-F]{0,4}:){0,5}((([0-9a-fA-F]{0,4}:)?(:|[0-9a-fA-F]{0,4}))|(((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))$" .
 
 ietfRoTy4:link-access-type a sh:NodeShape ;
     rdfs:label "link-access-type" ;
-    sh:class ietfRoTy:link-access-type ;
+    sh:class ietfRoTy3:link-access-type ;
     sh:in ( linkAcTy:broadcast linkAcTy:non-broadcast-multiaccess linkAcTy:point-to-multipoint linkAcTy:point-to-point ) ;
     sh:nodeKind sh:IRI .
 
@@ -5478,21 +5478,21 @@ ietfRoTy4:percentage a sh:NodeShape ;
 ietfRoTy4:route-distinguisher a sh:NodeShape ;
     rdfs:label "route-distinguisher" ;
     sh:datatype xsd:string ;
-    sh:pattern "(0:(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0):(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0))|(1:((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(2:(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(6(:[a-fA-F0-9]{2}){6})|(([3-57-9a-fA-F]|[1-9a-fA-F][0-9a-fA-F]{1,3}):[0-9a-fA-F]{1,12})" .
+    sh:pattern "^(?:(0:(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0):(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0))|(1:((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(2:(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(6(:[a-fA-F0-9]{2}){6})|(([3-57-9a-fA-F]|[1-9a-fA-F][0-9a-fA-F]{1,3}):[0-9a-fA-F]{1,12}))$" .
 
 ietfRoTy4:route-origin a sh:NodeShape ;
     rdfs:label "route-origin" ;
     sh:datatype xsd:string ;
-    sh:pattern "(0:(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0):(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0))|(1:((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(2:(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(6(:[a-fA-F0-9]{2}){6})|(([3-57-9a-fA-F]|[1-9a-fA-F][0-9a-fA-F]{1,3}):[0-9a-fA-F]{1,12})" .
+    sh:pattern "^(?:(0:(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0):(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0))|(1:((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(2:(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(6(:[a-fA-F0-9]{2}){6})|(([3-57-9a-fA-F]|[1-9a-fA-F][0-9a-fA-F]{1,3}):[0-9a-fA-F]{1,12}))$" .
 
 ietfRoTy4:route-target a sh:NodeShape ;
     rdfs:label "route-target" ;
     sh:datatype xsd:string ;
-    sh:pattern "(0:(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0):(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0))|(1:((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(2:(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(6(:[a-fA-F0-9]{2}){6})|(([3-57-9a-fA-F]|[1-9a-fA-F][0-9a-fA-F]{1,3}):[0-9a-fA-F]{1,12})" .
+    sh:pattern "^(?:(0:(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0):(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0))|(1:((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(2:(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(6(:[a-fA-F0-9]{2}){6})|(([3-57-9a-fA-F]|[1-9a-fA-F][0-9a-fA-F]{1,3}):[0-9a-fA-F]{1,12}))$" .
 
 ietfRoTy4:route-target-type a sh:NodeShape ;
     rdfs:label "route-target-type" ;
-    sh:class ietfRoTy:route-target-type ;
+    sh:class ietfRoTy3:route-target-type ;
     sh:in ( routTaTy:import routTaTy:export routTaTy:both ) ;
     sh:nodeKind sh:IRI .
 
@@ -5547,12 +5547,12 @@ ietfYaTy:counter64 a sh:NodeShape ;
 ietfYaTy:date-and-time a sh:NodeShape ;
     rdfs:label "date-and-time" ;
     sh:datatype xsd:string ;
-    sh:pattern "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2})" .
+    sh:pattern "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2}))$" .
 
 ietfYaTy:dotted-quad a sh:NodeShape ;
     rdfs:label "dotted-quad" ;
     sh:datatype xsd:string ;
-    sh:pattern "(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])" .
+    sh:pattern "^(?:(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5]))$" .
 
 ietfYaTy:gauge32 a sh:NodeShape ;
     rdfs:label "gauge32" ;
@@ -5565,27 +5565,27 @@ ietfYaTy:gauge64 a sh:NodeShape ;
 ietfYaTy:hex-string a sh:NodeShape ;
     rdfs:label "hex-string" ;
     sh:datatype xsd:string ;
-    sh:pattern "([0-9a-fA-F]{2}(:[0-9a-fA-F]{2})*)?" .
+    sh:pattern "^(?:([0-9a-fA-F]{2}(:[0-9a-fA-F]{2})*)?)$" .
 
 ietfYaTy:mac-address a sh:NodeShape ;
     rdfs:label "mac-address" ;
     sh:datatype xsd:string ;
-    sh:pattern "[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}" .
+    sh:pattern "^(?:[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5})$" .
 
 ietfYaTy:object-identifier a sh:NodeShape ;
     rdfs:label "object-identifier" ;
     sh:datatype xsd:string ;
-    sh:pattern "(([0-1](\\.[1-3]?[0-9]))|(2\\.(0|([1-9]\\d*))))(\\.(0|([1-9]\\d*)))*" .
+    sh:pattern "^(?:(([0-1](\\.[1-3]?[0-9]))|(2\\.(0|([1-9]\\d*))))(\\.(0|([1-9]\\d*)))*)$" .
 
 ietfYaTy:object-identifier-128 a sh:NodeShape ;
     rdfs:label "object-identifier-128" ;
     sh:datatype xsd:string ;
-    sh:pattern "\\d*(\\.\\d*){1,127}" .
+    sh:pattern "^(?:\\d*(\\.\\d*){1,127})$" .
 
 ietfYaTy:phys-address a sh:NodeShape ;
     rdfs:label "phys-address" ;
     sh:datatype xsd:string ;
-    sh:pattern "([0-9a-fA-F]{2}(:[0-9a-fA-F]{2})*)?" .
+    sh:pattern "^(?:([0-9a-fA-F]{2}(:[0-9a-fA-F]{2})*)?)$" .
 
 ietfYaTy:timestamp a sh:NodeShape ;
     rdfs:label "timestamp" ;
@@ -5598,7 +5598,7 @@ ietfYaTy:timeticks a sh:NodeShape ;
 ietfYaTy:uuid a sh:NodeShape ;
     rdfs:label "uuid" ;
     sh:datatype xsd:string ;
-    sh:pattern "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}" .
+    sh:pattern "^(?:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$" .
 
 ietfYaTy:xpath1.0 a sh:NodeShape ;
     rdfs:label "xpath1.0" ;
@@ -5607,8 +5607,8 @@ ietfYaTy:xpath1.0 a sh:NodeShape ;
 ietfYaTy:yang-identifier a sh:NodeShape ;
     rdfs:label "yang-identifier" ;
     sh:datatype xsd:string ;
-    sh:pattern ".|..|[^xX].*|.[^mM].*|..[^lL].*",
-        "[a-zA-Z_][a-zA-Z0-9\\-_.]*" .
+    sh:pattern "^(?:.|..|[^xX].*|.[^mM].*|..[^lL].*)$",
+        "^(?:[a-zA-Z_][a-zA-Z0-9\\-_.]*)$" .
 
 ietfYaTy:zero-based-counter32 a sh:NodeShape ;
     rdfs:label "zero-based-counter32" ;
@@ -5668,13 +5668,13 @@ shapes:actual-site-start a sh:PropertyShape ;
     sh:datatype xsd:dateTime ;
     sh:maxCount 1 ;
     sh:path ex:actual-site-start ;
-    sh:pattern "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2})" .
+    sh:pattern "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2}))$" .
 
 shapes:actual-site-stop a sh:PropertyShape ;
     sh:datatype xsd:dateTime ;
     sh:maxCount 1 ;
     sh:path ex:actual-site-stop ;
-    sh:pattern "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2})" .
+    sh:pattern "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2}))$" .
 
 shapes:admin-key a sh:PropertyShape ;
     sh:datatype xsd:unsignedShort ;
@@ -5696,7 +5696,7 @@ shapes:agi a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:agi ;
-    sh:pattern "(0:(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0):(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0))|(1:((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(2:(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(6(:[a-fA-F0-9]{2}){6})|(([3-57-9a-fA-F]|[1-9a-fA-F][0-9a-fA-F]{1,3}):[0-9a-fA-F]{1,12})" .
+    sh:pattern "^(?:(0:(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0):(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0))|(1:((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(2:(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(6(:[a-fA-F0-9]{2}){6})|(([3-57-9a-fA-F]|[1-9a-fA-F][0-9a-fA-F]{1,3}):[0-9a-fA-F]{1,12}))$" .
 
 shapes:alarm-priority-defect a sh:PropertyShape ;
     sh:class l2svcId:fault-alarm-defect-type ;
@@ -5743,7 +5743,7 @@ shapes:astronomical-body a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:astronomical-body ;
-    sh:pattern "[ -@\\[-\\^_-~]*" .
+    sh:pattern "^(?:[ -@\\[-\\^_-~]*)$" .
 
 shapes:attenuation a sh:PropertyShape ;
     sh:datatype xsd:decimal ;
@@ -5754,7 +5754,7 @@ shapes:auto-ethernet-segment-identifier a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:auto-ethernet-segment-identifier ;
-    sh:pattern "([0-9a-fA-F]{2}(:[0-9a-fA-F]{2})*)?" .
+    sh:pattern "^(?:([0-9a-fA-F]{2}(:[0-9a-fA-F]{2})*)?)$" .
 
 shapes:auto-local-vsi a sh:PropertyShape ;
     sh:datatype xsd:unsignedInt ;
@@ -5779,7 +5779,7 @@ shapes:auto-route-target a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:auto-route-target ;
-    sh:pattern "(0:(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0):(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0))|(1:((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(2:(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(6(:[a-fA-F0-9]{2}){6})|(([3-57-9a-fA-F]|[1-9a-fA-F][0-9a-fA-F]{1,3}):[0-9a-fA-F]{1,12})" .
+    sh:pattern "^(?:(0:(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0):(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0))|(1:((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(2:(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(6(:[a-fA-F0-9]{2}){6})|(([3-57-9a-fA-F]|[1-9a-fA-F][0-9a-fA-F]{1,3}):[0-9a-fA-F]{1,12}))$" .
 
 shapes:auto-rt-enable a sh:PropertyShape ;
     sh:datatype xsd:boolean ;
@@ -5798,7 +5798,7 @@ shapes:bgp-ad-enabled a sh:PropertyShape ;
 shapes:bridge-id a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:path ex:bridge-id ;
-    sh:pattern "[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){7}" .
+    sh:pattern "^(?:[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){7})$" .
 
 shapes:bundling-type a sh:PropertyShape ;
     sh:class l2svcId:bundling-type ;
@@ -5949,7 +5949,7 @@ shapes:discard-unknown-unicast a sh:PropertyShape ;
 shapes:dst-mac-address-mask a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:path ex:dst-mac-address-mask ;
-    sh:pattern "[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}" .
+    sh:pattern "^(?:[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5})$" .
 
 shapes:duplex a sh:PropertyShape ;
     sh:class l2tTypes:duplex-mode ;
@@ -6052,7 +6052,7 @@ shapes:ethernet-segment-identifier a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:ethernet-segment-identifier ;
-    sh:pattern "([0-9a-fA-F]{2}(:[0-9a-fA-F]{2})*)?" .
+    sh:pattern "^(?:([0-9a-fA-F]{2}(:[0-9a-fA-F]{2})*)?)$" .
 
 shapes:exec-default a sh:PropertyShape ;
     sh:class ietfNeAc2:action-type ;
@@ -6097,7 +6097,7 @@ shapes:geodetic-datum a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:geodetic-datum ;
-    sh:pattern "[ -@\\[-\\^_-~]*" .
+    sh:pattern "^(?:[ -@\\[-\\^_-~]*)$" .
 
 shapes:group a sh:PropertyShape ;
     sh:or ( [ sh:node ietfNeAc3:matchall-string-type ] [ sh:node ietfNeAc3:group-name-type ] ) ;
@@ -6127,7 +6127,7 @@ shapes:inner-tag a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:inner-tag ;
-    sh:pattern "([1-9][0-9]{0,3}(-[1-9][0-9]{0,3})?(,[1-9][0-9]{0,3}(-[1-9][0-9]{0,3})?)*)" .
+    sh:pattern "^(?:([1-9][0-9]{0,3}(-[1-9][0-9]{0,3})?(,[1-9][0-9]{0,3}(-[1-9][0-9]{0,3})?)*))$" .
 
 shapes:inner-tpid a sh:PropertyShape ;
     sh:class ieeeDoTy:dot1q-vlan-type ;
@@ -6214,7 +6214,7 @@ shapes:link-type a sh:PropertyShape ;
     sh:path ex:link-type .
 
 shapes:link-up-down-trap-enable a sh:PropertyShape ;
-    sh:class ietfIn3:link-up-down-trap-enable ;
+    sh:class ietfIn2:link-up-down-trap-enable ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
     sh:path ex:link-up-down-trap-enable .
@@ -6267,7 +6267,7 @@ shapes:management-mac a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:management-mac ;
-    sh:pattern "[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}" .
+    sh:pattern "^(?:[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5})$" .
 
 shapes:management-vlan a sh:PropertyShape ;
     sh:datatype xsd:string ;
@@ -6357,7 +6357,7 @@ shapes:outer-tag a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:outer-tag ;
-    sh:pattern "([1-9][0-9]{0,3}(-[1-9][0-9]{0,3})?(,[1-9][0-9]{0,3}(-[1-9][0-9]{0,3})?)*)" .
+    sh:pattern "^(?:([1-9][0-9]{0,3}(-[1-9][0-9]{0,3})?(,[1-9][0-9]{0,3}(-[1-9][0-9]{0,3})?)*))$" .
 
 shapes:outer-tpid a sh:PropertyShape ;
     sh:class ieeeDoTy:dot1q-vlan-type ;
@@ -6606,7 +6606,7 @@ shapes:split-horizon-filtering a sh:PropertyShape ;
 shapes:src-mac-address-mask a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:path ex:src-mac-address-mask ;
-    sh:pattern "[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}" .
+    sh:pattern "^(?:[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5})$" .
 
 shapes:standby-state a sh:PropertyShape ;
     sh:class hwTypes:standby-state ;
@@ -6618,7 +6618,7 @@ shapes:state-last-changed a sh:PropertyShape ;
     sh:datatype xsd:dateTime ;
     sh:maxCount 1 ;
     sh:path ex:state-last-changed ;
-    sh:pattern "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2})" .
+    sh:pattern "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2}))$" .
 
 shapes:stp-rstp-mstp a sh:PropertyShape ;
     sh:class l2svcTypes:control-mode ;
@@ -6641,7 +6641,7 @@ shapes:system-id a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:system-id ;
-    sh:pattern "[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}" .
+    sh:pattern "^(?:[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5})$" .
 
 shapes:t-ldp-pw-type a sh:PropertyShape ;
     sh:class l2nmId:t-ldp-pw-type ;
@@ -6744,7 +6744,7 @@ shapes:value-timestamp a sh:PropertyShape ;
     sh:datatype xsd:dateTime ;
     sh:maxCount 1 ;
     sh:path ex:value-timestamp ;
-    sh:pattern "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2})" .
+    sh:pattern "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2}))$" .
 
 shapes:value-type a sh:PropertyShape ;
     sh:class hwTypes:sensor-value-type ;
@@ -6854,7 +6854,7 @@ ietfInTy:domain-name a sh:NodeShape ;
     sh:datatype xsd:string ;
     sh:maxLength 253 ;
     sh:minLength 1 ;
-    sh:pattern "((([a-zA-Z0-9_]([a-zA-Z0-9\\-_]){0,61})?[a-zA-Z0-9]\\.)*([a-zA-Z0-9_]([a-zA-Z0-9\\-_]){0,61})?[a-zA-Z0-9]\\.?)|\\." .
+    sh:pattern "^(?:((([a-zA-Z0-9_]([a-zA-Z0-9\\-_]){0,61})?[a-zA-Z0-9]\\.)*([a-zA-Z0-9_]([a-zA-Z0-9\\-_]){0,61})?[a-zA-Z0-9]\\.?)|\\.)$" .
 
 ietfInTy:ip-address a sh:NodeShape ;
     rdfs:label "ip-address" ;
@@ -6863,23 +6863,23 @@ ietfInTy:ip-address a sh:NodeShape ;
 ietfInTy:ipv4-address-no-zone a sh:NodeShape ;
     rdfs:label "ipv4-address-no-zone" ;
     sh:datatype xsd:string ;
-    sh:pattern "[0-9\\.]*" .
+    sh:pattern "^(?:[0-9\\.]*)$" .
 
 ietfInTy:ipv4-prefix a sh:NodeShape ;
     rdfs:label "ipv4-prefix" ;
     sh:datatype xsd:string ;
-    sh:pattern "(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])/(([0-9])|([1-2][0-9])|(3[0-2]))" .
+    sh:pattern "^(?:(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])/(([0-9])|([1-2][0-9])|(3[0-2])))$" .
 
 ietfInTy:ipv6-address-no-zone a sh:NodeShape ;
     rdfs:label "ipv6-address-no-zone" ;
     sh:datatype xsd:string ;
-    sh:pattern "[0-9a-fA-F:\\.]*" .
+    sh:pattern "^(?:[0-9a-fA-F:\\.]*)$" .
 
 ietfInTy:ipv6-prefix a sh:NodeShape ;
     rdfs:label "ipv6-prefix" ;
     sh:datatype xsd:string ;
-    sh:pattern "((:|[0-9a-fA-F]{0,4}):)([0-9a-fA-F]{0,4}:){0,5}((([0-9a-fA-F]{0,4}:)?(:|[0-9a-fA-F]{0,4}))|(((25[0-5]|2[0-4][0-9]|[01]?[0-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9]?[0-9])))(/(([0-9])|([0-9]{2})|(1[0-1][0-9])|(12[0-8])))",
-        "(([^:]+:){6}(([^:]+:[^:]+)|(.*\\..*)))|((([^:]+:)*[^:]+)?::(([^:]+:)*[^:]+)?)(/.+)" .
+    sh:pattern "^(?:((:|[0-9a-fA-F]{0,4}):)([0-9a-fA-F]{0,4}:){0,5}((([0-9a-fA-F]{0,4}:)?(:|[0-9a-fA-F]{0,4}))|(((25[0-5]|2[0-4][0-9]|[01]?[0-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9]?[0-9])))(/(([0-9])|([0-9]{2})|(1[0-1][0-9])|(12[0-8]))))$",
+        "^(?:(([^:]+:){6}(([^:]+:[^:]+)|(.*\\..*)))|((([^:]+:)*[^:]+)?::(([^:]+:)*[^:]+)?)(/.+))$" .
 
 ietfNeAc3:access-operations-type a sh:NodeShape ;
     rdfs:label "access-operations-type" ;
@@ -6888,17 +6888,17 @@ ietfNeAc3:access-operations-type a sh:NodeShape ;
 ietfNeAc3:group-name-type a sh:NodeShape ;
     rdfs:label "group-name-type" ;
     sh:datatype xsd:string ;
-    sh:pattern "[^\\*].*" .
+    sh:pattern "^(?:[^\\*].*)$" .
 
 ietfRoTy4:ipv4-multicast-group-address a sh:NodeShape ;
     rdfs:label "ipv4-multicast-group-address" ;
     sh:datatype xsd:string ;
-    sh:pattern "(2((2[4-9])|(3[0-9]))\\.).*" .
+    sh:pattern "^(?:(2((2[4-9])|(3[0-9]))\\.).*)$" .
 
 ietfRoTy4:ipv6-multicast-group-address a sh:NodeShape ;
     rdfs:label "ipv6-multicast-group-address" ;
     sh:datatype xsd:string ;
-    sh:pattern "(([fF]{2}[0-9a-fA-F]{2}):).*" .
+    sh:pattern "^(?:(([fF]{2}[0-9a-fA-F]{2}):).*)$" .
 
 ietfRoTy4:mpls-label-general-use a sh:NodeShape ;
     rdfs:label "mpls-label-general-use" ;
@@ -6908,7 +6908,7 @@ ietfRoTy4:mpls-label-general-use a sh:NodeShape ;
 
 ietfRoTy4:mpls-label-special-purpose a sh:NodeShape ;
     rdfs:label "mpls-label-special-purpose" ;
-    sh:class ietfRoTy2:mpls-label-special-purpose-value ;
+    sh:class ietfRoTy:mpls-label-special-purpose-value ;
     sh:nodeKind sh:IRI .
 
 ex:vpn-type sh:condition "not(derived-from-or-self(current(), 'vpn-common:l3vpn'))" ;
@@ -6971,7 +6971,7 @@ ex:member-link-tp rdfs:comment "Conditional: exists when ../lag = 'true'" ;
     sh:deactivated "../lag = 'true'" .
 
 shapes:admin-status a sh:PropertyShape ;
-    sh:class ietfIn3:admin-status ;
+    sh:class ietfIn2:admin-status ;
     sh:maxCount 1 ;
     sh:minCount 1 ;
     sh:nodeKind sh:IRI ;
@@ -6986,7 +6986,7 @@ shapes:auto-assigned-rd a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:auto-assigned-rd ;
-    sh:pattern "(0:(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0):(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0))|(1:((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(2:(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(6(:[a-fA-F0-9]{2}){6})|(([3-57-9a-fA-F]|[1-9a-fA-F][0-9a-fA-F]{1,3}):[0-9a-fA-F]{1,12})" .
+    sh:pattern "^(?:(0:(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0):(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0))|(1:((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(2:(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(6(:[a-fA-F0-9]{2}){6})|(([3-57-9a-fA-F]|[1-9a-fA-F][0-9a-fA-F]{1,3}):[0-9a-fA-F]{1,12}))$" .
 
 shapes:auto-assigned-rd-suffix a sh:PropertyShape ;
     sh:datatype xsd:unsignedShort ;
@@ -6997,7 +6997,7 @@ shapes:backbone-src-mac a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:backbone-src-mac ;
-    sh:pattern "[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}" .
+    sh:pattern "^(?:[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5})$" .
 
 shapes:bearer-reference a sh:PropertyShape ;
     sh:datatype xsd:string ;
@@ -7049,7 +7049,7 @@ shapes:country-code a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:country-code ;
-    sh:pattern "[A-Z]{2}" .
+    sh:pattern "^(?:[A-Z]{2})$" .
 
 shapes:customer-name a sh:PropertyShape ;
     sh:datatype xsd:string ;
@@ -7061,19 +7061,19 @@ shapes:discontinuity-time a sh:PropertyShape ;
     sh:maxCount 1 ;
     sh:minCount 1 ;
     sh:path ex:discontinuity-time ;
-    sh:pattern "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2})" .
+    sh:pattern "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2}))$" .
 
 shapes:dst-mac a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:dst-mac ;
-    sh:pattern "[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}" .
+    sh:pattern "^(?:[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5})$" .
 
 shapes:dst-mac-address a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:dst-mac-address ;
-    sh:pattern "[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}" .
+    sh:pattern "^(?:[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5})$" .
 
 shapes:duplicate-ip-detection-interval a sh:PropertyShape ;
     sh:datatype xsd:unsignedShort ;
@@ -7254,7 +7254,7 @@ shapes:mfg-date a sh:PropertyShape ;
     sh:datatype xsd:dateTime ;
     sh:maxCount 1 ;
     sh:path ex:mfg-date ;
-    sh:pattern "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2})" .
+    sh:pattern "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2}))$" .
 
 shapes:mini-link-num a sh:PropertyShape ;
     sh:datatype xsd:unsignedInt ;
@@ -7314,7 +7314,7 @@ shapes:phys-address a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:phys-address ;
-    sh:pattern "([0-9a-fA-F]{2}(:[0-9a-fA-F]{2})*)?" .
+    sh:pattern "^(?:([0-9a-fA-F]{2}(:[0-9a-fA-F]{2})*)?)$" .
 
 shapes:policing a sh:PropertyShape ;
     sh:class l2svcId:policing ;
@@ -7347,7 +7347,7 @@ shapes:rd a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:rd ;
-    sh:pattern "(0:(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0):(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0))|(1:((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(2:(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(6(:[a-fA-F0-9]{2}){6})|(([3-57-9a-fA-F]|[1-9a-fA-F][0-9a-fA-F]{1,3}):[0-9a-fA-F]{1,12})" .
+    sh:pattern "^(?:(0:(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0):(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0))|(1:((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(2:(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(6(:[a-fA-F0-9]{2}){6})|(([3-57-9a-fA-F]|[1-9a-fA-F][0-9a-fA-F]{1,3}):[0-9a-fA-F]{1,12}))$" .
 
 shapes:rd-suffix a sh:PropertyShape ;
     sh:datatype xsd:unsignedShort ;
@@ -7358,10 +7358,10 @@ shapes:route-target a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:route-target ;
-    sh:pattern "(0:(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0):(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0))|(1:((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(2:(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(6(:[a-fA-F0-9]{2}){6})|(([3-57-9a-fA-F]|[1-9a-fA-F][0-9a-fA-F]{1,3}):[0-9a-fA-F]{1,12})" .
+    sh:pattern "^(?:(0:(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0):(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0))|(1:((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(2:(429496729[0-5]|42949672[0-8][0-9]|4294967[01][0-9]{2}|429496[0-6][0-9]{3}|42949[0-5][0-9]{4}|4294[0-8][0-9]{5}|429[0-3][0-9]{6}|42[0-8][0-9]{7}|4[01][0-9]{8}|[1-3][0-9]{9}|[1-9][0-9]{0,8}|0):(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))|(6(:[a-fA-F0-9]{2}){6})|(([3-57-9a-fA-F]|[1-9a-fA-F][0-9a-fA-F]{1,3}):[0-9a-fA-F]{1,12}))$" .
 
 shapes:route-target-type a sh:PropertyShape ;
-    sh:class ietfRoTy:route-target-type ;
+    sh:class ietfRoTy3:route-target-type ;
     sh:maxCount 1 ;
     sh:minCount 1 ;
     sh:nodeKind sh:IRI ;
@@ -7373,7 +7373,7 @@ shapes:router-id a sh:PropertyShape ;
     sh:path ex:router-id .
 
 shapes:session-type a sh:PropertyShape ;
-    sh:class ietfL2Nt:session-type,
+    sh:class ietfL2Nt2:session-type,
         l2svcTypes:session-type ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
@@ -7389,13 +7389,13 @@ shapes:src-mac a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:src-mac ;
-    sh:pattern "[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}" .
+    sh:pattern "^(?:[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5})$" .
 
 shapes:src-mac-address a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:src-mac-address ;
-    sh:pattern "[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}" .
+    sh:pattern "^(?:[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5})$" .
 
 shapes:state a sh:PropertyShape ;
     sh:datatype xsd:string ;
@@ -7571,14 +7571,14 @@ shapes:mac-address a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:mac-address ;
-    sh:pattern "[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}" .
+    sh:pattern "^(?:[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5})$" .
 
 shapes:mac-gp-address a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:minCount 1 ;
     sh:path ex:mac-gp-address ;
-    sh:pattern "[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}" .
+    sh:pattern "^(?:[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5})$" .
 
 shapes:match-application a sh:PropertyShape ;
     sh:class l2svcId:customer-application,
@@ -7593,7 +7593,7 @@ shapes:mep-level a sh:PropertyShape ;
     sh:path ex:mep-level .
 
 shapes:mep-up-down a sh:PropertyShape ;
-    sh:class ietfL2Nt:mep-up-down,
+    sh:class ietfL2Nt2:mep-up-down,
         l2svcTypes:mep-up-down ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
@@ -7605,7 +7605,7 @@ shapes:mfg-name a sh:PropertyShape ;
     sh:path ex:mfg-name .
 
 shapes:multicast-site-type a sh:PropertyShape ;
-    sh:class ietfL2Nt:multicast-site-type,
+    sh:class ietfL2Nt2:multicast-site-type,
         l2svcTypes:multicast-site-type ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
@@ -7618,7 +7618,7 @@ shapes:ne-id a sh:PropertyShape ;
 
 shapes:oper-status a sh:PropertyShape ;
     sh:class hwTypes:sensor-status,
-        ietfIn3:oper-status ;
+        ietfIn2:oper-status ;
     sh:maxCount 1 ;
     sh:minCount 1 ;
     sh:nodeKind sh:IRI ;
@@ -7667,7 +7667,7 @@ shapes:timestamp a sh:PropertyShape ;
     sh:datatype xsd:dateTime ;
     sh:maxCount 1 ;
     sh:path ex:timestamp ;
-    sh:pattern "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2})" .
+    sh:pattern "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2}))$" .
 
 shapes:tree-flavor a sh:PropertyShape ;
     sh:class l2svcId:multicast-tree-type,
@@ -7679,7 +7679,7 @@ shapes:valid-until a sh:PropertyShape ;
     sh:datatype xsd:dateTime ;
     sh:maxCount 1 ;
     sh:path ex:valid-until ;
-    sh:pattern "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2})" .
+    sh:pattern "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2}))$" .
 
 shapes:vlan-id a sh:PropertyShape ;
     sh:datatype xsd:unsignedInt,
@@ -7858,7 +7858,7 @@ shapes:retry-timer a sh:PropertyShape ;
 ietfNeAc3:matchall-string-type a sh:NodeShape ;
     rdfs:label "matchall-string-type" ;
     sh:datatype xsd:string ;
-    sh:pattern "\\*" .
+    sh:pattern "^(?:\\*)$" .
 
 shapes:action a sh:PropertyShape ;
     sh:class l2nmId:mac-action,
@@ -7916,24 +7916,24 @@ shapes:uuid a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:uuid ;
-    sh:pattern "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}" .
+    sh:pattern "^(?:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$" .
 
 ietfInTy:ipv4-address a sh:NodeShape ;
     rdfs:label "ipv4-address" ;
     sh:datatype xsd:string ;
-    sh:pattern "(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])(%[\\p{N}\\p{L}]+)?" .
+    sh:pattern "^(?:(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])(%[\\p{N}\\p{L}]+)?)$" .
 
 ietfInTy:ipv6-address a sh:NodeShape ;
     rdfs:label "ipv6-address" ;
     sh:datatype xsd:string ;
-    sh:pattern "((:|[0-9a-fA-F]{0,4}):)([0-9a-fA-F]{0,4}:){0,5}((([0-9a-fA-F]{0,4}:)?(:|[0-9a-fA-F]{0,4}))|(((25[0-5]|2[0-4][0-9]|[01]?[0-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9]?[0-9])))(%[\\p{N}\\p{L}]+)?",
-        "(([^:]+:){6}(([^:]+:[^:]+)|(.*\\..*)))|((([^:]+:)*[^:]+)?::(([^:]+:)*[^:]+)?)(%.+)?" .
+    sh:pattern "^(?:((:|[0-9a-fA-F]{0,4}):)([0-9a-fA-F]{0,4}:){0,5}((([0-9a-fA-F]{0,4}:)?(:|[0-9a-fA-F]{0,4}))|(((25[0-5]|2[0-4][0-9]|[01]?[0-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9]?[0-9])))(%[\\p{N}\\p{L}]+)?)$",
+        "^(?:(([^:]+:){6}(([^:]+:[^:]+)|(.*\\..*)))|((([^:]+:)*[^:]+)?::(([^:]+:)*[^:]+)?)(%.+)?)$" .
 
 shapes:last-change a sh:PropertyShape ;
     sh:datatype xsd:dateTime ;
     sh:maxCount 1 ;
     sh:path ex:last-change ;
-    sh:pattern "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2})" .
+    sh:pattern "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2}))$" .
 
 shapes:description a sh:PropertyShape ;
     sh:datatype xsd:string ;
@@ -7941,7 +7941,7 @@ shapes:description a sh:PropertyShape ;
     sh:path ex:description .
 
 shapes:type a sh:PropertyShape ;
-    sh:class ietfIn2:interface-type,
+    sh:class ietfIn3:interface-type,
         l2svcId:bum-type,
         l2svcId:bw-type,
         l2svcId:management,
@@ -7966,5 +7966,5 @@ shapes:name a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:name ;
-    sh:pattern "[^\\*].*" .
+    sh:pattern "^(?:[^\\*].*)$" .
 

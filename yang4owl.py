@@ -598,7 +598,7 @@ class YANGToOWL:
         if 'patterns' in constraints and isinstance(constraints['patterns'], list):
             for pattern in constraints['patterns']:
                 if pattern:
-                    self.shacl_graph.add((uri, SH.pattern, Literal(pattern)))
+                    self._add_pattern(uri, pattern)
                     self.constraint_count += 1
 
     def _process_xpath_constraints(self, stmt: Any, uri: URIRef) -> None:
@@ -964,7 +964,7 @@ class YANGToOWL:
             self.shacl_graph.add((ps, SH.maxCount, Literal(int(max_count), datatype=XSD.integer)))
 
         if pattern is not None:
-            self.shacl_graph.add((ps, SH.pattern, Literal(pattern)))
+            self._add_pattern(ps, pattern)
         if min_inclusive is not None:
             self.shacl_graph.add((ps, SH.minInclusive, Literal(min_inclusive)))
         if max_inclusive is not None:
@@ -1472,8 +1472,8 @@ SELECT $this WHERE {{
                     if 'maxLength' in constraints['length']: self.shacl_graph.add((shape_uri, SH.maxLength, Literal(constraints['length']['maxLength'])))
                 if 'patterns' in constraints and isinstance(constraints['patterns'], list):
                     for pattern in constraints['patterns']:
-                        self.shacl_graph.add((shape_uri, SH.pattern, Literal(pattern)))
-            
+                        self._add_pattern(shape_uri, pattern)
+
             parent_node_shape = self._ensure_node_shape(parent_uri)
             self.shacl_graph.add((parent_node_shape, SH.property, shape_uri))
 
@@ -1731,6 +1731,12 @@ SELECT $this WHERE {{
                         self.graph.add((uri, RDF.type, OWL.Class))
                         self.class_paths[normalized_path] = uri
 
+    def _add_pattern(self, shape: Any, pattern: str) -> None:
+        """sh:pattern for a YANG pattern. YANG (XSD regex) patterns must match the whole value, while
+        sh:pattern (SPARQL REGEX) matches any substring, so anchor it; the non-capturing group keeps a
+        top-level alternation (a|b) inside the anchors."""
+        self.shacl_graph.add((shape, SH.pattern, Literal(f"^(?:{pattern})$")))
+
     def _add_rdf_list(self, subject: Any, predicate: URIRef, items: List[Any]) -> None:
         """Attach items to subject as an RDF list in the SHACL graph (for sh:or / sh:in)."""
         if not items:
@@ -1764,7 +1770,7 @@ SELECT $this WHERE {{
         if 'minLength' in ln: self.shacl_graph.add((shape, SH.minLength, Literal(ln['minLength'])))
         if 'maxLength' in ln: self.shacl_graph.add((shape, SH.maxLength, Literal(ln['maxLength'])))
         for p in c.get('patterns', []):
-            self.shacl_graph.add((shape, SH.pattern, Literal(p)))
+            self._add_pattern(shape, p)
 
     def _add_type_constraints(self, shape: Any, type_stmt: Any, module: str, in_union: bool = False) -> None:
         """SHACL constraints for a YANG type statement, added to shape (a NodeShape, PropertyShape or
@@ -1863,7 +1869,7 @@ SELECT $this WHERE {{
                     if constraints:
                         if 'patterns' in constraints:
                             for pattern in constraints['patterns']:
-                                self.shacl_graph.add((shape_uri, SH.pattern, Literal(pattern)))
+                                self._add_pattern(shape_uri, pattern)
                         if 'length' in constraints:
                             l = constraints['length']
                             if 'minLength' in l: self.shacl_graph.add((shape_uri, SH.minLength, Literal(l['minLength'])))
