@@ -94,7 +94,6 @@ Module names in the generated URIs come from the **file name** (version suffix r
 Layer outputs are close to, but not strictly, additive: leaf properties are named by leaf name only, so when a same-named leaf appears in another module the `isDefinedBy` attribution can change (a handful of triples per layer).
 
 **Known limitations**
-- `iana-if-type` (in `yang/common/`) imports `ietf-interfaces` (RFC 8343), which is not in `yang/`; its ~290 interface-type identities therefore subclass an undefined `identity/ietf-interfaces/interface-type`. Add `ietf-interfaces` to `yang/common/` to resolve it.
 - `yang/simap/` modules were extracted from the IETF drafts with `xym`-style extraction and then corrected so they parse (see the comment header in each file for the exact changes). The draft text itself contains the errors; re-extract when newer draft revisions are published.
 - SIMAP-only TBoxes still contain a few overlay terms that refer to inventory classes (for example `network-element`), because the semantic overlay is always applied unless `--raw` is used.
 - `ieee802-dot1x-types.yang` in `yang/layer2-topology/` is not imported by any module.
