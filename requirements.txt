@@ -1,0 +1,2 @@
+pyang>=2.6
+rdflib>=7.0

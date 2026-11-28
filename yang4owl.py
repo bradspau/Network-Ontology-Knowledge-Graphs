@@ -50,7 +50,6 @@ Author: YANG-to-OWL Converter v4.7.35
 Date: 2026-06-14
 """
 
-from os import name
 import sys
 import argparse
 from pathlib import Path
@@ -59,14 +58,13 @@ import logging
 import re
 
 try:
-    from pyang import context, repository, statements
+    from pyang import context, repository
 except ImportError:
     print("ERROR: pyang not found. Install with: pip install pyang")
     sys.exit(1)
 
 from rdflib import Graph, Namespace, URIRef, Literal, RDF, RDFS, XSD, BNode
 from rdflib.namespace import OWL, PROV
-from rdflib.collection import Collection
 
 SH = Namespace("http://www.w3.org/ns/shacl#")
 
@@ -512,6 +510,7 @@ class YANGToOWL:
         self.augment_targets: Dict[str, Dict] = {}
         self.module_namespaces: Dict[str, str] = {}
         self.current_module_name: Optional[str] = None
+        self._grouping_scope_module: Optional[str] = None  # module defining the grouping being expanded
         self.identity_resolver: Optional[IdentityResolver] = None
         self.identity_class_uris: Dict[str, URIRef] = {}
         self.leafref_resolver: Optional[EnhancedLeafrefResolver] = None
@@ -544,6 +543,17 @@ class YANGToOWL:
             root_module = stmt.top
             
         if root_module and hasattr(root_module, 'substmts'):
+            # A module's own prefix refers to the module itself (e.g. 'ianahw:' inside iana-hardware).
+            for sub in root_module.substmts:
+                if sub.keyword == 'prefix' and getattr(sub, 'arg', None) == prefix:
+                    # Return the name this converter keys the module by (derived from
+                    # the file name), which can differ from the 'module' statement name.
+                    for key, mod in self.resolver.modules.items():
+                        if mod is root_module:
+                            return extract_module_name(key)
+                    own = getattr(root_module, 'arg', None)
+                    if own:
+                        return extract_module_name(own)
             for sub in root_module.substmts:
                 if sub.keyword == 'import':
                     if hasattr(sub, 'substmts'):
@@ -633,15 +643,22 @@ class YANGToOWL:
 
     def _get_identity_uri(self, stmt: Any, identity_name: str) -> URIRef:
         clean_name = identity_name.split(':')[-1]
-        target_mod = self.current_module_name
+        target_mod = self._grouping_scope_module or self.current_module_name
         if ':' in identity_name:
+            # Prefixed base: resolve via the imports of the module that contains stmt.
             prefix = identity_name.split(':')[0]
             target_mod = self._get_target_module_from_prefix(stmt, prefix)
+        else:
+            # Unprefixed base refers to an identity in the module that contains stmt
+            # (e.g. a typedef from another module used here).
+            own = self._get_typedef_module(stmt)
+            if own and own != 'unknown':
+                target_mod = own
         return self.ex[f"identity/{target_mod}/{clean_name}"]
 
     def _get_grouping_uri(self, stmt: Any, grouping_name: str) -> URIRef:
         clean_name = grouping_name.split(':')[-1]
-        target_mod = self.current_module_name
+        target_mod = self._grouping_scope_module or self.current_module_name
         if ':' in grouping_name:
             prefix = grouping_name.split(':')[0]
             target_mod = self._get_target_module_from_prefix(stmt, prefix)
@@ -854,7 +871,7 @@ class YANGToOWL:
         log.info(f"[Output] Saving Validation SHACL Shapes to {shacl_file}...")
         self.shacl_graph.serialize(destination=shacl_file, format='turtle')
         
-        log.info(f"\n" + "=" * 20 + " CONVERSION REPORT " + "=" * 20)
+        log.info("\n" + "=" * 20 + " CONVERSION REPORT " + "=" * 20)
         log.info(f"✓ Ontology triples generated: {len(self.graph)}")
         log.info(f"✓ SHACL triples generated: {len(self.shacl_graph)}")
         log.info(f"✓ SHACL Shapes created: {len(self.typedef_restrictions)}")
@@ -1260,7 +1277,7 @@ SELECT $this WHERE {{
             if hasattr(resolved_type_stmt, 'substmts'):
                 for sub in resolved_type_stmt.substmts:
                     if hasattr(sub, 'keyword') and sub.keyword == 'base':
-                        base_identity = sub.arg.split(':')[-1]
+                        base_identity = sub.arg  # keep prefix so the defining module can be resolved
                         break
             self.identityref_resolved_count += 1
             self.graph.add((uri, RDF.type, OWL.ObjectProperty))
@@ -1286,7 +1303,7 @@ SELECT $this WHERE {{
                             base_id = None
                             for sub in union_sub.substmts:
                                 if sub.keyword == 'base':
-                                    base_id = sub.arg.split(':')[-1]
+                                    base_id = sub.arg  # keep prefix (see identityref above)
                                     break
                             if base_id:
                                 union_members.append(('class', self._get_identity_uri(union_sub, base_id)))
@@ -1527,7 +1544,7 @@ SELECT $this WHERE {{
         refine_resolver = RefineResolver()
         refines = refine_resolver.extract_refines(uses_stmt)
         
-        target_mod = self.current_module_name
+        target_mod = self._grouping_scope_module or self.current_module_name
         if ':' in grouping_name:
             prefix = grouping_name.split(':')[0]
             target_mod = self._get_target_module_from_prefix(uses_stmt, prefix)
@@ -1541,63 +1558,72 @@ SELECT $this WHERE {{
         # Ensure the target class has a NodeShape to hold refinements
         self._ensure_node_shape(target_uri)
 
-        for child_name, child_stmt, keyword in grouping_children:
-            if keyword == 'uses':
-                self._process_uses_in_container(child_stmt, target_path, target_uri)
-                continue
+        # Unprefixed 'uses' inside a grouping (including inside nested containers)
+        # must be LOOKED UP in the module that DEFINES the grouping. Only the lookup
+        # is scoped; current_module_name (paths/attribution) is left unchanged.
+        saved_scope = self._grouping_scope_module
+        self._grouping_scope_module = target_mod
+        try:
+            for child_name, child_stmt, keyword in grouping_children:
+                if keyword == 'uses':
+                    self._process_uses_in_container(child_stmt, target_path, target_uri)
+                    continue
 
-            child_path = f"{target_path}/{child_name}"
-            child_uri = self.ex[child_path.lstrip('/')]
-            refine_props = refines.get(child_name, {})
-            parent_prov = self.prov_paths.get(target_path, "")
+                child_path = f"{target_path}/{child_name}"
+                child_uri = self.ex[child_path.lstrip('/')]
+                refine_props = refines.get(child_name, {})
+                parent_prov = self.prov_paths.get(target_path, "")
 
-            # Determine the correct valid SHACL property URI for the constraint
-            if keyword in ('container', 'list'):
-                clean_child_name = child_name[5:] if child_name.startswith('case-') else child_name
-                prop_name = 'has' + ''.join(word.capitalize() for word in clean_child_name.split('-'))
-                property_uri = self.ex[f"{target_path.lstrip('/')}/{prop_name}"]
-            else:
-                property_uri = child_uri
-
-            # A. Process the child node normally to ensure its URI and type exist
-            if keyword in ('leaf', 'leaf-list'):
-                self._process_leaf(child_stmt, child_path, target_uri, parent_prov, is_leaf_list=(keyword == 'leaf-list'))
-            elif keyword in ('container', 'list'):
-                if keyword == 'container':
-                    self._process_container(child_stmt, child_path, target_uri, parent_prov)
+                # Determine the correct valid SHACL property URI for the constraint
+                if keyword in ('container', 'list'):
+                    clean_child_name = child_name[5:] if child_name.startswith('case-') else child_name
+                    prop_name = 'has' + ''.join(word.capitalize() for word in clean_child_name.split('-'))
+                    property_uri = self.ex[f"{target_path.lstrip('/')}/{prop_name}"]
                 else:
-                    self._process_list(child_stmt, child_path, target_uri, parent_prov)
-            elif keyword == 'choice':
-                self._process_choice(child_stmt, target_path, target_uri, parent_prov)
+                    property_uri = child_uri
 
-            # B. Apply SHACL Refinements to the correct Property Path
-            min_c = None
-            max_c = None
+                # A. Process the child node normally to ensure its URI and type exist
+                if keyword in ('leaf', 'leaf-list'):
+                    self._process_leaf(child_stmt, child_path, target_uri, parent_prov, is_leaf_list=(keyword == 'leaf-list'))
+                elif keyword in ('container', 'list'):
+                    if keyword == 'container':
+                        self._process_container(child_stmt, child_path, target_uri, parent_prov)
+                    else:
+                        self._process_list(child_stmt, child_path, target_uri, parent_prov)
+                elif keyword == 'choice':
+                    self._process_choice(child_stmt, target_path, target_uri, parent_prov)
 
-            if refine_props.get('mandatory') == 'true':
-                min_c = 1
-            elif refine_props.get('min-elements'):
-                try:
-                    min_c = int(refine_props.get('min-elements'))
-                except ValueError: pass
+                # B. Apply SHACL Refinements to the correct Property Path
+                min_c = None
+                max_c = None
+
+                if refine_props.get('mandatory') == 'true':
+                    min_c = 1
+                elif refine_props.get('min-elements'):
+                    try:
+                        min_c = int(refine_props.get('min-elements'))
+                    except ValueError: pass
                 
-            if refine_props.get('max-elements'):
-                try:
-                    val = refine_props.get('max-elements')
-                    if val != 'unbounded':
-                        max_c = int(val)
-                except ValueError: pass
+                if refine_props.get('max-elements'):
+                    try:
+                        val = refine_props.get('max-elements')
+                        if val != 'unbounded':
+                            max_c = int(val)
+                    except ValueError: pass
 
-            # If any refinements exist, add a specific PropertyShape to the target NodeShape
-            if min_c is not None or max_c is not None:
-                self._add_property_shape(
-                    target_uri,
-                    property_uri,
-                    min_count=min_c,
-                    max_count=max_c,
-                    message=f"Refined constraint for {child_name} in {target_uri.split('/')[-1]}"
-                )
+                # If any refinements exist, add a specific PropertyShape to the target NodeShape
+                if min_c is not None or max_c is not None:
+                    self._add_property_shape(
+                        target_uri,
+                        property_uri,
+                        min_count=min_c,
+                        max_count=max_c,
+                        message=f"Refined constraint for {child_name} in {target_uri.split('/')[-1]}"
+                    )
                 
+        finally:
+            self._grouping_scope_module = saved_scope
+
         self.uses_count += 1
 
     def _process_deferred_augmentations(self) -> None:
@@ -2280,11 +2306,11 @@ class ABoxConnectivityEnricher:
         python yang4owl.py --abox-enrich data.ttl --abox-out data_enriched.ttls
 
     Usage (programmatic):
-        enricher = ABoxConnectivityEnricher("data.ttl", "http://www.huawei.com/ontology")
+        enricher = ABoxConnectivityEnricher("data.ttl", "http://example.org/ontology")
         enricher.enrich("data_enriched.ttls")
     """
 
-    def __init__(self, abox_file: str, base_uri: str = "http://www.huawei.com/ontology"):
+    def __init__(self, abox_file: str, base_uri: str = "http://example.org/ontology"):
         self.abox_file = Path(abox_file)
         self.base_uri  = base_uri.rstrip('/')
         self.ex        = Namespace(self.base_uri + '/')
@@ -2302,7 +2328,7 @@ class ABoxConnectivityEnricher:
         Turtle* file to output_file.  Returns the count of links materialised.
         """
         log.info(f"\n{'='*60}")
-        log.info(f" ABoxConnectivityEnricher  v4.7.35")
+        log.info(" ABoxConnectivityEnricher  v4.7.35")
         log.info(f" Input : {self.abox_file}")
         log.info(f" Output: {output_file}")
         log.info(f"{'='*60}")
@@ -2438,7 +2464,7 @@ def main():
     parser.add_argument('--yang-dir',     dest='yang_dir_opt',    default=None, help='Directory containing YANG files')
     parser.add_argument('--output',       dest='output_file_opt', default=None, help='Output RDF/Turtle TBox file')
     parser.add_argument('--modules',      default='simap-yang.yang', help='Main YANG module to process')
-    parser.add_argument('--base-uri',     default='http://www.huawei.com/ontology', help='Base URI for ontology')
+    parser.add_argument('--base-uri',     default='http://example.org/ontology', help='Base URI (namespace) for the generated ontology; must match the namespace used by your ABox data')
     parser.add_argument('--verbose',      action='store_true', help='Enable verbose debug logging')
     parser.add_argument('--raw',          action='store_true', dest='raw_mode', help='Skip custom TBox semantic overlays for a raw YANG-to-OWL conversion')
     parser.add_argument('--html',         dest='html_output', default=None,
