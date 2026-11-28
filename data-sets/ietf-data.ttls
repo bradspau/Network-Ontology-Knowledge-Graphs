@@ -63901,6 +63901,7 @@ inv-cab:cable_2
     ex:id "cable_2" ;
     ex:cable-role nwiPassId:internal-cable ;
     rdfs:comment "internal cable" ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_2_optical-cable ;
     cab:hasAEnd inv-cab:cable_2_a-end ;
     cab:hasZEnd inv-cab:cable_2_z-end .
@@ -63920,6 +63921,7 @@ inv-cab:cable_5
     ex:id "cable_5" ;
     ex:cable-role nwiPassId:internal-cable ;
     rdfs:comment "internal cable" ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_5_optical-cable ;
     cab:hasAEnd inv-cab:cable_5_a-end ;
     cab:hasZEnd inv-cab:cable_5_z-end .
@@ -63939,6 +63941,7 @@ inv-cab:cable_21
     ex:id "cable_21" ;
     ex:cable-role nwiPassId:internal-cable ;
     rdfs:comment "internal cable" ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_21_optical-cable ;
     cab:hasAEnd inv-cab:cable_21_a-end ;
     cab:hasZEnd inv-cab:cable_21_z-end .
@@ -63958,6 +63961,7 @@ inv-cab:cable_37
     ex:id "cable_37" ;
     ex:cable-role nwiPassId:internal-cable ;
     rdfs:comment "internal cable" ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_37_optical-cable ;
     cab:hasAEnd inv-cab:cable_37_a-end ;
     cab:hasZEnd inv-cab:cable_37_z-end .
@@ -63977,6 +63981,7 @@ inv-cab:cable_49
     ex:id "cable_49" ;
     ex:cable-role nwiPassId:internal-cable ;
     rdfs:comment "internal cable" ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_49_optical-cable ;
     cab:hasAEnd inv-cab:cable_49_a-end ;
     cab:hasZEnd inv-cab:cable_49_z-end .
@@ -63996,6 +64001,7 @@ inv-cab:cable_113
     ex:id "cable_113" ;
     ex:cable-role nwiPassId:internal-cable ;
     rdfs:comment "internal cable" ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_113_optical-cable ;
     cab:hasAEnd inv-cab:cable_113_a-end ;
     cab:hasZEnd inv-cab:cable_113_z-end .
@@ -64015,6 +64021,7 @@ inv-cab:cable_123
     ex:id "cable_123" ;
     ex:cable-role nwiPassId:internal-cable ;
     rdfs:comment "internal cable" ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_123_optical-cable ;
     cab:hasAEnd inv-cab:cable_123_a-end ;
     cab:hasZEnd inv-cab:cable_123_z-end .
@@ -64034,6 +64041,7 @@ inv-cab:cable_150
     ex:id "cable_150" ;
     ex:cable-role nwiPassId:internal-cable ;
     rdfs:comment "internal cable" ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_150_optical-cable ;
     cab:hasAEnd inv-cab:cable_150_a-end ;
     cab:hasZEnd inv-cab:cable_150_z-end .
@@ -64053,6 +64061,7 @@ inv-cab:cable_212
     ex:id "cable_212" ;
     ex:cable-role nwiPassId:internal-cable ;
     rdfs:comment "internal cable" ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_212_optical-cable ;
     cab:hasAEnd inv-cab:cable_212_a-end ;
     cab:hasZEnd inv-cab:cable_212_z-end .
@@ -64072,6 +64081,7 @@ inv-cab:cable_264
     ex:id "cable_264" ;
     ex:cable-role nwiPassId:internal-cable ;
     rdfs:comment "internal cable" ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_264_optical-cable ;
     cab:hasAEnd inv-cab:cable_264_a-end ;
     cab:hasZEnd inv-cab:cable_264_z-end .
@@ -64091,6 +64101,7 @@ inv-cab:cable_299
     ex:id "cable_299" ;
     ex:cable-role nwiPassId:internal-cable ;
     rdfs:comment "internal cable" ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_299_optical-cable ;
     cab:hasAEnd inv-cab:cable_299_a-end ;
     cab:hasZEnd inv-cab:cable_299_z-end .
@@ -64110,6 +64121,7 @@ inv-cab:cable_300
     ex:id "cable_300" ;
     ex:cable-role nwiPassId:internal-cable ;
     rdfs:comment "internal cable" ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_300_optical-cable ;
     cab:hasAEnd inv-cab:cable_300_a-end ;
     cab:hasZEnd inv-cab:cable_300_z-end .
@@ -64129,6 +64141,7 @@ inv-cab:cable_311
     ex:id "cable_311" ;
     ex:cable-role nwiPassId:internal-cable ;
     rdfs:comment "internal cable" ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_311_optical-cable ;
     cab:hasAEnd inv-cab:cable_311_a-end ;
     cab:hasZEnd inv-cab:cable_311_z-end .
@@ -64148,6 +64161,7 @@ inv-cab:cable_330
     ex:id "cable_330" ;
     ex:cable-role nwiPassId:internal-cable ;
     rdfs:comment "internal cable" ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_330_optical-cable ;
     cab:hasAEnd inv-cab:cable_330_a-end ;
     cab:hasZEnd inv-cab:cable_330_z-end .
@@ -64167,6 +64181,7 @@ inv-cab:cable_331
     ex:id "cable_331" ;
     ex:cable-role nwiPassId:internal-cable ;
     rdfs:comment "internal cable" ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_331_optical-cable ;
     cab:hasAEnd inv-cab:cable_331_a-end ;
     cab:hasZEnd inv-cab:cable_331_z-end .
@@ -64186,6 +64201,7 @@ inv-cab:cable_397
     ex:id "cable_397" ;
     ex:cable-role nwiPassId:internal-cable ;
     rdfs:comment "internal cable" ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_397_optical-cable ;
     cab:hasAEnd inv-cab:cable_397_a-end ;
     cab:hasZEnd inv-cab:cable_397_z-end .
@@ -64205,6 +64221,7 @@ inv-cab:cable_398
     ex:id "cable_398" ;
     ex:cable-role nwiPassId:internal-cable ;
     rdfs:comment "internal cable" ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_398_optical-cable ;
     cab:hasAEnd inv-cab:cable_398_a-end ;
     cab:hasZEnd inv-cab:cable_398_z-end .
@@ -64224,6 +64241,7 @@ inv-cab:cable_409
     ex:id "cable_409" ;
     ex:cable-role nwiPassId:internal-cable ;
     rdfs:comment "internal cable" ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_409_optical-cable ;
     cab:hasAEnd inv-cab:cable_409_a-end ;
     cab:hasZEnd inv-cab:cable_409_z-end .
@@ -64242,6 +64260,7 @@ inv-cab:cable_298
     rdf:type nwi:cable ;
     ex:id "cable_298" ;
     ex:length "1000"^^xsd:unsignedInt ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_298_optical-cable ;
     cab:hasAEnd inv-cab:cable_298_a-end ;
     cab:hasZEnd inv-cab:cable_298_z-end .
@@ -64260,6 +64279,7 @@ inv-cab:cable_233
     rdf:type nwi:cable ;
     ex:id "cable_233" ;
     ex:length "9846"^^xsd:unsignedInt ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_233_optical-cable ;
     cab:hasAEnd inv-cab:cable_233_a-end ;
     cab:hasZEnd inv-cab:cable_233_z-end .
@@ -64278,6 +64298,7 @@ inv-cab:cable_305
     rdf:type nwi:cable ;
     ex:id "cable_305" ;
     ex:length "11617"^^xsd:unsignedInt ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_305_optical-cable ;
     cab:hasAEnd inv-cab:cable_305_a-end ;
     cab:hasZEnd inv-cab:cable_305_z-end .
@@ -64296,6 +64317,7 @@ inv-cab:cable_57
     rdf:type nwi:cable ;
     ex:id "cable_57" ;
     ex:length "13400"^^xsd:unsignedInt ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_57_optical-cable ;
     cab:hasAEnd inv-cab:cable_57_a-end ;
     cab:hasZEnd inv-cab:cable_57_z-end .
@@ -64315,6 +64337,7 @@ inv-cab:cable_417
     ex:id "cable_417" ;
     ex:length "1558"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:distribution-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_417_optical-cable ;
     cab:hasAEnd inv-cab:cable_417_a-end ;
     cab:hasZEnd inv-cab:cable_417_z-end .
@@ -64335,6 +64358,7 @@ inv-cab:cable_133
     ex:id "cable_133" ;
     ex:length "984"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:distribution-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_133_optical-cable ;
     cab:hasAEnd inv-cab:cable_133_a-end ;
     cab:hasZEnd inv-cab:cable_133_z-end .
@@ -64355,6 +64379,7 @@ inv-cab:cable_192
     ex:id "cable_192" ;
     ex:length "403"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:distribution-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_192_optical-cable ;
     cab:hasAEnd inv-cab:cable_192_a-end ;
     cab:hasZEnd inv-cab:cable_192_z-end .
@@ -64375,6 +64400,7 @@ inv-cab:cable_253
     ex:id "cable_253" ;
     ex:length "432"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:distribution-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_253_optical-cable ;
     cab:hasAEnd inv-cab:cable_253_a-end ;
     cab:hasZEnd inv-cab:cable_253_z-end .
@@ -64395,6 +64421,7 @@ inv-cab:cable_290
     ex:id "cable_290" ;
     ex:length "627"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:distribution-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_290_optical-cable ;
     cab:hasAEnd inv-cab:cable_290_a-end ;
     cab:hasZEnd inv-cab:cable_290_z-end .
@@ -64415,6 +64442,7 @@ inv-cab:cable_16
     ex:id "cable_16" ;
     ex:length "17"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:distribution-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_16_optical-cable ;
     cab:hasAEnd inv-cab:cable_16_a-end ;
     cab:hasZEnd inv-cab:cable_16_z-end .
@@ -64435,6 +64463,7 @@ inv-cab:cable_115
     ex:id "cable_115" ;
     ex:length "642"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:distribution-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_115_optical-cable ;
     cab:hasAEnd inv-cab:cable_115_a-end ;
     cab:hasZEnd inv-cab:cable_115_z-end .
@@ -64455,6 +64484,7 @@ inv-cab:cable_303
     ex:id "cable_303" ;
     ex:length "347"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:aggregation-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_303_optical-cable ;
     cab:hasAEnd inv-cab:cable_303_a-end ;
     cab:hasZEnd inv-cab:cable_303_z-end .
@@ -64476,6 +64506,7 @@ inv-cab:cable_337
     ex:id "cable_337" ;
     ex:length "130"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:aggregation-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_337_optical-cable ;
     cab:hasAEnd inv-cab:cable_337_a-end ;
     cab:hasZEnd inv-cab:cable_337_z-end .
@@ -64497,6 +64528,7 @@ inv-cab:cable_278
     ex:id "cable_278" ;
     ex:length "517"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:branch-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_278_optical-cable ;
     cab:hasAEnd inv-cab:cable_278_a-end ;
     cab:hasZEnd inv-cab:cable_278_z-end .
@@ -64519,6 +64551,7 @@ inv-cab:cable_53
     ex:id "cable_53" ;
     ex:length "100"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:branch-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_53_optical-cable ;
     cab:hasAEnd inv-cab:cable_53_a-end ;
     cab:hasZEnd inv-cab:cable_53_z-end .
@@ -64541,6 +64574,7 @@ inv-cab:cable_197
     ex:id "cable_197" ;
     ex:length "18"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_197_optical-cable ;
     cab:hasAEnd inv-cab:cable_197_a-end ;
     cab:hasZEnd inv-cab:cable_197_z-end .
@@ -64561,6 +64595,7 @@ inv-cab:cable_140
     ex:id "cable_140" ;
     ex:length "27"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_140_optical-cable ;
     cab:hasAEnd inv-cab:cable_140_a-end ;
     cab:hasZEnd inv-cab:cable_140_z-end .
@@ -64581,6 +64616,7 @@ inv-cab:cable_129
     ex:id "cable_129" ;
     ex:length "32"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_129_optical-cable ;
     cab:hasAEnd inv-cab:cable_129_a-end ;
     cab:hasZEnd inv-cab:cable_129_z-end .
@@ -64601,6 +64637,7 @@ inv-cab:cable_76
     ex:id "cable_76" ;
     ex:length "45"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_76_optical-cable ;
     cab:hasAEnd inv-cab:cable_76_a-end ;
     cab:hasZEnd inv-cab:cable_76_z-end .
@@ -64621,6 +64658,7 @@ inv-cab:cable_136
     ex:id "cable_136" ;
     ex:length "21"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_136_optical-cable ;
     cab:hasAEnd inv-cab:cable_136_a-end ;
     cab:hasZEnd inv-cab:cable_136_z-end .
@@ -64641,6 +64679,7 @@ inv-cab:cable_345
     ex:id "cable_345" ;
     ex:length "34"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_345_optical-cable ;
     cab:hasAEnd inv-cab:cable_345_a-end ;
     cab:hasZEnd inv-cab:cable_345_z-end .
@@ -64661,6 +64700,7 @@ inv-cab:cable_35
     ex:id "cable_35" ;
     ex:length "37"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_35_optical-cable ;
     cab:hasAEnd inv-cab:cable_35_a-end ;
     cab:hasZEnd inv-cab:cable_35_z-end .
@@ -64681,6 +64721,7 @@ inv-cab:cable_316
     ex:id "cable_316" ;
     ex:length "55"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_316_optical-cable ;
     cab:hasAEnd inv-cab:cable_316_a-end ;
     cab:hasZEnd inv-cab:cable_316_z-end .
@@ -64701,6 +64742,7 @@ inv-cab:cable_327
     ex:id "cable_327" ;
     ex:length "63"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_327_optical-cable ;
     cab:hasAEnd inv-cab:cable_327_a-end ;
     cab:hasZEnd inv-cab:cable_327_z-end .
@@ -64721,6 +64763,7 @@ inv-cab:cable_61
     ex:id "cable_61" ;
     ex:length "45"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_61_optical-cable ;
     cab:hasAEnd inv-cab:cable_61_a-end ;
     cab:hasZEnd inv-cab:cable_61_z-end .
@@ -64741,6 +64784,7 @@ inv-cab:cable_325
     ex:id "cable_325" ;
     ex:length "42"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_325_optical-cable ;
     cab:hasAEnd inv-cab:cable_325_a-end ;
     cab:hasZEnd inv-cab:cable_325_z-end .
@@ -64761,6 +64805,7 @@ inv-cab:cable_366
     ex:id "cable_366" ;
     ex:length "30"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_366_optical-cable ;
     cab:hasAEnd inv-cab:cable_366_a-end ;
     cab:hasZEnd inv-cab:cable_366_z-end .
@@ -64781,6 +64826,7 @@ inv-cab:cable_373
     ex:id "cable_373" ;
     ex:length "17"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_373_optical-cable ;
     cab:hasAEnd inv-cab:cable_373_a-end ;
     cab:hasZEnd inv-cab:cable_373_z-end .
@@ -64802,6 +64848,7 @@ inv-cab:cable_8
     ex:id "cable_8" ;
     ex:length "73"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_8_optical-cable ;
     cab:hasAEnd inv-cab:cable_8_a-end ;
     cab:hasZEnd inv-cab:cable_8_z-end .
@@ -64823,6 +64870,7 @@ inv-cab:cable_30
     ex:id "cable_30" ;
     ex:length "37"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_30_optical-cable ;
     cab:hasAEnd inv-cab:cable_30_a-end ;
     cab:hasZEnd inv-cab:cable_30_z-end .
@@ -64844,6 +64892,7 @@ inv-cab:cable_372
     ex:id "cable_372" ;
     ex:length "80"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_372_optical-cable ;
     cab:hasAEnd inv-cab:cable_372_a-end ;
     cab:hasZEnd inv-cab:cable_372_z-end .
@@ -64864,6 +64913,7 @@ inv-cab:cable_246
     ex:id "cable_246" ;
     ex:length "255"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:aggregation-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_246_optical-cable ;
     cab:hasAEnd inv-cab:cable_246_a-end ;
     cab:hasZEnd inv-cab:cable_246_z-end .
@@ -64886,6 +64936,7 @@ inv-cab:cable_55
     ex:id "cable_55" ;
     ex:length "415"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:branch-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_55_optical-cable ;
     cab:hasAEnd inv-cab:cable_55_a-end ;
     cab:hasZEnd inv-cab:cable_55_z-end .
@@ -64908,6 +64959,7 @@ inv-cab:cable_195
     ex:id "cable_195" ;
     ex:length "67"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_195_optical-cable ;
     cab:hasAEnd inv-cab:cable_195_a-end ;
     cab:hasZEnd inv-cab:cable_195_z-end .
@@ -64928,6 +64980,7 @@ inv-cab:cable_256
     ex:id "cable_256" ;
     ex:length "418"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_256_optical-cable ;
     cab:hasAEnd inv-cab:cable_256_a-end ;
     cab:hasZEnd inv-cab:cable_256_z-end .
@@ -64949,6 +65002,7 @@ inv-cab:cable_17
     ex:id "cable_17" ;
     ex:length "74"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:aggregation-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_17_optical-cable ;
     cab:hasAEnd inv-cab:cable_17_a-end ;
     cab:hasZEnd inv-cab:cable_17_z-end .
@@ -64970,6 +65024,7 @@ inv-cab:cable_343
     ex:id "cable_343" ;
     ex:length "74"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:aggregation-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_343_optical-cable ;
     cab:hasAEnd inv-cab:cable_343_a-end ;
     cab:hasZEnd inv-cab:cable_343_z-end .
@@ -64991,6 +65046,7 @@ inv-cab:cable_181
     ex:id "cable_181" ;
     ex:length "74"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:aggregation-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_181_optical-cable ;
     cab:hasAEnd inv-cab:cable_181_a-end ;
     cab:hasZEnd inv-cab:cable_181_z-end .
@@ -65012,6 +65068,7 @@ inv-cab:cable_63
     ex:id "cable_63" ;
     ex:length "74"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:aggregation-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_63_optical-cable ;
     cab:hasAEnd inv-cab:cable_63_a-end ;
     cab:hasZEnd inv-cab:cable_63_z-end .
@@ -65033,6 +65090,7 @@ inv-cab:cable_110
     ex:id "cable_110" ;
     ex:length "74"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:aggregation-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_110_optical-cable ;
     cab:hasAEnd inv-cab:cable_110_a-end ;
     cab:hasZEnd inv-cab:cable_110_z-end .
@@ -65054,6 +65112,7 @@ inv-cab:cable_390
     ex:id "cable_390" ;
     ex:length "246"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:branch-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_390_optical-cable ;
     cab:hasAEnd inv-cab:cable_390_a-end ;
     cab:hasZEnd inv-cab:cable_390_z-end .
@@ -65076,6 +65135,7 @@ inv-cab:cable_243
     ex:id "cable_243" ;
     ex:length "99"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:branch-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_243_optical-cable ;
     cab:hasAEnd inv-cab:cable_243_a-end ;
     cab:hasZEnd inv-cab:cable_243_z-end .
@@ -65098,6 +65158,7 @@ inv-cab:cable_201
     ex:id "cable_201" ;
     ex:length "372"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:branch-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_201_optical-cable ;
     cab:hasAEnd inv-cab:cable_201_a-end ;
     cab:hasZEnd inv-cab:cable_201_z-end .
@@ -65120,6 +65181,7 @@ inv-cab:cable_393
     ex:id "cable_393" ;
     ex:length "216"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:branch-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_393_optical-cable ;
     cab:hasAEnd inv-cab:cable_393_a-end ;
     cab:hasZEnd inv-cab:cable_393_z-end .
@@ -65142,6 +65204,7 @@ inv-cab:cable_25
     ex:id "cable_25" ;
     ex:length "557"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:branch-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_25_optical-cable ;
     cab:hasAEnd inv-cab:cable_25_a-end ;
     cab:hasZEnd inv-cab:cable_25_z-end .
@@ -65164,6 +65227,7 @@ inv-cab:cable_226
     ex:id "cable_226" ;
     ex:length "237"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:branch-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_226_optical-cable ;
     cab:hasAEnd inv-cab:cable_226_a-end ;
     cab:hasZEnd inv-cab:cable_226_z-end .
@@ -65185,6 +65249,7 @@ inv-cab:cable_356
     rdf:type nwi:cable ;
     ex:id "cable_356" ;
     ex:length "25"^^xsd:unsignedInt ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_356_optical-cable ;
     cab:hasAEnd inv-cab:cable_356_a-end ;
     cab:hasZEnd inv-cab:cable_356_z-end .
@@ -65204,6 +65269,7 @@ inv-cab:cable_268
     ex:id "cable_268" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_268_optical-cable ;
     cab:hasAEnd inv-cab:cable_268_a-end ;
     cab:hasZEnd inv-cab:cable_268_z-end .
@@ -65224,6 +65290,7 @@ inv-cab:cable_266
     ex:id "cable_266" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_266_optical-cable ;
     cab:hasAEnd inv-cab:cable_266_a-end ;
     cab:hasZEnd inv-cab:cable_266_z-end .
@@ -65244,6 +65311,7 @@ inv-cab:cable_322
     ex:id "cable_322" ;
     ex:length "28"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_322_optical-cable ;
     cab:hasAEnd inv-cab:cable_322_a-end ;
     cab:hasZEnd inv-cab:cable_322_z-end .
@@ -65264,6 +65332,7 @@ inv-cab:cable_27
     ex:id "cable_27" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_27_optical-cable ;
     cab:hasAEnd inv-cab:cable_27_a-end ;
     cab:hasZEnd inv-cab:cable_27_z-end .
@@ -65284,6 +65353,7 @@ inv-cab:cable_204
     ex:id "cable_204" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_204_optical-cable ;
     cab:hasAEnd inv-cab:cable_204_a-end ;
     cab:hasZEnd inv-cab:cable_204_z-end .
@@ -65304,6 +65374,7 @@ inv-cab:cable_238
     ex:id "cable_238" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_238_optical-cable ;
     cab:hasAEnd inv-cab:cable_238_a-end ;
     cab:hasZEnd inv-cab:cable_238_z-end .
@@ -65324,6 +65395,7 @@ inv-cab:cable_211
     ex:id "cable_211" ;
     ex:length "172"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_211_optical-cable ;
     cab:hasAEnd inv-cab:cable_211_a-end ;
     cab:hasZEnd inv-cab:cable_211_z-end .
@@ -65344,6 +65416,7 @@ inv-cab:cable_403
     ex:id "cable_403" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_403_optical-cable ;
     cab:hasAEnd inv-cab:cable_403_a-end ;
     cab:hasZEnd inv-cab:cable_403_z-end .
@@ -65364,6 +65437,7 @@ inv-cab:cable_349
     ex:id "cable_349" ;
     ex:length "120"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_349_optical-cable ;
     cab:hasAEnd inv-cab:cable_349_a-end ;
     cab:hasZEnd inv-cab:cable_349_z-end .
@@ -65384,6 +65458,7 @@ inv-cab:cable_42
     ex:id "cable_42" ;
     ex:length "79"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_42_optical-cable ;
     cab:hasAEnd inv-cab:cable_42_a-end ;
     cab:hasZEnd inv-cab:cable_42_z-end .
@@ -65404,6 +65479,7 @@ inv-cab:cable_43
     ex:id "cable_43" ;
     ex:length "79"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_43_optical-cable ;
     cab:hasAEnd inv-cab:cable_43_a-end ;
     cab:hasZEnd inv-cab:cable_43_z-end .
@@ -65424,6 +65500,7 @@ inv-cab:cable_85
     ex:id "cable_85" ;
     ex:length "120"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_85_optical-cable ;
     cab:hasAEnd inv-cab:cable_85_a-end ;
     cab:hasZEnd inv-cab:cable_85_z-end .
@@ -65444,6 +65521,7 @@ inv-cab:cable_155
     ex:id "cable_155" ;
     ex:length "72"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_155_optical-cable ;
     cab:hasAEnd inv-cab:cable_155_a-end ;
     cab:hasZEnd inv-cab:cable_155_z-end .
@@ -65464,6 +65542,7 @@ inv-cab:cable_237
     ex:id "cable_237" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_237_optical-cable ;
     cab:hasAEnd inv-cab:cable_237_a-end ;
     cab:hasZEnd inv-cab:cable_237_z-end .
@@ -65484,6 +65563,7 @@ inv-cab:cable_120
     ex:id "cable_120" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_120_optical-cable ;
     cab:hasAEnd inv-cab:cable_120_a-end ;
     cab:hasZEnd inv-cab:cable_120_z-end .
@@ -65504,6 +65584,7 @@ inv-cab:cable_323
     ex:id "cable_323" ;
     ex:length "75"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_323_optical-cable ;
     cab:hasAEnd inv-cab:cable_323_a-end ;
     cab:hasZEnd inv-cab:cable_323_z-end .
@@ -65524,6 +65605,7 @@ inv-cab:cable_379
     ex:id "cable_379" ;
     ex:length "75"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_379_optical-cable ;
     cab:hasAEnd inv-cab:cable_379_a-end ;
     cab:hasZEnd inv-cab:cable_379_z-end .
@@ -65544,6 +65626,7 @@ inv-cab:cable_326
     ex:id "cable_326" ;
     ex:length "75"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_326_optical-cable ;
     cab:hasAEnd inv-cab:cable_326_a-end ;
     cab:hasZEnd inv-cab:cable_326_z-end .
@@ -65564,6 +65647,7 @@ inv-cab:cable_219
     ex:id "cable_219" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_219_optical-cable ;
     cab:hasAEnd inv-cab:cable_219_a-end ;
     cab:hasZEnd inv-cab:cable_219_z-end .
@@ -65584,6 +65668,7 @@ inv-cab:cable_304
     ex:id "cable_304" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_304_optical-cable ;
     cab:hasAEnd inv-cab:cable_304_a-end ;
     cab:hasZEnd inv-cab:cable_304_z-end .
@@ -65604,6 +65689,7 @@ inv-cab:cable_363
     ex:id "cable_363" ;
     ex:length "75"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_363_optical-cable ;
     cab:hasAEnd inv-cab:cable_363_a-end ;
     cab:hasZEnd inv-cab:cable_363_z-end .
@@ -65624,6 +65710,7 @@ inv-cab:cable_354
     ex:id "cable_354" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_354_optical-cable ;
     cab:hasAEnd inv-cab:cable_354_a-end ;
     cab:hasZEnd inv-cab:cable_354_z-end .
@@ -65644,6 +65731,7 @@ inv-cab:cable_29
     ex:id "cable_29" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_29_optical-cable ;
     cab:hasAEnd inv-cab:cable_29_a-end ;
     cab:hasZEnd inv-cab:cable_29_z-end .
@@ -65664,6 +65752,7 @@ inv-cab:cable_306
     ex:id "cable_306" ;
     ex:length "38"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_306_optical-cable ;
     cab:hasAEnd inv-cab:cable_306_a-end ;
     cab:hasZEnd inv-cab:cable_306_z-end .
@@ -65684,6 +65773,7 @@ inv-cab:cable_245
     ex:id "cable_245" ;
     ex:length "78"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_245_optical-cable ;
     cab:hasAEnd inv-cab:cable_245_a-end ;
     cab:hasZEnd inv-cab:cable_245_z-end .
@@ -65704,6 +65794,7 @@ inv-cab:cable_408
     ex:id "cable_408" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_408_optical-cable ;
     cab:hasAEnd inv-cab:cable_408_a-end ;
     cab:hasZEnd inv-cab:cable_408_z-end .
@@ -65724,6 +65815,7 @@ inv-cab:cable_269
     ex:id "cable_269" ;
     ex:length "78"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_269_optical-cable ;
     cab:hasAEnd inv-cab:cable_269_a-end ;
     cab:hasZEnd inv-cab:cable_269_z-end .
@@ -65744,6 +65836,7 @@ inv-cab:cable_206
     ex:id "cable_206" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_206_optical-cable ;
     cab:hasAEnd inv-cab:cable_206_a-end ;
     cab:hasZEnd inv-cab:cable_206_z-end .
@@ -65764,6 +65857,7 @@ inv-cab:cable_79
     ex:id "cable_79" ;
     ex:length "78"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_79_optical-cable ;
     cab:hasAEnd inv-cab:cable_79_a-end ;
     cab:hasZEnd inv-cab:cable_79_z-end .
@@ -65784,6 +65878,7 @@ inv-cab:cable_173
     ex:id "cable_173" ;
     ex:length "74"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_173_optical-cable ;
     cab:hasAEnd inv-cab:cable_173_a-end ;
     cab:hasZEnd inv-cab:cable_173_z-end .
@@ -65804,6 +65899,7 @@ inv-cab:cable_351
     ex:id "cable_351" ;
     ex:length "35"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_351_optical-cable ;
     cab:hasAEnd inv-cab:cable_351_a-end ;
     cab:hasZEnd inv-cab:cable_351_z-end .
@@ -65824,6 +65920,7 @@ inv-cab:cable_209
     ex:id "cable_209" ;
     ex:length "112"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_209_optical-cable ;
     cab:hasAEnd inv-cab:cable_209_a-end ;
     cab:hasZEnd inv-cab:cable_209_z-end .
@@ -65844,6 +65941,7 @@ inv-cab:cable_188
     ex:id "cable_188" ;
     ex:length "162"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_188_optical-cable ;
     cab:hasAEnd inv-cab:cable_188_a-end ;
     cab:hasZEnd inv-cab:cable_188_z-end .
@@ -65864,6 +65962,7 @@ inv-cab:cable_232
     ex:id "cable_232" ;
     ex:length "112"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_232_optical-cable ;
     cab:hasAEnd inv-cab:cable_232_a-end ;
     cab:hasZEnd inv-cab:cable_232_z-end .
@@ -65884,6 +65983,7 @@ inv-cab:cable_358
     ex:id "cable_358" ;
     ex:length "74"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_358_optical-cable ;
     cab:hasAEnd inv-cab:cable_358_a-end ;
     cab:hasZEnd inv-cab:cable_358_z-end .
@@ -65904,6 +66004,7 @@ inv-cab:cable_138
     ex:id "cable_138" ;
     ex:length "27"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_138_optical-cable ;
     cab:hasAEnd inv-cab:cable_138_a-end ;
     cab:hasZEnd inv-cab:cable_138_z-end .
@@ -65924,6 +66025,7 @@ inv-cab:cable_282
     ex:id "cable_282" ;
     ex:length "162"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_282_optical-cable ;
     cab:hasAEnd inv-cab:cable_282_a-end ;
     cab:hasZEnd inv-cab:cable_282_z-end .
@@ -65944,6 +66046,7 @@ inv-cab:cable_48
     ex:id "cable_48" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_48_optical-cable ;
     cab:hasAEnd inv-cab:cable_48_a-end ;
     cab:hasZEnd inv-cab:cable_48_z-end .
@@ -65964,6 +66067,7 @@ inv-cab:cable_78
     ex:id "cable_78" ;
     ex:length "63"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_78_optical-cable ;
     cab:hasAEnd inv-cab:cable_78_a-end ;
     cab:hasZEnd inv-cab:cable_78_z-end .
@@ -65984,6 +66088,7 @@ inv-cab:cable_82
     ex:id "cable_82" ;
     ex:length "63"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_82_optical-cable ;
     cab:hasAEnd inv-cab:cable_82_a-end ;
     cab:hasZEnd inv-cab:cable_82_z-end .
@@ -66004,6 +66109,7 @@ inv-cab:cable_406
     ex:id "cable_406" ;
     ex:length "68"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_406_optical-cable ;
     cab:hasAEnd inv-cab:cable_406_a-end ;
     cab:hasZEnd inv-cab:cable_406_z-end .
@@ -66024,6 +66130,7 @@ inv-cab:cable_332
     ex:id "cable_332" ;
     ex:length "38"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_332_optical-cable ;
     cab:hasAEnd inv-cab:cable_332_a-end ;
     cab:hasZEnd inv-cab:cable_332_z-end .
@@ -66044,6 +66151,7 @@ inv-cab:cable_38
     ex:id "cable_38" ;
     ex:length "38"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_38_optical-cable ;
     cab:hasAEnd inv-cab:cable_38_a-end ;
     cab:hasZEnd inv-cab:cable_38_z-end .
@@ -66064,6 +66172,7 @@ inv-cab:cable_151
     ex:id "cable_151" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_151_optical-cable ;
     cab:hasAEnd inv-cab:cable_151_a-end ;
     cab:hasZEnd inv-cab:cable_151_z-end .
@@ -66084,6 +66193,7 @@ inv-cab:cable_415
     ex:id "cable_415" ;
     ex:length "63"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_415_optical-cable ;
     cab:hasAEnd inv-cab:cable_415_a-end ;
     cab:hasZEnd inv-cab:cable_415_z-end .
@@ -66104,6 +66214,7 @@ inv-cab:cable_176
     ex:id "cable_176" ;
     ex:length "119"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_176_optical-cable ;
     cab:hasAEnd inv-cab:cable_176_a-end ;
     cab:hasZEnd inv-cab:cable_176_z-end .
@@ -66124,6 +66235,7 @@ inv-cab:cable_108
     ex:id "cable_108" ;
     ex:length "119"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_108_optical-cable ;
     cab:hasAEnd inv-cab:cable_108_a-end ;
     cab:hasZEnd inv-cab:cable_108_z-end .
@@ -66144,6 +66256,7 @@ inv-cab:cable_73
     ex:id "cable_73" ;
     ex:length "77"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_73_optical-cable ;
     cab:hasAEnd inv-cab:cable_73_a-end ;
     cab:hasZEnd inv-cab:cable_73_z-end .
@@ -66164,6 +66277,7 @@ inv-cab:cable_14
     ex:id "cable_14" ;
     ex:length "77"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_14_optical-cable ;
     cab:hasAEnd inv-cab:cable_14_a-end ;
     cab:hasZEnd inv-cab:cable_14_z-end .
@@ -66184,6 +66298,7 @@ inv-cab:cable_214
     ex:id "cable_214" ;
     ex:length "27"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_214_optical-cable ;
     cab:hasAEnd inv-cab:cable_214_a-end ;
     cab:hasZEnd inv-cab:cable_214_z-end .
@@ -66204,6 +66319,7 @@ inv-cab:cable_135
     ex:id "cable_135" ;
     ex:length "75"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_135_optical-cable ;
     cab:hasAEnd inv-cab:cable_135_a-end ;
     cab:hasZEnd inv-cab:cable_135_z-end .
@@ -66224,6 +66340,7 @@ inv-cab:cable_130
     ex:id "cable_130" ;
     ex:length "92"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_130_optical-cable ;
     cab:hasAEnd inv-cab:cable_130_a-end ;
     cab:hasZEnd inv-cab:cable_130_z-end .
@@ -66244,6 +66361,7 @@ inv-cab:cable_105
     ex:id "cable_105" ;
     ex:length "71"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_105_optical-cable ;
     cab:hasAEnd inv-cab:cable_105_a-end ;
     cab:hasZEnd inv-cab:cable_105_z-end .
@@ -66264,6 +66382,7 @@ inv-cab:cable_175
     ex:id "cable_175" ;
     ex:length "71"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_175_optical-cable ;
     cab:hasAEnd inv-cab:cable_175_a-end ;
     cab:hasZEnd inv-cab:cable_175_z-end .
@@ -66284,6 +66403,7 @@ inv-cab:cable_54
     ex:id "cable_54" ;
     ex:length "36"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_54_optical-cable ;
     cab:hasAEnd inv-cab:cable_54_a-end ;
     cab:hasZEnd inv-cab:cable_54_z-end .
@@ -66304,6 +66424,7 @@ inv-cab:cable_263
     ex:id "cable_263" ;
     ex:length "36"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_263_optical-cable ;
     cab:hasAEnd inv-cab:cable_263_a-end ;
     cab:hasZEnd inv-cab:cable_263_z-end .
@@ -66324,6 +66445,7 @@ inv-cab:cable_98
     ex:id "cable_98" ;
     ex:length "71"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_98_optical-cable ;
     cab:hasAEnd inv-cab:cable_98_a-end ;
     cab:hasZEnd inv-cab:cable_98_z-end .
@@ -66344,6 +66466,7 @@ inv-cab:cable_152
     ex:id "cable_152" ;
     ex:length "36"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_152_optical-cable ;
     cab:hasAEnd inv-cab:cable_152_a-end ;
     cab:hasZEnd inv-cab:cable_152_z-end .
@@ -66364,6 +66487,7 @@ inv-cab:cable_288
     ex:id "cable_288" ;
     ex:length "36"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_288_optical-cable ;
     cab:hasAEnd inv-cab:cable_288_a-end ;
     cab:hasZEnd inv-cab:cable_288_z-end .
@@ -66384,6 +66508,7 @@ inv-cab:cable_220
     ex:id "cable_220" ;
     ex:length "76"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_220_optical-cable ;
     cab:hasAEnd inv-cab:cable_220_a-end ;
     cab:hasZEnd inv-cab:cable_220_z-end .
@@ -66404,6 +66529,7 @@ inv-cab:cable_145
     ex:id "cable_145" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_145_optical-cable ;
     cab:hasAEnd inv-cab:cable_145_a-end ;
     cab:hasZEnd inv-cab:cable_145_z-end .
@@ -66424,6 +66550,7 @@ inv-cab:cable_4
     ex:id "cable_4" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_4_optical-cable ;
     cab:hasAEnd inv-cab:cable_4_a-end ;
     cab:hasZEnd inv-cab:cable_4_z-end .
@@ -66444,6 +66571,7 @@ inv-cab:cable_248
     ex:id "cable_248" ;
     ex:length "77"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_248_optical-cable ;
     cab:hasAEnd inv-cab:cable_248_a-end ;
     cab:hasZEnd inv-cab:cable_248_z-end .
@@ -66464,6 +66592,7 @@ inv-cab:cable_318
     ex:id "cable_318" ;
     ex:length "77"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_318_optical-cable ;
     cab:hasAEnd inv-cab:cable_318_a-end ;
     cab:hasZEnd inv-cab:cable_318_z-end .
@@ -66484,6 +66613,7 @@ inv-cab:cable_56
     ex:id "cable_56" ;
     ex:length "77"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_56_optical-cable ;
     cab:hasAEnd inv-cab:cable_56_a-end ;
     cab:hasZEnd inv-cab:cable_56_z-end .
@@ -66504,6 +66634,7 @@ inv-cab:cable_367
     ex:id "cable_367" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_367_optical-cable ;
     cab:hasAEnd inv-cab:cable_367_a-end ;
     cab:hasZEnd inv-cab:cable_367_z-end .
@@ -66524,6 +66655,7 @@ inv-cab:cable_70
     ex:id "cable_70" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_70_optical-cable ;
     cab:hasAEnd inv-cab:cable_70_a-end ;
     cab:hasZEnd inv-cab:cable_70_z-end .
@@ -66544,6 +66676,7 @@ inv-cab:cable_124
     ex:id "cable_124" ;
     ex:length "77"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_124_optical-cable ;
     cab:hasAEnd inv-cab:cable_124_a-end ;
     cab:hasZEnd inv-cab:cable_124_z-end .
@@ -66564,6 +66697,7 @@ inv-cab:cable_189
     ex:id "cable_189" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_189_optical-cable ;
     cab:hasAEnd inv-cab:cable_189_a-end ;
     cab:hasZEnd inv-cab:cable_189_z-end .
@@ -66584,6 +66718,7 @@ inv-cab:cable_1
     ex:id "cable_1" ;
     ex:length "144"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_1_optical-cable ;
     cab:hasAEnd inv-cab:cable_1_a-end ;
     cab:hasZEnd inv-cab:cable_1_z-end .
@@ -66604,6 +66739,7 @@ inv-cab:cable_383
     ex:id "cable_383" ;
     ex:length "183"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_383_optical-cable ;
     cab:hasAEnd inv-cab:cable_383_a-end ;
     cab:hasZEnd inv-cab:cable_383_z-end .
@@ -66624,6 +66760,7 @@ inv-cab:cable_369
     ex:id "cable_369" ;
     ex:length "124"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_369_optical-cable ;
     cab:hasAEnd inv-cab:cable_369_a-end ;
     cab:hasZEnd inv-cab:cable_369_z-end .
@@ -66644,6 +66781,7 @@ inv-cab:cable_324
     ex:id "cable_324" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_324_optical-cable ;
     cab:hasAEnd inv-cab:cable_324_a-end ;
     cab:hasZEnd inv-cab:cable_324_z-end .
@@ -66664,6 +66802,7 @@ inv-cab:cable_308
     ex:id "cable_308" ;
     ex:length "73"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_308_optical-cable ;
     cab:hasAEnd inv-cab:cable_308_a-end ;
     cab:hasZEnd inv-cab:cable_308_z-end .
@@ -66684,6 +66823,7 @@ inv-cab:cable_346
     ex:id "cable_346" ;
     ex:length "73"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_346_optical-cable ;
     cab:hasAEnd inv-cab:cable_346_a-end ;
     cab:hasZEnd inv-cab:cable_346_z-end .
@@ -66704,6 +66844,7 @@ inv-cab:cable_166
     ex:id "cable_166" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_166_optical-cable ;
     cab:hasAEnd inv-cab:cable_166_a-end ;
     cab:hasZEnd inv-cab:cable_166_z-end .
@@ -66724,6 +66865,7 @@ inv-cab:cable_131
     ex:id "cable_131" ;
     ex:length "141"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_131_optical-cable ;
     cab:hasAEnd inv-cab:cable_131_a-end ;
     cab:hasZEnd inv-cab:cable_131_z-end .
@@ -66744,6 +66886,7 @@ inv-cab:cable_317
     ex:id "cable_317" ;
     ex:length "183"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_317_optical-cable ;
     cab:hasAEnd inv-cab:cable_317_a-end ;
     cab:hasZEnd inv-cab:cable_317_z-end .
@@ -66764,6 +66907,7 @@ inv-cab:cable_26
     ex:id "cable_26" ;
     ex:length "141"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_26_optical-cable ;
     cab:hasAEnd inv-cab:cable_26_a-end ;
     cab:hasZEnd inv-cab:cable_26_z-end .
@@ -66784,6 +66928,7 @@ inv-cab:cable_13
     ex:id "cable_13" ;
     ex:length "141"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_13_optical-cable ;
     cab:hasAEnd inv-cab:cable_13_a-end ;
     cab:hasZEnd inv-cab:cable_13_z-end .
@@ -66804,6 +66949,7 @@ inv-cab:cable_134
     ex:id "cable_134" ;
     ex:length "141"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_134_optical-cable ;
     cab:hasAEnd inv-cab:cable_134_a-end ;
     cab:hasZEnd inv-cab:cable_134_z-end .
@@ -66824,6 +66970,7 @@ inv-cab:cable_392
     ex:id "cable_392" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_392_optical-cable ;
     cab:hasAEnd inv-cab:cable_392_a-end ;
     cab:hasZEnd inv-cab:cable_392_z-end .
@@ -66844,6 +66991,7 @@ inv-cab:cable_185
     ex:id "cable_185" ;
     ex:length "69"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_185_optical-cable ;
     cab:hasAEnd inv-cab:cable_185_a-end ;
     cab:hasZEnd inv-cab:cable_185_z-end .
@@ -66864,6 +67012,7 @@ inv-cab:cable_328
     ex:id "cable_328" ;
     ex:length "69"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_328_optical-cable ;
     cab:hasAEnd inv-cab:cable_328_a-end ;
     cab:hasZEnd inv-cab:cable_328_z-end .
@@ -66884,6 +67033,7 @@ inv-cab:cable_289
     ex:id "cable_289" ;
     ex:length "69"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_289_optical-cable ;
     cab:hasAEnd inv-cab:cable_289_a-end ;
     cab:hasZEnd inv-cab:cable_289_z-end .
@@ -66904,6 +67054,7 @@ inv-cab:cable_81
     ex:id "cable_81" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_81_optical-cable ;
     cab:hasAEnd inv-cab:cable_81_a-end ;
     cab:hasZEnd inv-cab:cable_81_z-end .
@@ -66924,6 +67075,7 @@ inv-cab:cable_400
     ex:id "cable_400" ;
     ex:length "86"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_400_optical-cable ;
     cab:hasAEnd inv-cab:cable_400_a-end ;
     cab:hasZEnd inv-cab:cable_400_z-end .
@@ -66944,6 +67096,7 @@ inv-cab:cable_259
     ex:id "cable_259" ;
     ex:length "86"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_259_optical-cable ;
     cab:hasAEnd inv-cab:cable_259_a-end ;
     cab:hasZEnd inv-cab:cable_259_z-end .
@@ -66964,6 +67117,7 @@ inv-cab:cable_404
     ex:id "cable_404" ;
     ex:length "34"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_404_optical-cable ;
     cab:hasAEnd inv-cab:cable_404_a-end ;
     cab:hasZEnd inv-cab:cable_404_z-end .
@@ -66984,6 +67138,7 @@ inv-cab:cable_315
     ex:id "cable_315" ;
     ex:length "34"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_315_optical-cable ;
     cab:hasAEnd inv-cab:cable_315_a-end ;
     cab:hasZEnd inv-cab:cable_315_z-end .
@@ -67004,6 +67159,7 @@ inv-cab:cable_270
     ex:id "cable_270" ;
     ex:length "183"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_270_optical-cable ;
     cab:hasAEnd inv-cab:cable_270_a-end ;
     cab:hasZEnd inv-cab:cable_270_z-end .
@@ -67024,6 +67180,7 @@ inv-cab:cable_77
     ex:id "cable_77" ;
     ex:length "69"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_77_optical-cable ;
     cab:hasAEnd inv-cab:cable_77_a-end ;
     cab:hasZEnd inv-cab:cable_77_z-end .
@@ -67044,6 +67201,7 @@ inv-cab:cable_88
     ex:id "cable_88" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_88_optical-cable ;
     cab:hasAEnd inv-cab:cable_88_a-end ;
     cab:hasZEnd inv-cab:cable_88_z-end .
@@ -67064,6 +67222,7 @@ inv-cab:cable_376
     ex:id "cable_376" ;
     ex:length "108"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_376_optical-cable ;
     cab:hasAEnd inv-cab:cable_376_a-end ;
     cab:hasZEnd inv-cab:cable_376_z-end .
@@ -67084,6 +67243,7 @@ inv-cab:cable_154
     ex:id "cable_154" ;
     ex:length "108"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_154_optical-cable ;
     cab:hasAEnd inv-cab:cable_154_a-end ;
     cab:hasZEnd inv-cab:cable_154_z-end .
@@ -67104,6 +67264,7 @@ inv-cab:cable_347
     ex:id "cable_347" ;
     ex:length "64"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_347_optical-cable ;
     cab:hasAEnd inv-cab:cable_347_a-end ;
     cab:hasZEnd inv-cab:cable_347_z-end .
@@ -67124,6 +67285,7 @@ inv-cab:cable_227
     ex:id "cable_227" ;
     ex:length "69"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_227_optical-cable ;
     cab:hasAEnd inv-cab:cable_227_a-end ;
     cab:hasZEnd inv-cab:cable_227_z-end .
@@ -67144,6 +67306,7 @@ inv-cab:cable_149
     ex:id "cable_149" ;
     ex:length "38"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_149_optical-cable ;
     cab:hasAEnd inv-cab:cable_149_a-end ;
     cab:hasZEnd inv-cab:cable_149_z-end .
@@ -67164,6 +67327,7 @@ inv-cab:cable_344
     ex:id "cable_344" ;
     ex:length "61"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_344_optical-cable ;
     cab:hasAEnd inv-cab:cable_344_a-end ;
     cab:hasZEnd inv-cab:cable_344_z-end .
@@ -67184,6 +67348,7 @@ inv-cab:cable_401
     ex:id "cable_401" ;
     ex:length "61"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_401_optical-cable ;
     cab:hasAEnd inv-cab:cable_401_a-end ;
     cab:hasZEnd inv-cab:cable_401_z-end .
@@ -67204,6 +67369,7 @@ inv-cab:cable_187
     ex:id "cable_187" ;
     ex:length "72"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_187_optical-cable ;
     cab:hasAEnd inv-cab:cable_187_a-end ;
     cab:hasZEnd inv-cab:cable_187_z-end .
@@ -67224,6 +67390,7 @@ inv-cab:cable_218
     ex:id "cable_218" ;
     ex:length "61"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_218_optical-cable ;
     cab:hasAEnd inv-cab:cable_218_a-end ;
     cab:hasZEnd inv-cab:cable_218_z-end .
@@ -67244,6 +67411,7 @@ inv-cab:cable_10
     ex:id "cable_10" ;
     ex:length "96"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_10_optical-cable ;
     cab:hasAEnd inv-cab:cable_10_a-end ;
     cab:hasZEnd inv-cab:cable_10_z-end .
@@ -67264,6 +67432,7 @@ inv-cab:cable_292
     ex:id "cable_292" ;
     ex:length "21"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_292_optical-cable ;
     cab:hasAEnd inv-cab:cable_292_a-end ;
     cab:hasZEnd inv-cab:cable_292_z-end .
@@ -67284,6 +67453,7 @@ inv-cab:cable_168
     ex:id "cable_168" ;
     ex:length "21"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_168_optical-cable ;
     cab:hasAEnd inv-cab:cable_168_a-end ;
     cab:hasZEnd inv-cab:cable_168_z-end .
@@ -67304,6 +67474,7 @@ inv-cab:cable_216
     ex:id "cable_216" ;
     ex:length "72"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_216_optical-cable ;
     cab:hasAEnd inv-cab:cable_216_a-end ;
     cab:hasZEnd inv-cab:cable_216_z-end .
@@ -67324,6 +67495,7 @@ inv-cab:cable_273
     ex:id "cable_273" ;
     ex:length "21"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_273_optical-cable ;
     cab:hasAEnd inv-cab:cable_273_a-end ;
     cab:hasZEnd inv-cab:cable_273_z-end .
@@ -67344,6 +67516,7 @@ inv-cab:cable_203
     ex:id "cable_203" ;
     ex:length "64"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_203_optical-cable ;
     cab:hasAEnd inv-cab:cable_203_a-end ;
     cab:hasZEnd inv-cab:cable_203_z-end .
@@ -67364,6 +67537,7 @@ inv-cab:cable_23
     ex:id "cable_23" ;
     ex:length "21"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_23_optical-cable ;
     cab:hasAEnd inv-cab:cable_23_a-end ;
     cab:hasZEnd inv-cab:cable_23_z-end .
@@ -67384,6 +67558,7 @@ inv-cab:cable_307
     ex:id "cable_307" ;
     ex:length "69"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_307_optical-cable ;
     cab:hasAEnd inv-cab:cable_307_a-end ;
     cab:hasZEnd inv-cab:cable_307_z-end .
@@ -67404,6 +67579,7 @@ inv-cab:cable_399
     ex:id "cable_399" ;
     ex:length "96"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_399_optical-cable ;
     cab:hasAEnd inv-cab:cable_399_a-end ;
     cab:hasZEnd inv-cab:cable_399_z-end .
@@ -67424,6 +67600,7 @@ inv-cab:cable_313
     ex:id "cable_313" ;
     ex:length "69"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_313_optical-cable ;
     cab:hasAEnd inv-cab:cable_313_a-end ;
     cab:hasZEnd inv-cab:cable_313_z-end .
@@ -67444,6 +67621,7 @@ inv-cab:cable_276
     ex:id "cable_276" ;
     ex:length "64"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_276_optical-cable ;
     cab:hasAEnd inv-cab:cable_276_a-end ;
     cab:hasZEnd inv-cab:cable_276_z-end .
@@ -67464,6 +67642,7 @@ inv-cab:cable_69
     ex:id "cable_69" ;
     ex:length "113"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_69_optical-cable ;
     cab:hasAEnd inv-cab:cable_69_a-end ;
     cab:hasZEnd inv-cab:cable_69_z-end .
@@ -67484,6 +67663,7 @@ inv-cab:cable_45
     ex:id "cable_45" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_45_optical-cable ;
     cab:hasAEnd inv-cab:cable_45_a-end ;
     cab:hasZEnd inv-cab:cable_45_z-end .
@@ -67504,6 +67684,7 @@ inv-cab:cable_164
     ex:id "cable_164" ;
     ex:length "78"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_164_optical-cable ;
     cab:hasAEnd inv-cab:cable_164_a-end ;
     cab:hasZEnd inv-cab:cable_164_z-end .
@@ -67524,6 +67705,7 @@ inv-cab:cable_255
     ex:id "cable_255" ;
     ex:length "83"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_255_optical-cable ;
     cab:hasAEnd inv-cab:cable_255_a-end ;
     cab:hasZEnd inv-cab:cable_255_z-end .
@@ -67544,6 +67726,7 @@ inv-cab:cable_64
     ex:id "cable_64" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_64_optical-cable ;
     cab:hasAEnd inv-cab:cable_64_a-end ;
     cab:hasZEnd inv-cab:cable_64_z-end .
@@ -67564,6 +67747,7 @@ inv-cab:cable_148
     ex:id "cable_148" ;
     ex:length "68"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_148_optical-cable ;
     cab:hasAEnd inv-cab:cable_148_a-end ;
     cab:hasZEnd inv-cab:cable_148_z-end .
@@ -67584,6 +67768,7 @@ inv-cab:cable_146
     ex:id "cable_146" ;
     ex:length "77"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_146_optical-cable ;
     cab:hasAEnd inv-cab:cable_146_a-end ;
     cab:hasZEnd inv-cab:cable_146_z-end .
@@ -67604,6 +67789,7 @@ inv-cab:cable_180
     ex:id "cable_180" ;
     ex:length "82"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_180_optical-cable ;
     cab:hasAEnd inv-cab:cable_180_a-end ;
     cab:hasZEnd inv-cab:cable_180_z-end .
@@ -67624,6 +67810,7 @@ inv-cab:cable_67
     ex:id "cable_67" ;
     ex:length "21"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_67_optical-cable ;
     cab:hasAEnd inv-cab:cable_67_a-end ;
     cab:hasZEnd inv-cab:cable_67_z-end .
@@ -67644,6 +67831,7 @@ inv-cab:cable_50
     ex:id "cable_50" ;
     ex:length "21"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_50_optical-cable ;
     cab:hasAEnd inv-cab:cable_50_a-end ;
     cab:hasZEnd inv-cab:cable_50_z-end .
@@ -67664,6 +67852,7 @@ inv-cab:cable_348
     ex:id "cable_348" ;
     ex:length "107"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_348_optical-cable ;
     cab:hasAEnd inv-cab:cable_348_a-end ;
     cab:hasZEnd inv-cab:cable_348_z-end .
@@ -67684,6 +67873,7 @@ inv-cab:cable_101
     ex:id "cable_101" ;
     ex:length "107"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_101_optical-cable ;
     cab:hasAEnd inv-cab:cable_101_a-end ;
     cab:hasZEnd inv-cab:cable_101_z-end .
@@ -67704,6 +67894,7 @@ inv-cab:cable_235
     ex:id "cable_235" ;
     ex:length "65"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_235_optical-cable ;
     cab:hasAEnd inv-cab:cable_235_a-end ;
     cab:hasZEnd inv-cab:cable_235_z-end .
@@ -67724,6 +67915,7 @@ inv-cab:cable_44
     ex:id "cable_44" ;
     ex:length "21"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_44_optical-cable ;
     cab:hasAEnd inv-cab:cable_44_a-end ;
     cab:hasZEnd inv-cab:cable_44_z-end .
@@ -67744,6 +67936,7 @@ inv-cab:cable_126
     ex:id "cable_126" ;
     ex:length "154"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_126_optical-cable ;
     cab:hasAEnd inv-cab:cable_126_a-end ;
     cab:hasZEnd inv-cab:cable_126_z-end .
@@ -67764,6 +67957,7 @@ inv-cab:cable_229
     ex:id "cable_229" ;
     ex:length "71"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_229_optical-cable ;
     cab:hasAEnd inv-cab:cable_229_a-end ;
     cab:hasZEnd inv-cab:cable_229_z-end .
@@ -67784,6 +67978,7 @@ inv-cab:cable_18
     ex:id "cable_18" ;
     ex:length "114"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_18_optical-cable ;
     cab:hasAEnd inv-cab:cable_18_a-end ;
     cab:hasZEnd inv-cab:cable_18_z-end .
@@ -67804,6 +67999,7 @@ inv-cab:cable_333
     ex:id "cable_333" ;
     ex:length "73"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_333_optical-cable ;
     cab:hasAEnd inv-cab:cable_333_a-end ;
     cab:hasZEnd inv-cab:cable_333_z-end .
@@ -67824,6 +68020,7 @@ inv-cab:cable_7
     ex:id "cable_7" ;
     ex:length "73"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_7_optical-cable ;
     cab:hasAEnd inv-cab:cable_7_a-end ;
     cab:hasZEnd inv-cab:cable_7_z-end .
@@ -67844,6 +68041,7 @@ inv-cab:cable_407
     ex:id "cable_407" ;
     ex:length "73"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_407_optical-cable ;
     cab:hasAEnd inv-cab:cable_407_a-end ;
     cab:hasZEnd inv-cab:cable_407_z-end .
@@ -67864,6 +68062,7 @@ inv-cab:cable_84
     ex:id "cable_84" ;
     ex:length "114"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_84_optical-cable ;
     cab:hasAEnd inv-cab:cable_84_a-end ;
     cab:hasZEnd inv-cab:cable_84_z-end .
@@ -67884,6 +68083,7 @@ inv-cab:cable_15
     ex:id "cable_15" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_15_optical-cable ;
     cab:hasAEnd inv-cab:cable_15_a-end ;
     cab:hasZEnd inv-cab:cable_15_z-end .
@@ -67904,6 +68104,7 @@ inv-cab:cable_156
     ex:id "cable_156" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_156_optical-cable ;
     cab:hasAEnd inv-cab:cable_156_a-end ;
     cab:hasZEnd inv-cab:cable_156_z-end .
@@ -67924,6 +68125,7 @@ inv-cab:cable_28
     ex:id "cable_28" ;
     ex:length "59"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_28_optical-cable ;
     cab:hasAEnd inv-cab:cable_28_a-end ;
     cab:hasZEnd inv-cab:cable_28_z-end .
@@ -67944,6 +68146,7 @@ inv-cab:cable_39
     ex:id "cable_39" ;
     ex:length "64"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_39_optical-cable ;
     cab:hasAEnd inv-cab:cable_39_a-end ;
     cab:hasZEnd inv-cab:cable_39_z-end .
@@ -67964,6 +68167,7 @@ inv-cab:cable_241
     ex:id "cable_241" ;
     ex:length "21"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_241_optical-cable ;
     cab:hasAEnd inv-cab:cable_241_a-end ;
     cab:hasZEnd inv-cab:cable_241_z-end .
@@ -67984,6 +68188,7 @@ inv-cab:cable_341
     ex:id "cable_341" ;
     ex:length "65"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_341_optical-cable ;
     cab:hasAEnd inv-cab:cable_341_a-end ;
     cab:hasZEnd inv-cab:cable_341_z-end .
@@ -68004,6 +68209,7 @@ inv-cab:cable_215
     ex:id "cable_215" ;
     ex:length "64"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_215_optical-cable ;
     cab:hasAEnd inv-cab:cable_215_a-end ;
     cab:hasZEnd inv-cab:cable_215_z-end .
@@ -68024,6 +68230,7 @@ inv-cab:cable_371
     ex:id "cable_371" ;
     ex:length "73"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_371_optical-cable ;
     cab:hasAEnd inv-cab:cable_371_a-end ;
     cab:hasZEnd inv-cab:cable_371_z-end .
@@ -68044,6 +68251,7 @@ inv-cab:cable_223
     ex:id "cable_223" ;
     ex:length "27"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_223_optical-cable ;
     cab:hasAEnd inv-cab:cable_223_a-end ;
     cab:hasZEnd inv-cab:cable_223_z-end .
@@ -68064,6 +68272,7 @@ inv-cab:cable_301
     ex:id "cable_301" ;
     ex:length "45"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_301_optical-cable ;
     cab:hasAEnd inv-cab:cable_301_a-end ;
     cab:hasZEnd inv-cab:cable_301_z-end .
@@ -68084,6 +68293,7 @@ inv-cab:cable_144
     ex:id "cable_144" ;
     ex:length "88"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_144_optical-cable ;
     cab:hasAEnd inv-cab:cable_144_a-end ;
     cab:hasZEnd inv-cab:cable_144_z-end .
@@ -68104,6 +68314,7 @@ inv-cab:cable_352
     ex:id "cable_352" ;
     ex:length "85"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_352_optical-cable ;
     cab:hasAEnd inv-cab:cable_352_a-end ;
     cab:hasZEnd inv-cab:cable_352_z-end .
@@ -68124,6 +68335,7 @@ inv-cab:cable_125
     ex:id "cable_125" ;
     ex:length "85"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_125_optical-cable ;
     cab:hasAEnd inv-cab:cable_125_a-end ;
     cab:hasZEnd inv-cab:cable_125_z-end .
@@ -68144,6 +68356,7 @@ inv-cab:cable_96
     ex:id "cable_96" ;
     ex:length "45"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_96_optical-cable ;
     cab:hasAEnd inv-cab:cable_96_a-end ;
     cab:hasZEnd inv-cab:cable_96_z-end .
@@ -68164,6 +68377,7 @@ inv-cab:cable_374
     ex:id "cable_374" ;
     ex:length "45"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_374_optical-cable ;
     cab:hasAEnd inv-cab:cable_374_a-end ;
     cab:hasZEnd inv-cab:cable_374_z-end .
@@ -68184,6 +68398,7 @@ inv-cab:cable_335
     ex:id "cable_335" ;
     ex:length "117"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_335_optical-cable ;
     cab:hasAEnd inv-cab:cable_335_a-end ;
     cab:hasZEnd inv-cab:cable_335_z-end .
@@ -68204,6 +68419,7 @@ inv-cab:cable_31
     ex:id "cable_31" ;
     ex:length "105"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_31_optical-cable ;
     cab:hasAEnd inv-cab:cable_31_a-end ;
     cab:hasZEnd inv-cab:cable_31_z-end .
@@ -68224,6 +68440,7 @@ inv-cab:cable_171
     ex:id "cable_171" ;
     ex:length "73"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_171_optical-cable ;
     cab:hasAEnd inv-cab:cable_171_a-end ;
     cab:hasZEnd inv-cab:cable_171_z-end .
@@ -68244,6 +68461,7 @@ inv-cab:cable_20
     ex:id "cable_20" ;
     ex:length "73"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_20_optical-cable ;
     cab:hasAEnd inv-cab:cable_20_a-end ;
     cab:hasZEnd inv-cab:cable_20_z-end .
@@ -68264,6 +68482,7 @@ inv-cab:cable_199
     ex:id "cable_199" ;
     ex:length "168"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_199_optical-cable ;
     cab:hasAEnd inv-cab:cable_199_a-end ;
     cab:hasZEnd inv-cab:cable_199_z-end .
@@ -68284,6 +68503,7 @@ inv-cab:cable_100
     ex:id "cable_100" ;
     ex:length "86"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_100_optical-cable ;
     cab:hasAEnd inv-cab:cable_100_a-end ;
     cab:hasZEnd inv-cab:cable_100_z-end .
@@ -68304,6 +68524,7 @@ inv-cab:cable_68
     ex:id "cable_68" ;
     ex:length "27"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_68_optical-cable ;
     cab:hasAEnd inv-cab:cable_68_a-end ;
     cab:hasZEnd inv-cab:cable_68_z-end .
@@ -68324,6 +68545,7 @@ inv-cab:cable_51
     ex:id "cable_51" ;
     ex:length "109"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_51_optical-cable ;
     cab:hasAEnd inv-cab:cable_51_a-end ;
     cab:hasZEnd inv-cab:cable_51_z-end .
@@ -68345,6 +68567,7 @@ inv-cab:cable_319
     ex:id "cable_319" ;
     ex:length "105"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_319_optical-cable ;
     cab:hasAEnd inv-cab:cable_319_a-end ;
     cab:hasZEnd inv-cab:cable_319_z-end .
@@ -68366,6 +68589,7 @@ inv-cab:cable_416
     ex:id "cable_416" ;
     ex:length "67"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_416_optical-cable ;
     cab:hasAEnd inv-cab:cable_416_a-end ;
     cab:hasZEnd inv-cab:cable_416_z-end .
@@ -68387,6 +68611,7 @@ inv-cab:cable_302
     ex:id "cable_302" ;
     ex:length "20"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_302_optical-cable ;
     cab:hasAEnd inv-cab:cable_302_a-end ;
     cab:hasZEnd inv-cab:cable_302_z-end .
@@ -68408,6 +68633,7 @@ inv-cab:cable_160
     ex:id "cable_160" ;
     ex:length "251"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_160_optical-cable ;
     cab:hasAEnd inv-cab:cable_160_a-end ;
     cab:hasZEnd inv-cab:cable_160_z-end .
@@ -68429,6 +68655,7 @@ inv-cab:cable_295
     ex:id "cable_295" ;
     ex:length "307"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_295_optical-cable ;
     cab:hasAEnd inv-cab:cable_295_a-end ;
     cab:hasZEnd inv-cab:cable_295_z-end .
@@ -68450,6 +68677,7 @@ inv-cab:cable_279
     ex:id "cable_279" ;
     ex:length "20"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_279_optical-cable ;
     cab:hasAEnd inv-cab:cable_279_a-end ;
     cab:hasZEnd inv-cab:cable_279_z-end .
@@ -68471,6 +68699,7 @@ inv-cab:cable_231
     ex:id "cable_231" ;
     ex:length "239"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_231_optical-cable ;
     cab:hasAEnd inv-cab:cable_231_a-end ;
     cab:hasZEnd inv-cab:cable_231_z-end .
@@ -68492,6 +68721,7 @@ inv-cab:cable_339
     ex:id "cable_339" ;
     ex:length "311"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_339_optical-cable ;
     cab:hasAEnd inv-cab:cable_339_a-end ;
     cab:hasZEnd inv-cab:cable_339_z-end .
@@ -68513,6 +68743,7 @@ inv-cab:cable_402
     ex:id "cable_402" ;
     ex:length "20"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_402_optical-cable ;
     cab:hasAEnd inv-cab:cable_402_a-end ;
     cab:hasZEnd inv-cab:cable_402_z-end .
@@ -68534,6 +68765,7 @@ inv-cab:cable_141
     ex:id "cable_141" ;
     ex:length "186"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_141_optical-cable ;
     cab:hasAEnd inv-cab:cable_141_a-end ;
     cab:hasZEnd inv-cab:cable_141_z-end .
@@ -68555,6 +68787,7 @@ inv-cab:cable_257
     ex:id "cable_257" ;
     ex:length "20"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_257_optical-cable ;
     cab:hasAEnd inv-cab:cable_257_a-end ;
     cab:hasZEnd inv-cab:cable_257_z-end .
@@ -68576,6 +68809,7 @@ inv-cab:cable_387
     ex:id "cable_387" ;
     ex:length "106"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_387_optical-cable ;
     cab:hasAEnd inv-cab:cable_387_a-end ;
     cab:hasZEnd inv-cab:cable_387_z-end .
@@ -68597,6 +68831,7 @@ inv-cab:cable_205
     ex:id "cable_205" ;
     ex:length "127"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_205_optical-cable ;
     cab:hasAEnd inv-cab:cable_205_a-end ;
     cab:hasZEnd inv-cab:cable_205_z-end .
@@ -68618,6 +68853,7 @@ inv-cab:cable_208
     ex:id "cable_208" ;
     ex:length "136"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_208_optical-cable ;
     cab:hasAEnd inv-cab:cable_208_a-end ;
     cab:hasZEnd inv-cab:cable_208_z-end .
@@ -68639,6 +68875,7 @@ inv-cab:cable_260
     ex:id "cable_260" ;
     ex:length "150"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_260_optical-cable ;
     cab:hasAEnd inv-cab:cable_260_a-end ;
     cab:hasZEnd inv-cab:cable_260_z-end .
@@ -68660,6 +68897,7 @@ inv-cab:cable_196
     ex:id "cable_196" ;
     ex:length "307"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_196_optical-cable ;
     cab:hasAEnd inv-cab:cable_196_a-end ;
     cab:hasZEnd inv-cab:cable_196_z-end .
@@ -68681,6 +68919,7 @@ inv-cab:cable_94
     ex:id "cable_94" ;
     ex:length "179"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_94_optical-cable ;
     cab:hasAEnd inv-cab:cable_94_a-end ;
     cab:hasZEnd inv-cab:cable_94_z-end .
@@ -68702,6 +68941,7 @@ inv-cab:cable_272
     ex:id "cable_272" ;
     ex:length "111"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_272_optical-cable ;
     cab:hasAEnd inv-cab:cable_272_a-end ;
     cab:hasZEnd inv-cab:cable_272_z-end .
@@ -68723,6 +68963,7 @@ inv-cab:cable_213
     ex:id "cable_213" ;
     ex:length "41"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_213_optical-cable ;
     cab:hasAEnd inv-cab:cable_213_a-end ;
     cab:hasZEnd inv-cab:cable_213_z-end .
@@ -68744,6 +68985,7 @@ inv-cab:cable_222
     ex:id "cable_222" ;
     ex:length "137"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_222_optical-cable ;
     cab:hasAEnd inv-cab:cable_222_a-end ;
     cab:hasZEnd inv-cab:cable_222_z-end .
@@ -68765,6 +69007,7 @@ inv-cab:cable_62
     ex:id "cable_62" ;
     ex:length "20"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:aggregation-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_62_optical-cable ;
     cab:hasAEnd inv-cab:cable_62_a-end ;
     cab:hasZEnd inv-cab:cable_62_z-end .
@@ -68786,6 +69029,7 @@ inv-cab:cable_80
     ex:id "cable_80" ;
     ex:length "20"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:aggregation-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_80_optical-cable ;
     cab:hasAEnd inv-cab:cable_80_a-end ;
     cab:hasZEnd inv-cab:cable_80_z-end .
@@ -68807,6 +69051,7 @@ inv-cab:cable_137
     ex:id "cable_137" ;
     ex:length "20"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:aggregation-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_137_optical-cable ;
     cab:hasAEnd inv-cab:cable_137_a-end ;
     cab:hasZEnd inv-cab:cable_137_z-end .
@@ -68828,6 +69073,7 @@ inv-cab:cable_413
     ex:id "cable_413" ;
     ex:length "20"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:aggregation-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_413_optical-cable ;
     cab:hasAEnd inv-cab:cable_413_a-end ;
     cab:hasZEnd inv-cab:cable_413_z-end .
@@ -68849,6 +69095,7 @@ inv-cab:cable_396
     ex:id "cable_396" ;
     ex:length "20"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:aggregation-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_396_optical-cable ;
     cab:hasAEnd inv-cab:cable_396_a-end ;
     cab:hasZEnd inv-cab:cable_396_z-end .
@@ -68870,6 +69117,7 @@ inv-cab:cable_362
     ex:id "cable_362" ;
     ex:length "49"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:branch-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_362_optical-cable ;
     cab:hasAEnd inv-cab:cable_362_a-end ;
     cab:hasZEnd inv-cab:cable_362_z-end .
@@ -68892,6 +69140,7 @@ inv-cab:cable_22
     ex:id "cable_22" ;
     ex:length "131"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:branch-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_22_optical-cable ;
     cab:hasAEnd inv-cab:cable_22_a-end ;
     cab:hasZEnd inv-cab:cable_22_z-end .
@@ -68914,6 +69163,7 @@ inv-cab:cable_368
     ex:id "cable_368" ;
     ex:length "87"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:branch-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_368_optical-cable ;
     cab:hasAEnd inv-cab:cable_368_a-end ;
     cab:hasZEnd inv-cab:cable_368_z-end .
@@ -68936,6 +69186,7 @@ inv-cab:cable_364
     ex:id "cable_364" ;
     ex:length "560"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:branch-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_364_optical-cable ;
     cab:hasAEnd inv-cab:cable_364_a-end ;
     cab:hasZEnd inv-cab:cable_364_z-end .
@@ -68958,6 +69209,7 @@ inv-cab:cable_389
     ex:id "cable_389" ;
     ex:length "97"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:branch-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_389_optical-cable ;
     cab:hasAEnd inv-cab:cable_389_a-end ;
     cab:hasZEnd inv-cab:cable_389_z-end .
@@ -68979,6 +69231,7 @@ inv-cab:cable_97
     rdf:type nwi:cable ;
     ex:id "cable_97" ;
     ex:length "50"^^xsd:unsignedInt ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_97_optical-cable ;
     cab:hasAEnd inv-cab:cable_97_a-end ;
     cab:hasZEnd inv-cab:cable_97_z-end .
@@ -68998,6 +69251,7 @@ inv-cab:cable_382
     ex:id "cable_382" ;
     ex:length "78"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_382_optical-cable ;
     cab:hasAEnd inv-cab:cable_382_a-end ;
     cab:hasZEnd inv-cab:cable_382_z-end .
@@ -69018,6 +69272,7 @@ inv-cab:cable_375
     ex:id "cable_375" ;
     ex:length "88"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_375_optical-cable ;
     cab:hasAEnd inv-cab:cable_375_a-end ;
     cab:hasZEnd inv-cab:cable_375_z-end .
@@ -69038,6 +69293,7 @@ inv-cab:cable_172
     ex:id "cable_172" ;
     ex:length "58"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_172_optical-cable ;
     cab:hasAEnd inv-cab:cable_172_a-end ;
     cab:hasZEnd inv-cab:cable_172_z-end .
@@ -69058,6 +69314,7 @@ inv-cab:cable_414
     ex:id "cable_414" ;
     ex:length "97"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_414_optical-cable ;
     cab:hasAEnd inv-cab:cable_414_a-end ;
     cab:hasZEnd inv-cab:cable_414_z-end .
@@ -69078,6 +69335,7 @@ inv-cab:cable_112
     ex:id "cable_112" ;
     ex:length "78"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_112_optical-cable ;
     cab:hasAEnd inv-cab:cable_112_a-end ;
     cab:hasZEnd inv-cab:cable_112_z-end .
@@ -69098,6 +69356,7 @@ inv-cab:cable_95
     ex:id "cable_95" ;
     ex:length "102"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_95_optical-cable ;
     cab:hasAEnd inv-cab:cable_95_a-end ;
     cab:hasZEnd inv-cab:cable_95_z-end .
@@ -69118,6 +69377,7 @@ inv-cab:cable_275
     ex:id "cable_275" ;
     ex:length "102"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_275_optical-cable ;
     cab:hasAEnd inv-cab:cable_275_a-end ;
     cab:hasZEnd inv-cab:cable_275_z-end .
@@ -69138,6 +69398,7 @@ inv-cab:cable_380
     ex:id "cable_380" ;
     ex:length "64"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_380_optical-cable ;
     cab:hasAEnd inv-cab:cable_380_a-end ;
     cab:hasZEnd inv-cab:cable_380_z-end .
@@ -69158,6 +69419,7 @@ inv-cab:cable_59
     ex:id "cable_59" ;
     ex:length "64"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_59_optical-cable ;
     cab:hasAEnd inv-cab:cable_59_a-end ;
     cab:hasZEnd inv-cab:cable_59_z-end .
@@ -69178,6 +69440,7 @@ inv-cab:cable_71
     ex:id "cable_71" ;
     ex:length "30"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_71_optical-cable ;
     cab:hasAEnd inv-cab:cable_71_a-end ;
     cab:hasZEnd inv-cab:cable_71_z-end .
@@ -69198,6 +69461,7 @@ inv-cab:cable_170
     ex:id "cable_170" ;
     ex:length "30"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_170_optical-cable ;
     cab:hasAEnd inv-cab:cable_170_a-end ;
     cab:hasZEnd inv-cab:cable_170_z-end .
@@ -69218,6 +69482,7 @@ inv-cab:cable_338
     ex:id "cable_338" ;
     ex:length "30"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_338_optical-cable ;
     cab:hasAEnd inv-cab:cable_338_a-end ;
     cab:hasZEnd inv-cab:cable_338_z-end .
@@ -69238,6 +69503,7 @@ inv-cab:cable_239
     ex:id "cable_239" ;
     ex:length "30"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_239_optical-cable ;
     cab:hasAEnd inv-cab:cable_239_a-end ;
     cab:hasZEnd inv-cab:cable_239_z-end .
@@ -69258,6 +69524,7 @@ inv-cab:cable_40
     ex:id "cable_40" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_40_optical-cable ;
     cab:hasAEnd inv-cab:cable_40_a-end ;
     cab:hasZEnd inv-cab:cable_40_z-end .
@@ -69278,6 +69545,7 @@ inv-cab:cable_385
     ex:id "cable_385" ;
     ex:length "79"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_385_optical-cable ;
     cab:hasAEnd inv-cab:cable_385_a-end ;
     cab:hasZEnd inv-cab:cable_385_z-end .
@@ -69298,6 +69566,7 @@ inv-cab:cable_91
     ex:id "cable_91" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_91_optical-cable ;
     cab:hasAEnd inv-cab:cable_91_a-end ;
     cab:hasZEnd inv-cab:cable_91_z-end .
@@ -69318,6 +69587,7 @@ inv-cab:cable_89
     ex:id "cable_89" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_89_optical-cable ;
     cab:hasAEnd inv-cab:cable_89_a-end ;
     cab:hasZEnd inv-cab:cable_89_z-end .
@@ -69338,6 +69608,7 @@ inv-cab:cable_74
     ex:id "cable_74" ;
     ex:length "79"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_74_optical-cable ;
     cab:hasAEnd inv-cab:cable_74_a-end ;
     cab:hasZEnd inv-cab:cable_74_z-end .
@@ -69358,6 +69629,7 @@ inv-cab:cable_47
     ex:id "cable_47" ;
     ex:length "79"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_47_optical-cable ;
     cab:hasAEnd inv-cab:cable_47_a-end ;
     cab:hasZEnd inv-cab:cable_47_z-end .
@@ -69378,6 +69650,7 @@ inv-cab:cable_262
     ex:id "cable_262" ;
     ex:length "79"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_262_optical-cable ;
     cab:hasAEnd inv-cab:cable_262_a-end ;
     cab:hasZEnd inv-cab:cable_262_z-end .
@@ -69398,6 +69671,7 @@ inv-cab:cable_139
     ex:id "cable_139" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_139_optical-cable ;
     cab:hasAEnd inv-cab:cable_139_a-end ;
     cab:hasZEnd inv-cab:cable_139_z-end .
@@ -69418,6 +69692,7 @@ inv-cab:cable_122
     ex:id "cable_122" ;
     ex:length "54"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_122_optical-cable ;
     cab:hasAEnd inv-cab:cable_122_a-end ;
     cab:hasZEnd inv-cab:cable_122_z-end .
@@ -69438,6 +69713,7 @@ inv-cab:cable_121
     ex:id "cable_121" ;
     ex:length "61"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_121_optical-cable ;
     cab:hasAEnd inv-cab:cable_121_a-end ;
     cab:hasZEnd inv-cab:cable_121_z-end .
@@ -69458,6 +69734,7 @@ inv-cab:cable_391
     ex:id "cable_391" ;
     ex:length "66"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_391_optical-cable ;
     cab:hasAEnd inv-cab:cable_391_a-end ;
     cab:hasZEnd inv-cab:cable_391_z-end .
@@ -69478,6 +69755,7 @@ inv-cab:cable_285
     ex:id "cable_285" ;
     ex:length "66"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_285_optical-cable ;
     cab:hasAEnd inv-cab:cable_285_a-end ;
     cab:hasZEnd inv-cab:cable_285_z-end .
@@ -69498,6 +69776,7 @@ inv-cab:cable_244
     ex:id "cable_244" ;
     ex:length "66"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_244_optical-cable ;
     cab:hasAEnd inv-cab:cable_244_a-end ;
     cab:hasZEnd inv-cab:cable_244_z-end .
@@ -69518,6 +69797,7 @@ inv-cab:cable_72
     ex:id "cable_72" ;
     ex:length "59"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_72_optical-cable ;
     cab:hasAEnd inv-cab:cable_72_a-end ;
     cab:hasZEnd inv-cab:cable_72_z-end .
@@ -69538,6 +69818,7 @@ inv-cab:cable_190
     ex:id "cable_190" ;
     ex:length "59"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_190_optical-cable ;
     cab:hasAEnd inv-cab:cable_190_a-end ;
     cab:hasZEnd inv-cab:cable_190_z-end .
@@ -69558,6 +69839,7 @@ inv-cab:cable_157
     ex:id "cable_157" ;
     ex:length "59"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_157_optical-cable ;
     cab:hasAEnd inv-cab:cable_157_a-end ;
     cab:hasZEnd inv-cab:cable_157_z-end .
@@ -69578,6 +69860,7 @@ inv-cab:cable_329
     ex:id "cable_329" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_329_optical-cable ;
     cab:hasAEnd inv-cab:cable_329_a-end ;
     cab:hasZEnd inv-cab:cable_329_z-end .
@@ -69598,6 +69881,7 @@ inv-cab:cable_11
     ex:id "cable_11" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_11_optical-cable ;
     cab:hasAEnd inv-cab:cable_11_a-end ;
     cab:hasZEnd inv-cab:cable_11_z-end .
@@ -69618,6 +69902,7 @@ inv-cab:cable_109
     ex:id "cable_109" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_109_optical-cable ;
     cab:hasAEnd inv-cab:cable_109_a-end ;
     cab:hasZEnd inv-cab:cable_109_z-end .
@@ -69638,6 +69923,7 @@ inv-cab:cable_159
     ex:id "cable_159" ;
     ex:length "75"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_159_optical-cable ;
     cab:hasAEnd inv-cab:cable_159_a-end ;
     cab:hasZEnd inv-cab:cable_159_z-end .
@@ -69658,6 +69944,7 @@ inv-cab:cable_6
     ex:id "cable_6" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_6_optical-cable ;
     cab:hasAEnd inv-cab:cable_6_a-end ;
     cab:hasZEnd inv-cab:cable_6_z-end .
@@ -69678,6 +69965,7 @@ inv-cab:cable_128
     ex:id "cable_128" ;
     ex:length "75"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_128_optical-cable ;
     cab:hasAEnd inv-cab:cable_128_a-end ;
     cab:hasZEnd inv-cab:cable_128_z-end .
@@ -69698,6 +69986,7 @@ inv-cab:cable_198
     ex:id "cable_198" ;
     ex:length "75"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_198_optical-cable ;
     cab:hasAEnd inv-cab:cable_198_a-end ;
     cab:hasZEnd inv-cab:cable_198_z-end .
@@ -69718,6 +70007,7 @@ inv-cab:cable_384
     ex:id "cable_384" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_384_optical-cable ;
     cab:hasAEnd inv-cab:cable_384_a-end ;
     cab:hasZEnd inv-cab:cable_384_z-end .
@@ -69738,6 +70028,7 @@ inv-cab:cable_114
     ex:id "cable_114" ;
     ex:length "97"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_114_optical-cable ;
     cab:hasAEnd inv-cab:cable_114_a-end ;
     cab:hasZEnd inv-cab:cable_114_z-end .
@@ -69758,6 +70049,7 @@ inv-cab:cable_221
     ex:id "cable_221" ;
     ex:length "62"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_221_optical-cable ;
     cab:hasAEnd inv-cab:cable_221_a-end ;
     cab:hasZEnd inv-cab:cable_221_z-end .
@@ -69778,6 +70070,7 @@ inv-cab:cable_111
     ex:id "cable_111" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_111_optical-cable ;
     cab:hasAEnd inv-cab:cable_111_a-end ;
     cab:hasZEnd inv-cab:cable_111_z-end .
@@ -69798,6 +70091,7 @@ inv-cab:cable_357
     ex:id "cable_357" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_357_optical-cable ;
     cab:hasAEnd inv-cab:cable_357_a-end ;
     cab:hasZEnd inv-cab:cable_357_z-end .
@@ -69818,6 +70112,7 @@ inv-cab:cable_355
     ex:id "cable_355" ;
     ex:length "62"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_355_optical-cable ;
     cab:hasAEnd inv-cab:cable_355_a-end ;
     cab:hasZEnd inv-cab:cable_355_z-end .
@@ -69838,6 +70133,7 @@ inv-cab:cable_381
     ex:id "cable_381" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_381_optical-cable ;
     cab:hasAEnd inv-cab:cable_381_a-end ;
     cab:hasZEnd inv-cab:cable_381_z-end .
@@ -69858,6 +70154,7 @@ inv-cab:cable_297
     ex:id "cable_297" ;
     ex:length "62"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_297_optical-cable ;
     cab:hasAEnd inv-cab:cable_297_a-end ;
     cab:hasZEnd inv-cab:cable_297_z-end .
@@ -69878,6 +70175,7 @@ inv-cab:cable_225
     ex:id "cable_225" ;
     ex:length "62"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_225_optical-cable ;
     cab:hasAEnd inv-cab:cable_225_a-end ;
     cab:hasZEnd inv-cab:cable_225_z-end .
@@ -69898,6 +70196,7 @@ inv-cab:cable_283
     ex:id "cable_283" ;
     ex:length "78"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_283_optical-cable ;
     cab:hasAEnd inv-cab:cable_283_a-end ;
     cab:hasZEnd inv-cab:cable_283_z-end .
@@ -69918,6 +70217,7 @@ inv-cab:cable_312
     ex:id "cable_312" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_312_optical-cable ;
     cab:hasAEnd inv-cab:cable_312_a-end ;
     cab:hasZEnd inv-cab:cable_312_z-end .
@@ -69938,6 +70238,7 @@ inv-cab:cable_284
     ex:id "cable_284" ;
     ex:length "109"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_284_optical-cable ;
     cab:hasAEnd inv-cab:cable_284_a-end ;
     cab:hasZEnd inv-cab:cable_284_z-end .
@@ -69958,6 +70259,7 @@ inv-cab:cable_377
     ex:id "cable_377" ;
     ex:length "64"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_377_optical-cable ;
     cab:hasAEnd inv-cab:cable_377_a-end ;
     cab:hasZEnd inv-cab:cable_377_z-end .
@@ -69978,6 +70280,7 @@ inv-cab:cable_350
     ex:id "cable_350" ;
     ex:length "64"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_350_optical-cable ;
     cab:hasAEnd inv-cab:cable_350_a-end ;
     cab:hasZEnd inv-cab:cable_350_z-end .
@@ -69998,6 +70301,7 @@ inv-cab:cable_104
     ex:id "cable_104" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_104_optical-cable ;
     cab:hasAEnd inv-cab:cable_104_a-end ;
     cab:hasZEnd inv-cab:cable_104_z-end .
@@ -70018,6 +70322,7 @@ inv-cab:cable_360
     ex:id "cable_360" ;
     ex:length "83"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_360_optical-cable ;
     cab:hasAEnd inv-cab:cable_360_a-end ;
     cab:hasZEnd inv-cab:cable_360_z-end .
@@ -70038,6 +70343,7 @@ inv-cab:cable_163
     ex:id "cable_163" ;
     ex:length "114"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_163_optical-cable ;
     cab:hasAEnd inv-cab:cable_163_a-end ;
     cab:hasZEnd inv-cab:cable_163_z-end .
@@ -70058,6 +70364,7 @@ inv-cab:cable_224
     ex:id "cable_224" ;
     ex:length "72"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_224_optical-cable ;
     cab:hasAEnd inv-cab:cable_224_a-end ;
     cab:hasZEnd inv-cab:cable_224_z-end .
@@ -70078,6 +70385,7 @@ inv-cab:cable_207
     ex:id "cable_207" ;
     ex:length "75"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_207_optical-cable ;
     cab:hasAEnd inv-cab:cable_207_a-end ;
     cab:hasZEnd inv-cab:cable_207_z-end .
@@ -70098,6 +70406,7 @@ inv-cab:cable_410
     ex:id "cable_410" ;
     ex:length "72"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_410_optical-cable ;
     cab:hasAEnd inv-cab:cable_410_a-end ;
     cab:hasZEnd inv-cab:cable_410_z-end .
@@ -70118,6 +70427,7 @@ inv-cab:cable_267
     ex:id "cable_267" ;
     ex:length "72"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_267_optical-cable ;
     cab:hasAEnd inv-cab:cable_267_a-end ;
     cab:hasZEnd inv-cab:cable_267_z-end .
@@ -70138,6 +70448,7 @@ inv-cab:cable_234
     ex:id "cable_234" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_234_optical-cable ;
     cab:hasAEnd inv-cab:cable_234_a-end ;
     cab:hasZEnd inv-cab:cable_234_z-end .
@@ -70158,6 +70469,7 @@ inv-cab:cable_254
     ex:id "cable_254" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_254_optical-cable ;
     cab:hasAEnd inv-cab:cable_254_a-end ;
     cab:hasZEnd inv-cab:cable_254_z-end .
@@ -70178,6 +70490,7 @@ inv-cab:cable_24
     ex:id "cable_24" ;
     ex:length "72"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_24_optical-cable ;
     cab:hasAEnd inv-cab:cable_24_a-end ;
     cab:hasZEnd inv-cab:cable_24_z-end .
@@ -70198,6 +70511,7 @@ inv-cab:cable_386
     ex:id "cable_386" ;
     ex:length "38"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_386_optical-cable ;
     cab:hasAEnd inv-cab:cable_386_a-end ;
     cab:hasZEnd inv-cab:cable_386_z-end .
@@ -70218,6 +70532,7 @@ inv-cab:cable_93
     ex:id "cable_93" ;
     ex:length "64"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_93_optical-cable ;
     cab:hasAEnd inv-cab:cable_93_a-end ;
     cab:hasZEnd inv-cab:cable_93_z-end .
@@ -70238,6 +70553,7 @@ inv-cab:cable_271
     ex:id "cable_271" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_271_optical-cable ;
     cab:hasAEnd inv-cab:cable_271_a-end ;
     cab:hasZEnd inv-cab:cable_271_z-end .
@@ -70258,6 +70574,7 @@ inv-cab:cable_250
     ex:id "cable_250" ;
     ex:length "78"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_250_optical-cable ;
     cab:hasAEnd inv-cab:cable_250_a-end ;
     cab:hasZEnd inv-cab:cable_250_z-end .
@@ -70278,6 +70595,7 @@ inv-cab:cable_200
     ex:id "cable_200" ;
     ex:length "78"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_200_optical-cable ;
     cab:hasAEnd inv-cab:cable_200_a-end ;
     cab:hasZEnd inv-cab:cable_200_z-end .
@@ -70298,6 +70616,7 @@ inv-cab:cable_36
     ex:id "cable_36" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_36_optical-cable ;
     cab:hasAEnd inv-cab:cable_36_a-end ;
     cab:hasZEnd inv-cab:cable_36_z-end .
@@ -70318,6 +70637,7 @@ inv-cab:cable_240
     ex:id "cable_240" ;
     ex:length "52"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_240_optical-cable ;
     cab:hasAEnd inv-cab:cable_240_a-end ;
     cab:hasZEnd inv-cab:cable_240_z-end .
@@ -70338,6 +70658,7 @@ inv-cab:cable_294
     ex:id "cable_294" ;
     ex:length "71"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_294_optical-cable ;
     cab:hasAEnd inv-cab:cable_294_a-end ;
     cab:hasZEnd inv-cab:cable_294_z-end .
@@ -70358,6 +70679,7 @@ inv-cab:cable_336
     ex:id "cable_336" ;
     ex:length "71"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_336_optical-cable ;
     cab:hasAEnd inv-cab:cable_336_a-end ;
     cab:hasZEnd inv-cab:cable_336_z-end .
@@ -70378,6 +70700,7 @@ inv-cab:cable_202
     ex:id "cable_202" ;
     ex:length "76"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_202_optical-cable ;
     cab:hasAEnd inv-cab:cable_202_a-end ;
     cab:hasZEnd inv-cab:cable_202_z-end .
@@ -70398,6 +70721,7 @@ inv-cab:cable_116
     ex:id "cable_116" ;
     ex:length "114"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_116_optical-cable ;
     cab:hasAEnd inv-cab:cable_116_a-end ;
     cab:hasZEnd inv-cab:cable_116_z-end .
@@ -70418,6 +70742,7 @@ inv-cab:cable_287
     ex:id "cable_287" ;
     ex:length "68"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_287_optical-cable ;
     cab:hasAEnd inv-cab:cable_287_a-end ;
     cab:hasZEnd inv-cab:cable_287_z-end .
@@ -70438,6 +70763,7 @@ inv-cab:cable_258
     ex:id "cable_258" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_258_optical-cable ;
     cab:hasAEnd inv-cab:cable_258_a-end ;
     cab:hasZEnd inv-cab:cable_258_z-end .
@@ -70458,6 +70784,7 @@ inv-cab:cable_310
     ex:id "cable_310" ;
     ex:length "79"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_310_optical-cable ;
     cab:hasAEnd inv-cab:cable_310_a-end ;
     cab:hasZEnd inv-cab:cable_310_z-end .
@@ -70478,6 +70805,7 @@ inv-cab:cable_12
     ex:id "cable_12" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_12_optical-cable ;
     cab:hasAEnd inv-cab:cable_12_a-end ;
     cab:hasZEnd inv-cab:cable_12_z-end .
@@ -70498,6 +70826,7 @@ inv-cab:cable_66
     ex:id "cable_66" ;
     ex:length "79"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_66_optical-cable ;
     cab:hasAEnd inv-cab:cable_66_a-end ;
     cab:hasZEnd inv-cab:cable_66_z-end .
@@ -70518,6 +70847,7 @@ inv-cab:cable_60
     ex:id "cable_60" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_60_optical-cable ;
     cab:hasAEnd inv-cab:cable_60_a-end ;
     cab:hasZEnd inv-cab:cable_60_z-end .
@@ -70538,6 +70868,7 @@ inv-cab:cable_321
     ex:id "cable_321" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_321_optical-cable ;
     cab:hasAEnd inv-cab:cable_321_a-end ;
     cab:hasZEnd inv-cab:cable_321_z-end .
@@ -70558,6 +70889,7 @@ inv-cab:cable_162
     ex:id "cable_162" ;
     ex:length "38"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_162_optical-cable ;
     cab:hasAEnd inv-cab:cable_162_a-end ;
     cab:hasZEnd inv-cab:cable_162_z-end .
@@ -70578,6 +70910,7 @@ inv-cab:cable_249
     ex:id "cable_249" ;
     ex:length "55"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_249_optical-cable ;
     cab:hasAEnd inv-cab:cable_249_a-end ;
     cab:hasZEnd inv-cab:cable_249_z-end .
@@ -70598,6 +70931,7 @@ inv-cab:cable_334
     ex:id "cable_334" ;
     ex:length "64"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_334_optical-cable ;
     cab:hasAEnd inv-cab:cable_334_a-end ;
     cab:hasZEnd inv-cab:cable_334_z-end .
@@ -70618,6 +70952,7 @@ inv-cab:cable_86
     ex:id "cable_86" ;
     ex:length "38"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_86_optical-cable ;
     cab:hasAEnd inv-cab:cable_86_a-end ;
     cab:hasZEnd inv-cab:cable_86_z-end .
@@ -70638,6 +70973,7 @@ inv-cab:cable_178
     ex:id "cable_178" ;
     ex:length "40"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_178_optical-cable ;
     cab:hasAEnd inv-cab:cable_178_a-end ;
     cab:hasZEnd inv-cab:cable_178_z-end .
@@ -70658,6 +70994,7 @@ inv-cab:cable_75
     ex:id "cable_75" ;
     ex:length "79"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_75_optical-cable ;
     cab:hasAEnd inv-cab:cable_75_a-end ;
     cab:hasZEnd inv-cab:cable_75_z-end .
@@ -70678,6 +71015,7 @@ inv-cab:cable_90
     ex:id "cable_90" ;
     ex:length "38"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_90_optical-cable ;
     cab:hasAEnd inv-cab:cable_90_a-end ;
     cab:hasZEnd inv-cab:cable_90_z-end .
@@ -70698,6 +71036,7 @@ inv-cab:cable_99
     ex:id "cable_99" ;
     ex:length "38"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_99_optical-cable ;
     cab:hasAEnd inv-cab:cable_99_a-end ;
     cab:hasZEnd inv-cab:cable_99_z-end .
@@ -70718,6 +71057,7 @@ inv-cab:cable_217
     ex:id "cable_217" ;
     ex:length "55"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_217_optical-cable ;
     cab:hasAEnd inv-cab:cable_217_a-end ;
     cab:hasZEnd inv-cab:cable_217_z-end .
@@ -70738,6 +71078,7 @@ inv-cab:cable_33
     ex:id "cable_33" ;
     ex:length "96"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_33_optical-cable ;
     cab:hasAEnd inv-cab:cable_33_a-end ;
     cab:hasZEnd inv-cab:cable_33_z-end .
@@ -70758,6 +71099,7 @@ inv-cab:cable_169
     ex:id "cable_169" ;
     ex:length "75"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_169_optical-cable ;
     cab:hasAEnd inv-cab:cable_169_a-end ;
     cab:hasZEnd inv-cab:cable_169_z-end .
@@ -70778,6 +71120,7 @@ inv-cab:cable_127
     ex:id "cable_127" ;
     ex:length "75"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_127_optical-cable ;
     cab:hasAEnd inv-cab:cable_127_a-end ;
     cab:hasZEnd inv-cab:cable_127_z-end .
@@ -70798,6 +71141,7 @@ inv-cab:cable_394
     ex:id "cable_394" ;
     ex:length "75"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_394_optical-cable ;
     cab:hasAEnd inv-cab:cable_394_a-end ;
     cab:hasZEnd inv-cab:cable_394_z-end .
@@ -70818,6 +71162,7 @@ inv-cab:cable_142
     ex:id "cable_142" ;
     ex:length "31"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_142_optical-cable ;
     cab:hasAEnd inv-cab:cable_142_a-end ;
     cab:hasZEnd inv-cab:cable_142_z-end .
@@ -70838,6 +71183,7 @@ inv-cab:cable_167
     ex:id "cable_167" ;
     ex:length "96"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_167_optical-cable ;
     cab:hasAEnd inv-cab:cable_167_a-end ;
     cab:hasZEnd inv-cab:cable_167_z-end .
@@ -70858,6 +71204,7 @@ inv-cab:cable_161
     ex:id "cable_161" ;
     ex:length "80"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_161_optical-cable ;
     cab:hasAEnd inv-cab:cable_161_a-end ;
     cab:hasZEnd inv-cab:cable_161_z-end .
@@ -70878,6 +71225,7 @@ inv-cab:cable_153
     ex:id "cable_153" ;
     ex:length "52"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_153_optical-cable ;
     cab:hasAEnd inv-cab:cable_153_a-end ;
     cab:hasZEnd inv-cab:cable_153_z-end .
@@ -70898,6 +71246,7 @@ inv-cab:cable_177
     ex:id "cable_177" ;
     ex:length "65"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_177_optical-cable ;
     cab:hasAEnd inv-cab:cable_177_a-end ;
     cab:hasZEnd inv-cab:cable_177_z-end .
@@ -70918,6 +71267,7 @@ inv-cab:cable_186
     ex:id "cable_186" ;
     ex:length "65"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_186_optical-cable ;
     cab:hasAEnd inv-cab:cable_186_a-end ;
     cab:hasZEnd inv-cab:cable_186_z-end .
@@ -70938,6 +71288,7 @@ inv-cab:cable_274
     ex:id "cable_274" ;
     ex:length "52"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_274_optical-cable ;
     cab:hasAEnd inv-cab:cable_274_a-end ;
     cab:hasZEnd inv-cab:cable_274_z-end .
@@ -70958,6 +71309,7 @@ inv-cab:cable_309
     ex:id "cable_309" ;
     ex:length "52"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_309_optical-cable ;
     cab:hasAEnd inv-cab:cable_309_a-end ;
     cab:hasZEnd inv-cab:cable_309_z-end .
@@ -70978,6 +71330,7 @@ inv-cab:cable_179
     ex:id "cable_179" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_179_optical-cable ;
     cab:hasAEnd inv-cab:cable_179_a-end ;
     cab:hasZEnd inv-cab:cable_179_z-end .
@@ -70998,6 +71351,7 @@ inv-cab:cable_320
     ex:id "cable_320" ;
     ex:length "84"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_320_optical-cable ;
     cab:hasAEnd inv-cab:cable_320_a-end ;
     cab:hasZEnd inv-cab:cable_320_z-end .
@@ -71018,6 +71372,7 @@ inv-cab:cable_370
     ex:id "cable_370" ;
     ex:length "79"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_370_optical-cable ;
     cab:hasAEnd inv-cab:cable_370_a-end ;
     cab:hasZEnd inv-cab:cable_370_z-end .
@@ -71038,6 +71393,7 @@ inv-cab:cable_361
     ex:id "cable_361" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_361_optical-cable ;
     cab:hasAEnd inv-cab:cable_361_a-end ;
     cab:hasZEnd inv-cab:cable_361_z-end .
@@ -71058,6 +71414,7 @@ inv-cab:cable_378
     ex:id "cable_378" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_378_optical-cable ;
     cab:hasAEnd inv-cab:cable_378_a-end ;
     cab:hasZEnd inv-cab:cable_378_z-end .
@@ -71078,6 +71435,7 @@ inv-cab:cable_296
     ex:id "cable_296" ;
     ex:length "84"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_296_optical-cable ;
     cab:hasAEnd inv-cab:cable_296_a-end ;
     cab:hasZEnd inv-cab:cable_296_z-end .
@@ -71098,6 +71456,7 @@ inv-cab:cable_83
     ex:id "cable_83" ;
     ex:length "79"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_83_optical-cable ;
     cab:hasAEnd inv-cab:cable_83_a-end ;
     cab:hasZEnd inv-cab:cable_83_z-end .
@@ -71118,6 +71477,7 @@ inv-cab:cable_261
     ex:id "cable_261" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_261_optical-cable ;
     cab:hasAEnd inv-cab:cable_261_a-end ;
     cab:hasZEnd inv-cab:cable_261_z-end .
@@ -71138,6 +71498,7 @@ inv-cab:cable_58
     ex:id "cable_58" ;
     ex:length "84"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_58_optical-cable ;
     cab:hasAEnd inv-cab:cable_58_a-end ;
     cab:hasZEnd inv-cab:cable_58_z-end .
@@ -71158,6 +71519,7 @@ inv-cab:cable_46
     ex:id "cable_46" ;
     ex:length "65"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_46_optical-cable ;
     cab:hasAEnd inv-cab:cable_46_a-end ;
     cab:hasZEnd inv-cab:cable_46_z-end .
@@ -71178,6 +71540,7 @@ inv-cab:cable_340
     ex:id "cable_340" ;
     ex:length "84"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_340_optical-cable ;
     cab:hasAEnd inv-cab:cable_340_a-end ;
     cab:hasZEnd inv-cab:cable_340_z-end .
@@ -71198,6 +71561,7 @@ inv-cab:cable_183
     ex:id "cable_183" ;
     ex:length "36"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_183_optical-cable ;
     cab:hasAEnd inv-cab:cable_183_a-end ;
     cab:hasZEnd inv-cab:cable_183_z-end .
@@ -71218,6 +71582,7 @@ inv-cab:cable_52
     ex:id "cable_52" ;
     ex:length "31"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_52_optical-cable ;
     cab:hasAEnd inv-cab:cable_52_a-end ;
     cab:hasZEnd inv-cab:cable_52_z-end .
@@ -71238,6 +71603,7 @@ inv-cab:cable_247
     ex:id "cable_247" ;
     ex:length "89"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_247_optical-cable ;
     cab:hasAEnd inv-cab:cable_247_a-end ;
     cab:hasZEnd inv-cab:cable_247_z-end .
@@ -71258,6 +71624,7 @@ inv-cab:cable_87
     ex:id "cable_87" ;
     ex:length "89"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_87_optical-cable ;
     cab:hasAEnd inv-cab:cable_87_a-end ;
     cab:hasZEnd inv-cab:cable_87_z-end .
@@ -71278,6 +71645,7 @@ inv-cab:cable_65
     ex:id "cable_65" ;
     ex:length "81"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_65_optical-cable ;
     cab:hasAEnd inv-cab:cable_65_a-end ;
     cab:hasZEnd inv-cab:cable_65_z-end .
@@ -71298,6 +71666,7 @@ inv-cab:cable_9
     ex:id "cable_9" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_9_optical-cable ;
     cab:hasAEnd inv-cab:cable_9_a-end ;
     cab:hasZEnd inv-cab:cable_9_z-end .
@@ -71318,6 +71687,7 @@ inv-cab:cable_228
     ex:id "cable_228" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_228_optical-cable ;
     cab:hasAEnd inv-cab:cable_228_a-end ;
     cab:hasZEnd inv-cab:cable_228_z-end .
@@ -71338,6 +71708,7 @@ inv-cab:cable_147
     ex:id "cable_147" ;
     ex:length "38"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_147_optical-cable ;
     cab:hasAEnd inv-cab:cable_147_a-end ;
     cab:hasZEnd inv-cab:cable_147_z-end .
@@ -71358,6 +71729,7 @@ inv-cab:cable_118
     ex:id "cable_118" ;
     ex:length "74"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_118_optical-cable ;
     cab:hasAEnd inv-cab:cable_118_a-end ;
     cab:hasZEnd inv-cab:cable_118_z-end .
@@ -71378,6 +71750,7 @@ inv-cab:cable_353
     ex:id "cable_353" ;
     ex:length "121"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_353_optical-cable ;
     cab:hasAEnd inv-cab:cable_353_a-end ;
     cab:hasZEnd inv-cab:cable_353_z-end .
@@ -71398,6 +71771,7 @@ inv-cab:cable_230
     ex:id "cable_230" ;
     ex:length "121"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_230_optical-cable ;
     cab:hasAEnd inv-cab:cable_230_a-end ;
     cab:hasZEnd inv-cab:cable_230_z-end .
@@ -71418,6 +71792,7 @@ inv-cab:cable_165
     ex:id "cable_165" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_165_optical-cable ;
     cab:hasAEnd inv-cab:cable_165_a-end ;
     cab:hasZEnd inv-cab:cable_165_z-end .
@@ -71438,6 +71813,7 @@ inv-cab:cable_210
     ex:id "cable_210" ;
     ex:length "98"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_210_optical-cable ;
     cab:hasAEnd inv-cab:cable_210_a-end ;
     cab:hasZEnd inv-cab:cable_210_z-end .
@@ -71458,6 +71834,7 @@ inv-cab:cable_293
     ex:id "cable_293" ;
     ex:length "98"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_293_optical-cable ;
     cab:hasAEnd inv-cab:cable_293_a-end ;
     cab:hasZEnd inv-cab:cable_293_z-end .
@@ -71478,6 +71855,7 @@ inv-cab:cable_194
     ex:id "cable_194" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_194_optical-cable ;
     cab:hasAEnd inv-cab:cable_194_a-end ;
     cab:hasZEnd inv-cab:cable_194_z-end .
@@ -71498,6 +71876,7 @@ inv-cab:cable_32
     ex:id "cable_32" ;
     ex:length "80"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_32_optical-cable ;
     cab:hasAEnd inv-cab:cable_32_a-end ;
     cab:hasZEnd inv-cab:cable_32_z-end .
@@ -71518,6 +71897,7 @@ inv-cab:cable_412
     ex:id "cable_412" ;
     ex:length "38"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_412_optical-cable ;
     cab:hasAEnd inv-cab:cable_412_a-end ;
     cab:hasZEnd inv-cab:cable_412_z-end .
@@ -71538,6 +71918,7 @@ inv-cab:cable_174
     ex:id "cable_174" ;
     ex:length "80"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_174_optical-cable ;
     cab:hasAEnd inv-cab:cable_174_a-end ;
     cab:hasZEnd inv-cab:cable_174_z-end .
@@ -71558,6 +71939,7 @@ inv-cab:cable_19
     ex:id "cable_19" ;
     ex:length "80"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_19_optical-cable ;
     cab:hasAEnd inv-cab:cable_19_a-end ;
     cab:hasZEnd inv-cab:cable_19_z-end .
@@ -71578,6 +71960,7 @@ inv-cab:cable_388
     ex:id "cable_388" ;
     ex:length "43"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_388_optical-cable ;
     cab:hasAEnd inv-cab:cable_388_a-end ;
     cab:hasZEnd inv-cab:cable_388_z-end .
@@ -71598,6 +71981,7 @@ inv-cab:cable_193
     ex:id "cable_193" ;
     ex:length "85"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_193_optical-cable ;
     cab:hasAEnd inv-cab:cable_193_a-end ;
     cab:hasZEnd inv-cab:cable_193_z-end .
@@ -71618,6 +72002,7 @@ inv-cab:cable_34
     ex:id "cable_34" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_34_optical-cable ;
     cab:hasAEnd inv-cab:cable_34_a-end ;
     cab:hasZEnd inv-cab:cable_34_z-end .
@@ -71638,6 +72023,7 @@ inv-cab:cable_411
     ex:id "cable_411" ;
     ex:length "33"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_411_optical-cable ;
     cab:hasAEnd inv-cab:cable_411_a-end ;
     cab:hasZEnd inv-cab:cable_411_z-end .
@@ -71658,6 +72044,7 @@ inv-cab:cable_265
     ex:id "cable_265" ;
     ex:length "58"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_265_optical-cable ;
     cab:hasAEnd inv-cab:cable_265_a-end ;
     cab:hasZEnd inv-cab:cable_265_z-end .
@@ -71678,6 +72065,7 @@ inv-cab:cable_280
     ex:id "cable_280" ;
     ex:length "91"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_280_optical-cable ;
     cab:hasAEnd inv-cab:cable_280_a-end ;
     cab:hasZEnd inv-cab:cable_280_z-end .
@@ -71698,6 +72086,7 @@ inv-cab:cable_119
     ex:id "cable_119" ;
     ex:length "85"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_119_optical-cable ;
     cab:hasAEnd inv-cab:cable_119_a-end ;
     cab:hasZEnd inv-cab:cable_119_z-end .
@@ -71718,6 +72107,7 @@ inv-cab:cable_359
     ex:id "cable_359" ;
     ex:length "58"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_359_optical-cable ;
     cab:hasAEnd inv-cab:cable_359_a-end ;
     cab:hasZEnd inv-cab:cable_359_z-end .
@@ -71738,6 +72128,7 @@ inv-cab:cable_106
     ex:id "cable_106" ;
     ex:length "30"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_106_optical-cable ;
     cab:hasAEnd inv-cab:cable_106_a-end ;
     cab:hasZEnd inv-cab:cable_106_z-end .
@@ -71758,6 +72149,7 @@ inv-cab:cable_158
     ex:id "cable_158" ;
     ex:length "76"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_158_optical-cable ;
     cab:hasAEnd inv-cab:cable_158_a-end ;
     cab:hasZEnd inv-cab:cable_158_z-end .
@@ -71778,6 +72170,7 @@ inv-cab:cable_291
     ex:id "cable_291" ;
     ex:length "38"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_291_optical-cable ;
     cab:hasAEnd inv-cab:cable_291_a-end ;
     cab:hasZEnd inv-cab:cable_291_z-end .
@@ -71798,6 +72191,7 @@ inv-cab:cable_102
     ex:id "cable_102" ;
     ex:length "60"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_102_optical-cable ;
     cab:hasAEnd inv-cab:cable_102_a-end ;
     cab:hasZEnd inv-cab:cable_102_z-end .
@@ -71819,6 +72213,7 @@ inv-cab:cable_143
     ex:id "cable_143" ;
     ex:length "97"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_143_optical-cable ;
     cab:hasAEnd inv-cab:cable_143_a-end ;
     cab:hasZEnd inv-cab:cable_143_z-end .
@@ -71840,6 +72235,7 @@ inv-cab:cable_242
     ex:id "cable_242" ;
     ex:length "139"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_242_optical-cable ;
     cab:hasAEnd inv-cab:cable_242_a-end ;
     cab:hasZEnd inv-cab:cable_242_z-end .
@@ -71861,6 +72257,7 @@ inv-cab:cable_132
     ex:id "cable_132" ;
     ex:length "45"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_132_optical-cable ;
     cab:hasAEnd inv-cab:cable_132_a-end ;
     cab:hasZEnd inv-cab:cable_132_z-end .
@@ -71882,6 +72279,7 @@ inv-cab:cable_365
     ex:id "cable_365" ;
     ex:length "115"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_365_optical-cable ;
     cab:hasAEnd inv-cab:cable_365_a-end ;
     cab:hasZEnd inv-cab:cable_365_z-end .
@@ -71903,6 +72301,7 @@ inv-cab:cable_182
     ex:id "cable_182" ;
     ex:length "40"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_182_optical-cable ;
     cab:hasAEnd inv-cab:cable_182_a-end ;
     cab:hasZEnd inv-cab:cable_182_z-end .
@@ -71924,6 +72323,7 @@ inv-cab:cable_3
     ex:id "cable_3" ;
     ex:length "150"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_3_optical-cable ;
     cab:hasAEnd inv-cab:cable_3_a-end ;
     cab:hasZEnd inv-cab:cable_3_z-end .
@@ -71945,6 +72345,7 @@ inv-cab:cable_277
     ex:id "cable_277" ;
     ex:length "184"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_277_optical-cable ;
     cab:hasAEnd inv-cab:cable_277_a-end ;
     cab:hasZEnd inv-cab:cable_277_z-end .
@@ -71966,6 +72367,7 @@ inv-cab:cable_314
     ex:id "cable_314" ;
     ex:length "212"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_314_optical-cable ;
     cab:hasAEnd inv-cab:cable_314_a-end ;
     cab:hasZEnd inv-cab:cable_314_z-end .
@@ -71987,6 +72389,7 @@ inv-cab:cable_251
     ex:id "cable_251" ;
     ex:length "79"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_251_optical-cable ;
     cab:hasAEnd inv-cab:cable_251_a-end ;
     cab:hasZEnd inv-cab:cable_251_z-end .
@@ -72008,6 +72411,7 @@ inv-cab:cable_395
     ex:id "cable_395" ;
     ex:length "318"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_395_optical-cable ;
     cab:hasAEnd inv-cab:cable_395_a-end ;
     cab:hasZEnd inv-cab:cable_395_z-end .
@@ -72029,6 +72433,7 @@ inv-cab:cable_103
     ex:id "cable_103" ;
     ex:length "262"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_103_optical-cable ;
     cab:hasAEnd inv-cab:cable_103_a-end ;
     cab:hasZEnd inv-cab:cable_103_z-end .
@@ -72050,6 +72455,7 @@ inv-cab:cable_184
     ex:id "cable_184" ;
     ex:length "91"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_184_optical-cable ;
     cab:hasAEnd inv-cab:cable_184_a-end ;
     cab:hasZEnd inv-cab:cable_184_z-end .
@@ -72071,6 +72477,7 @@ inv-cab:cable_236
     ex:id "cable_236" ;
     ex:length "295"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_236_optical-cable ;
     cab:hasAEnd inv-cab:cable_236_a-end ;
     cab:hasZEnd inv-cab:cable_236_z-end .
@@ -72092,6 +72499,7 @@ inv-cab:cable_405
     ex:id "cable_405" ;
     ex:length "170"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_405_optical-cable ;
     cab:hasAEnd inv-cab:cable_405_a-end ;
     cab:hasZEnd inv-cab:cable_405_z-end .
@@ -72113,6 +72521,7 @@ inv-cab:cable_117
     ex:id "cable_117" ;
     ex:length "208"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_117_optical-cable ;
     cab:hasAEnd inv-cab:cable_117_a-end ;
     cab:hasZEnd inv-cab:cable_117_z-end .
@@ -72134,6 +72543,7 @@ inv-cab:cable_191
     ex:id "cable_191" ;
     ex:length "20"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_191_optical-cable ;
     cab:hasAEnd inv-cab:cable_191_a-end ;
     cab:hasZEnd inv-cab:cable_191_z-end .
@@ -72155,6 +72565,7 @@ inv-cab:cable_92
     ex:id "cable_92" ;
     ex:length "52"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_92_optical-cable ;
     cab:hasAEnd inv-cab:cable_92_a-end ;
     cab:hasZEnd inv-cab:cable_92_z-end .
@@ -72176,6 +72587,7 @@ inv-cab:cable_342
     ex:id "cable_342" ;
     ex:length "119"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:access-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_342_optical-cable ;
     cab:hasAEnd inv-cab:cable_342_a-end ;
     cab:hasZEnd inv-cab:cable_342_z-end .
@@ -72197,6 +72609,7 @@ inv-cab:cable_418
     ex:id "cable_418" ;
     ex:length "54"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_418_optical-cable ;
     cab:hasAEnd inv-cab:cable_418_a-end ;
     cab:hasZEnd inv-cab:cable_418_z-end .
@@ -72217,6 +72630,7 @@ inv-cab:cable_420
     ex:id "cable_420" ;
     ex:length "53"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_420_optical-cable ;
     cab:hasAEnd inv-cab:cable_420_a-end ;
     cab:hasZEnd inv-cab:cable_420_z-end .
@@ -72237,6 +72651,7 @@ inv-cab:cable_421
     ex:id "cable_421" ;
     ex:length "52"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_421_optical-cable ;
     cab:hasAEnd inv-cab:cable_421_a-end ;
     cab:hasZEnd inv-cab:cable_421_z-end .
@@ -72257,6 +72672,7 @@ inv-cab:cable_419
     ex:id "cable_419" ;
     ex:length "51"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_419_optical-cable ;
     cab:hasAEnd inv-cab:cable_419_a-end ;
     cab:hasZEnd inv-cab:cable_419_z-end .
@@ -72276,6 +72692,7 @@ inv-cab:cable_107
     rdf:type nwi:cable ;
     ex:id "cable_107" ;
     ex:length "5"^^xsd:unsignedInt ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_107_optical-cable ;
     cab:hasAEnd inv-cab:cable_107_a-end ;
     cab:hasZEnd inv-cab:cable_107_z-end .
@@ -72294,6 +72711,7 @@ inv-cab:cable_281
     rdf:type nwi:cable ;
     ex:id "cable_281" ;
     ex:length "262"^^xsd:unsignedInt ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_281_optical-cable ;
     cab:hasAEnd inv-cab:cable_281_a-end ;
     cab:hasZEnd inv-cab:cable_281_z-end .
@@ -72314,6 +72732,7 @@ inv-cab:cable_286
     ex:id "cable_286" ;
     ex:length "3158605"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_286_optical-cable ;
     cab:hasAEnd inv-cab:cable_286_a-end ;
     cab:hasZEnd inv-cab:cable_286_z-end .
@@ -72334,6 +72753,7 @@ inv-cab:cable_41
     ex:id "cable_41" ;
     ex:length "3158388"^^xsd:unsignedInt ;
     ex:cable-role nwiPassId:drop-cable ;
+    ex:cable-type nwiPassId:optical-fiber ;
     cab:hasOpticalCable inv-cab:cable_41_optical-cable ;
     cab:hasAEnd inv-cab:cable_41_a-end ;
     cab:hasZEnd inv-cab:cable_41_z-end .
