@@ -86,6 +86,14 @@ CABLE_RANK_MAP = {
     "trunk-cable":        6,
 }
 
+# Leaf properties are shared by leaf name. When a name is used by both object-valued leaves (leafref,
+# identityref, instance-identifier, enumeration) and literal-valued leaves, the shared ex:<name> keeps
+# the datatype meaning and object-valued leaves move to ex:<name>-ref; names listed here keep the object
+# meaning instead (literal-valued leaves move to ex:<name>-value), because the ABox uses them that way.
+SHARED_LEAF_PROPERTY_KIND = {
+    "class": "object",   # ABox: ex:class ianaHw:port / ianaHw:module (identityref)
+}
+
 def extract_module_name(filename: str) -> str:
     """Safely normalizes a module name from a filename or argument."""
     name = filename.replace('.yang', '')
@@ -500,6 +508,10 @@ class YANGToOWL:
         # and per leaf property the (enum class, SHACL shape) pairs it was given (see _resolve_inline_enum_conflicts).
         self.inline_enum_classes: Dict[Tuple[str, str, Tuple[str, ...]], URIRef] = {}
         self.inline_enum_props: Dict[URIRef, Set[Tuple[URIRef, URIRef]]] = {}
+        # Leaf name -> property name for the kind that does not keep the shared name (see _plan_leaf_kind_split),
+        # and the kinds actually seen per leaf name while processing (cross-check of the plan).
+        self.leaf_kind_split: Optional[Dict[Tuple[str, str], str]] = None  # set by _plan_leaf_kind_split
+        self.processed_leaf_kinds: Dict[str, Set[str]] = {}
         
         # Dual Graph Architecture: Separate standard OWL and SHACL rules
         self.graph = Graph()
@@ -691,6 +703,42 @@ class YANGToOWL:
         log.info("YANG to OWL Converter v4.7.35 (Prefix Fix & Augment Provenance)")
         log.info("=" * 70)
 
+        if self.leaf_kind_split is None:
+            self.leaf_kind_split = self._plan_leaf_kind_split(main_module)
+        self._build_core(main_module)
+        self._finish(output_file)
+
+    def _plan_leaf_kind_split(self, main_module: str) -> Dict[Tuple[str, str], str]:
+        """Run Steps 1-12 once on a scratch converter (nothing is written) to see which leaf names are
+        actually processed with both object- and literal-valued leaves. A static scan of the YANG is not
+        enough: it also sees leaves in statements the converter never processes (e.g. ieee802-dot1q-types
+        port-ref), which would rename a property the ABox uses. For each such name the kind in
+        SHARED_LEAF_PROPERTY_KIND (default datatype) keeps ex:<name>; the other kind gets ex:<name>-ref
+        (object) or ex:<name>-value (datatype)."""
+        dry = YANGToOWL(str(self.yang_dir), self.base_uri, raw_mode=self.raw_mode)
+        dry.leaf_kind_split = {}
+        was_disabled = log.disabled
+        log.disabled = True
+        try:
+            dry._build_core(main_module)
+        finally:
+            log.disabled = was_disabled
+        names = set(dry.processed_leaf_kinds)
+        split: Dict[Tuple[str, str], str] = {}
+        for name, kinds in sorted(dry.processed_leaf_kinds.items()):
+            if len(kinds) < 2:
+                continue
+            keep = SHARED_LEAF_PROPERTY_KIND.get(name, 'datatype')
+            other = 'object' if keep == 'datatype' else 'datatype'
+            new_name = f"{name}-ref" if other == 'object' else f"{name}-value"
+            if new_name in names:
+                new_name = f"{name}-{other}"
+            split[(name, other)] = new_name
+            log.info(f"  ✓ Leaf name '{name}' has object- and literal-valued leaves: {other} leaves use ex:{new_name}")
+        return split
+
+    def _build_core(self, main_module: str) -> None:
+        """Steps 1-12: load the modules and convert them into self.graph / self.shacl_graph."""
         log.info("\n[Step 1] Loading YANG modules...")
         self.resolver.load_all_modules([main_module])
 
@@ -735,6 +783,8 @@ class YANGToOWL:
         log.info("[Step 12] Resolving Pending Leafrefs (Pass 2)...")
         self._resolve_pending_leafrefs()
 
+    def _finish(self, output_file: str) -> None:
+        """Steps 13-14 (pragmatics overlay unless --raw), whole-graph fix-ups, and output."""
         # ==========================================
         # --- START OF CUSTOM TBOX PATCH --- for leafref that are strings but we want to link to deicces
         # ==========================================
@@ -876,6 +926,8 @@ class YANGToOWL:
         shacl_file = str(Path(output_file).with_suffix('.shacl'))
 
         self._resolve_inline_enum_conflicts()
+        self._check_leaf_kind_scan()
+        self._unify_shared_domains_ranges()
         self._apply_leaf_deprecation()
         self._bind_ontology_prefixes()
         self._autobind_missing_prefixes()
@@ -1024,6 +1076,101 @@ SELECT $this WHERE {{
                     self.type_resolver.register_typedef(mod, stmt.arg, stmt)
                     count += 1
         log.info(f"  ✓ Pre-registered {count} typedefs from {len(self.resolver.modules)} modules")
+
+    def _leaf_type_info(self, stmt: Any) -> Optional[Tuple[Any, Any, Any, str, Optional[str], bool]]:
+        """(type stmt, resolved type stmt, typedef stmt, typedef module, type name, is enum typedef) for a
+        leaf/leaf-list, resolving one typedef level; None if the leaf has no type."""
+        type_stmt = stmt.search_one('type') if hasattr(stmt, 'search_one') else None
+        if type_stmt is None:
+            return None
+        type_name_raw = getattr(type_stmt, 'arg', None)
+        type_name_clean = type_name_raw.split(':')[-1] if type_name_raw else None
+        resolved_type_stmt, typedef_stmt, is_enum_typedef = type_stmt, None, False
+        if type_name_raw and ':' in type_name_raw:
+            target_mod = self._get_target_module_from_prefix(stmt, type_name_raw.split(':')[0])
+            typedef_stmt = self.type_resolver.typedefs.get(f"{target_mod}:{type_name_clean}")
+        else:
+            # An unprefixed typedef belongs to the module that defines the leaf, which differs from the
+            # module being walked when the leaf comes from another module's grouping (e.g. ietf-l2-topology
+            # 'type duplex-mode'); fall back to the current module as before.
+            target_mod = self.current_module_name
+            for mod in (self._get_typedef_module(type_stmt), self.current_module_name):
+                typedef_stmt = self.type_resolver.typedefs.get(f"{mod}:{type_name_clean}")
+                if typedef_stmt is not None:
+                    target_mod = mod
+                    break
+        if typedef_stmt is not None:
+            base = typedef_stmt.search_one('type')
+            if base is not None:
+                resolved_type_stmt = base
+                is_enum_typedef = getattr(base, 'arg', '') == 'enumeration'
+        return type_stmt, resolved_type_stmt, typedef_stmt, target_mod, type_name_clean, is_enum_typedef
+
+    @staticmethod
+    def _leaf_kind(info: Tuple[Any, Any, Any, str, Optional[str], bool]) -> str:
+        """'object' or 'datatype', mirroring the property typing in _process_leaf."""
+        resolved, is_enum_typedef = info[1], info[5]
+        arg = getattr(resolved, 'arg', None)
+        if arg in ('identityref', 'leafref', 'instance-identifier', 'enumeration') or is_enum_typedef:
+            return 'object'
+        return 'datatype'
+
+    def _leaf_property_name(self, name: str, kind: str) -> str:
+        return (self.leaf_kind_split or {}).get((name, kind), name)
+
+    def _check_leaf_kind_scan(self) -> None:
+        """Warn if a processed leaf name ended up with both kinds although _plan_leaf_kind_split did not split it."""
+        for name, ks in self.processed_leaf_kinds.items():
+            if len(ks) > 1 and not any((name, k) in self.leaf_kind_split for k in ks):
+                log.warning(f"  ⚠ Leaf name '{name}' has object and literal leaves but was not split (planning run disagrees)")
+
+    def _unify_shared_domains_ranges(self) -> None:
+        """Several rdfs:domain (or rdfs:range) values mean their intersection in OWL, so a property shared by
+        many YANG leaves would put every subject into all of those classes. Replace them with one generated
+        superclass (shared-domain/<prop>, shared-range/<prop>) that each original class is rdfs:subClassOf.
+        This needs only named classes and subClassOf, so it works with Stardog's SL reasoner (no owl:unionOf).
+        Several datatype ranges are widened to rdfs:Literal (SHACL keeps the per-path datatypes)."""
+        base = str(self.ex)
+        def is_datatype(o: Any) -> bool:
+            return str(o).startswith(str(XSD)) or o == RDFS.Literal or (o, RDF.type, RDFS.Datatype) in self.graph
+        props = set(self.graph.subjects(RDF.type, OWL.ObjectProperty)) | set(self.graph.subjects(RDF.type, OWL.DatatypeProperty))
+        n_dom = n_rng = 0
+        for p in sorted(props, key=str):
+            local = str(p)[len(base):] if str(p).startswith(base) else str(p).rsplit('/', 1)[-1]
+            domains = sorted(set(self.graph.objects(p, RDFS.domain)), key=str)
+            if len(domains) > 1:
+                sup = self.ex[f"shared-domain/{local}"]
+                self.graph.add((sup, RDF.type, OWL.Class))
+                self.graph.add((sup, RDFS.label, Literal(f"{local} domain")))
+                self.graph.add((sup, RDFS.comment, Literal(
+                    f"Generated superclass of the {len(domains)} classes that use {local}; its single rdfs:domain.")))
+                for d in domains:
+                    self.graph.remove((p, RDFS.domain, d))
+                    self.graph.add((d, RDFS.subClassOf, sup))
+                self.graph.add((p, RDFS.domain, sup))
+                n_dom += 1
+            ranges = sorted(set(self.graph.objects(p, RDFS.range)), key=str)
+            if len(ranges) > 1:
+                dts = [r for r in ranges if is_datatype(r)]
+                if len(dts) == len(ranges):
+                    for r in ranges:
+                        self.graph.remove((p, RDFS.range, r))
+                    self.graph.add((p, RDFS.range, RDFS.Literal))
+                elif not dts:
+                    sup = self.ex[f"shared-range/{local}"]
+                    self.graph.add((sup, RDF.type, OWL.Class))
+                    self.graph.add((sup, RDFS.label, Literal(f"{local} range")))
+                    self.graph.add((sup, RDFS.comment, Literal(
+                        f"Generated superclass of the {len(ranges)} classes that {local} can point to; its single rdfs:range.")))
+                    for r in ranges:
+                        self.graph.remove((p, RDFS.range, r))
+                        self.graph.add((r, RDFS.subClassOf, sup))
+                    self.graph.add((p, RDFS.range, sup))
+                else:
+                    log.warning(f"  ⚠ {p} has both class and datatype ranges; left unchanged")
+                    continue
+                n_rng += 1
+        log.info(f"  ✓ Shared properties given a generated superclass: {n_dom} domains, {n_rng} ranges")
 
     def _process_typedef(self, stmt: Any) -> None:
         if hasattr(stmt, 'arg'): self.type_resolver.register_typedef(self.current_module_name, stmt.arg, stmt)
@@ -1304,47 +1451,23 @@ SELECT $this WHERE {{
         if not hasattr(stmt, 'arg'): return
         name = stmt.arg
         full_path = path
-        #uri = self.ex[full_path.lstrip('/')]
-        uri = self.ex[name]  
-
         current_segment = self._get_prov_segment(stmt)
         full_prov = f"{parent_prov}/{current_segment}" if parent_prov else current_segment
+
+        info = self._leaf_type_info(stmt)
+        if info is None:
+            self.graph.add((self.ex[name], PROV.wasDerivedFrom, Literal(full_prov)))
+            return
+        type_stmt, resolved_type_stmt, typedef_stmt, target_mod, type_name_clean, is_enum_typedef = info
+        is_union = getattr(resolved_type_stmt, 'arg', None) == 'union'
+
+        # Leaf properties are shared by leaf name (flat ex:<name>, which the ABox and pragmatics layer rely
+        # on). If a name is used by both object-valued and literal-valued leaves, one kind gets its own
+        # property (<name>-ref / <name>-value) so no property is both an Object- and DatatypeProperty.
+        prop_name = self._leaf_property_name(name, self._leaf_kind(info))
+        uri = self.ex[prop_name]
+        self.processed_leaf_kinds.setdefault(name, set()).add(self._leaf_kind(info))
         self.graph.add((uri, PROV.wasDerivedFrom, Literal(full_prov)))
-    
-        type_stmt = None
-        if hasattr(stmt, 'substmts'):
-            for sub in stmt.substmts:
-                if hasattr(sub, 'keyword') and sub.keyword == 'type':
-                    type_stmt = sub
-                    break
-        if not type_stmt: return
-
-        is_union = False
-        is_enum_typedef = False
-        resolved_type_stmt = type_stmt
-        type_name_raw = type_stmt.arg if hasattr(type_stmt, 'arg') else None
-        type_name_clean = type_name_raw.split(':')[-1] if type_name_raw else None
-
-        target_mod = self.current_module_name
-        if type_name_raw and ':' in type_name_raw:
-            prefix = type_name_raw.split(':')[0]
-            target_mod = self._get_target_module_from_prefix(stmt, prefix)
-
-        typedef_key = f"{target_mod}:{type_name_clean}"
-        typedef_stmt = None 
-
-        if typedef_key in self.type_resolver.typedefs:
-            typedef_stmt = self.type_resolver.typedefs[typedef_key]
-            if hasattr(typedef_stmt, 'substmts'):
-                for sub in typedef_stmt.substmts:
-                    if sub.keyword == 'type':
-                        resolved_type_stmt = sub
-                        if getattr(sub, 'arg', '') == 'enumeration':
-                            is_enum_typedef = True
-                        break
-
-        if hasattr(resolved_type_stmt, 'arg') and resolved_type_stmt.arg == 'union':
-            is_union = True
 
         # 1. Determine Range/Datatype URI
         range_uri = None
@@ -1363,7 +1486,7 @@ SELECT $this WHERE {{
 
         elif self.leafref_resolver.is_leafref(resolved_type_stmt):
             # Defer to Pass 2 for leafrefs
-            self.pending_leafrefs.append((uri, resolved_type_stmt, full_path, parent_uri, name))
+            self.pending_leafrefs.append((uri, resolved_type_stmt, full_path, parent_uri, prop_name))
             range_uri = None 
 
         elif is_union:
@@ -1389,13 +1512,13 @@ SELECT $this WHERE {{
             range_uri = self._get_inline_enum_class(name, resolved_type_stmt)
             self.graph.add((uri, RDF.type, OWL.ObjectProperty))
             self.graph.add((uri, RDFS.range, range_uri))
-            self.inline_enum_props.setdefault(uri, set()).add((range_uri, self.ex[f"shapes/{name}"]))
+            self.inline_enum_props.setdefault(uri, set()).add((range_uri, self.ex[f"shapes/{prop_name}"]))
         else:
             range_uri = self.type_resolver.resolve_type(type_stmt, self.current_module_name, self._get_target_module_from_prefix)
             self.graph.add((uri, RDF.type, OWL.DatatypeProperty))
             self.graph.add((uri, RDFS.range, range_uri))
 
-        self.graph.add((uri, RDFS.label, Literal(name)))
+        self.graph.add((uri, RDFS.label, Literal(prop_name)))
         if parent_uri: self.graph.add((uri, RDFS.domain, parent_uri))
 
         # 2. Metadata Extraction
@@ -1433,7 +1556,7 @@ SELECT $this WHERE {{
 
         # 3. Pure SHACL Property Shape
         if parent_uri and not self.leafref_resolver.is_leafref(resolved_type_stmt):
-            shape_uri = self.ex[f"shapes/{name}"]
+            shape_uri = self.ex[f"shapes/{prop_name}"]
             self.shacl_graph.add((shape_uri, RDF.type, SH.PropertyShape))
             self.shacl_graph.add((shape_uri, SH.path, uri))
             
@@ -1971,6 +2094,10 @@ SELECT $this WHERE {{
         # Ordered from most-specific to least-specific so rdflib picks the
         # longest matching namespace when serialising.
         curated = [
+            # ── Generated superclasses of shared leaf properties (_unify_shared_domains_ranges)
+            ("sharedDomain", f"{base}/shared-domain/"),
+            ("sharedRange",  f"{base}/shared-range/"),
+
             # ── IETF/L2VPN Deep Path Mappings (QoS & Signaling)
             ("l2nmTpQosPol", f"{base}/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/service/qos/qos-classification-policy/"),
             ("l2svcSiteQos", f"{base}/ietf-l2vpn-svc/l2vpn-svc/sites/site/service/qos/"),

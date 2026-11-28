@@ -26,6 +26,8 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sharedDomain: <http://www.huawei.com/ontology/shared-domain/> .
+@prefix sharedRange: <http://www.huawei.com/ontology/shared-range/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 ex:cableRole a owl:ObjectProperty ;
@@ -40,10 +42,7 @@ ex:description a owl:DatatypeProperty ;
     rdfs:label "description" ;
     rdfs:comment """Used for optionally adding any description to the instances,
 if required""" ;
-    rdfs:domain netNetworks:network,
-        net:link,
-        net:node,
-        nw-node:termination-point ;
+    rdfs:domain sharedDomain:description ;
     rdfs:isDefinedBy modu:ietf-simap-topology ;
     rdfs:range xsd:string ;
     prov:wasAttributedTo modu:ietf-simap-topology ;
@@ -76,10 +75,7 @@ destination node and terminates the link.""" ;
 ex:device-ref a owl:ObjectProperty ;
     rdfs:label "device-ref" ;
     rdfs:comment "Reference to a passive device (e.g. ATB or Enclosure)." ;
-    rdfs:domain cab:a-end,
-        cabChild:a-end,
-        cabChild:z-end,
-        cab:z-end ;
+    rdfs:domain sharedDomain:device-ref ;
     rdfs:range nwi:passive-device .
 
 grpNetTop:link-ref a owl:Class ;
@@ -220,6 +216,18 @@ ietfSiTo:tp-direction-symmetric a owl:Class,
     rdfs:subClassOf ietfSiTo:tp-direction ;
     prov:wasDerivedFrom "st:tp-direction-symmetric?identity" .
 
+cab:a-end rdfs:subClassOf sharedDomain:device-ref,
+        sharedDomain:ne-ref .
+
+cabChild:a-end rdfs:subClassOf sharedDomain:device-ref,
+        sharedDomain:ne-ref .
+
+cabChild:z-end rdfs:subClassOf sharedDomain:device-ref,
+        sharedDomain:ne-ref .
+
+cab:z-end rdfs:subClassOf sharedDomain:device-ref,
+        sharedDomain:ne-ref .
+
 netNetworks:hasNetwork a owl:ObjectProperty ;
     rdfs:label "hasNetwork" ;
     rdfs:comment "Containment relation" ;
@@ -308,10 +316,7 @@ ex:label a owl:DatatypeProperty ;
     rdfs:label "label" ;
     rdfs:comment """Used for optionally adding any labels to the instances,
 if required""" ;
-    rdfs:domain netNetworks:network,
-        net:link,
-        net:node,
-        nw-node:termination-point ;
+    rdfs:domain sharedDomain:label ;
     rdfs:isDefinedBy modu:ietf-simap-topology ;
     rdfs:range xsd:string ;
     prov:wasAttributedTo modu:ietf-simap-topology ;
@@ -380,10 +385,7 @@ ex:name a owl:DatatypeProperty ;
     rdfs:label "name" ;
     rdfs:comment """The user friendly name, if required.
 It is optional, for backward compatibility""" ;
-    rdfs:domain netNetworks:network,
-        net:link,
-        net:node,
-        nw-node:termination-point ;
+    rdfs:domain sharedDomain:name ;
     rdfs:isDefinedBy modu:ietf-simap-topology ;
     rdfs:range xsd:string ;
     prov:wasAttributedTo modu:ietf-simap-topology ;
@@ -393,10 +395,7 @@ It is optional, for backward compatibility""" ;
 
 ex:ne-ref a owl:ObjectProperty ;
     rdfs:label "ne-ref" ;
-    rdfs:domain cab:a-end,
-        cabChild:a-end,
-        cabChild:z-end,
-        cab:z-end ;
+    rdfs:domain sharedDomain:ne-ref ;
     rdfs:range nwiNEs:network-element .
 
 ex:network-id a owl:DatatypeProperty ;
@@ -421,15 +420,8 @@ supporting termination point is present.""",
 the supporting link is present.""",
         """Used to reference a network -- for example, an underlay
 network.""" ;
-    rdfs:domain netLink:supporting-link,
-        netLink:tp,
-        nw-node:supporting-node,
-        nw-tp:supporting-termination-point,
-        net:subnetwork,
-        net:supporting-network ;
-    rdfs:range netNetworks:network,
-        nw-node:supporting-node,
-        net:supporting-network ;
+    rdfs:domain sharedDomain:network-ref ;
+    rdfs:range sharedRange:network-ref ;
     prov:wasDerivedFrom "nt:link?list/nt:supporting-link?list/nt:network-ref?leaf",
         "nt:link?list/st:tp?list/nw:network-ref?leaf",
         "nt:termination-point?list/nt:supporting-termination-point?list/nt:network-ref?leaf",
@@ -456,11 +448,8 @@ termination point is present.""",
         """Used to reference a node.
 Nodes are identified relative to the network that
 contains them.""" ;
-    rdfs:domain netLink:tp,
-        nw-node:supporting-node,
-        nw-tp:supporting-termination-point ;
-    rdfs:range net:node,
-        nw-node:supporting-node ;
+    rdfs:domain sharedDomain:node-ref ;
+    rdfs:range sharedRange:node-ref ;
     prov:wasDerivedFrom "nt:link?list/st:tp?list/nw:node-ref?leaf",
         "nt:termination-point?list/nt:supporting-termination-point?list/nt:node-ref?leaf",
         "nw:networks?container/nw:network?list/nw:node?list/nw:supporting-node?list/nw:node-ref?leaf" .
@@ -522,8 +511,7 @@ ex:tp-ref a owl:ObjectProperty ;
 In such a case, a relative path should be used instead.)""",
         """Reference to the underlay node (the underlay node must
 be in a different topology).""" ;
-    rdfs:domain netLink:tp,
-        nw-tp:supporting-termination-point ;
+    rdfs:domain sharedDomain:tp-ref ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
     rdfs:range nw-node:termination-point ;
     prov:wasAttributedTo modu:ietf-network-topology ;
@@ -597,17 +585,58 @@ The network type is indicated through corresponding
 presence containers augmented into this container.""" ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:network-types?container" .
 
+net:subnetwork a owl:Class ;
+    rdfs:label "subnetwork" ;
+    rdfs:comment "A subnetwork of the network, supports partitioning" ;
+    rdfs:isDefinedBy modu:ietf-simap-topology ;
+    rdfs:subClassOf sharedDomain:network-ref ;
+    prov:wasAttributedTo modu:ietf-simap-topology ;
+    prov:wasDerivedFrom "st:subnetwork?list" .
+
 nw:networks a owl:Class ;
     rdfs:label "networks" ;
     rdfs:comment "Serves as a top-level container for a list of networks." ;
     prov:wasDerivedFrom "nw:networks?container" .
 
-net:subnetwork a owl:Class ;
-    rdfs:label "subnetwork" ;
-    rdfs:comment "A subnetwork of the network, supports partitioning" ;
-    rdfs:isDefinedBy modu:ietf-simap-topology ;
-    prov:wasAttributedTo modu:ietf-simap-topology ;
-    prov:wasDerivedFrom "st:subnetwork?list" .
+nw-node:supporting-node a owl:Class ;
+    rdfs:label "supporting-node" ;
+    rdfs:comment """Represents another node that is in an underlay network
+and that supports this node.  Used to represent layering
+structure.""" ;
+    rdfs:subClassOf sharedDomain:network-ref,
+        sharedDomain:node-ref,
+        sharedRange:network-ref,
+        sharedRange:node-ref ;
+    owl:hasKey ( netSuppNode:network-ref netSuppNode:node-ref ) ;
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list/nw:supporting-node?list" .
+
+nw-tp:supporting-termination-point a owl:Class ;
+    rdfs:label "supporting-termination-point" ;
+    rdfs:comment """This list identifies any termination points on which a
+given termination point depends or onto which it maps.
+Those termination points will themselves be contained
+in a supporting node.  This dependency information can be
+inferred from the dependencies between links.  Therefore,
+this item is not separately configurable.  Hence, no
+corresponding constraint needs to be articulated.
+The corresponding information is simply provided by the
+implementing system.""" ;
+    rdfs:isDefinedBy modu:ietf-network-topology ;
+    rdfs:subClassOf sharedDomain:network-ref,
+        sharedDomain:node-ref,
+        sharedDomain:tp-ref ;
+    owl:hasKey ( netSuppTP:network-ref netSuppTP:node-ref netSuppTP:tp-ref ) ;
+    prov:wasAttributedTo modu:ietf-network-topology ;
+    prov:wasDerivedFrom "nt:termination-point?list/nt:supporting-termination-point?list" .
+
+net:supporting-network a owl:Class ;
+    rdfs:label "supporting-network" ;
+    rdfs:comment """An underlay network, used to represent layered network
+topologies.""" ;
+    rdfs:subClassOf sharedDomain:network-ref,
+        sharedRange:network-ref ;
+    owl:hasKey ( netSuppNet:network-ref ) ;
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:supporting-network?list" .
 
 ietfSiTo:link-direction a owl:Class,
         owl:NamedIndividual ;
@@ -631,6 +660,36 @@ link.""" ;
     prov:wasAttributedTo modu:ietf-network-topology ;
     prov:wasDerivedFrom "nt:link?list/nt:source?container" .
 
+netLink:supporting-link a owl:Class ;
+    rdfs:label "supporting-link" ;
+    rdfs:comment "Identifies the link or links on which this link depends." ;
+    rdfs:isDefinedBy modu:ietf-network-topology ;
+    rdfs:subClassOf sharedDomain:network-ref ;
+    owl:hasKey ( netSuppLink:network-ref netSuppLink:link-ref ) ;
+    prov:wasAttributedTo modu:ietf-network-topology ;
+    prov:wasDerivedFrom "nt:link?list/nt:supporting-link?list" .
+
+netLink:tp a owl:Class ;
+    rdfs:label "tp" ;
+    rdfs:comment "List of termination points in the link" ;
+    rdfs:isDefinedBy modu:ietf-simap-topology ;
+    rdfs:subClassOf grpNetTop:tp-ref,
+        grpNet:network-ref,
+        grpNet:node-ref,
+        sharedDomain:network-ref,
+        sharedDomain:node-ref,
+        sharedDomain:tp-ref ;
+    prov:wasAttributedTo modu:ietf-simap-topology ;
+    prov:wasDerivedFrom "nt:link?list/st:tp?list" .
+
+sharedDomain:tp-ref a owl:Class ;
+    rdfs:label "tp-ref domain" ;
+    rdfs:comment "Generated superclass of the 2 classes that use tp-ref; its single rdfs:domain." .
+
+sharedRange:node-ref a owl:Class ;
+    rdfs:label "node-ref range" ;
+    rdfs:comment "Generated superclass of the 2 classes that node-ref can point to; its single rdfs:range." .
+
 inetTypes:ip-version a owl:Class ;
     rdfs:label "ip-version" .
 
@@ -646,20 +705,13 @@ ietfSiTo:tp-direction a owl:Class,
     rdfs:comment "Base identity for the directionality of the tp" ;
     prov:wasDerivedFrom "st:tp-direction?identity" .
 
-netLink:supporting-link a owl:Class ;
-    rdfs:label "supporting-link" ;
-    rdfs:comment "Identifies the link or links on which this link depends." ;
-    rdfs:isDefinedBy modu:ietf-network-topology ;
-    owl:hasKey ( netSuppLink:network-ref netSuppLink:link-ref ) ;
-    prov:wasAttributedTo modu:ietf-network-topology ;
-    prov:wasDerivedFrom "nt:link?list/nt:supporting-link?list" .
+sharedDomain:node-ref a owl:Class ;
+    rdfs:label "node-ref domain" ;
+    rdfs:comment "Generated superclass of the 3 classes that use node-ref; its single rdfs:domain." .
 
-net:supporting-network a owl:Class ;
-    rdfs:label "supporting-network" ;
-    rdfs:comment """An underlay network, used to represent layered network
-topologies.""" ;
-    owl:hasKey ( netSuppNet:network-ref ) ;
-    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:supporting-network?list" .
+sharedRange:network-ref a owl:Class ;
+    rdfs:label "network-ref range" ;
+    rdfs:comment "Generated superclass of the 3 classes that network-ref can point to; its single rdfs:range." .
 
 ietfSiTo:link-type a owl:Class,
         owl:NamedIndividual ;
@@ -667,39 +719,25 @@ ietfSiTo:link-type a owl:Class,
     rdfs:comment "Base identity for the internal structure of the link" ;
     prov:wasDerivedFrom "st:link-type?identity" .
 
-nw-tp:supporting-termination-point a owl:Class ;
-    rdfs:label "supporting-termination-point" ;
-    rdfs:comment """This list identifies any termination points on which a
-given termination point depends or onto which it maps.
-Those termination points will themselves be contained
-in a supporting node.  This dependency information can be
-inferred from the dependencies between links.  Therefore,
-this item is not separately configurable.  Hence, no
-corresponding constraint needs to be articulated.
-The corresponding information is simply provided by the
-implementing system.""" ;
-    rdfs:isDefinedBy modu:ietf-network-topology ;
-    owl:hasKey ( netSuppTP:network-ref netSuppTP:node-ref netSuppTP:tp-ref ) ;
-    prov:wasAttributedTo modu:ietf-network-topology ;
-    prov:wasDerivedFrom "nt:termination-point?list/nt:supporting-termination-point?list" .
+sharedDomain:description a owl:Class ;
+    rdfs:label "description domain" ;
+    rdfs:comment "Generated superclass of the 4 classes that use description; its single rdfs:domain." .
 
-netLink:tp a owl:Class ;
-    rdfs:label "tp" ;
-    rdfs:comment "List of termination points in the link" ;
-    rdfs:isDefinedBy modu:ietf-simap-topology ;
-    rdfs:subClassOf grpNetTop:tp-ref,
-        grpNet:network-ref,
-        grpNet:node-ref ;
-    prov:wasAttributedTo modu:ietf-simap-topology ;
-    prov:wasDerivedFrom "nt:link?list/st:tp?list" .
+sharedDomain:device-ref a owl:Class ;
+    rdfs:label "device-ref domain" ;
+    rdfs:comment "Generated superclass of the 4 classes that use device-ref; its single rdfs:domain." .
 
-nw-node:supporting-node a owl:Class ;
-    rdfs:label "supporting-node" ;
-    rdfs:comment """Represents another node that is in an underlay network
-and that supports this node.  Used to represent layering
-structure.""" ;
-    owl:hasKey ( netSuppNode:network-ref netSuppNode:node-ref ) ;
-    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list/nw:supporting-node?list" .
+sharedDomain:label a owl:Class ;
+    rdfs:label "label domain" ;
+    rdfs:comment "Generated superclass of the 4 classes that use label; its single rdfs:domain." .
+
+sharedDomain:name a owl:Class ;
+    rdfs:label "name domain" ;
+    rdfs:comment "Generated superclass of the 4 classes that use name; its single rdfs:domain." .
+
+sharedDomain:ne-ref a owl:Class ;
+    rdfs:label "ne-ref domain" ;
+    rdfs:comment "Generated superclass of the 4 classes that use ne-ref; its single rdfs:domain." .
 
 nw-node:termination-point a owl:Class ;
     rdfs:label "termination-point" ;
@@ -707,16 +745,41 @@ nw-node:termination-point a owl:Class ;
 Depending on the type of topology, a termination point
 could, for example, refer to a port or an interface.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
-    rdfs:subClassOf ietfSiTo2:simap-common ;
+    rdfs:subClassOf ietfSiTo2:simap-common,
+        sharedDomain:description,
+        sharedDomain:label,
+        sharedDomain:name ;
     prov:wasAttributedTo modu:ietf-network-topology ;
     prov:wasDerivedFrom "nt:termination-point?list" .
+
+sharedDomain:network-ref a owl:Class ;
+    rdfs:label "network-ref domain" ;
+    rdfs:comment "Generated superclass of the 6 classes that use network-ref; its single rdfs:domain." .
 
 net:node a owl:Class ;
     rdfs:label "node" ;
     rdfs:comment "The inventory of nodes of this network." ;
-    rdfs:subClassOf ietfSiTo2:simap-common ;
+    rdfs:subClassOf ietfSiTo2:simap-common,
+        sharedDomain:description,
+        sharedDomain:label,
+        sharedDomain:name,
+        sharedRange:node-ref ;
     owl:hasKey ( nw-node:node-id ) ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list" .
+
+netNetworks:network a owl:Class ;
+    rdfs:label "network" ;
+    rdfs:comment """Describes a network.
+A network typically contains an inventory of nodes,
+topological information (augmented through the
+network-topology data model), and layering information.""" ;
+    rdfs:subClassOf ietfSiTo2:simap-common,
+        sharedDomain:description,
+        sharedDomain:label,
+        sharedDomain:name,
+        sharedRange:network-ref ;
+    owl:hasKey ( net:network-id ) ;
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list" .
 
 net:link a owl:Class ;
     rdfs:label "link" ;
@@ -730,19 +793,12 @@ would always know to distinguish between links, every link
 is identified by a dedicated link identifier.  Note that a
 link models a point-to-point link, not a multipoint link.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
-    rdfs:subClassOf ietfSiTo2:simap-common ;
+    rdfs:subClassOf ietfSiTo2:simap-common,
+        sharedDomain:description,
+        sharedDomain:label,
+        sharedDomain:name ;
     prov:wasAttributedTo modu:ietf-network-topology ;
     prov:wasDerivedFrom "nt:link?list" .
-
-netNetworks:network a owl:Class ;
-    rdfs:label "network" ;
-    rdfs:comment """Describes a network.
-A network typically contains an inventory of nodes,
-topological information (augmented through the
-network-topology data model), and layering information.""" ;
-    rdfs:subClassOf ietfSiTo2:simap-common ;
-    owl:hasKey ( net:network-id ) ;
-    prov:wasDerivedFrom "nw:networks?container/nw:network?list" .
 
 modu:ietf-simap-topology a owl:Ontology ;
     rdfs:label "ietf-simap-topology" ;
