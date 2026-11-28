@@ -2470,7 +2470,7 @@ def resolve_output_path(path: str, output_dir: str) -> str:
     return str(Path(output_dir) / pth)
 
 
-def stage_yang_root(root: Path, layer: Optional[int], only: Optional[str], dest: Path) -> List[str]:
+def stage_yang_root(root: Path, layer: Optional[int], only: Optional[List[str]], dest: Path) -> List[str]:
     """Copy the selected YANG files from a layered repository into `dest`.
 
     Layout:  <root>/common/            shared types (always included)
@@ -2479,7 +2479,7 @@ def stage_yang_root(root: Path, layer: Optional[int], only: Optional[str], dest:
 
     layer=None  -> common + every layerN-* folder (single combined ontology)
     layer=N     -> common + layer1..layerN
-    only=FILE   -> that module plus its transitive imports/includes, searched in ALL folders
+    only=[FILE..] -> those modules plus their transitive imports/includes, searched in ALL folders
     """
     root = Path(root)
     layer_dirs = {}
@@ -2508,11 +2508,13 @@ def stage_yang_root(root: Path, layer: Optional[int], only: Optional[str], dest:
         by_module: Dict[str, Path] = {}
         for f in by_file.values():
             by_module.setdefault(_yang_module_name(f), f)
-        start = next((f for f in by_file.values() if f.name == only), None) or by_module.get(Path(only).stem)
-        if start is None:
-            raise SystemExit(f"ERROR: --only module '{only}' not found under {root}")
+        todo = []
+        for name in only:
+            start = next((f for f in by_file.values() if f.name == name), None) or by_module.get(Path(name).stem)
+            if start is None:
+                raise SystemExit(f"ERROR: --only module '{name}' not found under {root}")
+            todo.append(start)
         keep: Dict[str, Path] = {}
-        todo = [start]
         while todo:
             f = todo.pop()
             if f.name in keep: continue
@@ -2557,8 +2559,8 @@ def main():
     layer_grp.add_argument('--yang-root', default=None, help='Root of a layered YANG repository')
     layer_grp.add_argument('--layer', default='all',
                            help="With --yang-root: 'all' (default) = one combined ontology of common + every layer; N = common + layers 1..N")
-    layer_grp.add_argument('--only', default=None, metavar='MODULE.yang',
-                           help='With --yang-root: convert only this module and its transitive imports (searched in every folder)')
+    layer_grp.add_argument('--only', nargs='+', action='extend', default=None, metavar='MODULE.yang',
+                           help='With --yang-root: convert only these modules (one or more, space separated, or repeat --only) and their transitive imports (searched in every folder)')
 
     # ── ABox RDF-star enrichment (standalone pass) ────────────────────────────
     abox_grp = parser.add_argument_group(
@@ -2599,7 +2601,7 @@ def main():
         log.info(f" Layered root   : {args.yang_root} (layer={args.layer}, only={args.only}) -> {len(staged)} modules")
         yang_dir = _stage_tmp.name
         if args.only:
-            args.modules = args.only
+            args.modules = args.only[0]
     output_file = resolve_output_path(args.output_file_opt or args.output_file or 'simap-ontology.ttl', args.output_dir)
     output_is_dir_spec = output_file.endswith('/')
     if args.html_output:

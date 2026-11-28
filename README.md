@@ -42,7 +42,7 @@ Layers are a bundling convention: the YANG `import` statements do not link layer
 |---|---|
 | `--layer all` (default) | `common/` + every layer, as **one combined ontology** |
 | `--layer N` | `common/` + layers 1..N |
-| `--only MODULE.yang` | that module plus its transitive imports (searched in every folder, including `simap/`) |
+| `--only MODULE.yang [MODULE.yang ...]` | one or more modules plus their transitive imports (searched in every folder, including `simap/`) into **one** ontology |
 
 #### Combined ontology (all layers)
 
@@ -82,7 +82,22 @@ python3 yang4owl.py --yang-root yang --only ietf-simap-features.yang \
     --output ietf-simap-features-01-python2.ttl --html ietf-simap-features-01.html
 ```
 
-Each SIMAP module is converted on its own, so there is one TBox per module (`--only` takes a single module).
+`--only` takes one or more modules, so SIMAP can be generated per module (above) or as one combined ontology:
+
+```bash
+# SIMAP topology + features together in one ontology (space separated, or repeat --only)
+python3 yang4owl.py --yang-root yang --only ietf-simap-topology.yang ietf-simap-features.yang \
+    --base-uri http://www.huawei.com/ontology --output ietf-simap-python2.ttl --html ietf-simap.html
+```
+
+The combined output is exactly the union of the two separate TBoxes (no non-blank triples are lost or added), 670 distinct triples from 542 + 478, of which 350 are shared.
+
+> **Issue in the SIMAP YANG drafts.** The two drafts overlap and neither is self-consistent as published:
+> - **Duplicated content.** Both modules use prefix `st` and both define the same `simap-common` grouping and the same augments of `ietf-network` / `ietf-network-topology`. The topology draft (-04) also carried a leftover copy of the `network-category`, `live-network-ref` and `timestamp` augment that belongs in the features module; it referenced an identity (`st:network-category`) and the `yang:` prefix that the topology module does not define. That copy was removed from `ietf-simap-topology.yang`. This is the reason for the 350 shared triples when the two are combined.
+> - **Syntax errors in the draft text** (not in the extraction): the `link-type-hybrid` description in the topology draft closes its string early (`"…combination of the other three"` followed by a paragraph with no `;`), and the features draft is missing the closing braces of `list linked-termination-point` and `list linked-node` and does not import `ietf-yang-types` / `ietf-inet-types`. Both drafts also give revision dates in an impossible `YYYY-DD-MM` form (`2026-27-10`, `2025-27-10`).
+> - **`xym` extracts the wrong block.** Each draft contains an illustrative snippet (`module … { /* … other statements … */ }`) in an early section before the full module in the "YANG Module" section, and `xym` takes the snippet first.
+>
+> The corrections made are listed in the comment header at the top of each file in `yang/simap/`. Re-extract and re-check against any newer draft revision, since the authors may have fixed these.
 
 To refresh the SIMAP modules from a newer draft revision, extract the YANG with [`xym`](https://pypi.org/project/xym/) (`mkdir` the destination first; `xym` does not create it). Check which module `xym` wrote: drafts contain an illustrative snippet (with `/* … other statements … */` placeholders) in the early sections as well as the full module in the "YANG Module" section, and `xym` may pick the snippet. Then validate with `pyang -p <dir-with-ietf-network-etc> <module>.yang` and fix any errors before using it.
 
