@@ -121,10 +121,10 @@ Committed in `output/`; every `.ttl`/`.shacl` pair is reproduced exactly by the 
 
 | Output | Source | Triples (TBox / SHACL) |
 |---|---|---|
-| `ietf-model-python2.*` | all layers + `common/` | 14,761 / 8,891 |
+| `ietf-model-python2.*` | all layers + `common/` | 14,831 / 8,891 |
 | `ietf-network-topology@2018-02-26-python2.*` | RFC 8345 network-topology + imports | 423 / 388 |
 | `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 645 / 512 |
-| `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 578 / 567 |
+| `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 581 / 567 |
 | `simap-ontology-python.ttl` | same as the SIMAP topology TBox | 645 |
 
 The combined TBox has no references to undefined classes, identities or groupings in the ontology namespace.
@@ -348,7 +348,7 @@ The converter uses [pyang](https://github.com/mbj4668/pyang) to parse and resolv
 | `choice` / `case` | Disjoint `owl:Class` set under parent |
 | `union` type | OWL subclass hierarchy |
 | `enumeration` | Set of `owl:NamedIndividual` instances |
-| `rpc` / `notification` | Stub `owl:Class` nodes with I/O sub-classes |
+| `rpc` / `notification` | `owl:Class` with the YANG description, provenance (`prov:wasDerivedFrom`, `rdfs:isDefinedBy`) and the names of its top-level payload nodes (`ex:yangPayload`); payload leaves are not converted to properties |
 | XSD constraints (`range`, `pattern`, `length`) | SHACL `sh:NodeShape` / `sh:PropertyShape` |
 | `must` / `when` | SHACL `sh:sparql` constraint where the XPath is translatable, else an `ex:yangMust` / `ex:yangWhen` annotation (see Notes) |
 

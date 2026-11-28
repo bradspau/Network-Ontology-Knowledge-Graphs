@@ -1214,6 +1214,7 @@ class YANGToOWL:
         self._apply_leaf_deprecation()
         self._apply_leaf_state()
         self._apply_leaf_units()
+        self._declare_annotation_properties()
         self._bind_ontology_prefixes()
         self._autobind_missing_prefixes()
         log.info(f"\n[Output] Saving Core OWL Ontology to {output_file}...")
@@ -1708,6 +1709,22 @@ SELECT $this WHERE {{
             t, seen = td[2].search_one('type'), seen + 1
         return None
 
+    def _declare_annotation_properties(self) -> None:
+        """Declare the converter's metadata terms used on classes/properties as owl:AnnotationProperty
+        (OWL 2 DL needs every property declared; these describe schema terms, they are not data)."""
+        notes = {
+            "unit": "YANG units of the leaf (only when all leaves sharing the property agree; per class see the SHACL property shape).",
+            "isStateData": "YANG config false: state data (on classes per path; on a shared leaf property only if every leaf using it is state).",
+            "isInstanceIdentifier": "The YANG leaf is an instance-identifier.",
+            "yangPayload": "Name of a top-level node in the payload (input/output/notification content) of a YANG rpc or notification.",
+        }
+        for local, comment in notes.items():
+            p = self.ex[local]
+            if (None, p, None) in self.graph:
+                self.graph.add((p, RDF.type, OWL.AnnotationProperty))
+                self.graph.add((p, RDFS.label, Literal(local)))
+                self.graph.add((p, RDFS.comment, Literal(comment)))
+
     def _apply_leaf_units(self) -> None:
         """ex:unit on a shared leaf property only if every contributing leaf has the same units; otherwise
         the unit is only on each class's property shape in the SHACL (<class>/shape.<prop> ex:unit ...)."""
@@ -2082,7 +2099,36 @@ SELECT $this WHERE {{
         uri = self.ex[f"rpc/{self.current_module_name}/{name}"]
         self.graph.add((uri, RDF.type, OWL.Class))
         self.graph.add((uri, RDFS.label, Literal(name)))
+        self._annotate_operation(stmt, uri)
         self.rpc_classes[name] = uri
+
+    def _annotate_operation(self, stmt: Any, uri: URIRef) -> None:
+        """Describe an rpc/notification stub class: YANG description, provenance, status, and the names of
+        its top-level payload nodes (ex:yangPayload). The payload leaves are not converted into properties:
+        they would join the shared ex:<leaf> properties (e.g. split ex:name into name/name-ref because of a
+        leafref) and count towards config/state flags, although notification content is neither."""
+        self.graph.add((uri, PROV.wasDerivedFrom, Literal(self._get_prov_segment(stmt))))
+        self.graph.add((uri, RDFS.isDefinedBy, self.ex[f"module/{self.current_module_name}"]))
+        desc = stmt.search_one('description')
+        if desc is not None and desc.arg:
+            self.graph.add((uri, RDFS.comment, Literal(desc.arg)))
+        status = stmt.search_one('status')
+        if status is not None and status.arg in ('deprecated', 'obsolete'):
+            self.graph.add((uri, OWL.deprecated, Literal(True, datatype=XSD.boolean)))
+        def payload(node: Any) -> List[str]:
+            names: List[str] = []
+            for sub in getattr(node, 'substmts', []) or []:
+                kw = getattr(sub, 'keyword', None)
+                if kw in ('leaf', 'leaf-list', 'container', 'list', 'anydata', 'anyxml'):
+                    names.append(sub.arg.split(':')[-1])
+                elif kw in ('choice', 'case', 'input', 'output'):
+                    names.extend(payload(sub))
+                elif kw == 'uses':
+                    grp = getattr(sub, 'i_grouping', None) or self._resolve_uses_grouping(sub)
+                    names.extend(payload(grp) if grp is not None else [sub.arg.split(':')[-1]])
+            return names
+        for n in dict.fromkeys(payload(stmt)):
+            self.graph.add((uri, self.ex.yangPayload, Literal(n)))
 
     def _process_notification(self, stmt: Any) -> None:
         if not hasattr(stmt, 'arg'): return
@@ -2090,6 +2136,7 @@ SELECT $this WHERE {{
         uri = self.ex[f"notification/{self.current_module_name}/{name}"]
         self.graph.add((uri, RDF.type, OWL.Class))
         self.graph.add((uri, RDFS.label, Literal(name)))
+        self._annotate_operation(stmt, uri)
 
     def _process_uses_in_container(self, uses_stmt: Any, target_path: str, target_uri: URIRef) -> None:
         """
