@@ -72,7 +72,7 @@ Each run writes `<name>.ttl`, `<name>.shacl` and, with `--html`, a parse-tree HT
 
 - **Output location.** Generated files go into **`output/`** by default: a bare file name given to `--output` / `--html` is written to `--output-dir` (default `output`, created if missing). Use `--output-dir <dir>` to change it, or pass a path that includes a directory (`--output build/x.ttl`) or an absolute path to bypass it. The committed `output/` files are the results of the commands in this section.
 - **Namespace.** `--base-uri` is an input: use the namespace your ABox uses (`http://www.huawei.com/ontology` for the committed data).
-- **Raw mode.** Add `--raw` to skip the semantic overlays.
+- **The `ex:` pragmatics overlay.** The terms derived from YANG describe what the IETF models *say*. On top of them the converter adds a small set of `ex:` terms that describe how the graph is *used*: `ex:ne-ref`, `ex:device-ref` and `ex:component-ref` (typed links from topology and cable ends to inventory), `ex:rolePriority` (cable-role ordering for upstream traversal), `ex:logicallyConnectedTo` (the ONT-to-OLT link YANG cannot express) and `ex:rank`. This overlay is not part of the IETF models; it is a pragmatic layer added over the IETF-derived graph, deliberately referring to IETF classes by their generated URIs. Add `--raw` to leave it out and get the plain YANG-to-OWL conversion.
 
 `--modules` only names the "main" module for logging in a `--layer` run; it does not restrict what is converted (use `--only` for that). The older flat form `--yang-dir <dir>` still works and converts every `.yang` file in that directory.
 
@@ -129,9 +129,9 @@ Committed in `output/`; every `.ttl`/`.shacl` pair is reproduced exactly by the 
 
 The combined TBox has no references to undefined classes, identities or groupings in the ontology namespace.
 
-#### Known limitations
+#### Notes and known limitations
 
-- The partial TBoxes (network-topology only, SIMAP) each contain 7 overlay terms that refer to inventory classes (for example `network-element`), because the semantic overlay is always applied unless `--raw` is used. The combined TBox has none.
+- **Overlay references in partial TBoxes (by design).** The `ex:` pragmatics overlay always refers to the inventory classes it connects (`network-element`, `component`, `passive-device` and the cable `a-end` / `z-end` classes). A TBox built from only part of the YANG (network-topology only, SIMAP) therefore contains 7 references to inventory classes that are defined only in the combined TBox. They are defined in the combined TBox (and in any TBox that includes the inventory modules), which has no such references.
 - The `yang/simap/` modules are corrected copies of the draft YANG (see the SIMAP note above and the comment header in each file); re-check them when newer draft revisions are published.
 
 ---
