@@ -86,6 +86,16 @@ CABLE_RANK_MAP = {
     "trunk-cable":        6,
 }
 
+# YANG cable-role identity (ietf-nwi-passive-inventory) that each pragmatic role refines; drop and
+# internal have none.
+CABLE_ROLE_YANG_IDENTITY = {
+    "access-cable":       "access",
+    "branch-cable":       "branch",
+    "aggregation-cable":  "aggregation",
+    "distribution-cable": "distribution",
+    "trunk-cable":        "trunk",
+}
+
 # Leaf properties are shared by leaf name. When a name is used by both object-valued leaves (leafref,
 # identityref, instance-identifier, enumeration) and literal-valued leaves, the shared ex:<name> keeps
 # the datatype meaning and object-valued leaves move to ex:<name>-ref; names listed here keep the object
@@ -910,10 +920,24 @@ class YANGToOWL:
                 "Matches CABLE_RANK_MAP: internal=0, drop=1, access=2, branch=3, aggregation=4, distribution=5, trunk=6."
             )))
 
-            # Annotate each cable-role named individual with its numeric priority
+            # Declare each pragmatic cable role and annotate it with its numeric priority. The ABox uses these
+            # *-cable roles; they are not YANG identities (ietf-nwi-passive-inventory has backbone, aggregation,
+            # access, trunk, distribution, branch), so declare them here as cable-role identities (class +
+            # individual, like YANG identities) and link each to its YANG counterpart where one exists.
             _nwi_pass_id_ns = Namespace(f"{str(self.base_uri).rstrip('/')}/identity/ietf-nwi-passive-inventory/")
             for role_name, priority in CABLE_RANK_MAP.items():
                 role_uri = _nwi_pass_id_ns[role_name]
+                self.graph.add((role_uri, RDF.type, OWL.Class))
+                self.graph.add((role_uri, RDF.type, OWL.NamedIndividual))
+                self.graph.add((role_uri, RDFS.label, Literal(role_name)))
+                yang_role = CABLE_ROLE_YANG_IDENTITY.get(role_name)
+                # Link only to identities present in this TBox (partial TBoxes omit the passive inventory).
+                for sup in ("cable-role", yang_role):
+                    if sup and (_nwi_pass_id_ns[sup], RDF.type, OWL.Class) in self.graph:
+                        self.graph.add((role_uri, RDFS.subClassOf, _nwi_pass_id_ns[sup]))
+                self.graph.add((role_uri, RDFS.comment, Literal(
+                    f"Pragmatic cable role (tier {priority} in CABLE_RANK_MAP)"
+                    + (f"; refines YANG identity {yang_role}." if yang_role else "; no YANG cable-role identity."))))
                 self.graph.add((role_uri, role_priority_prop, Literal(priority, datatype=XSD.integer)))
 
             log.info(f"  ✓ Added {len(CABLE_RANK_MAP)} cable-role priority annotations.")

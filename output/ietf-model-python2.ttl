@@ -1,6 +1,6 @@
-@prefix acceCoLi: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/access-control-list/> .
-@prefix acceCoLi2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/access-control-list/> .
-@prefix acceCoLi3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/service/mac-policies/access-control-list/> .
+@prefix acceCoLi: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/access-control-list/> .
+@prefix acceCoLi2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/service/mac-policies/access-control-list/> .
+@prefix acceCoLi3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/access-control-list/> .
 @prefix actiTy: <http://www.huawei.com/ontology/types/ietf-netconf-acm/action-type/> .
 @prefix admiSt: <http://www.huawei.com/ontology/types/ietf-interfaces/admin-status/> .
 @prefix band: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/service/svc-bandwidth/bandwidth/> .
@@ -9,8 +9,8 @@
 @prefix bgpAuDi: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/bgp-auto-discovery/> .
 @prefix broaUnUnMu: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/service/broadcast-unknown-unicast-multicast/> .
 @prefix bumDe: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/vpn-service/frame-delivery/bum-deliveries/bum-delivery/> .
-@prefix bumRaPeTy: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/broadcast-unknown-unicast-multicast/bum-rate-per-type/> .
-@prefix bumRaPeTy2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/broadcast-unknown-unicast-multicast/bum-rate-per-type/> .
+@prefix bumRaPeTy: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/broadcast-unknown-unicast-multicast/bum-rate-per-type/> .
+@prefix bumRaPeTy2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/broadcast-unknown-unicast-multicast/bum-rate-per-type/> .
 @prefix cab: <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/> .
 @prefix cabChild: <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/child-cable/> .
 @prefix clouAc: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/vpn-service/cloud-accesses/cloud-access/> .
@@ -25,13 +25,13 @@
 @prefix exteCoId: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-profiles/valid-provider-identifiers/external-connectivity-identifier/> .
 @prefix extrVp: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/vpn-service/extranet-vpns/> .
 @prefix extrVp2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/vpn-service/extranet-vpns/extranet-vpn/> .
-@prefix filt: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/filters/filter/> .
-@prefix filt2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/filters/> .
+@prefix filt: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/filters/> .
+@prefix filt2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/filters/filter/> .
 @prefix forwPrId: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-profiles/valid-provider-identifiers/forwarding-profile-identifier/> .
-@prefix grou: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/access-diversity/groups/group/> .
-@prefix grou2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-diversity/groups/group/> .
-@prefix grou3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/group/> .
-@prefix grou4: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/groups/> .
+@prefix grou: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-diversity/groups/group/> .
+@prefix grou2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/group/> .
+@prefix grou3: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/groups/> .
+@prefix grou4: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/access-diversity/groups/group/> .
 @prefix grou5: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/groups/group/> .
 @prefix grpGeo: <http://www.huawei.com/ontology/grouping/ietf-geo-location/> .
 @prefix grpL2t: <http://www.huawei.com/ontology/grouping/ietf-l2-topology/> .
@@ -63,8 +63,8 @@
 @prefix ietfEtSe: <http://www.huawei.com/ontology/identity/ietf-ethernet-segment/> .
 @prefix ietfEtSe2: <http://www.huawei.com/ontology/ietf-ethernet-segment/> .
 @prefix ietfIn: <http://www.huawei.com/ontology/types/ietf-interfaces/> .
-@prefix ietfIn2: <http://www.huawei.com/ontology/ietf-interfaces/> .
-@prefix ietfIn3: <http://www.huawei.com/ontology/identity/ietf-interfaces/> .
+@prefix ietfIn2: <http://www.huawei.com/ontology/identity/ietf-interfaces/> .
+@prefix ietfIn3: <http://www.huawei.com/ontology/ietf-interfaces/> .
 @prefix ietfL2Nt: <http://www.huawei.com/ontology/grouping/ietf-l2vpn-ntw/> .
 @prefix ietfL2Nt2: <http://www.huawei.com/ontology/types/ietf-l2vpn-ntw/> .
 @prefix ietfL2Sv: <http://www.huawei.com/ontology/grouping/ietf-l2vpn-svc/> .
@@ -175,25 +175,25 @@
 @prefix l2tTypes: <http://www.huawei.com/ontology/types/ietf-l2-topology/> .
 @prefix l2vpNt: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/> .
 @prefix l2vpSv: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/> .
-@prefix lagIn: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/> .
-@prefix lagIn2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/> .
+@prefix lagIn: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/> .
+@prefix lagIn2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/> .
 @prefix linkAcTy: <http://www.huawei.com/ontology/types/ietf-routing-types/link-access-type/> .
 @prefix linkUpDoTrEn: <http://www.huawei.com/ontology/types/ietf-interfaces/link-up-down-trap-enable/> .
 @prefix mac: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/access-control-list/mac/> .
 @prefix mac2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/access-control-list/mac/> .
 @prefix memb: <http://www.huawei.com/ontology/ietf-ethernet-segment/ethernet-segments/ethernet-segment/member/> .
 @prefix membLi: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/connection/lag-interface/lacp/member-link-list/member-link/> .
-@prefix membLi2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/lacp/member-links/> .
-@prefix membLi3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/lacp/member-links/member-link/> .
+@prefix membLi2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/lacp/member-links/member-link/> .
+@prefix membLi3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/lag-interfaces/lag-interface/lacp/member-links/> .
 @prefix membLiLi: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/connection/lag-interface/lacp/member-link-list/> .
-@prefix mepUpDo: <http://www.huawei.com/ontology/types/ietf-l2vpn-svc/mep-up-down/> .
-@prefix mepUpDo2: <http://www.huawei.com/ontology/types/ietf-l2vpn-ntw/mep-up-down/> .
+@prefix mepUpDo: <http://www.huawei.com/ontology/types/ietf-l2vpn-ntw/mep-up-down/> .
+@prefix mepUpDo2: <http://www.huawei.com/ontology/types/ietf-l2vpn-svc/mep-up-down/> .
 @prefix modu: <http://www.huawei.com/ontology/module/> .
-@prefix mult: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/multicast/> .
-@prefix mult2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/active-global-parameters-profiles/global-parameters-profile/multicast/> .
-@prefix multGpAdMa: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
-@prefix multGpAdMa2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/service/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
-@prefix multGpAdMa3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
+@prefix mult: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/active-global-parameters-profiles/global-parameters-profile/multicast/> .
+@prefix mult2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/multicast/> .
+@prefix multGpAdMa: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/service/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
+@prefix multGpAdMa2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
+@prefix multGpAdMa3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
 @prefix multSiTy: <http://www.huawei.com/ontology/types/ietf-l2vpn-ntw/multicast-site-type/> .
 @prefix multSiTy2: <http://www.huawei.com/ontology/types/ietf-l2vpn-svc/multicast-site-type/> .
 @prefix n2UnC: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/ethernet-service-oam/cfm-802.1-ag/n2-uni-c/> .
@@ -262,19 +262,19 @@
 @prefix routTaTy: <http://www.huawei.com/ontology/types/ietf-routing-types/route-target-type/> .
 @prefix rule: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/rule-list/rule/> .
 @prefix ruleLi: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/rule-list/> .
-@prefix sessTy: <http://www.huawei.com/ontology/types/ietf-l2vpn-svc/session-type/> .
-@prefix sessTy2: <http://www.huawei.com/ontology/types/ietf-l2vpn-ntw/session-type/> .
+@prefix sessTy: <http://www.huawei.com/ontology/types/ietf-l2vpn-ntw/session-type/> .
+@prefix sessTy2: <http://www.huawei.com/ontology/types/ietf-l2vpn-svc/session-type/> .
 @prefix sharedDomain: <http://www.huawei.com/ontology/shared-domain/> .
 @prefix sharedRange: <http://www.huawei.com/ontology/shared-range/> .
 @prefix siteDi: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-diversity/> .
-@prefix stat: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/status/> .
-@prefix stat2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/status/> .
-@prefix stat3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/status/> .
+@prefix stat: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/status/> .
+@prefix stat2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/status/> .
+@prefix stat3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/status/> .
 @prefix untaIn: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/untagged-interface/> .
 @prefix valiPrId: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-profiles/valid-provider-identifiers/> .
 @prefix vpn: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/vpn/> .
-@prefix vpnPo: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/> .
-@prefix vpnPo2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/> .
+@prefix vpnPo: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/> .
+@prefix vpnPo2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/> .
 @prefix vpnPr: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-profiles/> .
 @prefix vpnSe: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/> .
 @prefix vpnTa: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/vpn-target/> .
@@ -2279,8 +2279,8 @@ ex:has_encryption-profile-identifier a owl:ObjectProperty ;
 
 ex:has_entries a owl:ObjectProperty ;
     rdfs:label "has entries" ;
-    rdfs:domain vpnPo2:vpn-policy ;
-    rdfs:range vpnPo:entries .
+    rdfs:domain vpnPo:vpn-policy ;
+    rdfs:range vpnPo2:entries .
 
 ex:has_ethernet-segment a owl:ObjectProperty ;
     rdfs:label "has ethernet-segment" ;
@@ -2300,7 +2300,7 @@ ex:has_extranet-vpn a owl:ObjectProperty ;
 ex:has_filter a owl:ObjectProperty ;
     rdfs:label "has filter" ;
     rdfs:domain entr:filters ;
-    rdfs:range filt2:filter .
+    rdfs:range filt:filter .
 
 ex:has_forwarding-profile-identifier a owl:ObjectProperty ;
     rdfs:label "has forwarding-profile-identifier" ;
@@ -2325,7 +2325,7 @@ ex:has_interface a owl:ObjectProperty ;
 ex:has_lag-interface a owl:ObjectProperty ;
     rdfs:label "has lag-interface" ;
     rdfs:domain l2svcTpConn:lag-interfaces ;
-    rdfs:range lagIn:lag-interface .
+    rdfs:range lagIn2:lag-interface .
 
 ex:has_location a owl:ObjectProperty ;
     rdfs:label "has location" ;
@@ -2499,7 +2499,7 @@ ex:has_supporting-termination-point a owl:ObjectProperty ;
 
 ex:has_vpn a owl:ObjectProperty ;
     rdfs:label "has vpn" ;
-    rdfs:domain vpnPo:entries ;
+    rdfs:domain vpnPo2:entries ;
     rdfs:range entr:vpn .
 
 ex:has_vpn-network-access a owl:ObjectProperty ;
@@ -2515,7 +2515,7 @@ ex:has_vpn-node a owl:ObjectProperty ;
 ex:has_vpn-policy a owl:ObjectProperty ;
     rdfs:label "has vpn-policy" ;
     rdfs:domain l2svcSite:vpn-policies ;
-    rdfs:range vpnPo2:vpn-policy .
+    rdfs:range vpnPo:vpn-policy .
 
 ex:has_vpn-service a owl:ObjectProperty ;
     rdfs:label "has vpn-service" ;
@@ -6586,14 +6586,13 @@ nwiPassId:WDM a owl:Class,
     rdfs:subClassOf nwiPassId:passive-device-type ;
     prov:wasDerivedFrom "nwi-passive:WDM?identity" .
 
-nwiPassId:access a owl:Class,
+nwiPassId:access-cable a owl:Class,
         owl:NamedIndividual ;
-    rdfs:label "access" ;
-    rdfs:comment "Access cable." ;
-    rdfs:subClassOf nwiPassId:cable-role ;
-    prov:wasDerivedFrom "nwi-passive:access?identity" .
-
-nwiPassId:access-cable ex:rolePriority 2 .
+    rdfs:label "access-cable" ;
+    ex:rolePriority 2 ;
+    rdfs:comment "Pragmatic cable role (tier 2 in CABLE_RANK_MAP); refines YANG identity access." ;
+    rdfs:subClassOf nwiPassId:access,
+        nwiPassId:cable-role .
 
 nwiPassId:active-device a owl:Class,
         owl:NamedIndividual ;
@@ -6602,14 +6601,13 @@ nwiPassId:active-device a owl:Class,
     rdfs:subClassOf nwiPassId:connected-device-type ;
     prov:wasDerivedFrom "nwi-passive:active-device?identity" .
 
-nwiPassId:aggregation a owl:Class,
+nwiPassId:aggregation-cable a owl:Class,
         owl:NamedIndividual ;
-    rdfs:label "aggregation" ;
-    rdfs:comment "Aggregation cable." ;
-    rdfs:subClassOf nwiPassId:cable-role ;
-    prov:wasDerivedFrom "nwi-passive:aggregation?identity" .
-
-nwiPassId:aggregation-cable ex:rolePriority 4 .
+    rdfs:label "aggregation-cable" ;
+    ex:rolePriority 4 ;
+    rdfs:comment "Pragmatic cable role (tier 4 in CABLE_RANK_MAP); refines YANG identity aggregation." ;
+    rdfs:subClassOf nwiPassId:aggregation,
+        nwiPassId:cable-role .
 
 nwiPassId:backbone a owl:Class,
         owl:NamedIndividual ;
@@ -6618,14 +6616,13 @@ nwiPassId:backbone a owl:Class,
     rdfs:subClassOf nwiPassId:cable-role ;
     prov:wasDerivedFrom "nwi-passive:backbone?identity" .
 
-nwiPassId:branch a owl:Class,
+nwiPassId:branch-cable a owl:Class,
         owl:NamedIndividual ;
-    rdfs:label "branch" ;
-    rdfs:comment "Branch cable." ;
-    rdfs:subClassOf nwiPassId:cable-role ;
-    prov:wasDerivedFrom "nwi-passive:branch?identity" .
-
-nwiPassId:branch-cable ex:rolePriority 3 .
+    rdfs:label "branch-cable" ;
+    ex:rolePriority 3 ;
+    rdfs:comment "Pragmatic cable role (tier 3 in CABLE_RANK_MAP); refines YANG identity branch." ;
+    rdfs:subClassOf nwiPassId:branch,
+        nwiPassId:cable-role .
 
 nwiPassId:coaxial-cable a owl:Class,
         owl:NamedIndividual ;
@@ -6634,16 +6631,20 @@ nwiPassId:coaxial-cable a owl:Class,
     rdfs:subClassOf nwiPassId:electrical-cable ;
     prov:wasDerivedFrom "nwi-passive:coaxial-cable?identity" .
 
-nwiPassId:distribution a owl:Class,
+nwiPassId:distribution-cable a owl:Class,
         owl:NamedIndividual ;
-    rdfs:label "distribution" ;
-    rdfs:comment "Distribution cable." ;
-    rdfs:subClassOf nwiPassId:cable-role ;
-    prov:wasDerivedFrom "nwi-passive:distribution?identity" .
+    rdfs:label "distribution-cable" ;
+    ex:rolePriority 5 ;
+    rdfs:comment "Pragmatic cable role (tier 5 in CABLE_RANK_MAP); refines YANG identity distribution." ;
+    rdfs:subClassOf nwiPassId:cable-role,
+        nwiPassId:distribution .
 
-nwiPassId:distribution-cable ex:rolePriority 5 .
-
-nwiPassId:drop-cable ex:rolePriority 1 .
+nwiPassId:drop-cable a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "drop-cable" ;
+    ex:rolePriority 1 ;
+    rdfs:comment "Pragmatic cable role (tier 1 in CABLE_RANK_MAP); no YANG cable-role identity." ;
+    rdfs:subClassOf nwiPassId:cable-role .
 
 nwiPassId:input-port a owl:Class,
         owl:NamedIndividual ;
@@ -6652,7 +6653,12 @@ nwiPassId:input-port a owl:Class,
     rdfs:subClassOf nwiPassId:passive-port-type ;
     prov:wasDerivedFrom "nwi-passive:input-port?identity" .
 
-nwiPassId:internal-cable ex:rolePriority 0 .
+nwiPassId:internal-cable a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "internal-cable" ;
+    ex:rolePriority 0 ;
+    rdfs:comment "Pragmatic cable role (tier 0 in CABLE_RANK_MAP); no YANG cable-role identity." ;
+    rdfs:subClassOf nwiPassId:cable-role .
 
 nwiPassId:optical-fiber a owl:Class,
         owl:NamedIndividual ;
@@ -6696,14 +6702,13 @@ nwiPassId:service-port a owl:Class,
     rdfs:subClassOf nwiPassId:passive-port-type ;
     prov:wasDerivedFrom "nwi-passive:service-port?identity" .
 
-nwiPassId:trunk a owl:Class,
+nwiPassId:trunk-cable a owl:Class,
         owl:NamedIndividual ;
-    rdfs:label "trunk" ;
-    rdfs:comment "Trunk cable." ;
-    rdfs:subClassOf nwiPassId:cable-role ;
-    prov:wasDerivedFrom "nwi-passive:trunk?identity" .
-
-nwiPassId:trunk-cable ex:rolePriority 6 .
+    rdfs:label "trunk-cable" ;
+    ex:rolePriority 6 ;
+    rdfs:comment "Pragmatic cable role (tier 6 in CABLE_RANK_MAP); refines YANG identity trunk." ;
+    rdfs:subClassOf nwiPassId:cable-role,
+        nwiPassId:trunk .
 
 paeId:accuracy-historic a owl:Class,
         owl:NamedIndividual ;
@@ -7940,7 +7945,7 @@ hw:hasComponent a owl:ObjectProperty ;
 inteSt:hasInterface a owl:ObjectProperty ;
     rdfs:label "hasInterface" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain ietfIn2:interfaces-state ;
+    rdfs:domain ietfIn3:interfaces-state ;
     rdfs:range inteSt:interface ;
     prov:wasDerivedFrom "if:interfaces-state?container/hasInterface" .
 
@@ -7953,7 +7958,7 @@ inte:hasStatistics a owl:ObjectProperty ;
 inte3:hasInterface a owl:ObjectProperty ;
     rdfs:label "hasInterface" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain ietfIn2:interfaces ;
+    rdfs:domain ietfIn3:interfaces ;
     rdfs:range inte3:interface ;
     prov:wasDerivedFrom "if:interfaces?container/hasInterface" .
 
@@ -8099,11 +8104,11 @@ l2nmGlbMac:hasMacLoopPrevention a owl:ObjectProperty ;
     rdfs:range l2nmGlbMac:mac-loop-prevention ;
     prov:wasDerivedFrom "l2vpn-ntw:mac-policies?container/hasMacLoopPrevention" .
 
-mult:hasCustomerTreeFlavors a owl:ObjectProperty ;
+mult2:hasCustomerTreeFlavors a owl:ObjectProperty ;
     rdfs:label "hasCustomerTreeFlavors" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmGlbProfD:multicast ;
-    rdfs:range mult:customer-tree-flavors ;
+    rdfs:range mult2:customer-tree-flavors ;
     prov:wasDerivedFrom "l2vpn-ntw:multicast?container/hasCustomerTreeFlavors" .
 
 vpnTa:hasRouteTargets a owl:ObjectProperty ;
@@ -8143,18 +8148,18 @@ l2nmVpn:hasVpnNodes a owl:ObjectProperty ;
     rdfs:domain l2nmVpns:vpn-service ;
     rdfs:range l2nmVpn:vpn-nodes .
 
-stat3:hasAdminStatus a owl:ObjectProperty ;
+stat:hasAdminStatus a owl:ObjectProperty ;
     rdfs:label "hasAdminStatus" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmVpn:status ;
-    rdfs:range stat3:admin-status ;
+    rdfs:range stat:admin-status ;
     prov:wasDerivedFrom "vpn-common:status?container/hasAdminStatus" .
 
-stat3:hasOperStatus a owl:ObjectProperty ;
+stat:hasOperStatus a owl:ObjectProperty ;
     rdfs:label "hasOperStatus" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmVpn:status ;
-    rdfs:range stat3:oper-status ;
+    rdfs:range stat:oper-status ;
     prov:wasDerivedFrom "vpn-common:status?container/hasOperStatus" .
 
 l2nmNodes:hasVpnNode a owl:ObjectProperty ;
@@ -8190,11 +8195,11 @@ l2nmNdMac:hasMacLoopPrevention a owl:ObjectProperty ;
     rdfs:range l2nmNdMac:mac-loop-prevention ;
     prov:wasDerivedFrom "l2vpn-ntw:mac-policies?container/hasMacLoopPrevention" .
 
-mult2:hasCustomerTreeFlavors a owl:ObjectProperty ;
+mult:hasCustomerTreeFlavors a owl:ObjectProperty ;
     rdfs:label "hasCustomerTreeFlavors" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmNdProfD:multicast ;
-    rdfs:range mult2:customer-tree-flavors ;
+    rdfs:range mult:customer-tree-flavors ;
     prov:wasDerivedFrom "l2vpn-ntw:multicast?container/hasCustomerTreeFlavors" .
 
 l2nmNdProf:hasGlobalParametersProfile a owl:ObjectProperty ;
@@ -8338,18 +8343,18 @@ l2nmNdLdp:hasRemoteTargets a owl:ObjectProperty ;
     rdfs:range l2nmNdLdp:remote-targets ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:signaling-option?container/l2vpn-ntw:ldp-or-l2tp?container/hasRemoteTargets" .
 
-stat:hasAdminStatus a owl:ObjectProperty ;
+stat2:hasAdminStatus a owl:ObjectProperty ;
     rdfs:label "hasAdminStatus" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmNode:status ;
-    rdfs:range stat:admin-status ;
+    rdfs:range stat2:admin-status ;
     prov:wasDerivedFrom "vpn-common:status?container/hasAdminStatus" .
 
-stat:hasOperStatus a owl:ObjectProperty ;
+stat2:hasOperStatus a owl:ObjectProperty ;
     rdfs:label "hasOperStatus" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmNode:status ;
-    rdfs:range stat:oper-status ;
+    rdfs:range stat2:oper-status ;
     prov:wasDerivedFrom "vpn-common:status?container/hasOperStatus" .
 
 l2nmTps:hasVpnNetworkAccess a owl:ObjectProperty ;
@@ -8641,18 +8646,18 @@ l2nmPeCeBw:hasCos a owl:ObjectProperty ;
     rdfs:domain l2nmSvcPeBw:pe-to-ce-bandwidth ;
     rdfs:range l2nmPeCeBw:cos .
 
-stat2:hasAdminStatus a owl:ObjectProperty ;
+stat3:hasAdminStatus a owl:ObjectProperty ;
     rdfs:label "hasAdminStatus" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmTp:status ;
-    rdfs:range stat2:admin-status ;
+    rdfs:range stat3:admin-status ;
     prov:wasDerivedFrom "vpn-common:status?container/hasAdminStatus" .
 
-stat2:hasOperStatus a owl:ObjectProperty ;
+stat3:hasOperStatus a owl:ObjectProperty ;
     rdfs:label "hasOperStatus" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmTp:status ;
-    rdfs:range stat2:oper-status ;
+    rdfs:range stat3:oper-status ;
     prov:wasDerivedFrom "vpn-common:status?container/hasOperStatus" .
 
 l2nmVpws:hasLocalVsiAuto a owl:ObjectProperty ;
@@ -8697,11 +8702,11 @@ l2svcSites:hasSite a owl:ObjectProperty ;
     rdfs:range l2svcSites:site ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/hasSite" .
 
-acceCoLi2:hasMac a owl:ObjectProperty ;
+acceCoLi:hasMac a owl:ObjectProperty ;
     rdfs:label "hasMac" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2svcSite:access-control-list ;
-    rdfs:range acceCoLi2:mac ;
+    rdfs:range acceCoLi:mac ;
     prov:wasDerivedFrom "l2vpn-svc:access-control-list?container/hasMac" .
 
 l2svcBum:hasBumRatePerType a owl:ObjectProperty ;
@@ -8898,11 +8903,11 @@ l2svcTps:hasSiteNetworkAccess a owl:ObjectProperty ;
     rdfs:range l2svcTps:site-network-access ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/hasSiteNetworkAccess" .
 
-acceCoLi:hasMac a owl:ObjectProperty ;
+acceCoLi3:hasMac a owl:ObjectProperty ;
     rdfs:label "hasMac" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2svcTp:access-control-list ;
-    rdfs:range acceCoLi:mac ;
+    rdfs:range acceCoLi3:mac ;
     prov:wasDerivedFrom "l2vpn-svc:access-control-list?container/hasMac" .
 
 l2svcCon:hasTarget a owl:ObjectProperty ;
@@ -9015,52 +9020,52 @@ l2svcTpConn:hasUntaggedInterface a owl:ObjectProperty ;
     rdfs:range l2svcTpConn:untagged-interface ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/hasUntaggedInterface" .
 
-lagIn:hasLagInterface a owl:ObjectProperty ;
+lagIn2:hasLagInterface a owl:ObjectProperty ;
     rdfs:label "hasLagInterface" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2svcTpConn:lag-interfaces ;
-    rdfs:range lagIn:lag-interface ;
+    rdfs:range lagIn2:lag-interface ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/hasLagInterface" .
 
-lagIn2:hasLacp a owl:ObjectProperty ;
+lagIn:hasLacp a owl:ObjectProperty ;
     rdfs:label "hasLacp" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain lagIn:lag-interface ;
-    rdfs:range lagIn2:lacp .
+    rdfs:domain lagIn2:lag-interface ;
+    rdfs:range lagIn:lacp .
 
 l2svcLacp:hasBfd a owl:ObjectProperty ;
     rdfs:label "hasBfd" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain lagIn2:lacp ;
+    rdfs:domain lagIn:lacp ;
     rdfs:range l2svcLacp:bfd ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list/l2vpn-svc:lacp?container/hasBfd" .
 
 l2svcLacp:hasMemberLinks a owl:ObjectProperty ;
     rdfs:label "hasMemberLinks" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain lagIn2:lacp ;
+    rdfs:domain lagIn:lacp ;
     rdfs:range l2svcLacp:member-links ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list/l2vpn-svc:lacp?container/hasMemberLinks" .
 
 l2svcLacp:hasMicroBfd a owl:ObjectProperty ;
     rdfs:label "hasMicroBfd" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain lagIn2:lacp ;
+    rdfs:domain lagIn:lacp ;
     rdfs:range l2svcLacp:micro-bfd ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list/l2vpn-svc:lacp?container/hasMicroBfd" .
 
-membLi2:hasMemberLink a owl:ObjectProperty ;
+membLi3:hasMemberLink a owl:ObjectProperty ;
     rdfs:label "hasMemberLink" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2svcLacp:member-links ;
-    rdfs:range membLi2:member-link ;
+    rdfs:range membLi3:member-link ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list/l2vpn-svc:lacp?container/l2vpn-svc:member-links?container/hasMemberLink" .
 
-membLi3:hasOam802.3ahLink a owl:ObjectProperty ;
+membLi2:hasOam802.3ahLink a owl:ObjectProperty ;
     rdfs:label "hasOam802.3ahLink" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain membLi2:member-link ;
-    rdfs:range membLi3:oam-802.3ah-link .
+    rdfs:domain membLi3:member-link ;
+    rdfs:range membLi2:oam-802.3ah-link .
 
 l2svcOam:hasCfm8021Ag a owl:ObjectProperty ;
     rdfs:label "hasCfm8021Ag" ;
@@ -9284,37 +9289,37 @@ l2svcSvcBw:hasBandwidth a owl:ObjectProperty ;
     rdfs:range l2svcSvcBw:bandwidth ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:service?container/l2vpn-svc:svc-bandwidth?container/hasBandwidth" .
 
-vpnPo2:hasVpnPolicy a owl:ObjectProperty ;
+vpnPo:hasVpnPolicy a owl:ObjectProperty ;
     rdfs:label "hasVpnPolicy" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2svcSite:vpn-policies ;
-    rdfs:range vpnPo2:vpn-policy ;
+    rdfs:range vpnPo:vpn-policy ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/hasVpnPolicy" .
 
-filt2:hasFilter a owl:ObjectProperty ;
+filt:hasFilter a owl:ObjectProperty ;
     rdfs:label "hasFilter" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain entr:filters ;
-    rdfs:range filt2:filter ;
+    rdfs:range filt:filter ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/l2vpn-svc:vpn-policy?list/l2vpn-svc:entries?list/l2vpn-svc:filters?container/hasFilter" .
 
 entr:hasFilters a owl:ObjectProperty ;
     rdfs:label "hasFilters" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain vpnPo:entries ;
+    rdfs:domain vpnPo2:entries ;
     rdfs:range entr:filters .
 
 entr:hasVpn a owl:ObjectProperty ;
     rdfs:label "hasVpn" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain vpnPo:entries ;
+    rdfs:domain vpnPo2:entries ;
     rdfs:range entr:vpn .
 
-vpnPo:hasEntries a owl:ObjectProperty ;
+vpnPo2:hasEntries a owl:ObjectProperty ;
     rdfs:label "hasEntries" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain vpnPo2:vpn-policy ;
-    rdfs:range vpnPo:entries .
+    rdfs:domain vpnPo:vpn-policy ;
+    rdfs:range vpnPo2:entries .
 
 l2svcVpnProfs:hasValidProviderIdentifiers a owl:ObjectProperty ;
     rdfs:label "hasValidProviderIdentifiers" ;
@@ -9383,11 +9388,11 @@ l2svcVpnSvc:hasFrameDelivery a owl:ObjectProperty ;
     rdfs:domain vpnSe:vpn-service ;
     rdfs:range l2svcVpnSvc:frame-delivery .
 
-grou4:hasGroup a owl:ObjectProperty ;
+grou3:hasGroup a owl:ObjectProperty ;
     rdfs:label "hasGroup" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain nacm:groups ;
-    rdfs:range grou4:group ;
+    rdfs:range grou3:group ;
     prov:wasDerivedFrom "nacm:nacm?container/nacm:groups?container/hasGroup" .
 
 nacm:hasGroups a owl:ObjectProperty ;
@@ -10101,7 +10106,7 @@ ex:lan-tag a owl:DatatypeProperty ;
     rdfs:comment """List of Ethernet LAN tags to be matched.  An
 Ethernet LAN tag identifies a particular
 broadcast domain in a VPN.""" ;
-    rdfs:domain filt2:filter ;
+    rdfs:domain filt:filter ;
     rdfs:range xsd:unsignedInt ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/l2vpn-svc:vpn-policy?list/l2vpn-svc:entries?list/l2vpn-svc:filters?container/l2vpn-svc:filter?list/l2vpn-svc:lan-tag?leaf-list" .
 
@@ -12828,12 +12833,12 @@ l2tEvent:update a l2tTypes:l2-network-event-type,
     rdfs:comment """A Layer 2 node or link or termination-point
 has been updated.""" .
 
-mepUpDo2:down a ietfL2Nt2:mep-up-down,
+mepUpDo:down a ietfL2Nt2:mep-up-down,
         owl:NamedIndividual ;
     rdfs:label "down" ;
     rdfs:comment "MEP is down." .
 
-mepUpDo2:up a ietfL2Nt2:mep-up-down,
+mepUpDo:up a ietfL2Nt2:mep-up-down,
         owl:NamedIndividual ;
     rdfs:label "up" ;
     rdfs:comment "MEP is up." .
@@ -12854,12 +12859,12 @@ multSiTy:source-receiver a ietfL2Nt2:multicast-site-type,
     rdfs:comment """The site has both sources and
 receivers.""" .
 
-sessTy2:on-demand a ietfL2Nt2:session-type,
+sessTy:on-demand a ietfL2Nt2:session-type,
         owl:NamedIndividual ;
     rdfs:label "on-demand" ;
     rdfs:comment "On-demand mode." .
 
-sessTy2:proactive a ietfL2Nt2:session-type,
+sessTy:proactive a ietfL2Nt2:session-type,
         owl:NamedIndividual ;
     rdfs:label "proactive" ;
     rdfs:comment "Proactive mode." .
@@ -12895,12 +12900,12 @@ enab:on a l2svcTypes:enabled,
     rdfs:label "on" ;
     rdfs:comment "Micro-bfd on." .
 
-mepUpDo:down a l2svcTypes:mep-up-down,
+mepUpDo2:down a l2svcTypes:mep-up-down,
         owl:NamedIndividual ;
     rdfs:label "down" ;
     rdfs:comment "MEP down." .
 
-mepUpDo:up a l2svcTypes:mep-up-down,
+mepUpDo2:up a l2svcTypes:mep-up-down,
         owl:NamedIndividual ;
     rdfs:label "up" ;
     rdfs:comment "MEP up." .
@@ -12930,12 +12935,12 @@ negMo:full-duplex a l2svcTypes:neg-mode,
     rdfs:label "full-duplex" ;
     rdfs:comment "Defines full-duplex mode." .
 
-sessTy:on-demand a l2svcTypes:session-type,
+sessTy2:on-demand a l2svcTypes:session-type,
         owl:NamedIndividual ;
     rdfs:label "on-demand" ;
     rdfs:comment "On-demand mode." .
 
-sessTy:proactive a l2svcTypes:session-type,
+sessTy2:proactive a l2svcTypes:session-type,
         owl:NamedIndividual ;
     rdfs:label "proactive" ;
     rdfs:comment "Proactive mode." .
@@ -13080,7 +13085,7 @@ ex:user-name a owl:DatatypeProperty ;
     rdfs:comment """Each entry identifies the username of
 a member of the group associated with
 this entry.""" ;
-    rdfs:domain grou4:group ;
+    rdfs:domain grou3:group ;
     rdfs:range xsd:string ;
     prov:wasDerivedFrom "nacm:nacm?container/nacm:groups?container/nacm:group?list/nacm:user-name?leaf-list" .
 
@@ -13330,7 +13335,7 @@ ex:vpn-node-id a owl:DatatypeProperty ;
 ex:vpn-policy-id a owl:DatatypeProperty ;
     rdfs:label "vpn-policy-id" ;
     rdfs:comment "Unique identifier for the VPN policy." ;
-    rdfs:domain vpnPo2:vpn-policy ;
+    rdfs:domain vpnPo:vpn-policy ;
     rdfs:range xsd:string ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/l2vpn-svc:vpn-policy?list/l2vpn-svc:vpn-policy-id?leaf" .
 
@@ -13339,7 +13344,7 @@ ex:vpn-policy-id-ref a owl:ObjectProperty ;
     ex:xpathPath "../../../../vpn-policies/vpn-policy/vpn-policy-id" ;
     rdfs:comment "Reference to a VPN policy." ;
     rdfs:domain l2svcTp:vpn-attachment ;
-    rdfs:range vpnPo2:vpn-policy ;
+    rdfs:range vpnPo:vpn-policy ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:vpn-attachment?container/l2vpn-svc:vpn-policy-id?leaf" .
 
 ex:vpn-service-topology a owl:ObjectProperty ;
@@ -13590,7 +13595,7 @@ ex:hasUpstreamDevice a owl:ObjectProperty ;
     rdfs:label "has upstream device" ;
     rdfs:comment "Materialised shortcut: device at Z-end of a cable -> device at A-end (upstream). Annotated via RDF-star with ex:viaCable and ex:cableRole. Enables: ?device ex:hasUpstreamDevice+ ?odf ." .
 
-ietfIn3:interface-type a owl:Class,
+ietfIn2:interface-type a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "interface-type" ;
     rdfs:comment """Base identity from which specific interface types are
@@ -13617,12 +13622,47 @@ l2svcId:vpn-policy-filter-type a owl:Class,
     rdfs:subClassOf sharedRange:type-ref ;
     prov:wasDerivedFrom "l2vpn-svc:vpn-policy-filter-type?identity" .
 
+nwiPassId:access a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "access" ;
+    rdfs:comment "Access cable." ;
+    rdfs:subClassOf nwiPassId:cable-role ;
+    prov:wasDerivedFrom "nwi-passive:access?identity" .
+
+nwiPassId:aggregation a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "aggregation" ;
+    rdfs:comment "Aggregation cable." ;
+    rdfs:subClassOf nwiPassId:cable-role ;
+    prov:wasDerivedFrom "nwi-passive:aggregation?identity" .
+
+nwiPassId:branch a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "branch" ;
+    rdfs:comment "Branch cable." ;
+    rdfs:subClassOf nwiPassId:cable-role ;
+    prov:wasDerivedFrom "nwi-passive:branch?identity" .
+
+nwiPassId:distribution a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "distribution" ;
+    rdfs:comment "Distribution cable." ;
+    rdfs:subClassOf nwiPassId:cable-role ;
+    prov:wasDerivedFrom "nwi-passive:distribution?identity" .
+
 nwiPassId:electrical-cable a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "electrical-cable" ;
     rdfs:comment "Electrical cable." ;
     rdfs:subClassOf nwiPassId:cable-type ;
     prov:wasDerivedFrom "nwi-passive:electrical-cable?identity" .
+
+nwiPassId:trunk a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "trunk" ;
+    rdfs:comment "Trunk cable." ;
+    rdfs:subClassOf nwiPassId:cable-role ;
+    prov:wasDerivedFrom "nwi-passive:trunk?identity" .
 
 paeId:accuracy-unknown a owl:Class,
         owl:NamedIndividual ;
@@ -13659,13 +13699,13 @@ this information.""" ;
         sharedDomain:last-change ;
     prov:wasDerivedFrom "hw:hardware?container" .
 
-ietfIn2:interfaces a owl:Class ;
+ietfIn3:interfaces a owl:Class ;
     rdfs:label "interfaces" ;
     rdfs:comment "Interface parameters." ;
     rdfs:subClassOf sharedDomain:has_interface ;
     prov:wasDerivedFrom "if:interfaces?container" .
 
-ietfIn2:interfaces-state a owl:Class ;
+ietfIn3:interfaces-state a owl:Class ;
     rdfs:label "interfaces-state" ;
     ex:isStateData true ;
     rdfs:comment "Data nodes for the operational state of interfaces." ;
@@ -13730,7 +13770,7 @@ l2nmGlbMac:mac-loop-prevention a owl:Class ;
         sharedDomain:window ;
     prov:wasDerivedFrom "l2vpn-ntw:mac-policies?container/l2vpn-ntw:mac-loop-prevention?container" .
 
-mult:customer-tree-flavors a owl:Class ;
+mult2:customer-tree-flavors a owl:Class ;
     rdfs:label "customer-tree-flavors" ;
     rdfs:comment "Type of trees used by the customer." ;
     rdfs:subClassOf sharedDomain:tree-flavor ;
@@ -13769,14 +13809,14 @@ vpnTa:route-targets a owl:Class ;
     owl:hasKey ( routTa:route-target ) ;
     prov:wasDerivedFrom "vpn-common:vpn-target?list/vpn-common:route-targets?list" .
 
-stat3:admin-status a owl:Class ;
+stat:admin-status a owl:Class ;
     rdfs:label "admin-status" ;
     rdfs:comment "Administrative service status." ;
     rdfs:subClassOf sharedDomain:last-change,
         sharedDomain:status ;
     prov:wasDerivedFrom "vpn-common:status?container/vpn-common:admin-status?container" .
 
-stat3:oper-status a owl:Class ;
+stat:oper-status a owl:Class ;
     rdfs:label "oper-status" ;
     ex:isStateData true ;
     rdfs:comment "Operational service status." ;
@@ -13802,7 +13842,7 @@ l2nmNdMac:mac-loop-prevention a owl:Class ;
         sharedDomain:window ;
     prov:wasDerivedFrom "l2vpn-ntw:mac-policies?container/l2vpn-ntw:mac-loop-prevention?container" .
 
-mult2:customer-tree-flavors a owl:Class ;
+mult:customer-tree-flavors a owl:Class ;
     rdfs:label "customer-tree-flavors" ;
     rdfs:comment "Type of trees used by the customer." ;
     rdfs:subClassOf sharedDomain:tree-flavor ;
@@ -13847,14 +13887,14 @@ l2nmNdEvpn:pbb a owl:Class ;
     rdfs:subClassOf sharedDomain:backbone-src-mac ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:signaling-option?container/l2vpn-ntw:evpn-policies?container/l2vpn-ntw:pbb?container" .
 
-stat:admin-status a owl:Class ;
+stat2:admin-status a owl:Class ;
     rdfs:label "admin-status" ;
     rdfs:comment "Administrative service status." ;
     rdfs:subClassOf sharedDomain:last-change,
         sharedDomain:status ;
     prov:wasDerivedFrom "vpn-common:status?container/vpn-common:admin-status?container" .
 
-stat:oper-status a owl:Class ;
+stat2:oper-status a owl:Class ;
     rdfs:label "oper-status" ;
     ex:isStateData true ;
     rdfs:comment "Operational service status." ;
@@ -13931,7 +13971,7 @@ broaUnUnMu:multicast-gp-address-mapping a owl:Class ;
         sharedDomain:port-lag-number,
         sharedDomain:vlan-id,
         sharedRange:has_multicast-gp-address-mapping ;
-    owl:hasKey ( multGpAdMa2:id ) ;
+    owl:hasKey ( multGpAdMa:id ) ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:service?container/l2vpn-ntw:broadcast-unknown-unicast-multicast?container/l2vpn-ntw:multicast-gp-address-mapping?list" .
 
 l2nmTpMac:mac-addr-limit a owl:Class ;
@@ -13994,14 +14034,14 @@ l2nmPeCeBw:cos a owl:Class ;
     owl:hasKey ( l2nmPeBwCos:cos-id ) ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:service?container/l2vpn-ntw:svc-pe-to-ce-bandwidth?container/l2vpn-ntw:pe-to-ce-bandwidth?list/l2vpn-ntw:cos?list" .
 
-stat2:admin-status a owl:Class ;
+stat3:admin-status a owl:Class ;
     rdfs:label "admin-status" ;
     rdfs:comment "Administrative service status." ;
     rdfs:subClassOf sharedDomain:last-change,
         sharedDomain:status ;
     prov:wasDerivedFrom "vpn-common:status?container/vpn-common:admin-status?container" .
 
-stat2:oper-status a owl:Class ;
+stat3:oper-status a owl:Class ;
     rdfs:label "oper-status" ;
     ex:isStateData true ;
     rdfs:comment "Operational service status." ;
@@ -14016,7 +14056,7 @@ l2nmTp:vpls-instance a owl:Class ;
     rdfs:subClassOf sharedDomain:vpls-edge-id ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:vpls-instance?container" .
 
-acceCoLi2:mac a owl:Class ;
+acceCoLi:mac a owl:Class ;
     rdfs:label "mac" ;
     rdfs:comment "List of MAC addresses." ;
     rdfs:subClassOf sharedDomain:mac-address,
@@ -14030,7 +14070,7 @@ l2svcBum:bum-rate-per-type a owl:Class ;
     rdfs:subClassOf sharedDomain:rate,
         sharedDomain:type-ref,
         sharedRange:has_bum-rate-per-type ;
-    owl:hasKey ( bumRaPeTy:type ) ;
+    owl:hasKey ( bumRaPeTy2:type ) ;
     prov:wasDerivedFrom "l2vpn-svc:broadcast-unknown-unicast-multicast?container/l2vpn-svc:bum-rate-per-type?list" .
 
 l2svcBum:multicast-gp-address-mapping a owl:Class ;
@@ -14041,7 +14081,7 @@ l2svcBum:multicast-gp-address-mapping a owl:Class ;
         sharedDomain:port-lag-number,
         sharedDomain:vlan-id,
         sharedRange:has_multicast-gp-address-mapping ;
-    owl:hasKey ( multGpAdMa3:id ) ;
+    owl:hasKey ( multGpAdMa2:id ) ;
     prov:wasDerivedFrom "l2vpn-svc:broadcast-unknown-unicast-multicast?container/l2vpn-svc:multicast-gp-address-mapping?list" .
 
 l2svcSite:mac-loop-prevention a owl:Class ;
@@ -14110,10 +14150,10 @@ l2svcSiteDiv:group a owl:Class ;
     rdfs:comment "List of group-ids." ;
     rdfs:subClassOf sharedDomain:group-id,
         sharedRange:has_group ;
-    owl:hasKey ( grou2:group-id ) ;
+    owl:hasKey ( grou:group-id ) ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-diversity?container/l2vpn-svc:groups?container/l2vpn-svc:group?list" .
 
-acceCoLi:mac a owl:Class ;
+acceCoLi3:mac a owl:Class ;
     rdfs:label "mac" ;
     rdfs:comment "List of MAC addresses." ;
     rdfs:subClassOf sharedDomain:mac-address,
@@ -14134,7 +14174,7 @@ l2svcAccessDiv:group a owl:Class ;
     rdfs:comment "List of group-ids." ;
     rdfs:subClassOf sharedDomain:group-id,
         sharedRange:has_group ;
-    owl:hasKey ( grou:group-id ) ;
+    owl:hasKey ( grou4:group-id ) ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:access-diversity?container/l2vpn-svc:groups?container/l2vpn-svc:group?list" .
 
 l2svcTpBum:bum-rate-per-type a owl:Class ;
@@ -14143,7 +14183,7 @@ l2svcTpBum:bum-rate-per-type a owl:Class ;
     rdfs:subClassOf sharedDomain:rate,
         sharedDomain:type-ref,
         sharedRange:has_bum-rate-per-type ;
-    owl:hasKey ( bumRaPeTy2:type ) ;
+    owl:hasKey ( bumRaPeTy:type ) ;
     prov:wasDerivedFrom "l2vpn-svc:broadcast-unknown-unicast-multicast?container/l2vpn-svc:bum-rate-per-type?list" .
 
 l2svcTpBum:multicast-gp-address-mapping a owl:Class ;
@@ -14154,10 +14194,10 @@ l2svcTpBum:multicast-gp-address-mapping a owl:Class ;
         sharedDomain:port-lag-number,
         sharedDomain:vlan-id,
         sharedRange:has_multicast-gp-address-mapping ;
-    owl:hasKey ( multGpAdMa:id ) ;
+    owl:hasKey ( multGpAdMa3:id ) ;
     prov:wasDerivedFrom "l2vpn-svc:broadcast-unknown-unicast-multicast?container/l2vpn-svc:multicast-gp-address-mapping?list" .
 
-membLi3:oam-802.3ah-link a owl:Class ;
+membLi2:oam-802.3ah-link a owl:Class ;
     rdfs:label "oam-802.3ah-link" ;
     rdfs:comment "Container for OAM 802.3ah links." ;
     rdfs:subClassOf sharedDomain:enabled ;
@@ -14963,7 +15003,7 @@ l2svcLacp:member-links a owl:Class ;
     rdfs:subClassOf sharedDomain:has_member-link ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list/l2vpn-svc:lacp?container/l2vpn-svc:member-links?container" .
 
-membLi2:member-link a owl:Class ;
+membLi3:member-link a owl:Class ;
     rdfs:label "member-link" ;
     rdfs:comment "Member link." ;
     rdfs:subClassOf sharedDomain:link-mtu,
@@ -14971,7 +15011,7 @@ membLi2:member-link a owl:Class ;
         sharedDomain:name,
         sharedDomain:speed,
         sharedRange:has_member-link ;
-    owl:hasKey ( membLi3:name ) ;
+    owl:hasKey ( membLi2:name ) ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list/l2vpn-svc:lacp?container/l2vpn-svc:member-links?container/l2vpn-svc:member-link?list" .
 
 l2svcOam:y-1731 a owl:Class ;
@@ -15075,7 +15115,7 @@ nacm:groups a owl:Class ;
     rdfs:subClassOf sharedDomain:has_group ;
     prov:wasDerivedFrom "nacm:nacm?container/nacm:groups?container" .
 
-grou4:group a owl:Class ;
+grou3:group a owl:Class ;
     rdfs:label "group" ;
     rdfs:comment """One NACM group entry.  This list will only contain
 configured entries, not any entries learned from
@@ -15578,7 +15618,7 @@ l2nmTp:group a owl:Class ;
     rdfs:comment "List of group-ids." ;
     rdfs:subClassOf sharedDomain:group-id,
         sharedRange:has_group ;
-    owl:hasKey ( grou3:group-id ) ;
+    owl:hasKey ( grou2:group-id ) ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:group?list" .
 
 l2nmTpSvc:qos a owl:Class ;
@@ -15737,11 +15777,11 @@ l2svcTpConn:lag-interfaces a owl:Class ;
 configurations.""" ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container" .
 
-lagIn:lag-interface a owl:Class ;
+lagIn2:lag-interface a owl:Class ;
     rdfs:label "lag-interface" ;
     rdfs:comment "List of LAG interfaces." ;
     rdfs:subClassOf sharedDomain:index ;
-    owl:hasKey ( lagIn2:index ) ;
+    owl:hasKey ( lagIn:index ) ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:lag-interfaces?container/l2vpn-svc:lag-interface?list" .
 
 l2svcLacp:bfd a owl:Class ;
@@ -15799,12 +15839,12 @@ the LAN prefix.  If no filter is used, all the LANs
 will be part of the same VPNs with the same role.""" ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/l2vpn-svc:vpn-policy?list/l2vpn-svc:entries?list/l2vpn-svc:filters?container" .
 
-filt2:filter a owl:Class ;
+filt:filter a owl:Class ;
     rdfs:label "filter" ;
     rdfs:comment """List of filters used on the site.  This list can
 be augmented.""" ;
     rdfs:subClassOf sharedDomain:type-ref ;
-    owl:hasKey ( filt:type ) ;
+    owl:hasKey ( filt2:type ) ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/l2vpn-svc:vpn-policy?list/l2vpn-svc:entries?list/l2vpn-svc:filters?container/l2vpn-svc:filter?list" .
 
 l2svcVpnSvc:cloud-accesses a owl:Class ;
@@ -16751,7 +16791,7 @@ l2svcTp:availability a owl:Class ;
     rdfs:comment "Container of available optional configurations." ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:availability?container" .
 
-lagIn2:lacp a owl:Class ;
+lagIn:lacp a owl:Class ;
     rdfs:label "lacp" ;
     rdfs:comment "LACP." ;
     rdfs:subClassOf sharedDomain:enabled,
@@ -17179,7 +17219,7 @@ l2nmTpMac:access-control-list a owl:Class ;
         sharedDomain:dst-mac-address,
         sharedDomain:name,
         sharedDomain:src-mac-address ;
-    owl:hasKey ( acceCoLi3:name ) ;
+    owl:hasKey ( acceCoLi2:name ) ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:service?container/l2vpn-ntw:mac-policies?container/l2vpn-ntw:access-control-list?list" .
 
 l2nmTp:vpws-service-instance a owl:Class ;
@@ -17217,7 +17257,7 @@ l2svcTpQosCls:class a owl:Class ;
     owl:hasKey ( l2svcTpBw:class-id ) ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:service?container/l2vpn-svc:qos?container/l2vpn-svc:qos-profile?container/l2vpn-svc:classes?container/l2vpn-svc:class?list" .
 
-vpnPo:entries a owl:Class ;
+vpnPo2:entries a owl:Class ;
     rdfs:label "entries" ;
     rdfs:comment "List of entries for an export policy." ;
     rdfs:subClassOf sharedDomain:id ;
@@ -17334,10 +17374,10 @@ l2svcTpConn:tagged-interface a owl:Class ;
     rdfs:subClassOf sharedDomain:type-ref ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:connection?container/l2vpn-svc:tagged-interface?container" .
 
-vpnPo2:vpn-policy a owl:Class ;
+vpnPo:vpn-policy a owl:Class ;
     rdfs:label "vpn-policy" ;
     rdfs:comment "List of VPN policies." ;
-    owl:hasKey ( vpnPo:vpn-policy-id ) ;
+    owl:hasKey ( vpnPo2:vpn-policy-id ) ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/l2vpn-svc:vpn-policy?list" .
 
 l2svcCloud:cloud-access a owl:Class ;
@@ -17527,12 +17567,6 @@ l2svcId:service-type a owl:Class,
     rdfs:label "service-type" ;
     rdfs:comment "Base identity of the service type." ;
     prov:wasDerivedFrom "l2vpn-svc:service-type?identity" .
-
-nwiPassId:cable-role a owl:Class,
-        owl:NamedIndividual ;
-    rdfs:label "cable-role" ;
-    rdfs:comment "Base identity for cable roles." ;
-    prov:wasDerivedFrom "nwi-passive:cable-role?identity" .
 
 hwComp:state a owl:Class ;
     rdfs:label "state" ;
@@ -17994,6 +18028,12 @@ l2nmTps:vpn-network-access a owl:Class ;
 hwTypes:sensor-value-type a owl:Class ;
     rdfs:label "sensor-value-type" .
 
+nwiPassId:cable-role a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "cable-role" ;
+    rdfs:comment "Base identity for cable roles." ;
+    prov:wasDerivedFrom "nwi-passive:cable-role?identity" .
+
 ianaHw:hardware-class a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "hardware-class" ;
@@ -18073,6 +18113,6 @@ ianaIfId:iana-interface-type a owl:Class,
     rdfs:label "iana-interface-type" ;
     rdfs:comment """This identity is used as a base for all interface types
 defined in the 'ifType definitions' registry.""" ;
-    rdfs:subClassOf ietfIn3:interface-type ;
+    rdfs:subClassOf ietfIn2:interface-type ;
     prov:wasDerivedFrom "ianaift:iana-interface-type?identity" .
 

@@ -62951,7 +62951,7 @@ inv-dev:Site_1_rack_06_0001
     ex:depth "1000"^^xsd:decimal ;
     ex:max-voltage "240"^^xsd:decimal ;
     ex:max-allocated-power "5000"^^xsd:decimal ;
-    ex:rack-location "Equipment Room 1" ;
+    rdfs:comment "Equipment Room 1" ;
     ex:location-ref inv-loc:Site_1 .
 inv-dev:Site_1_rack_05_0001
     rdf:type nwiRacks:rack ;
@@ -62963,7 +62963,7 @@ inv-dev:Site_1_rack_05_0001
     ex:depth "1000"^^xsd:decimal ;
     ex:max-voltage "240"^^xsd:decimal ;
     ex:max-allocated-power "5000"^^xsd:decimal ;
-    ex:rack-location "Equipment Room 1" ;
+    rdfs:comment "Equipment Room 1" ;
     ex:location-ref inv-loc:Site_1 .
 inv-dev:enclosure_79
     rdf:type nwi:passive-device ;
@@ -63049,62 +63049,62 @@ inv-dev:enclosure_49_port_PORT_6
     ex:name "PORT_6" ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-ne:ONT_14_board_main
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "board_main" ;
     ex:class ianaHw:module ;
     ex:is-fru "false"^^xsd:boolean .
 inv-ne:ONT_14_port_Uplink_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_Uplink_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_14_board_main .
 inv-ne:ONT_14_port_UNI_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_14_board_main .
 inv-ne:ONT_14_port_UNI_2
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_2" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_14_board_main .
 inv-ne:ONT_14_port_UNI_3
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_3" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_14_board_main .
 inv-ne:ONT_14_port_UNI_4
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_4" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_14_board_main .
 inv-ne:ONT_7_board_main
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "board_main" ;
     ex:class ianaHw:module ;
     ex:is-fru "false"^^xsd:boolean .
 inv-ne:ONT_7_port_Uplink_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_Uplink_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_7_board_main .
 inv-ne:ONT_7_port_UNI_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_7_board_main .
 inv-ne:ONT_7_port_UNI_2
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_2" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_7_board_main .
 inv-ne:ONT_7_port_UNI_3
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_3" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_7_board_main .
 inv-ne:ONT_7_port_UNI_4
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_4" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_7_board_main .
@@ -63129,32 +63129,32 @@ inv-dev:enclosure_3_port_PORT_5
     ex:name "PORT_5" ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-ne:ONT_17_board_main
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "board_main" ;
     ex:class ianaHw:module ;
     ex:is-fru "false"^^xsd:boolean .
 inv-ne:ONT_17_port_Uplink_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_Uplink_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_17_board_main .
 inv-ne:ONT_17_port_UNI_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_17_board_main .
 inv-ne:ONT_17_port_UNI_2
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_2" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_17_board_main .
 inv-ne:ONT_17_port_UNI_3
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_3" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_17_board_main .
 inv-ne:ONT_17_port_UNI_4
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_4" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_17_board_main .
@@ -63175,62 +63175,62 @@ inv-dev:enclosure_29_port_PORT_3
     ex:name "PORT_3" ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-ne:ONT_3_board_main
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "board_main" ;
     ex:class ianaHw:module ;
     ex:is-fru "false"^^xsd:boolean .
 inv-ne:ONT_3_port_Uplink_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_Uplink_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_3_board_main .
 inv-ne:ONT_3_port_UNI_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_3_board_main .
 inv-ne:ONT_3_port_UNI_2
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_2" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_3_board_main .
 inv-ne:ONT_3_port_UNI_3
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_3" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_3_board_main .
 inv-ne:ONT_3_port_UNI_4
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_4" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_3_board_main .
 inv-ne:ONT_6_board_main
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "board_main" ;
     ex:class ianaHw:module ;
     ex:is-fru "false"^^xsd:boolean .
 inv-ne:ONT_6_port_Uplink_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_Uplink_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_6_board_main .
 inv-ne:ONT_6_port_UNI_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_6_board_main .
 inv-ne:ONT_6_port_UNI_2
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_2" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_6_board_main .
 inv-ne:ONT_6_port_UNI_3
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_3" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_6_board_main .
 inv-ne:ONT_6_port_UNI_4
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_4" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_6_board_main .
@@ -63259,32 +63259,32 @@ inv-dev:enclosure_38_port_PORT_4
     ex:name "PORT_4" ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-ne:ONT_8_board_main
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "board_main" ;
     ex:class ianaHw:module ;
     ex:is-fru "false"^^xsd:boolean .
 inv-ne:ONT_8_port_Uplink_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_Uplink_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_8_board_main .
 inv-ne:ONT_8_port_UNI_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_8_board_main .
 inv-ne:ONT_8_port_UNI_2
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_2" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_8_board_main .
 inv-ne:ONT_8_port_UNI_3
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_3" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_8_board_main .
 inv-ne:ONT_8_port_UNI_4
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_4" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_8_board_main .
@@ -63329,32 +63329,32 @@ inv-dev:enclosure_50_port_OVERFLOW
     ex:name "OVERFLOW" ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-ne:ONT_11_board_main
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "board_main" ;
     ex:class ianaHw:module ;
     ex:is-fru "false"^^xsd:boolean .
 inv-ne:ONT_11_port_Uplink_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_Uplink_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_11_board_main .
 inv-ne:ONT_11_port_UNI_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_11_board_main .
 inv-ne:ONT_11_port_UNI_2
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_2" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_11_board_main .
 inv-ne:ONT_11_port_UNI_3
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_3" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_11_board_main .
 inv-ne:ONT_11_port_UNI_4
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_4" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_11_board_main .
@@ -63379,32 +63379,32 @@ inv-dev:enclosure_14_port_PORT_5
     ex:name "PORT_5" ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-ne:ONT_4_board_main
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "board_main" ;
     ex:class ianaHw:module ;
     ex:is-fru "false"^^xsd:boolean .
 inv-ne:ONT_4_port_Uplink_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_Uplink_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_4_board_main .
 inv-ne:ONT_4_port_UNI_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_4_board_main .
 inv-ne:ONT_4_port_UNI_2
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_2" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_4_board_main .
 inv-ne:ONT_4_port_UNI_3
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_3" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_4_board_main .
 inv-ne:ONT_4_port_UNI_4
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_4" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_4_board_main .
@@ -63417,122 +63417,122 @@ inv-dev:enclosure_39_port_PORT_6
     ex:name "PORT_6" ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-ne:ONT_1_board_main
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "board_main" ;
     ex:class ianaHw:module ;
     ex:is-fru "false"^^xsd:boolean .
 inv-ne:ONT_1_port_Uplink_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_Uplink_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_1_board_main .
 inv-ne:ONT_1_port_UNI_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_1_board_main .
 inv-ne:ONT_1_port_UNI_2
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_2" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_1_board_main .
 inv-ne:ONT_1_port_UNI_3
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_3" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_1_board_main .
 inv-ne:ONT_1_port_UNI_4
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_4" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_1_board_main .
 inv-ne:ONT_9_board_main
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "board_main" ;
     ex:class ianaHw:module ;
     ex:is-fru "false"^^xsd:boolean .
 inv-ne:ONT_9_port_Uplink_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_Uplink_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_9_board_main .
 inv-ne:ONT_9_port_UNI_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_9_board_main .
 inv-ne:ONT_9_port_UNI_2
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_2" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_9_board_main .
 inv-ne:ONT_9_port_UNI_3
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_3" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_9_board_main .
 inv-ne:ONT_9_port_UNI_4
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_4" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_9_board_main .
 inv-ne:ONT_10_board_main
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "board_main" ;
     ex:class ianaHw:module ;
     ex:is-fru "false"^^xsd:boolean .
 inv-ne:ONT_10_port_Uplink_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_Uplink_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_10_board_main .
 inv-ne:ONT_10_port_UNI_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_10_board_main .
 inv-ne:ONT_10_port_UNI_2
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_2" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_10_board_main .
 inv-ne:ONT_10_port_UNI_3
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_3" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_10_board_main .
 inv-ne:ONT_10_port_UNI_4
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_4" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_10_board_main .
 inv-ne:ONT_12_board_main
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "board_main" ;
     ex:class ianaHw:module ;
     ex:is-fru "false"^^xsd:boolean .
 inv-ne:ONT_12_port_Uplink_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_Uplink_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_12_board_main .
 inv-ne:ONT_12_port_UNI_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_12_board_main .
 inv-ne:ONT_12_port_UNI_2
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_2" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_12_board_main .
 inv-ne:ONT_12_port_UNI_3
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_3" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_12_board_main .
 inv-ne:ONT_12_port_UNI_4
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_4" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_12_board_main .
@@ -63553,32 +63553,32 @@ inv-dev:enclosure_20_port_PORT_6
     ex:name "PORT_6" ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-ne:ONT_5_board_main
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "board_main" ;
     ex:class ianaHw:module ;
     ex:is-fru "false"^^xsd:boolean .
 inv-ne:ONT_5_port_Uplink_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_Uplink_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_5_board_main .
 inv-ne:ONT_5_port_UNI_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_5_board_main .
 inv-ne:ONT_5_port_UNI_2
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_2" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_5_board_main .
 inv-ne:ONT_5_port_UNI_3
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_3" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_5_board_main .
 inv-ne:ONT_5_port_UNI_4
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_4" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_5_board_main .
@@ -63591,32 +63591,32 @@ inv-dev:enclosure_41_port_PORT_4
     ex:name "PORT_4" ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-ne:ONT_15_board_main
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "board_main" ;
     ex:class ianaHw:module ;
     ex:is-fru "false"^^xsd:boolean .
 inv-ne:ONT_15_port_Uplink_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_Uplink_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_15_board_main .
 inv-ne:ONT_15_port_UNI_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_15_board_main .
 inv-ne:ONT_15_port_UNI_2
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_2" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_15_board_main .
 inv-ne:ONT_15_port_UNI_3
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_3" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_15_board_main .
 inv-ne:ONT_15_port_UNI_4
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_4" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_15_board_main .
@@ -63665,32 +63665,32 @@ inv-dev:enclosure_17_port_PORT_1
     ex:name "PORT_1" ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-ne:ONT_2_board_main
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "board_main" ;
     ex:class ianaHw:module ;
     ex:is-fru "false"^^xsd:boolean .
 inv-ne:ONT_2_port_Uplink_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_Uplink_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_2_board_main .
 inv-ne:ONT_2_port_UNI_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_2_board_main .
 inv-ne:ONT_2_port_UNI_2
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_2" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_2_board_main .
 inv-ne:ONT_2_port_UNI_3
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_3" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_2_board_main .
 inv-ne:ONT_2_port_UNI_4
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_4" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_2_board_main .
@@ -63711,62 +63711,62 @@ inv-dev:enclosure_69_port_PORT_5
     ex:name "PORT_5" ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-ne:ONT_18_board_main
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "board_main" ;
     ex:class ianaHw:module ;
     ex:is-fru "false"^^xsd:boolean .
 inv-ne:ONT_18_port_Uplink_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_Uplink_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_18_board_main .
 inv-ne:ONT_18_port_UNI_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_18_board_main .
 inv-ne:ONT_18_port_UNI_2
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_2" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_18_board_main .
 inv-ne:ONT_18_port_UNI_3
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_3" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_18_board_main .
 inv-ne:ONT_18_port_UNI_4
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_4" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_18_board_main .
 inv-ne:ONT_16_board_main
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "board_main" ;
     ex:class ianaHw:module ;
     ex:is-fru "false"^^xsd:boolean .
 inv-ne:ONT_16_port_Uplink_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_Uplink_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_16_board_main .
 inv-ne:ONT_16_port_UNI_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_16_board_main .
 inv-ne:ONT_16_port_UNI_2
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_2" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_16_board_main .
 inv-ne:ONT_16_port_UNI_3
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_3" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_16_board_main .
 inv-ne:ONT_16_port_UNI_4
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_4" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_16_board_main .
@@ -63787,32 +63787,32 @@ inv-dev:enclosure_26_port_PORT_1
     ex:name "PORT_1" ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-ne:ONT_13_board_main
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "board_main" ;
     ex:class ianaHw:module ;
     ex:is-fru "false"^^xsd:boolean .
 inv-ne:ONT_13_port_Uplink_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_Uplink_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_13_board_main .
 inv-ne:ONT_13_port_UNI_1
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_1" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_13_board_main .
 inv-ne:ONT_13_port_UNI_2
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_2" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_13_board_main .
 inv-ne:ONT_13_port_UNI_3
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_3" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_13_board_main .
 inv-ne:ONT_13_port_UNI_4
-    rdf:type nwiComp:component ;
+    rdf:type nwiComps:component ;
     ex:component-id "port_UNI_4" ;
     ex:class ianaHw:port ;
     ex:parent inv-ne:ONT_13_board_main .
@@ -64320,7 +64320,7 @@ inv-cab:cable_417
     cab:hasZEnd inv-cab:cable_417_z-end .
 inv-cab:cable_417_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "144"^^xsd:unsignedInt .
 inv-cab:cable_417_a-end
     rdf:type cab:a-end ;
@@ -64340,7 +64340,7 @@ inv-cab:cable_133
     cab:hasZEnd inv-cab:cable_133_z-end .
 inv-cab:cable_133_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "144"^^xsd:unsignedInt .
 inv-cab:cable_133_a-end
     rdf:type cab:a-end ;
@@ -64360,7 +64360,7 @@ inv-cab:cable_192
     cab:hasZEnd inv-cab:cable_192_z-end .
 inv-cab:cable_192_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "144"^^xsd:unsignedInt .
 inv-cab:cable_192_a-end
     rdf:type cab:a-end ;
@@ -64380,7 +64380,7 @@ inv-cab:cable_253
     cab:hasZEnd inv-cab:cable_253_z-end .
 inv-cab:cable_253_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "144"^^xsd:unsignedInt .
 inv-cab:cable_253_a-end
     rdf:type cab:a-end ;
@@ -64400,7 +64400,7 @@ inv-cab:cable_290
     cab:hasZEnd inv-cab:cable_290_z-end .
 inv-cab:cable_290_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_290_a-end
     rdf:type cab:a-end ;
@@ -64420,7 +64420,7 @@ inv-cab:cable_16
     cab:hasZEnd inv-cab:cable_16_z-end .
 inv-cab:cable_16_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_16_a-end
     rdf:type cab:a-end ;
@@ -64440,7 +64440,7 @@ inv-cab:cable_115
     cab:hasZEnd inv-cab:cable_115_z-end .
 inv-cab:cable_115_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "144"^^xsd:unsignedInt .
 inv-cab:cable_115_a-end
     rdf:type cab:a-end ;
@@ -64460,7 +64460,7 @@ inv-cab:cable_303
     cab:hasZEnd inv-cab:cable_303_z-end .
 inv-cab:cable_303_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_303_a-end
     rdf:type cab:a-end ;
@@ -64481,7 +64481,7 @@ inv-cab:cable_337
     cab:hasZEnd inv-cab:cable_337_z-end .
 inv-cab:cable_337_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_337_a-end
     rdf:type cab:a-end ;
@@ -64502,7 +64502,7 @@ inv-cab:cable_278
     cab:hasZEnd inv-cab:cable_278_z-end .
 inv-cab:cable_278_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_278_a-end
     rdf:type cab:a-end ;
@@ -64524,7 +64524,7 @@ inv-cab:cable_53
     cab:hasZEnd inv-cab:cable_53_z-end .
 inv-cab:cable_53_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_53_a-end
     rdf:type cab:a-end ;
@@ -64546,7 +64546,7 @@ inv-cab:cable_197
     cab:hasZEnd inv-cab:cable_197_z-end .
 inv-cab:cable_197_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_197_a-end
     rdf:type cab:a-end ;
@@ -64566,7 +64566,7 @@ inv-cab:cable_140
     cab:hasZEnd inv-cab:cable_140_z-end .
 inv-cab:cable_140_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_140_a-end
     rdf:type cab:a-end ;
@@ -64586,7 +64586,7 @@ inv-cab:cable_129
     cab:hasZEnd inv-cab:cable_129_z-end .
 inv-cab:cable_129_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_129_a-end
     rdf:type cab:a-end ;
@@ -64606,7 +64606,7 @@ inv-cab:cable_76
     cab:hasZEnd inv-cab:cable_76_z-end .
 inv-cab:cable_76_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_76_a-end
     rdf:type cab:a-end ;
@@ -64626,7 +64626,7 @@ inv-cab:cable_136
     cab:hasZEnd inv-cab:cable_136_z-end .
 inv-cab:cable_136_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_136_a-end
     rdf:type cab:a-end ;
@@ -64646,7 +64646,7 @@ inv-cab:cable_345
     cab:hasZEnd inv-cab:cable_345_z-end .
 inv-cab:cable_345_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_345_a-end
     rdf:type cab:a-end ;
@@ -64666,7 +64666,7 @@ inv-cab:cable_35
     cab:hasZEnd inv-cab:cable_35_z-end .
 inv-cab:cable_35_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_35_a-end
     rdf:type cab:a-end ;
@@ -64686,7 +64686,7 @@ inv-cab:cable_316
     cab:hasZEnd inv-cab:cable_316_z-end .
 inv-cab:cable_316_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_316_a-end
     rdf:type cab:a-end ;
@@ -64706,7 +64706,7 @@ inv-cab:cable_327
     cab:hasZEnd inv-cab:cable_327_z-end .
 inv-cab:cable_327_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_327_a-end
     rdf:type cab:a-end ;
@@ -64726,7 +64726,7 @@ inv-cab:cable_61
     cab:hasZEnd inv-cab:cable_61_z-end .
 inv-cab:cable_61_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_61_a-end
     rdf:type cab:a-end ;
@@ -64746,7 +64746,7 @@ inv-cab:cable_325
     cab:hasZEnd inv-cab:cable_325_z-end .
 inv-cab:cable_325_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_325_a-end
     rdf:type cab:a-end ;
@@ -64766,7 +64766,7 @@ inv-cab:cable_366
     cab:hasZEnd inv-cab:cable_366_z-end .
 inv-cab:cable_366_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_366_a-end
     rdf:type cab:a-end ;
@@ -64786,7 +64786,7 @@ inv-cab:cable_373
     cab:hasZEnd inv-cab:cable_373_z-end .
 inv-cab:cable_373_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_373_a-end
     rdf:type cab:a-end ;
@@ -64807,7 +64807,7 @@ inv-cab:cable_8
     cab:hasZEnd inv-cab:cable_8_z-end .
 inv-cab:cable_8_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_8_a-end
     rdf:type cab:a-end ;
@@ -64828,7 +64828,7 @@ inv-cab:cable_30
     cab:hasZEnd inv-cab:cable_30_z-end .
 inv-cab:cable_30_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_30_a-end
     rdf:type cab:a-end ;
@@ -64849,7 +64849,7 @@ inv-cab:cable_372
     cab:hasZEnd inv-cab:cable_372_z-end .
 inv-cab:cable_372_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_372_a-end
     rdf:type cab:a-end ;
@@ -64869,7 +64869,7 @@ inv-cab:cable_246
     cab:hasZEnd inv-cab:cable_246_z-end .
 inv-cab:cable_246_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "72"^^xsd:unsignedInt .
 inv-cab:cable_246_a-end
     rdf:type cab:a-end ;
@@ -64891,7 +64891,7 @@ inv-cab:cable_55
     cab:hasZEnd inv-cab:cable_55_z-end .
 inv-cab:cable_55_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_55_a-end
     rdf:type cab:a-end ;
@@ -64913,7 +64913,7 @@ inv-cab:cable_195
     cab:hasZEnd inv-cab:cable_195_z-end .
 inv-cab:cable_195_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_195_a-end
     rdf:type cab:a-end ;
@@ -64933,7 +64933,7 @@ inv-cab:cable_256
     cab:hasZEnd inv-cab:cable_256_z-end .
 inv-cab:cable_256_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_256_a-end
     rdf:type cab:a-end ;
@@ -64954,7 +64954,7 @@ inv-cab:cable_17
     cab:hasZEnd inv-cab:cable_17_z-end .
 inv-cab:cable_17_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_17_a-end
     rdf:type cab:a-end ;
@@ -64975,7 +64975,7 @@ inv-cab:cable_343
     cab:hasZEnd inv-cab:cable_343_z-end .
 inv-cab:cable_343_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_343_a-end
     rdf:type cab:a-end ;
@@ -64996,7 +64996,7 @@ inv-cab:cable_181
     cab:hasZEnd inv-cab:cable_181_z-end .
 inv-cab:cable_181_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_181_a-end
     rdf:type cab:a-end ;
@@ -65017,7 +65017,7 @@ inv-cab:cable_63
     cab:hasZEnd inv-cab:cable_63_z-end .
 inv-cab:cable_63_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_63_a-end
     rdf:type cab:a-end ;
@@ -65038,7 +65038,7 @@ inv-cab:cable_110
     cab:hasZEnd inv-cab:cable_110_z-end .
 inv-cab:cable_110_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_110_a-end
     rdf:type cab:a-end ;
@@ -65059,7 +65059,7 @@ inv-cab:cable_390
     cab:hasZEnd inv-cab:cable_390_z-end .
 inv-cab:cable_390_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_390_a-end
     rdf:type cab:a-end ;
@@ -65081,7 +65081,7 @@ inv-cab:cable_243
     cab:hasZEnd inv-cab:cable_243_z-end .
 inv-cab:cable_243_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_243_a-end
     rdf:type cab:a-end ;
@@ -65103,7 +65103,7 @@ inv-cab:cable_201
     cab:hasZEnd inv-cab:cable_201_z-end .
 inv-cab:cable_201_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_201_a-end
     rdf:type cab:a-end ;
@@ -65125,7 +65125,7 @@ inv-cab:cable_393
     cab:hasZEnd inv-cab:cable_393_z-end .
 inv-cab:cable_393_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_393_a-end
     rdf:type cab:a-end ;
@@ -65147,7 +65147,7 @@ inv-cab:cable_25
     cab:hasZEnd inv-cab:cable_25_z-end .
 inv-cab:cable_25_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_25_a-end
     rdf:type cab:a-end ;
@@ -65169,7 +65169,7 @@ inv-cab:cable_226
     cab:hasZEnd inv-cab:cable_226_z-end .
 inv-cab:cable_226_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_226_a-end
     rdf:type cab:a-end ;
@@ -65209,7 +65209,7 @@ inv-cab:cable_268
     cab:hasZEnd inv-cab:cable_268_z-end .
 inv-cab:cable_268_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_268_a-end
     rdf:type cab:a-end ;
@@ -65229,7 +65229,7 @@ inv-cab:cable_266
     cab:hasZEnd inv-cab:cable_266_z-end .
 inv-cab:cable_266_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_266_a-end
     rdf:type cab:a-end ;
@@ -65249,7 +65249,7 @@ inv-cab:cable_322
     cab:hasZEnd inv-cab:cable_322_z-end .
 inv-cab:cable_322_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_322_a-end
     rdf:type cab:a-end ;
@@ -65269,7 +65269,7 @@ inv-cab:cable_27
     cab:hasZEnd inv-cab:cable_27_z-end .
 inv-cab:cable_27_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_27_a-end
     rdf:type cab:a-end ;
@@ -65289,7 +65289,7 @@ inv-cab:cable_204
     cab:hasZEnd inv-cab:cable_204_z-end .
 inv-cab:cable_204_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_204_a-end
     rdf:type cab:a-end ;
@@ -65309,7 +65309,7 @@ inv-cab:cable_238
     cab:hasZEnd inv-cab:cable_238_z-end .
 inv-cab:cable_238_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_238_a-end
     rdf:type cab:a-end ;
@@ -65329,7 +65329,7 @@ inv-cab:cable_211
     cab:hasZEnd inv-cab:cable_211_z-end .
 inv-cab:cable_211_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_211_a-end
     rdf:type cab:a-end ;
@@ -65349,7 +65349,7 @@ inv-cab:cable_403
     cab:hasZEnd inv-cab:cable_403_z-end .
 inv-cab:cable_403_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_403_a-end
     rdf:type cab:a-end ;
@@ -65369,7 +65369,7 @@ inv-cab:cable_349
     cab:hasZEnd inv-cab:cable_349_z-end .
 inv-cab:cable_349_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_349_a-end
     rdf:type cab:a-end ;
@@ -65389,7 +65389,7 @@ inv-cab:cable_42
     cab:hasZEnd inv-cab:cable_42_z-end .
 inv-cab:cable_42_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_42_a-end
     rdf:type cab:a-end ;
@@ -65409,7 +65409,7 @@ inv-cab:cable_43
     cab:hasZEnd inv-cab:cable_43_z-end .
 inv-cab:cable_43_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_43_a-end
     rdf:type cab:a-end ;
@@ -65429,7 +65429,7 @@ inv-cab:cable_85
     cab:hasZEnd inv-cab:cable_85_z-end .
 inv-cab:cable_85_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_85_a-end
     rdf:type cab:a-end ;
@@ -65449,7 +65449,7 @@ inv-cab:cable_155
     cab:hasZEnd inv-cab:cable_155_z-end .
 inv-cab:cable_155_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_155_a-end
     rdf:type cab:a-end ;
@@ -65469,7 +65469,7 @@ inv-cab:cable_237
     cab:hasZEnd inv-cab:cable_237_z-end .
 inv-cab:cable_237_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_237_a-end
     rdf:type cab:a-end ;
@@ -65489,7 +65489,7 @@ inv-cab:cable_120
     cab:hasZEnd inv-cab:cable_120_z-end .
 inv-cab:cable_120_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_120_a-end
     rdf:type cab:a-end ;
@@ -65509,7 +65509,7 @@ inv-cab:cable_323
     cab:hasZEnd inv-cab:cable_323_z-end .
 inv-cab:cable_323_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_323_a-end
     rdf:type cab:a-end ;
@@ -65529,7 +65529,7 @@ inv-cab:cable_379
     cab:hasZEnd inv-cab:cable_379_z-end .
 inv-cab:cable_379_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_379_a-end
     rdf:type cab:a-end ;
@@ -65549,7 +65549,7 @@ inv-cab:cable_326
     cab:hasZEnd inv-cab:cable_326_z-end .
 inv-cab:cable_326_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_326_a-end
     rdf:type cab:a-end ;
@@ -65569,7 +65569,7 @@ inv-cab:cable_219
     cab:hasZEnd inv-cab:cable_219_z-end .
 inv-cab:cable_219_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_219_a-end
     rdf:type cab:a-end ;
@@ -65589,7 +65589,7 @@ inv-cab:cable_304
     cab:hasZEnd inv-cab:cable_304_z-end .
 inv-cab:cable_304_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_304_a-end
     rdf:type cab:a-end ;
@@ -65609,7 +65609,7 @@ inv-cab:cable_363
     cab:hasZEnd inv-cab:cable_363_z-end .
 inv-cab:cable_363_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_363_a-end
     rdf:type cab:a-end ;
@@ -65629,7 +65629,7 @@ inv-cab:cable_354
     cab:hasZEnd inv-cab:cable_354_z-end .
 inv-cab:cable_354_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_354_a-end
     rdf:type cab:a-end ;
@@ -65649,7 +65649,7 @@ inv-cab:cable_29
     cab:hasZEnd inv-cab:cable_29_z-end .
 inv-cab:cable_29_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_29_a-end
     rdf:type cab:a-end ;
@@ -65669,7 +65669,7 @@ inv-cab:cable_306
     cab:hasZEnd inv-cab:cable_306_z-end .
 inv-cab:cable_306_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_306_a-end
     rdf:type cab:a-end ;
@@ -65689,7 +65689,7 @@ inv-cab:cable_245
     cab:hasZEnd inv-cab:cable_245_z-end .
 inv-cab:cable_245_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_245_a-end
     rdf:type cab:a-end ;
@@ -65709,7 +65709,7 @@ inv-cab:cable_408
     cab:hasZEnd inv-cab:cable_408_z-end .
 inv-cab:cable_408_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_408_a-end
     rdf:type cab:a-end ;
@@ -65729,7 +65729,7 @@ inv-cab:cable_269
     cab:hasZEnd inv-cab:cable_269_z-end .
 inv-cab:cable_269_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_269_a-end
     rdf:type cab:a-end ;
@@ -65749,7 +65749,7 @@ inv-cab:cable_206
     cab:hasZEnd inv-cab:cable_206_z-end .
 inv-cab:cable_206_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_206_a-end
     rdf:type cab:a-end ;
@@ -65769,7 +65769,7 @@ inv-cab:cable_79
     cab:hasZEnd inv-cab:cable_79_z-end .
 inv-cab:cable_79_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_79_a-end
     rdf:type cab:a-end ;
@@ -65789,7 +65789,7 @@ inv-cab:cable_173
     cab:hasZEnd inv-cab:cable_173_z-end .
 inv-cab:cable_173_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_173_a-end
     rdf:type cab:a-end ;
@@ -65809,7 +65809,7 @@ inv-cab:cable_351
     cab:hasZEnd inv-cab:cable_351_z-end .
 inv-cab:cable_351_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_351_a-end
     rdf:type cab:a-end ;
@@ -65829,7 +65829,7 @@ inv-cab:cable_209
     cab:hasZEnd inv-cab:cable_209_z-end .
 inv-cab:cable_209_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_209_a-end
     rdf:type cab:a-end ;
@@ -65849,7 +65849,7 @@ inv-cab:cable_188
     cab:hasZEnd inv-cab:cable_188_z-end .
 inv-cab:cable_188_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_188_a-end
     rdf:type cab:a-end ;
@@ -65869,7 +65869,7 @@ inv-cab:cable_232
     cab:hasZEnd inv-cab:cable_232_z-end .
 inv-cab:cable_232_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_232_a-end
     rdf:type cab:a-end ;
@@ -65889,7 +65889,7 @@ inv-cab:cable_358
     cab:hasZEnd inv-cab:cable_358_z-end .
 inv-cab:cable_358_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_358_a-end
     rdf:type cab:a-end ;
@@ -65909,7 +65909,7 @@ inv-cab:cable_138
     cab:hasZEnd inv-cab:cable_138_z-end .
 inv-cab:cable_138_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_138_a-end
     rdf:type cab:a-end ;
@@ -65929,7 +65929,7 @@ inv-cab:cable_282
     cab:hasZEnd inv-cab:cable_282_z-end .
 inv-cab:cable_282_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_282_a-end
     rdf:type cab:a-end ;
@@ -65949,7 +65949,7 @@ inv-cab:cable_48
     cab:hasZEnd inv-cab:cable_48_z-end .
 inv-cab:cable_48_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_48_a-end
     rdf:type cab:a-end ;
@@ -65969,7 +65969,7 @@ inv-cab:cable_78
     cab:hasZEnd inv-cab:cable_78_z-end .
 inv-cab:cable_78_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_78_a-end
     rdf:type cab:a-end ;
@@ -65989,7 +65989,7 @@ inv-cab:cable_82
     cab:hasZEnd inv-cab:cable_82_z-end .
 inv-cab:cable_82_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_82_a-end
     rdf:type cab:a-end ;
@@ -66009,7 +66009,7 @@ inv-cab:cable_406
     cab:hasZEnd inv-cab:cable_406_z-end .
 inv-cab:cable_406_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_406_a-end
     rdf:type cab:a-end ;
@@ -66029,7 +66029,7 @@ inv-cab:cable_332
     cab:hasZEnd inv-cab:cable_332_z-end .
 inv-cab:cable_332_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_332_a-end
     rdf:type cab:a-end ;
@@ -66049,7 +66049,7 @@ inv-cab:cable_38
     cab:hasZEnd inv-cab:cable_38_z-end .
 inv-cab:cable_38_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_38_a-end
     rdf:type cab:a-end ;
@@ -66069,7 +66069,7 @@ inv-cab:cable_151
     cab:hasZEnd inv-cab:cable_151_z-end .
 inv-cab:cable_151_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_151_a-end
     rdf:type cab:a-end ;
@@ -66089,7 +66089,7 @@ inv-cab:cable_415
     cab:hasZEnd inv-cab:cable_415_z-end .
 inv-cab:cable_415_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_415_a-end
     rdf:type cab:a-end ;
@@ -66109,7 +66109,7 @@ inv-cab:cable_176
     cab:hasZEnd inv-cab:cable_176_z-end .
 inv-cab:cable_176_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_176_a-end
     rdf:type cab:a-end ;
@@ -66129,7 +66129,7 @@ inv-cab:cable_108
     cab:hasZEnd inv-cab:cable_108_z-end .
 inv-cab:cable_108_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_108_a-end
     rdf:type cab:a-end ;
@@ -66149,7 +66149,7 @@ inv-cab:cable_73
     cab:hasZEnd inv-cab:cable_73_z-end .
 inv-cab:cable_73_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_73_a-end
     rdf:type cab:a-end ;
@@ -66169,7 +66169,7 @@ inv-cab:cable_14
     cab:hasZEnd inv-cab:cable_14_z-end .
 inv-cab:cable_14_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_14_a-end
     rdf:type cab:a-end ;
@@ -66189,7 +66189,7 @@ inv-cab:cable_214
     cab:hasZEnd inv-cab:cable_214_z-end .
 inv-cab:cable_214_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_214_a-end
     rdf:type cab:a-end ;
@@ -66209,7 +66209,7 @@ inv-cab:cable_135
     cab:hasZEnd inv-cab:cable_135_z-end .
 inv-cab:cable_135_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_135_a-end
     rdf:type cab:a-end ;
@@ -66229,7 +66229,7 @@ inv-cab:cable_130
     cab:hasZEnd inv-cab:cable_130_z-end .
 inv-cab:cable_130_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_130_a-end
     rdf:type cab:a-end ;
@@ -66249,7 +66249,7 @@ inv-cab:cable_105
     cab:hasZEnd inv-cab:cable_105_z-end .
 inv-cab:cable_105_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_105_a-end
     rdf:type cab:a-end ;
@@ -66269,7 +66269,7 @@ inv-cab:cable_175
     cab:hasZEnd inv-cab:cable_175_z-end .
 inv-cab:cable_175_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_175_a-end
     rdf:type cab:a-end ;
@@ -66289,7 +66289,7 @@ inv-cab:cable_54
     cab:hasZEnd inv-cab:cable_54_z-end .
 inv-cab:cable_54_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_54_a-end
     rdf:type cab:a-end ;
@@ -66309,7 +66309,7 @@ inv-cab:cable_263
     cab:hasZEnd inv-cab:cable_263_z-end .
 inv-cab:cable_263_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_263_a-end
     rdf:type cab:a-end ;
@@ -66329,7 +66329,7 @@ inv-cab:cable_98
     cab:hasZEnd inv-cab:cable_98_z-end .
 inv-cab:cable_98_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_98_a-end
     rdf:type cab:a-end ;
@@ -66349,7 +66349,7 @@ inv-cab:cable_152
     cab:hasZEnd inv-cab:cable_152_z-end .
 inv-cab:cable_152_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_152_a-end
     rdf:type cab:a-end ;
@@ -66369,7 +66369,7 @@ inv-cab:cable_288
     cab:hasZEnd inv-cab:cable_288_z-end .
 inv-cab:cable_288_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_288_a-end
     rdf:type cab:a-end ;
@@ -66389,7 +66389,7 @@ inv-cab:cable_220
     cab:hasZEnd inv-cab:cable_220_z-end .
 inv-cab:cable_220_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_220_a-end
     rdf:type cab:a-end ;
@@ -66409,7 +66409,7 @@ inv-cab:cable_145
     cab:hasZEnd inv-cab:cable_145_z-end .
 inv-cab:cable_145_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_145_a-end
     rdf:type cab:a-end ;
@@ -66429,7 +66429,7 @@ inv-cab:cable_4
     cab:hasZEnd inv-cab:cable_4_z-end .
 inv-cab:cable_4_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_4_a-end
     rdf:type cab:a-end ;
@@ -66449,7 +66449,7 @@ inv-cab:cable_248
     cab:hasZEnd inv-cab:cable_248_z-end .
 inv-cab:cable_248_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_248_a-end
     rdf:type cab:a-end ;
@@ -66469,7 +66469,7 @@ inv-cab:cable_318
     cab:hasZEnd inv-cab:cable_318_z-end .
 inv-cab:cable_318_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_318_a-end
     rdf:type cab:a-end ;
@@ -66489,7 +66489,7 @@ inv-cab:cable_56
     cab:hasZEnd inv-cab:cable_56_z-end .
 inv-cab:cable_56_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_56_a-end
     rdf:type cab:a-end ;
@@ -66509,7 +66509,7 @@ inv-cab:cable_367
     cab:hasZEnd inv-cab:cable_367_z-end .
 inv-cab:cable_367_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_367_a-end
     rdf:type cab:a-end ;
@@ -66529,7 +66529,7 @@ inv-cab:cable_70
     cab:hasZEnd inv-cab:cable_70_z-end .
 inv-cab:cable_70_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_70_a-end
     rdf:type cab:a-end ;
@@ -66549,7 +66549,7 @@ inv-cab:cable_124
     cab:hasZEnd inv-cab:cable_124_z-end .
 inv-cab:cable_124_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_124_a-end
     rdf:type cab:a-end ;
@@ -66569,7 +66569,7 @@ inv-cab:cable_189
     cab:hasZEnd inv-cab:cable_189_z-end .
 inv-cab:cable_189_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_189_a-end
     rdf:type cab:a-end ;
@@ -66589,7 +66589,7 @@ inv-cab:cable_1
     cab:hasZEnd inv-cab:cable_1_z-end .
 inv-cab:cable_1_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_1_a-end
     rdf:type cab:a-end ;
@@ -66609,7 +66609,7 @@ inv-cab:cable_383
     cab:hasZEnd inv-cab:cable_383_z-end .
 inv-cab:cable_383_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_383_a-end
     rdf:type cab:a-end ;
@@ -66629,7 +66629,7 @@ inv-cab:cable_369
     cab:hasZEnd inv-cab:cable_369_z-end .
 inv-cab:cable_369_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_369_a-end
     rdf:type cab:a-end ;
@@ -66649,7 +66649,7 @@ inv-cab:cable_324
     cab:hasZEnd inv-cab:cable_324_z-end .
 inv-cab:cable_324_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_324_a-end
     rdf:type cab:a-end ;
@@ -66669,7 +66669,7 @@ inv-cab:cable_308
     cab:hasZEnd inv-cab:cable_308_z-end .
 inv-cab:cable_308_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_308_a-end
     rdf:type cab:a-end ;
@@ -66689,7 +66689,7 @@ inv-cab:cable_346
     cab:hasZEnd inv-cab:cable_346_z-end .
 inv-cab:cable_346_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_346_a-end
     rdf:type cab:a-end ;
@@ -66709,7 +66709,7 @@ inv-cab:cable_166
     cab:hasZEnd inv-cab:cable_166_z-end .
 inv-cab:cable_166_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_166_a-end
     rdf:type cab:a-end ;
@@ -66729,7 +66729,7 @@ inv-cab:cable_131
     cab:hasZEnd inv-cab:cable_131_z-end .
 inv-cab:cable_131_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_131_a-end
     rdf:type cab:a-end ;
@@ -66749,7 +66749,7 @@ inv-cab:cable_317
     cab:hasZEnd inv-cab:cable_317_z-end .
 inv-cab:cable_317_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_317_a-end
     rdf:type cab:a-end ;
@@ -66769,7 +66769,7 @@ inv-cab:cable_26
     cab:hasZEnd inv-cab:cable_26_z-end .
 inv-cab:cable_26_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_26_a-end
     rdf:type cab:a-end ;
@@ -66789,7 +66789,7 @@ inv-cab:cable_13
     cab:hasZEnd inv-cab:cable_13_z-end .
 inv-cab:cable_13_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_13_a-end
     rdf:type cab:a-end ;
@@ -66809,7 +66809,7 @@ inv-cab:cable_134
     cab:hasZEnd inv-cab:cable_134_z-end .
 inv-cab:cable_134_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_134_a-end
     rdf:type cab:a-end ;
@@ -66829,7 +66829,7 @@ inv-cab:cable_392
     cab:hasZEnd inv-cab:cable_392_z-end .
 inv-cab:cable_392_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_392_a-end
     rdf:type cab:a-end ;
@@ -66849,7 +66849,7 @@ inv-cab:cable_185
     cab:hasZEnd inv-cab:cable_185_z-end .
 inv-cab:cable_185_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_185_a-end
     rdf:type cab:a-end ;
@@ -66869,7 +66869,7 @@ inv-cab:cable_328
     cab:hasZEnd inv-cab:cable_328_z-end .
 inv-cab:cable_328_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_328_a-end
     rdf:type cab:a-end ;
@@ -66889,7 +66889,7 @@ inv-cab:cable_289
     cab:hasZEnd inv-cab:cable_289_z-end .
 inv-cab:cable_289_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_289_a-end
     rdf:type cab:a-end ;
@@ -66909,7 +66909,7 @@ inv-cab:cable_81
     cab:hasZEnd inv-cab:cable_81_z-end .
 inv-cab:cable_81_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_81_a-end
     rdf:type cab:a-end ;
@@ -66929,7 +66929,7 @@ inv-cab:cable_400
     cab:hasZEnd inv-cab:cable_400_z-end .
 inv-cab:cable_400_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_400_a-end
     rdf:type cab:a-end ;
@@ -66949,7 +66949,7 @@ inv-cab:cable_259
     cab:hasZEnd inv-cab:cable_259_z-end .
 inv-cab:cable_259_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_259_a-end
     rdf:type cab:a-end ;
@@ -66969,7 +66969,7 @@ inv-cab:cable_404
     cab:hasZEnd inv-cab:cable_404_z-end .
 inv-cab:cable_404_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_404_a-end
     rdf:type cab:a-end ;
@@ -66989,7 +66989,7 @@ inv-cab:cable_315
     cab:hasZEnd inv-cab:cable_315_z-end .
 inv-cab:cable_315_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_315_a-end
     rdf:type cab:a-end ;
@@ -67009,7 +67009,7 @@ inv-cab:cable_270
     cab:hasZEnd inv-cab:cable_270_z-end .
 inv-cab:cable_270_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_270_a-end
     rdf:type cab:a-end ;
@@ -67029,7 +67029,7 @@ inv-cab:cable_77
     cab:hasZEnd inv-cab:cable_77_z-end .
 inv-cab:cable_77_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_77_a-end
     rdf:type cab:a-end ;
@@ -67049,7 +67049,7 @@ inv-cab:cable_88
     cab:hasZEnd inv-cab:cable_88_z-end .
 inv-cab:cable_88_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_88_a-end
     rdf:type cab:a-end ;
@@ -67069,7 +67069,7 @@ inv-cab:cable_376
     cab:hasZEnd inv-cab:cable_376_z-end .
 inv-cab:cable_376_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_376_a-end
     rdf:type cab:a-end ;
@@ -67089,7 +67089,7 @@ inv-cab:cable_154
     cab:hasZEnd inv-cab:cable_154_z-end .
 inv-cab:cable_154_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_154_a-end
     rdf:type cab:a-end ;
@@ -67109,7 +67109,7 @@ inv-cab:cable_347
     cab:hasZEnd inv-cab:cable_347_z-end .
 inv-cab:cable_347_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_347_a-end
     rdf:type cab:a-end ;
@@ -67129,7 +67129,7 @@ inv-cab:cable_227
     cab:hasZEnd inv-cab:cable_227_z-end .
 inv-cab:cable_227_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_227_a-end
     rdf:type cab:a-end ;
@@ -67149,7 +67149,7 @@ inv-cab:cable_149
     cab:hasZEnd inv-cab:cable_149_z-end .
 inv-cab:cable_149_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_149_a-end
     rdf:type cab:a-end ;
@@ -67169,7 +67169,7 @@ inv-cab:cable_344
     cab:hasZEnd inv-cab:cable_344_z-end .
 inv-cab:cable_344_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_344_a-end
     rdf:type cab:a-end ;
@@ -67189,7 +67189,7 @@ inv-cab:cable_401
     cab:hasZEnd inv-cab:cable_401_z-end .
 inv-cab:cable_401_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_401_a-end
     rdf:type cab:a-end ;
@@ -67209,7 +67209,7 @@ inv-cab:cable_187
     cab:hasZEnd inv-cab:cable_187_z-end .
 inv-cab:cable_187_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_187_a-end
     rdf:type cab:a-end ;
@@ -67229,7 +67229,7 @@ inv-cab:cable_218
     cab:hasZEnd inv-cab:cable_218_z-end .
 inv-cab:cable_218_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_218_a-end
     rdf:type cab:a-end ;
@@ -67249,7 +67249,7 @@ inv-cab:cable_10
     cab:hasZEnd inv-cab:cable_10_z-end .
 inv-cab:cable_10_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_10_a-end
     rdf:type cab:a-end ;
@@ -67269,7 +67269,7 @@ inv-cab:cable_292
     cab:hasZEnd inv-cab:cable_292_z-end .
 inv-cab:cable_292_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_292_a-end
     rdf:type cab:a-end ;
@@ -67289,7 +67289,7 @@ inv-cab:cable_168
     cab:hasZEnd inv-cab:cable_168_z-end .
 inv-cab:cable_168_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_168_a-end
     rdf:type cab:a-end ;
@@ -67309,7 +67309,7 @@ inv-cab:cable_216
     cab:hasZEnd inv-cab:cable_216_z-end .
 inv-cab:cable_216_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_216_a-end
     rdf:type cab:a-end ;
@@ -67329,7 +67329,7 @@ inv-cab:cable_273
     cab:hasZEnd inv-cab:cable_273_z-end .
 inv-cab:cable_273_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_273_a-end
     rdf:type cab:a-end ;
@@ -67349,7 +67349,7 @@ inv-cab:cable_203
     cab:hasZEnd inv-cab:cable_203_z-end .
 inv-cab:cable_203_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_203_a-end
     rdf:type cab:a-end ;
@@ -67369,7 +67369,7 @@ inv-cab:cable_23
     cab:hasZEnd inv-cab:cable_23_z-end .
 inv-cab:cable_23_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_23_a-end
     rdf:type cab:a-end ;
@@ -67389,7 +67389,7 @@ inv-cab:cable_307
     cab:hasZEnd inv-cab:cable_307_z-end .
 inv-cab:cable_307_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_307_a-end
     rdf:type cab:a-end ;
@@ -67409,7 +67409,7 @@ inv-cab:cable_399
     cab:hasZEnd inv-cab:cable_399_z-end .
 inv-cab:cable_399_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_399_a-end
     rdf:type cab:a-end ;
@@ -67429,7 +67429,7 @@ inv-cab:cable_313
     cab:hasZEnd inv-cab:cable_313_z-end .
 inv-cab:cable_313_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_313_a-end
     rdf:type cab:a-end ;
@@ -67449,7 +67449,7 @@ inv-cab:cable_276
     cab:hasZEnd inv-cab:cable_276_z-end .
 inv-cab:cable_276_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_276_a-end
     rdf:type cab:a-end ;
@@ -67469,7 +67469,7 @@ inv-cab:cable_69
     cab:hasZEnd inv-cab:cable_69_z-end .
 inv-cab:cable_69_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_69_a-end
     rdf:type cab:a-end ;
@@ -67489,7 +67489,7 @@ inv-cab:cable_45
     cab:hasZEnd inv-cab:cable_45_z-end .
 inv-cab:cable_45_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_45_a-end
     rdf:type cab:a-end ;
@@ -67509,7 +67509,7 @@ inv-cab:cable_164
     cab:hasZEnd inv-cab:cable_164_z-end .
 inv-cab:cable_164_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_164_a-end
     rdf:type cab:a-end ;
@@ -67529,7 +67529,7 @@ inv-cab:cable_255
     cab:hasZEnd inv-cab:cable_255_z-end .
 inv-cab:cable_255_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_255_a-end
     rdf:type cab:a-end ;
@@ -67549,7 +67549,7 @@ inv-cab:cable_64
     cab:hasZEnd inv-cab:cable_64_z-end .
 inv-cab:cable_64_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_64_a-end
     rdf:type cab:a-end ;
@@ -67569,7 +67569,7 @@ inv-cab:cable_148
     cab:hasZEnd inv-cab:cable_148_z-end .
 inv-cab:cable_148_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_148_a-end
     rdf:type cab:a-end ;
@@ -67589,7 +67589,7 @@ inv-cab:cable_146
     cab:hasZEnd inv-cab:cable_146_z-end .
 inv-cab:cable_146_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_146_a-end
     rdf:type cab:a-end ;
@@ -67609,7 +67609,7 @@ inv-cab:cable_180
     cab:hasZEnd inv-cab:cable_180_z-end .
 inv-cab:cable_180_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_180_a-end
     rdf:type cab:a-end ;
@@ -67629,7 +67629,7 @@ inv-cab:cable_67
     cab:hasZEnd inv-cab:cable_67_z-end .
 inv-cab:cable_67_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_67_a-end
     rdf:type cab:a-end ;
@@ -67649,7 +67649,7 @@ inv-cab:cable_50
     cab:hasZEnd inv-cab:cable_50_z-end .
 inv-cab:cable_50_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_50_a-end
     rdf:type cab:a-end ;
@@ -67669,7 +67669,7 @@ inv-cab:cable_348
     cab:hasZEnd inv-cab:cable_348_z-end .
 inv-cab:cable_348_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_348_a-end
     rdf:type cab:a-end ;
@@ -67689,7 +67689,7 @@ inv-cab:cable_101
     cab:hasZEnd inv-cab:cable_101_z-end .
 inv-cab:cable_101_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_101_a-end
     rdf:type cab:a-end ;
@@ -67709,7 +67709,7 @@ inv-cab:cable_235
     cab:hasZEnd inv-cab:cable_235_z-end .
 inv-cab:cable_235_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_235_a-end
     rdf:type cab:a-end ;
@@ -67729,7 +67729,7 @@ inv-cab:cable_44
     cab:hasZEnd inv-cab:cable_44_z-end .
 inv-cab:cable_44_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_44_a-end
     rdf:type cab:a-end ;
@@ -67749,7 +67749,7 @@ inv-cab:cable_126
     cab:hasZEnd inv-cab:cable_126_z-end .
 inv-cab:cable_126_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_126_a-end
     rdf:type cab:a-end ;
@@ -67769,7 +67769,7 @@ inv-cab:cable_229
     cab:hasZEnd inv-cab:cable_229_z-end .
 inv-cab:cable_229_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_229_a-end
     rdf:type cab:a-end ;
@@ -67789,7 +67789,7 @@ inv-cab:cable_18
     cab:hasZEnd inv-cab:cable_18_z-end .
 inv-cab:cable_18_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_18_a-end
     rdf:type cab:a-end ;
@@ -67809,7 +67809,7 @@ inv-cab:cable_333
     cab:hasZEnd inv-cab:cable_333_z-end .
 inv-cab:cable_333_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_333_a-end
     rdf:type cab:a-end ;
@@ -67829,7 +67829,7 @@ inv-cab:cable_7
     cab:hasZEnd inv-cab:cable_7_z-end .
 inv-cab:cable_7_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_7_a-end
     rdf:type cab:a-end ;
@@ -67849,7 +67849,7 @@ inv-cab:cable_407
     cab:hasZEnd inv-cab:cable_407_z-end .
 inv-cab:cable_407_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_407_a-end
     rdf:type cab:a-end ;
@@ -67869,7 +67869,7 @@ inv-cab:cable_84
     cab:hasZEnd inv-cab:cable_84_z-end .
 inv-cab:cable_84_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_84_a-end
     rdf:type cab:a-end ;
@@ -67889,7 +67889,7 @@ inv-cab:cable_15
     cab:hasZEnd inv-cab:cable_15_z-end .
 inv-cab:cable_15_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_15_a-end
     rdf:type cab:a-end ;
@@ -67909,7 +67909,7 @@ inv-cab:cable_156
     cab:hasZEnd inv-cab:cable_156_z-end .
 inv-cab:cable_156_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_156_a-end
     rdf:type cab:a-end ;
@@ -67929,7 +67929,7 @@ inv-cab:cable_28
     cab:hasZEnd inv-cab:cable_28_z-end .
 inv-cab:cable_28_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_28_a-end
     rdf:type cab:a-end ;
@@ -67949,7 +67949,7 @@ inv-cab:cable_39
     cab:hasZEnd inv-cab:cable_39_z-end .
 inv-cab:cable_39_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_39_a-end
     rdf:type cab:a-end ;
@@ -67969,7 +67969,7 @@ inv-cab:cable_241
     cab:hasZEnd inv-cab:cable_241_z-end .
 inv-cab:cable_241_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_241_a-end
     rdf:type cab:a-end ;
@@ -67989,7 +67989,7 @@ inv-cab:cable_341
     cab:hasZEnd inv-cab:cable_341_z-end .
 inv-cab:cable_341_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_341_a-end
     rdf:type cab:a-end ;
@@ -68009,7 +68009,7 @@ inv-cab:cable_215
     cab:hasZEnd inv-cab:cable_215_z-end .
 inv-cab:cable_215_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_215_a-end
     rdf:type cab:a-end ;
@@ -68029,7 +68029,7 @@ inv-cab:cable_371
     cab:hasZEnd inv-cab:cable_371_z-end .
 inv-cab:cable_371_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_371_a-end
     rdf:type cab:a-end ;
@@ -68049,7 +68049,7 @@ inv-cab:cable_223
     cab:hasZEnd inv-cab:cable_223_z-end .
 inv-cab:cable_223_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_223_a-end
     rdf:type cab:a-end ;
@@ -68069,7 +68069,7 @@ inv-cab:cable_301
     cab:hasZEnd inv-cab:cable_301_z-end .
 inv-cab:cable_301_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_301_a-end
     rdf:type cab:a-end ;
@@ -68089,7 +68089,7 @@ inv-cab:cable_144
     cab:hasZEnd inv-cab:cable_144_z-end .
 inv-cab:cable_144_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_144_a-end
     rdf:type cab:a-end ;
@@ -68109,7 +68109,7 @@ inv-cab:cable_352
     cab:hasZEnd inv-cab:cable_352_z-end .
 inv-cab:cable_352_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_352_a-end
     rdf:type cab:a-end ;
@@ -68129,7 +68129,7 @@ inv-cab:cable_125
     cab:hasZEnd inv-cab:cable_125_z-end .
 inv-cab:cable_125_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_125_a-end
     rdf:type cab:a-end ;
@@ -68149,7 +68149,7 @@ inv-cab:cable_96
     cab:hasZEnd inv-cab:cable_96_z-end .
 inv-cab:cable_96_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_96_a-end
     rdf:type cab:a-end ;
@@ -68169,7 +68169,7 @@ inv-cab:cable_374
     cab:hasZEnd inv-cab:cable_374_z-end .
 inv-cab:cable_374_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_374_a-end
     rdf:type cab:a-end ;
@@ -68189,7 +68189,7 @@ inv-cab:cable_335
     cab:hasZEnd inv-cab:cable_335_z-end .
 inv-cab:cable_335_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_335_a-end
     rdf:type cab:a-end ;
@@ -68209,7 +68209,7 @@ inv-cab:cable_31
     cab:hasZEnd inv-cab:cable_31_z-end .
 inv-cab:cable_31_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_31_a-end
     rdf:type cab:a-end ;
@@ -68229,7 +68229,7 @@ inv-cab:cable_171
     cab:hasZEnd inv-cab:cable_171_z-end .
 inv-cab:cable_171_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_171_a-end
     rdf:type cab:a-end ;
@@ -68249,7 +68249,7 @@ inv-cab:cable_20
     cab:hasZEnd inv-cab:cable_20_z-end .
 inv-cab:cable_20_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_20_a-end
     rdf:type cab:a-end ;
@@ -68269,7 +68269,7 @@ inv-cab:cable_199
     cab:hasZEnd inv-cab:cable_199_z-end .
 inv-cab:cable_199_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_199_a-end
     rdf:type cab:a-end ;
@@ -68289,7 +68289,7 @@ inv-cab:cable_100
     cab:hasZEnd inv-cab:cable_100_z-end .
 inv-cab:cable_100_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_100_a-end
     rdf:type cab:a-end ;
@@ -68309,7 +68309,7 @@ inv-cab:cable_68
     cab:hasZEnd inv-cab:cable_68_z-end .
 inv-cab:cable_68_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_68_a-end
     rdf:type cab:a-end ;
@@ -68329,7 +68329,7 @@ inv-cab:cable_51
     cab:hasZEnd inv-cab:cable_51_z-end .
 inv-cab:cable_51_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_51_a-end
     rdf:type cab:a-end ;
@@ -68350,7 +68350,7 @@ inv-cab:cable_319
     cab:hasZEnd inv-cab:cable_319_z-end .
 inv-cab:cable_319_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_319_a-end
     rdf:type cab:a-end ;
@@ -68371,7 +68371,7 @@ inv-cab:cable_416
     cab:hasZEnd inv-cab:cable_416_z-end .
 inv-cab:cable_416_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_416_a-end
     rdf:type cab:a-end ;
@@ -68392,7 +68392,7 @@ inv-cab:cable_302
     cab:hasZEnd inv-cab:cable_302_z-end .
 inv-cab:cable_302_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_302_a-end
     rdf:type cab:a-end ;
@@ -68413,7 +68413,7 @@ inv-cab:cable_160
     cab:hasZEnd inv-cab:cable_160_z-end .
 inv-cab:cable_160_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_160_a-end
     rdf:type cab:a-end ;
@@ -68434,7 +68434,7 @@ inv-cab:cable_295
     cab:hasZEnd inv-cab:cable_295_z-end .
 inv-cab:cable_295_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_295_a-end
     rdf:type cab:a-end ;
@@ -68455,7 +68455,7 @@ inv-cab:cable_279
     cab:hasZEnd inv-cab:cable_279_z-end .
 inv-cab:cable_279_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_279_a-end
     rdf:type cab:a-end ;
@@ -68476,7 +68476,7 @@ inv-cab:cable_231
     cab:hasZEnd inv-cab:cable_231_z-end .
 inv-cab:cable_231_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_231_a-end
     rdf:type cab:a-end ;
@@ -68497,7 +68497,7 @@ inv-cab:cable_339
     cab:hasZEnd inv-cab:cable_339_z-end .
 inv-cab:cable_339_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_339_a-end
     rdf:type cab:a-end ;
@@ -68518,7 +68518,7 @@ inv-cab:cable_402
     cab:hasZEnd inv-cab:cable_402_z-end .
 inv-cab:cable_402_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_402_a-end
     rdf:type cab:a-end ;
@@ -68539,7 +68539,7 @@ inv-cab:cable_141
     cab:hasZEnd inv-cab:cable_141_z-end .
 inv-cab:cable_141_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_141_a-end
     rdf:type cab:a-end ;
@@ -68560,7 +68560,7 @@ inv-cab:cable_257
     cab:hasZEnd inv-cab:cable_257_z-end .
 inv-cab:cable_257_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_257_a-end
     rdf:type cab:a-end ;
@@ -68581,7 +68581,7 @@ inv-cab:cable_387
     cab:hasZEnd inv-cab:cable_387_z-end .
 inv-cab:cable_387_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_387_a-end
     rdf:type cab:a-end ;
@@ -68602,7 +68602,7 @@ inv-cab:cable_205
     cab:hasZEnd inv-cab:cable_205_z-end .
 inv-cab:cable_205_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_205_a-end
     rdf:type cab:a-end ;
@@ -68623,7 +68623,7 @@ inv-cab:cable_208
     cab:hasZEnd inv-cab:cable_208_z-end .
 inv-cab:cable_208_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_208_a-end
     rdf:type cab:a-end ;
@@ -68644,7 +68644,7 @@ inv-cab:cable_260
     cab:hasZEnd inv-cab:cable_260_z-end .
 inv-cab:cable_260_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_260_a-end
     rdf:type cab:a-end ;
@@ -68665,7 +68665,7 @@ inv-cab:cable_196
     cab:hasZEnd inv-cab:cable_196_z-end .
 inv-cab:cable_196_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_196_a-end
     rdf:type cab:a-end ;
@@ -68686,7 +68686,7 @@ inv-cab:cable_94
     cab:hasZEnd inv-cab:cable_94_z-end .
 inv-cab:cable_94_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_94_a-end
     rdf:type cab:a-end ;
@@ -68707,7 +68707,7 @@ inv-cab:cable_272
     cab:hasZEnd inv-cab:cable_272_z-end .
 inv-cab:cable_272_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_272_a-end
     rdf:type cab:a-end ;
@@ -68728,7 +68728,7 @@ inv-cab:cable_213
     cab:hasZEnd inv-cab:cable_213_z-end .
 inv-cab:cable_213_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_213_a-end
     rdf:type cab:a-end ;
@@ -68749,7 +68749,7 @@ inv-cab:cable_222
     cab:hasZEnd inv-cab:cable_222_z-end .
 inv-cab:cable_222_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_222_a-end
     rdf:type cab:a-end ;
@@ -68770,7 +68770,7 @@ inv-cab:cable_62
     cab:hasZEnd inv-cab:cable_62_z-end .
 inv-cab:cable_62_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_62_a-end
     rdf:type cab:a-end ;
@@ -68791,7 +68791,7 @@ inv-cab:cable_80
     cab:hasZEnd inv-cab:cable_80_z-end .
 inv-cab:cable_80_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_80_a-end
     rdf:type cab:a-end ;
@@ -68812,7 +68812,7 @@ inv-cab:cable_137
     cab:hasZEnd inv-cab:cable_137_z-end .
 inv-cab:cable_137_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_137_a-end
     rdf:type cab:a-end ;
@@ -68833,7 +68833,7 @@ inv-cab:cable_413
     cab:hasZEnd inv-cab:cable_413_z-end .
 inv-cab:cable_413_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_413_a-end
     rdf:type cab:a-end ;
@@ -68854,7 +68854,7 @@ inv-cab:cable_396
     cab:hasZEnd inv-cab:cable_396_z-end .
 inv-cab:cable_396_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_396_a-end
     rdf:type cab:a-end ;
@@ -68875,7 +68875,7 @@ inv-cab:cable_362
     cab:hasZEnd inv-cab:cable_362_z-end .
 inv-cab:cable_362_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_362_a-end
     rdf:type cab:a-end ;
@@ -68897,7 +68897,7 @@ inv-cab:cable_22
     cab:hasZEnd inv-cab:cable_22_z-end .
 inv-cab:cable_22_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_22_a-end
     rdf:type cab:a-end ;
@@ -68919,7 +68919,7 @@ inv-cab:cable_368
     cab:hasZEnd inv-cab:cable_368_z-end .
 inv-cab:cable_368_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_368_a-end
     rdf:type cab:a-end ;
@@ -68941,7 +68941,7 @@ inv-cab:cable_364
     cab:hasZEnd inv-cab:cable_364_z-end .
 inv-cab:cable_364_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_364_a-end
     rdf:type cab:a-end ;
@@ -68963,7 +68963,7 @@ inv-cab:cable_389
     cab:hasZEnd inv-cab:cable_389_z-end .
 inv-cab:cable_389_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-652-D ;
+    ex:fiber-type nwiPassId:G652D ;
     ex:fiber-core-num "12"^^xsd:unsignedInt .
 inv-cab:cable_389_a-end
     rdf:type cab:a-end ;
@@ -69003,7 +69003,7 @@ inv-cab:cable_382
     cab:hasZEnd inv-cab:cable_382_z-end .
 inv-cab:cable_382_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_382_a-end
     rdf:type cab:a-end ;
@@ -69023,7 +69023,7 @@ inv-cab:cable_375
     cab:hasZEnd inv-cab:cable_375_z-end .
 inv-cab:cable_375_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_375_a-end
     rdf:type cab:a-end ;
@@ -69043,7 +69043,7 @@ inv-cab:cable_172
     cab:hasZEnd inv-cab:cable_172_z-end .
 inv-cab:cable_172_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_172_a-end
     rdf:type cab:a-end ;
@@ -69063,7 +69063,7 @@ inv-cab:cable_414
     cab:hasZEnd inv-cab:cable_414_z-end .
 inv-cab:cable_414_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_414_a-end
     rdf:type cab:a-end ;
@@ -69083,7 +69083,7 @@ inv-cab:cable_112
     cab:hasZEnd inv-cab:cable_112_z-end .
 inv-cab:cable_112_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_112_a-end
     rdf:type cab:a-end ;
@@ -69103,7 +69103,7 @@ inv-cab:cable_95
     cab:hasZEnd inv-cab:cable_95_z-end .
 inv-cab:cable_95_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_95_a-end
     rdf:type cab:a-end ;
@@ -69123,7 +69123,7 @@ inv-cab:cable_275
     cab:hasZEnd inv-cab:cable_275_z-end .
 inv-cab:cable_275_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_275_a-end
     rdf:type cab:a-end ;
@@ -69143,7 +69143,7 @@ inv-cab:cable_380
     cab:hasZEnd inv-cab:cable_380_z-end .
 inv-cab:cable_380_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_380_a-end
     rdf:type cab:a-end ;
@@ -69163,7 +69163,7 @@ inv-cab:cable_59
     cab:hasZEnd inv-cab:cable_59_z-end .
 inv-cab:cable_59_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_59_a-end
     rdf:type cab:a-end ;
@@ -69183,7 +69183,7 @@ inv-cab:cable_71
     cab:hasZEnd inv-cab:cable_71_z-end .
 inv-cab:cable_71_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_71_a-end
     rdf:type cab:a-end ;
@@ -69203,7 +69203,7 @@ inv-cab:cable_170
     cab:hasZEnd inv-cab:cable_170_z-end .
 inv-cab:cable_170_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_170_a-end
     rdf:type cab:a-end ;
@@ -69223,7 +69223,7 @@ inv-cab:cable_338
     cab:hasZEnd inv-cab:cable_338_z-end .
 inv-cab:cable_338_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_338_a-end
     rdf:type cab:a-end ;
@@ -69243,7 +69243,7 @@ inv-cab:cable_239
     cab:hasZEnd inv-cab:cable_239_z-end .
 inv-cab:cable_239_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_239_a-end
     rdf:type cab:a-end ;
@@ -69263,7 +69263,7 @@ inv-cab:cable_40
     cab:hasZEnd inv-cab:cable_40_z-end .
 inv-cab:cable_40_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_40_a-end
     rdf:type cab:a-end ;
@@ -69283,7 +69283,7 @@ inv-cab:cable_385
     cab:hasZEnd inv-cab:cable_385_z-end .
 inv-cab:cable_385_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_385_a-end
     rdf:type cab:a-end ;
@@ -69303,7 +69303,7 @@ inv-cab:cable_91
     cab:hasZEnd inv-cab:cable_91_z-end .
 inv-cab:cable_91_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_91_a-end
     rdf:type cab:a-end ;
@@ -69323,7 +69323,7 @@ inv-cab:cable_89
     cab:hasZEnd inv-cab:cable_89_z-end .
 inv-cab:cable_89_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_89_a-end
     rdf:type cab:a-end ;
@@ -69343,7 +69343,7 @@ inv-cab:cable_74
     cab:hasZEnd inv-cab:cable_74_z-end .
 inv-cab:cable_74_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_74_a-end
     rdf:type cab:a-end ;
@@ -69363,7 +69363,7 @@ inv-cab:cable_47
     cab:hasZEnd inv-cab:cable_47_z-end .
 inv-cab:cable_47_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_47_a-end
     rdf:type cab:a-end ;
@@ -69383,7 +69383,7 @@ inv-cab:cable_262
     cab:hasZEnd inv-cab:cable_262_z-end .
 inv-cab:cable_262_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_262_a-end
     rdf:type cab:a-end ;
@@ -69403,7 +69403,7 @@ inv-cab:cable_139
     cab:hasZEnd inv-cab:cable_139_z-end .
 inv-cab:cable_139_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_139_a-end
     rdf:type cab:a-end ;
@@ -69423,7 +69423,7 @@ inv-cab:cable_122
     cab:hasZEnd inv-cab:cable_122_z-end .
 inv-cab:cable_122_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_122_a-end
     rdf:type cab:a-end ;
@@ -69443,7 +69443,7 @@ inv-cab:cable_121
     cab:hasZEnd inv-cab:cable_121_z-end .
 inv-cab:cable_121_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_121_a-end
     rdf:type cab:a-end ;
@@ -69463,7 +69463,7 @@ inv-cab:cable_391
     cab:hasZEnd inv-cab:cable_391_z-end .
 inv-cab:cable_391_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_391_a-end
     rdf:type cab:a-end ;
@@ -69483,7 +69483,7 @@ inv-cab:cable_285
     cab:hasZEnd inv-cab:cable_285_z-end .
 inv-cab:cable_285_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_285_a-end
     rdf:type cab:a-end ;
@@ -69503,7 +69503,7 @@ inv-cab:cable_244
     cab:hasZEnd inv-cab:cable_244_z-end .
 inv-cab:cable_244_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_244_a-end
     rdf:type cab:a-end ;
@@ -69523,7 +69523,7 @@ inv-cab:cable_72
     cab:hasZEnd inv-cab:cable_72_z-end .
 inv-cab:cable_72_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_72_a-end
     rdf:type cab:a-end ;
@@ -69543,7 +69543,7 @@ inv-cab:cable_190
     cab:hasZEnd inv-cab:cable_190_z-end .
 inv-cab:cable_190_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_190_a-end
     rdf:type cab:a-end ;
@@ -69563,7 +69563,7 @@ inv-cab:cable_157
     cab:hasZEnd inv-cab:cable_157_z-end .
 inv-cab:cable_157_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_157_a-end
     rdf:type cab:a-end ;
@@ -69583,7 +69583,7 @@ inv-cab:cable_329
     cab:hasZEnd inv-cab:cable_329_z-end .
 inv-cab:cable_329_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_329_a-end
     rdf:type cab:a-end ;
@@ -69603,7 +69603,7 @@ inv-cab:cable_11
     cab:hasZEnd inv-cab:cable_11_z-end .
 inv-cab:cable_11_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_11_a-end
     rdf:type cab:a-end ;
@@ -69623,7 +69623,7 @@ inv-cab:cable_109
     cab:hasZEnd inv-cab:cable_109_z-end .
 inv-cab:cable_109_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_109_a-end
     rdf:type cab:a-end ;
@@ -69643,7 +69643,7 @@ inv-cab:cable_159
     cab:hasZEnd inv-cab:cable_159_z-end .
 inv-cab:cable_159_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_159_a-end
     rdf:type cab:a-end ;
@@ -69663,7 +69663,7 @@ inv-cab:cable_6
     cab:hasZEnd inv-cab:cable_6_z-end .
 inv-cab:cable_6_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_6_a-end
     rdf:type cab:a-end ;
@@ -69683,7 +69683,7 @@ inv-cab:cable_128
     cab:hasZEnd inv-cab:cable_128_z-end .
 inv-cab:cable_128_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_128_a-end
     rdf:type cab:a-end ;
@@ -69703,7 +69703,7 @@ inv-cab:cable_198
     cab:hasZEnd inv-cab:cable_198_z-end .
 inv-cab:cable_198_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_198_a-end
     rdf:type cab:a-end ;
@@ -69723,7 +69723,7 @@ inv-cab:cable_384
     cab:hasZEnd inv-cab:cable_384_z-end .
 inv-cab:cable_384_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_384_a-end
     rdf:type cab:a-end ;
@@ -69743,7 +69743,7 @@ inv-cab:cable_114
     cab:hasZEnd inv-cab:cable_114_z-end .
 inv-cab:cable_114_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_114_a-end
     rdf:type cab:a-end ;
@@ -69763,7 +69763,7 @@ inv-cab:cable_221
     cab:hasZEnd inv-cab:cable_221_z-end .
 inv-cab:cable_221_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_221_a-end
     rdf:type cab:a-end ;
@@ -69783,7 +69783,7 @@ inv-cab:cable_111
     cab:hasZEnd inv-cab:cable_111_z-end .
 inv-cab:cable_111_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_111_a-end
     rdf:type cab:a-end ;
@@ -69803,7 +69803,7 @@ inv-cab:cable_357
     cab:hasZEnd inv-cab:cable_357_z-end .
 inv-cab:cable_357_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_357_a-end
     rdf:type cab:a-end ;
@@ -69823,7 +69823,7 @@ inv-cab:cable_355
     cab:hasZEnd inv-cab:cable_355_z-end .
 inv-cab:cable_355_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_355_a-end
     rdf:type cab:a-end ;
@@ -69843,7 +69843,7 @@ inv-cab:cable_381
     cab:hasZEnd inv-cab:cable_381_z-end .
 inv-cab:cable_381_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_381_a-end
     rdf:type cab:a-end ;
@@ -69863,7 +69863,7 @@ inv-cab:cable_297
     cab:hasZEnd inv-cab:cable_297_z-end .
 inv-cab:cable_297_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_297_a-end
     rdf:type cab:a-end ;
@@ -69883,7 +69883,7 @@ inv-cab:cable_225
     cab:hasZEnd inv-cab:cable_225_z-end .
 inv-cab:cable_225_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_225_a-end
     rdf:type cab:a-end ;
@@ -69903,7 +69903,7 @@ inv-cab:cable_283
     cab:hasZEnd inv-cab:cable_283_z-end .
 inv-cab:cable_283_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_283_a-end
     rdf:type cab:a-end ;
@@ -69923,7 +69923,7 @@ inv-cab:cable_312
     cab:hasZEnd inv-cab:cable_312_z-end .
 inv-cab:cable_312_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_312_a-end
     rdf:type cab:a-end ;
@@ -69943,7 +69943,7 @@ inv-cab:cable_284
     cab:hasZEnd inv-cab:cable_284_z-end .
 inv-cab:cable_284_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_284_a-end
     rdf:type cab:a-end ;
@@ -69963,7 +69963,7 @@ inv-cab:cable_377
     cab:hasZEnd inv-cab:cable_377_z-end .
 inv-cab:cable_377_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_377_a-end
     rdf:type cab:a-end ;
@@ -69983,7 +69983,7 @@ inv-cab:cable_350
     cab:hasZEnd inv-cab:cable_350_z-end .
 inv-cab:cable_350_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_350_a-end
     rdf:type cab:a-end ;
@@ -70003,7 +70003,7 @@ inv-cab:cable_104
     cab:hasZEnd inv-cab:cable_104_z-end .
 inv-cab:cable_104_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_104_a-end
     rdf:type cab:a-end ;
@@ -70023,7 +70023,7 @@ inv-cab:cable_360
     cab:hasZEnd inv-cab:cable_360_z-end .
 inv-cab:cable_360_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_360_a-end
     rdf:type cab:a-end ;
@@ -70043,7 +70043,7 @@ inv-cab:cable_163
     cab:hasZEnd inv-cab:cable_163_z-end .
 inv-cab:cable_163_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_163_a-end
     rdf:type cab:a-end ;
@@ -70063,7 +70063,7 @@ inv-cab:cable_224
     cab:hasZEnd inv-cab:cable_224_z-end .
 inv-cab:cable_224_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_224_a-end
     rdf:type cab:a-end ;
@@ -70083,7 +70083,7 @@ inv-cab:cable_207
     cab:hasZEnd inv-cab:cable_207_z-end .
 inv-cab:cable_207_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_207_a-end
     rdf:type cab:a-end ;
@@ -70103,7 +70103,7 @@ inv-cab:cable_410
     cab:hasZEnd inv-cab:cable_410_z-end .
 inv-cab:cable_410_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_410_a-end
     rdf:type cab:a-end ;
@@ -70123,7 +70123,7 @@ inv-cab:cable_267
     cab:hasZEnd inv-cab:cable_267_z-end .
 inv-cab:cable_267_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_267_a-end
     rdf:type cab:a-end ;
@@ -70143,7 +70143,7 @@ inv-cab:cable_234
     cab:hasZEnd inv-cab:cable_234_z-end .
 inv-cab:cable_234_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_234_a-end
     rdf:type cab:a-end ;
@@ -70163,7 +70163,7 @@ inv-cab:cable_254
     cab:hasZEnd inv-cab:cable_254_z-end .
 inv-cab:cable_254_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_254_a-end
     rdf:type cab:a-end ;
@@ -70183,7 +70183,7 @@ inv-cab:cable_24
     cab:hasZEnd inv-cab:cable_24_z-end .
 inv-cab:cable_24_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_24_a-end
     rdf:type cab:a-end ;
@@ -70203,7 +70203,7 @@ inv-cab:cable_386
     cab:hasZEnd inv-cab:cable_386_z-end .
 inv-cab:cable_386_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_386_a-end
     rdf:type cab:a-end ;
@@ -70223,7 +70223,7 @@ inv-cab:cable_93
     cab:hasZEnd inv-cab:cable_93_z-end .
 inv-cab:cable_93_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_93_a-end
     rdf:type cab:a-end ;
@@ -70243,7 +70243,7 @@ inv-cab:cable_271
     cab:hasZEnd inv-cab:cable_271_z-end .
 inv-cab:cable_271_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_271_a-end
     rdf:type cab:a-end ;
@@ -70263,7 +70263,7 @@ inv-cab:cable_250
     cab:hasZEnd inv-cab:cable_250_z-end .
 inv-cab:cable_250_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_250_a-end
     rdf:type cab:a-end ;
@@ -70283,7 +70283,7 @@ inv-cab:cable_200
     cab:hasZEnd inv-cab:cable_200_z-end .
 inv-cab:cable_200_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_200_a-end
     rdf:type cab:a-end ;
@@ -70303,7 +70303,7 @@ inv-cab:cable_36
     cab:hasZEnd inv-cab:cable_36_z-end .
 inv-cab:cable_36_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_36_a-end
     rdf:type cab:a-end ;
@@ -70323,7 +70323,7 @@ inv-cab:cable_240
     cab:hasZEnd inv-cab:cable_240_z-end .
 inv-cab:cable_240_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_240_a-end
     rdf:type cab:a-end ;
@@ -70343,7 +70343,7 @@ inv-cab:cable_294
     cab:hasZEnd inv-cab:cable_294_z-end .
 inv-cab:cable_294_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_294_a-end
     rdf:type cab:a-end ;
@@ -70363,7 +70363,7 @@ inv-cab:cable_336
     cab:hasZEnd inv-cab:cable_336_z-end .
 inv-cab:cable_336_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_336_a-end
     rdf:type cab:a-end ;
@@ -70383,7 +70383,7 @@ inv-cab:cable_202
     cab:hasZEnd inv-cab:cable_202_z-end .
 inv-cab:cable_202_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_202_a-end
     rdf:type cab:a-end ;
@@ -70403,7 +70403,7 @@ inv-cab:cable_116
     cab:hasZEnd inv-cab:cable_116_z-end .
 inv-cab:cable_116_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_116_a-end
     rdf:type cab:a-end ;
@@ -70423,7 +70423,7 @@ inv-cab:cable_287
     cab:hasZEnd inv-cab:cable_287_z-end .
 inv-cab:cable_287_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_287_a-end
     rdf:type cab:a-end ;
@@ -70443,7 +70443,7 @@ inv-cab:cable_258
     cab:hasZEnd inv-cab:cable_258_z-end .
 inv-cab:cable_258_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_258_a-end
     rdf:type cab:a-end ;
@@ -70463,7 +70463,7 @@ inv-cab:cable_310
     cab:hasZEnd inv-cab:cable_310_z-end .
 inv-cab:cable_310_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_310_a-end
     rdf:type cab:a-end ;
@@ -70483,7 +70483,7 @@ inv-cab:cable_12
     cab:hasZEnd inv-cab:cable_12_z-end .
 inv-cab:cable_12_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_12_a-end
     rdf:type cab:a-end ;
@@ -70503,7 +70503,7 @@ inv-cab:cable_66
     cab:hasZEnd inv-cab:cable_66_z-end .
 inv-cab:cable_66_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_66_a-end
     rdf:type cab:a-end ;
@@ -70523,7 +70523,7 @@ inv-cab:cable_60
     cab:hasZEnd inv-cab:cable_60_z-end .
 inv-cab:cable_60_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_60_a-end
     rdf:type cab:a-end ;
@@ -70543,7 +70543,7 @@ inv-cab:cable_321
     cab:hasZEnd inv-cab:cable_321_z-end .
 inv-cab:cable_321_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_321_a-end
     rdf:type cab:a-end ;
@@ -70563,7 +70563,7 @@ inv-cab:cable_162
     cab:hasZEnd inv-cab:cable_162_z-end .
 inv-cab:cable_162_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_162_a-end
     rdf:type cab:a-end ;
@@ -70583,7 +70583,7 @@ inv-cab:cable_249
     cab:hasZEnd inv-cab:cable_249_z-end .
 inv-cab:cable_249_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_249_a-end
     rdf:type cab:a-end ;
@@ -70603,7 +70603,7 @@ inv-cab:cable_334
     cab:hasZEnd inv-cab:cable_334_z-end .
 inv-cab:cable_334_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_334_a-end
     rdf:type cab:a-end ;
@@ -70623,7 +70623,7 @@ inv-cab:cable_86
     cab:hasZEnd inv-cab:cable_86_z-end .
 inv-cab:cable_86_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_86_a-end
     rdf:type cab:a-end ;
@@ -70643,7 +70643,7 @@ inv-cab:cable_178
     cab:hasZEnd inv-cab:cable_178_z-end .
 inv-cab:cable_178_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_178_a-end
     rdf:type cab:a-end ;
@@ -70663,7 +70663,7 @@ inv-cab:cable_75
     cab:hasZEnd inv-cab:cable_75_z-end .
 inv-cab:cable_75_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_75_a-end
     rdf:type cab:a-end ;
@@ -70683,7 +70683,7 @@ inv-cab:cable_90
     cab:hasZEnd inv-cab:cable_90_z-end .
 inv-cab:cable_90_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_90_a-end
     rdf:type cab:a-end ;
@@ -70703,7 +70703,7 @@ inv-cab:cable_99
     cab:hasZEnd inv-cab:cable_99_z-end .
 inv-cab:cable_99_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_99_a-end
     rdf:type cab:a-end ;
@@ -70723,7 +70723,7 @@ inv-cab:cable_217
     cab:hasZEnd inv-cab:cable_217_z-end .
 inv-cab:cable_217_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_217_a-end
     rdf:type cab:a-end ;
@@ -70743,7 +70743,7 @@ inv-cab:cable_33
     cab:hasZEnd inv-cab:cable_33_z-end .
 inv-cab:cable_33_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_33_a-end
     rdf:type cab:a-end ;
@@ -70763,7 +70763,7 @@ inv-cab:cable_169
     cab:hasZEnd inv-cab:cable_169_z-end .
 inv-cab:cable_169_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_169_a-end
     rdf:type cab:a-end ;
@@ -70783,7 +70783,7 @@ inv-cab:cable_127
     cab:hasZEnd inv-cab:cable_127_z-end .
 inv-cab:cable_127_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_127_a-end
     rdf:type cab:a-end ;
@@ -70803,7 +70803,7 @@ inv-cab:cable_394
     cab:hasZEnd inv-cab:cable_394_z-end .
 inv-cab:cable_394_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_394_a-end
     rdf:type cab:a-end ;
@@ -70823,7 +70823,7 @@ inv-cab:cable_142
     cab:hasZEnd inv-cab:cable_142_z-end .
 inv-cab:cable_142_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_142_a-end
     rdf:type cab:a-end ;
@@ -70843,7 +70843,7 @@ inv-cab:cable_167
     cab:hasZEnd inv-cab:cable_167_z-end .
 inv-cab:cable_167_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_167_a-end
     rdf:type cab:a-end ;
@@ -70863,7 +70863,7 @@ inv-cab:cable_161
     cab:hasZEnd inv-cab:cable_161_z-end .
 inv-cab:cable_161_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_161_a-end
     rdf:type cab:a-end ;
@@ -70883,7 +70883,7 @@ inv-cab:cable_153
     cab:hasZEnd inv-cab:cable_153_z-end .
 inv-cab:cable_153_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_153_a-end
     rdf:type cab:a-end ;
@@ -70903,7 +70903,7 @@ inv-cab:cable_177
     cab:hasZEnd inv-cab:cable_177_z-end .
 inv-cab:cable_177_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_177_a-end
     rdf:type cab:a-end ;
@@ -70923,7 +70923,7 @@ inv-cab:cable_186
     cab:hasZEnd inv-cab:cable_186_z-end .
 inv-cab:cable_186_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_186_a-end
     rdf:type cab:a-end ;
@@ -70943,7 +70943,7 @@ inv-cab:cable_274
     cab:hasZEnd inv-cab:cable_274_z-end .
 inv-cab:cable_274_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_274_a-end
     rdf:type cab:a-end ;
@@ -70963,7 +70963,7 @@ inv-cab:cable_309
     cab:hasZEnd inv-cab:cable_309_z-end .
 inv-cab:cable_309_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_309_a-end
     rdf:type cab:a-end ;
@@ -70983,7 +70983,7 @@ inv-cab:cable_179
     cab:hasZEnd inv-cab:cable_179_z-end .
 inv-cab:cable_179_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_179_a-end
     rdf:type cab:a-end ;
@@ -71003,7 +71003,7 @@ inv-cab:cable_320
     cab:hasZEnd inv-cab:cable_320_z-end .
 inv-cab:cable_320_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_320_a-end
     rdf:type cab:a-end ;
@@ -71023,7 +71023,7 @@ inv-cab:cable_370
     cab:hasZEnd inv-cab:cable_370_z-end .
 inv-cab:cable_370_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_370_a-end
     rdf:type cab:a-end ;
@@ -71043,7 +71043,7 @@ inv-cab:cable_361
     cab:hasZEnd inv-cab:cable_361_z-end .
 inv-cab:cable_361_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_361_a-end
     rdf:type cab:a-end ;
@@ -71063,7 +71063,7 @@ inv-cab:cable_378
     cab:hasZEnd inv-cab:cable_378_z-end .
 inv-cab:cable_378_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_378_a-end
     rdf:type cab:a-end ;
@@ -71083,7 +71083,7 @@ inv-cab:cable_296
     cab:hasZEnd inv-cab:cable_296_z-end .
 inv-cab:cable_296_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_296_a-end
     rdf:type cab:a-end ;
@@ -71103,7 +71103,7 @@ inv-cab:cable_83
     cab:hasZEnd inv-cab:cable_83_z-end .
 inv-cab:cable_83_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_83_a-end
     rdf:type cab:a-end ;
@@ -71123,7 +71123,7 @@ inv-cab:cable_261
     cab:hasZEnd inv-cab:cable_261_z-end .
 inv-cab:cable_261_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_261_a-end
     rdf:type cab:a-end ;
@@ -71143,7 +71143,7 @@ inv-cab:cable_58
     cab:hasZEnd inv-cab:cable_58_z-end .
 inv-cab:cable_58_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_58_a-end
     rdf:type cab:a-end ;
@@ -71163,7 +71163,7 @@ inv-cab:cable_46
     cab:hasZEnd inv-cab:cable_46_z-end .
 inv-cab:cable_46_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_46_a-end
     rdf:type cab:a-end ;
@@ -71183,7 +71183,7 @@ inv-cab:cable_340
     cab:hasZEnd inv-cab:cable_340_z-end .
 inv-cab:cable_340_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_340_a-end
     rdf:type cab:a-end ;
@@ -71203,7 +71203,7 @@ inv-cab:cable_183
     cab:hasZEnd inv-cab:cable_183_z-end .
 inv-cab:cable_183_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_183_a-end
     rdf:type cab:a-end ;
@@ -71223,7 +71223,7 @@ inv-cab:cable_52
     cab:hasZEnd inv-cab:cable_52_z-end .
 inv-cab:cable_52_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_52_a-end
     rdf:type cab:a-end ;
@@ -71243,7 +71243,7 @@ inv-cab:cable_247
     cab:hasZEnd inv-cab:cable_247_z-end .
 inv-cab:cable_247_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_247_a-end
     rdf:type cab:a-end ;
@@ -71263,7 +71263,7 @@ inv-cab:cable_87
     cab:hasZEnd inv-cab:cable_87_z-end .
 inv-cab:cable_87_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_87_a-end
     rdf:type cab:a-end ;
@@ -71283,7 +71283,7 @@ inv-cab:cable_65
     cab:hasZEnd inv-cab:cable_65_z-end .
 inv-cab:cable_65_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_65_a-end
     rdf:type cab:a-end ;
@@ -71303,7 +71303,7 @@ inv-cab:cable_9
     cab:hasZEnd inv-cab:cable_9_z-end .
 inv-cab:cable_9_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_9_a-end
     rdf:type cab:a-end ;
@@ -71323,7 +71323,7 @@ inv-cab:cable_228
     cab:hasZEnd inv-cab:cable_228_z-end .
 inv-cab:cable_228_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_228_a-end
     rdf:type cab:a-end ;
@@ -71343,7 +71343,7 @@ inv-cab:cable_147
     cab:hasZEnd inv-cab:cable_147_z-end .
 inv-cab:cable_147_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_147_a-end
     rdf:type cab:a-end ;
@@ -71363,7 +71363,7 @@ inv-cab:cable_118
     cab:hasZEnd inv-cab:cable_118_z-end .
 inv-cab:cable_118_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_118_a-end
     rdf:type cab:a-end ;
@@ -71383,7 +71383,7 @@ inv-cab:cable_353
     cab:hasZEnd inv-cab:cable_353_z-end .
 inv-cab:cable_353_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_353_a-end
     rdf:type cab:a-end ;
@@ -71403,7 +71403,7 @@ inv-cab:cable_230
     cab:hasZEnd inv-cab:cable_230_z-end .
 inv-cab:cable_230_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_230_a-end
     rdf:type cab:a-end ;
@@ -71423,7 +71423,7 @@ inv-cab:cable_165
     cab:hasZEnd inv-cab:cable_165_z-end .
 inv-cab:cable_165_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_165_a-end
     rdf:type cab:a-end ;
@@ -71443,7 +71443,7 @@ inv-cab:cable_210
     cab:hasZEnd inv-cab:cable_210_z-end .
 inv-cab:cable_210_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_210_a-end
     rdf:type cab:a-end ;
@@ -71463,7 +71463,7 @@ inv-cab:cable_293
     cab:hasZEnd inv-cab:cable_293_z-end .
 inv-cab:cable_293_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_293_a-end
     rdf:type cab:a-end ;
@@ -71483,7 +71483,7 @@ inv-cab:cable_194
     cab:hasZEnd inv-cab:cable_194_z-end .
 inv-cab:cable_194_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_194_a-end
     rdf:type cab:a-end ;
@@ -71503,7 +71503,7 @@ inv-cab:cable_32
     cab:hasZEnd inv-cab:cable_32_z-end .
 inv-cab:cable_32_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_32_a-end
     rdf:type cab:a-end ;
@@ -71523,7 +71523,7 @@ inv-cab:cable_412
     cab:hasZEnd inv-cab:cable_412_z-end .
 inv-cab:cable_412_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_412_a-end
     rdf:type cab:a-end ;
@@ -71543,7 +71543,7 @@ inv-cab:cable_174
     cab:hasZEnd inv-cab:cable_174_z-end .
 inv-cab:cable_174_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_174_a-end
     rdf:type cab:a-end ;
@@ -71563,7 +71563,7 @@ inv-cab:cable_19
     cab:hasZEnd inv-cab:cable_19_z-end .
 inv-cab:cable_19_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_19_a-end
     rdf:type cab:a-end ;
@@ -71583,7 +71583,7 @@ inv-cab:cable_388
     cab:hasZEnd inv-cab:cable_388_z-end .
 inv-cab:cable_388_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_388_a-end
     rdf:type cab:a-end ;
@@ -71603,7 +71603,7 @@ inv-cab:cable_193
     cab:hasZEnd inv-cab:cable_193_z-end .
 inv-cab:cable_193_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_193_a-end
     rdf:type cab:a-end ;
@@ -71623,7 +71623,7 @@ inv-cab:cable_34
     cab:hasZEnd inv-cab:cable_34_z-end .
 inv-cab:cable_34_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_34_a-end
     rdf:type cab:a-end ;
@@ -71643,7 +71643,7 @@ inv-cab:cable_411
     cab:hasZEnd inv-cab:cable_411_z-end .
 inv-cab:cable_411_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_411_a-end
     rdf:type cab:a-end ;
@@ -71663,7 +71663,7 @@ inv-cab:cable_265
     cab:hasZEnd inv-cab:cable_265_z-end .
 inv-cab:cable_265_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_265_a-end
     rdf:type cab:a-end ;
@@ -71683,7 +71683,7 @@ inv-cab:cable_280
     cab:hasZEnd inv-cab:cable_280_z-end .
 inv-cab:cable_280_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_280_a-end
     rdf:type cab:a-end ;
@@ -71703,7 +71703,7 @@ inv-cab:cable_119
     cab:hasZEnd inv-cab:cable_119_z-end .
 inv-cab:cable_119_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_119_a-end
     rdf:type cab:a-end ;
@@ -71723,7 +71723,7 @@ inv-cab:cable_359
     cab:hasZEnd inv-cab:cable_359_z-end .
 inv-cab:cable_359_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_359_a-end
     rdf:type cab:a-end ;
@@ -71743,7 +71743,7 @@ inv-cab:cable_106
     cab:hasZEnd inv-cab:cable_106_z-end .
 inv-cab:cable_106_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_106_a-end
     rdf:type cab:a-end ;
@@ -71763,7 +71763,7 @@ inv-cab:cable_158
     cab:hasZEnd inv-cab:cable_158_z-end .
 inv-cab:cable_158_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_158_a-end
     rdf:type cab:a-end ;
@@ -71783,7 +71783,7 @@ inv-cab:cable_291
     cab:hasZEnd inv-cab:cable_291_z-end .
 inv-cab:cable_291_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_291_a-end
     rdf:type cab:a-end ;
@@ -71803,7 +71803,7 @@ inv-cab:cable_102
     cab:hasZEnd inv-cab:cable_102_z-end .
 inv-cab:cable_102_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_102_a-end
     rdf:type cab:a-end ;
@@ -71824,7 +71824,7 @@ inv-cab:cable_143
     cab:hasZEnd inv-cab:cable_143_z-end .
 inv-cab:cable_143_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_143_a-end
     rdf:type cab:a-end ;
@@ -71845,7 +71845,7 @@ inv-cab:cable_242
     cab:hasZEnd inv-cab:cable_242_z-end .
 inv-cab:cable_242_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_242_a-end
     rdf:type cab:a-end ;
@@ -71866,7 +71866,7 @@ inv-cab:cable_132
     cab:hasZEnd inv-cab:cable_132_z-end .
 inv-cab:cable_132_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_132_a-end
     rdf:type cab:a-end ;
@@ -71887,7 +71887,7 @@ inv-cab:cable_365
     cab:hasZEnd inv-cab:cable_365_z-end .
 inv-cab:cable_365_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_365_a-end
     rdf:type cab:a-end ;
@@ -71908,7 +71908,7 @@ inv-cab:cable_182
     cab:hasZEnd inv-cab:cable_182_z-end .
 inv-cab:cable_182_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_182_a-end
     rdf:type cab:a-end ;
@@ -71929,7 +71929,7 @@ inv-cab:cable_3
     cab:hasZEnd inv-cab:cable_3_z-end .
 inv-cab:cable_3_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_3_a-end
     rdf:type cab:a-end ;
@@ -71950,7 +71950,7 @@ inv-cab:cable_277
     cab:hasZEnd inv-cab:cable_277_z-end .
 inv-cab:cable_277_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_277_a-end
     rdf:type cab:a-end ;
@@ -71971,7 +71971,7 @@ inv-cab:cable_314
     cab:hasZEnd inv-cab:cable_314_z-end .
 inv-cab:cable_314_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_314_a-end
     rdf:type cab:a-end ;
@@ -71992,7 +71992,7 @@ inv-cab:cable_251
     cab:hasZEnd inv-cab:cable_251_z-end .
 inv-cab:cable_251_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_251_a-end
     rdf:type cab:a-end ;
@@ -72013,7 +72013,7 @@ inv-cab:cable_395
     cab:hasZEnd inv-cab:cable_395_z-end .
 inv-cab:cable_395_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_395_a-end
     rdf:type cab:a-end ;
@@ -72034,7 +72034,7 @@ inv-cab:cable_103
     cab:hasZEnd inv-cab:cable_103_z-end .
 inv-cab:cable_103_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_103_a-end
     rdf:type cab:a-end ;
@@ -72055,7 +72055,7 @@ inv-cab:cable_184
     cab:hasZEnd inv-cab:cable_184_z-end .
 inv-cab:cable_184_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_184_a-end
     rdf:type cab:a-end ;
@@ -72076,7 +72076,7 @@ inv-cab:cable_236
     cab:hasZEnd inv-cab:cable_236_z-end .
 inv-cab:cable_236_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_236_a-end
     rdf:type cab:a-end ;
@@ -72097,7 +72097,7 @@ inv-cab:cable_405
     cab:hasZEnd inv-cab:cable_405_z-end .
 inv-cab:cable_405_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_405_a-end
     rdf:type cab:a-end ;
@@ -72118,7 +72118,7 @@ inv-cab:cable_117
     cab:hasZEnd inv-cab:cable_117_z-end .
 inv-cab:cable_117_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_117_a-end
     rdf:type cab:a-end ;
@@ -72139,7 +72139,7 @@ inv-cab:cable_191
     cab:hasZEnd inv-cab:cable_191_z-end .
 inv-cab:cable_191_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_191_a-end
     rdf:type cab:a-end ;
@@ -72160,7 +72160,7 @@ inv-cab:cable_92
     cab:hasZEnd inv-cab:cable_92_z-end .
 inv-cab:cable_92_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_92_a-end
     rdf:type cab:a-end ;
@@ -72181,7 +72181,7 @@ inv-cab:cable_342
     cab:hasZEnd inv-cab:cable_342_z-end .
 inv-cab:cable_342_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_342_a-end
     rdf:type cab:a-end ;
@@ -72202,7 +72202,7 @@ inv-cab:cable_418
     cab:hasZEnd inv-cab:cable_418_z-end .
 inv-cab:cable_418_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_418_a-end
     rdf:type cab:a-end ;
@@ -72222,7 +72222,7 @@ inv-cab:cable_420
     cab:hasZEnd inv-cab:cable_420_z-end .
 inv-cab:cable_420_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_420_a-end
     rdf:type cab:a-end ;
@@ -72242,7 +72242,7 @@ inv-cab:cable_421
     cab:hasZEnd inv-cab:cable_421_z-end .
 inv-cab:cable_421_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_421_a-end
     rdf:type cab:a-end ;
@@ -72262,7 +72262,7 @@ inv-cab:cable_419
     cab:hasZEnd inv-cab:cable_419_z-end .
 inv-cab:cable_419_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_419_a-end
     rdf:type cab:a-end ;
@@ -72319,7 +72319,7 @@ inv-cab:cable_286
     cab:hasZEnd inv-cab:cable_286_z-end .
 inv-cab:cable_286_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_286_a-end
     rdf:type cab:a-end ;
@@ -72339,7 +72339,7 @@ inv-cab:cable_41
     cab:hasZEnd inv-cab:cable_41_z-end .
 inv-cab:cable_41_optical-cable
     rdf:type cab:optical-cable ;
-    ex:fiber-type nwiPassId:G-657-A1-A2 ;
+    ex:fiber-type nwiPassId:G657A2 ;
     ex:fiber-core-num "1"^^xsd:unsignedInt .
 inv-cab:cable_41_a-end
     rdf:type cab:a-end ;
@@ -74904,7 +74904,7 @@ inv-dev:ATB_501 ex:hasDownstreamDevice inv-dev:enclosure_79 .
 
 cab:Cable_OLT_Switch_1 a cab:optical-cable ;
     ex:id "FIBRE-OLT-SW-001" ;
-    ex:cable-role "aggregation-cable" ;
+    ex:cable-role nwiPassId:aggregation-cable ;
     cab:hasAEnd cab:Cable_OLT_Switch_1_EndA ;
     cab:hasZEnd cab:Cable_OLT_Switch_1_EndZ .
 
@@ -74916,7 +74916,7 @@ cab:Cable_OLT_Switch_1_EndZ
 
 cab:Cable_Switch_BNG_1 a cab:optical-cable ;
     ex:id "FIBRE-SW-BNG-001" ;
-    ex:cable-role "core-cable" ;
+    ex:cable-role nwiPassId:trunk-cable ;
     cab:hasAEnd cab:Cable_Switch_BNG_1_EndA ;
     cab:hasZEnd cab:Cable_Switch_BNG_1_EndZ .
 
@@ -75083,7 +75083,7 @@ ex:Site_Customer_SNAs a l2svcSite:site-network-accesses ;
     ex:has_site-network-access ex:UNI_ONT_001 .
 
 ex:UNI_ONT_001 a l2svcTps:site-network-access ;
-    ex:site-network-access-id "uni-ont-001" ;
+    ex:network-access-id "uni-ont-001" ;
     ex:vpn-policy-id "CUSTOMER-BB-ELINE-001" ;
     l2svcTp:hasConnection ex:UNI_ONT_001_Conn .
 
@@ -75105,7 +75105,7 @@ ex:Site_BNG_SNAs a l2svcSite:site-network-accesses ;
     ex:has_site-network-access ex:UNI_BNG_001 .
 
 ex:UNI_BNG_001 a l2svcTps:site-network-access ;
-    ex:site-network-access-id "uni-bng-001" ;
+    ex:network-access-id "uni-bng-001" ;
     ex:vpn-policy-id "CUSTOMER-BB-ELINE-001" .
 
 

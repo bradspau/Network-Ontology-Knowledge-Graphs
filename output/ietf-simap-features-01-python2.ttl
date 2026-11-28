@@ -4,8 +4,8 @@
 @prefix grpNet: <http://www.huawei.com/ontology/grouping/ietf-network/> .
 @prefix grpNetTop: <http://www.huawei.com/ontology/grouping/ietf-network-topology/> .
 @prefix ietfSiFe: <http://www.huawei.com/ontology/identity/ietf-simap-features/> .
-@prefix ietfSiFe2: <http://www.huawei.com/ontology/ietf-simap-features/> .
-@prefix ietfSiFe3: <http://www.huawei.com/ontology/grouping/ietf-simap-features/> .
+@prefix ietfSiFe2: <http://www.huawei.com/ontology/grouping/ietf-simap-features/> .
+@prefix ietfSiFe3: <http://www.huawei.com/ontology/ietf-simap-features/> .
 @prefix inetIpVer: <http://www.huawei.com/ontology/types/ietf-inet-types/ip-version/> .
 @prefix inetTypes: <http://www.huawei.com/ontology/types/ietf-inet-types/> .
 @prefix modu: <http://www.huawei.com/ontology/module/> .
@@ -16,8 +16,8 @@
 @prefix netSuppNet: <http://www.huawei.com/ontology/ietf-network/networks/network/supporting-network/> .
 @prefix netSuppNode: <http://www.huawei.com/ontology/ietf-network/networks/network/node/supporting-node/> .
 @prefix netSuppTP: <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/supporting-termination-point/> .
-@prefix netwHi: <http://www.huawei.com/ontology/ietf-simap-features/networks-history/network-history/> .
-@prefix netwHi2: <http://www.huawei.com/ontology/ietf-simap-features/networks-history/> .
+@prefix netwHi: <http://www.huawei.com/ontology/ietf-simap-features/networks-history/> .
+@prefix netwHi2: <http://www.huawei.com/ontology/ietf-simap-features/networks-history/network-history/> .
 @prefix nw: <http://www.huawei.com/ontology/ietf-network/> .
 @prefix nw-node: <http://www.huawei.com/ontology/ietf-network/networks/network/node/> .
 @prefix nw-tp: <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/> .
@@ -71,7 +71,7 @@ ex:device-ref a owl:ObjectProperty ;
 
 ex:file-id a owl:DatatypeProperty ;
     rdfs:label "file-id" ;
-    rdfs:domain netwHi2:network-history ;
+    rdfs:domain netwHi:network-history ;
     rdfs:range xsd:anyURI ;
     prov:wasDerivedFrom "st:networks-history?container/st:network-history?list/st:file-id?leaf" .
 
@@ -94,8 +94,8 @@ ex:has_network a owl:ObjectProperty ;
 
 ex:has_network-history a owl:ObjectProperty ;
     rdfs:label "has network-history" ;
-    rdfs:domain ietfSiFe2:networks-history ;
-    rdfs:range netwHi2:network-history .
+    rdfs:domain ietfSiFe3:networks-history ;
+    rdfs:range netwHi:network-history .
 
 ex:has_node a owl:ObjectProperty ;
     rdfs:label "has node" ;
@@ -126,19 +126,47 @@ ex:has_supporting-termination-point a owl:ObjectProperty ;
     rdfs:range nw-tp:supporting-termination-point ;
     prov:wasAttributedTo modu:ietf-network-topology .
 
-nwiPassId:access-cable ex:rolePriority 2 .
+nwiPassId:access-cable a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "access-cable" ;
+    ex:rolePriority 2 ;
+    rdfs:comment "Pragmatic cable role (tier 2 in CABLE_RANK_MAP); refines YANG identity access." .
 
-nwiPassId:aggregation-cable ex:rolePriority 4 .
+nwiPassId:aggregation-cable a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "aggregation-cable" ;
+    ex:rolePriority 4 ;
+    rdfs:comment "Pragmatic cable role (tier 4 in CABLE_RANK_MAP); refines YANG identity aggregation." .
 
-nwiPassId:branch-cable ex:rolePriority 3 .
+nwiPassId:branch-cable a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "branch-cable" ;
+    ex:rolePriority 3 ;
+    rdfs:comment "Pragmatic cable role (tier 3 in CABLE_RANK_MAP); refines YANG identity branch." .
 
-nwiPassId:distribution-cable ex:rolePriority 5 .
+nwiPassId:distribution-cable a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "distribution-cable" ;
+    ex:rolePriority 5 ;
+    rdfs:comment "Pragmatic cable role (tier 5 in CABLE_RANK_MAP); refines YANG identity distribution." .
 
-nwiPassId:drop-cable ex:rolePriority 1 .
+nwiPassId:drop-cable a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "drop-cable" ;
+    ex:rolePriority 1 ;
+    rdfs:comment "Pragmatic cable role (tier 1 in CABLE_RANK_MAP); no YANG cable-role identity." .
 
-nwiPassId:internal-cable ex:rolePriority 0 .
+nwiPassId:internal-cable a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "internal-cable" ;
+    ex:rolePriority 0 ;
+    rdfs:comment "Pragmatic cable role (tier 0 in CABLE_RANK_MAP); no YANG cable-role identity." .
 
-nwiPassId:trunk-cable ex:rolePriority 6 .
+nwiPassId:trunk-cable a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "trunk-cable" ;
+    ex:rolePriority 6 ;
+    rdfs:comment "Pragmatic cable role (tier 6 in CABLE_RANK_MAP); refines YANG identity trunk." .
 
 ietfSiFe:network-category-intended a owl:Class,
         owl:NamedIndividual ;
@@ -269,11 +297,11 @@ nw-tp:hasSupportingTerminationPoint a owl:ObjectProperty ;
     rdfs:range nw-tp:supporting-termination-point ;
     prov:wasDerivedFrom "nt:termination-point?list/hasSupportingTerminationPoint" .
 
-netwHi2:hasNetworkHistory a owl:ObjectProperty ;
+netwHi:hasNetworkHistory a owl:ObjectProperty ;
     rdfs:label "hasNetworkHistory" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain ietfSiFe2:networks-history ;
-    rdfs:range netwHi2:network-history ;
+    rdfs:domain ietfSiFe3:networks-history ;
+    rdfs:range netwHi:network-history ;
     prov:wasDerivedFrom "st:networks-history?container/hasNetworkHistory" .
 
 ex:link-id a owl:DatatypeProperty ;
@@ -574,7 +602,7 @@ topologies.""" ;
     owl:hasKey ( netSuppNet:network-ref ) ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:supporting-network?list" .
 
-ietfSiFe2:networks-history a owl:Class ;
+ietfSiFe3:networks-history a owl:Class ;
     rdfs:label "networks-history" ;
     ex:isStateData true ;
     prov:wasDerivedFrom "st:networks-history?container" .
@@ -604,13 +632,13 @@ netLink:supporting-link a owl:Class ;
     prov:wasAttributedTo modu:ietf-network-topology ;
     prov:wasDerivedFrom "nt:link?list/nt:supporting-link?list" .
 
-netwHi2:network-history a owl:Class ;
+netwHi:network-history a owl:Class ;
     rdfs:label "network-history" ;
     rdfs:comment """Historical network. Snapshot is generated for each historical
 instance, network-ref is the reference for the live network""" ;
     rdfs:subClassOf sharedDomain:live-network-ref,
         sharedDomain:timestamp ;
-    owl:hasKey ( netwHi:live-network-ref netwHi:timestamp ) ;
+    owl:hasKey ( netwHi2:live-network-ref netwHi2:timestamp ) ;
     prov:wasDerivedFrom "st:networks-history?container/st:network-history?list" .
 
 sharedDomain:live-network-ref a owl:Class ;
@@ -632,7 +660,7 @@ sharedRange:node-ref a owl:Class ;
 inetTypes:ip-version a owl:Class ;
     rdfs:label "ip-version" .
 
-ietfSiFe3:simap-common a owl:Class ;
+ietfSiFe2:simap-common a owl:Class ;
     rdfs:label "simap-common" ;
     rdfs:comment """A reusable set of optional extensions for network,
 
@@ -673,7 +701,7 @@ would always know to distinguish between links, every link
 is identified by a dedicated link identifier.  Note that a
 link models a point-to-point link, not a multipoint link.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
-    rdfs:subClassOf ietfSiFe3:simap-common ;
+    rdfs:subClassOf ietfSiFe2:simap-common ;
     prov:wasAttributedTo modu:ietf-network-topology ;
     prov:wasDerivedFrom "nt:link?list" .
 
@@ -687,7 +715,7 @@ nw-node:termination-point a owl:Class ;
 Depending on the type of topology, a termination point
 could, for example, refer to a port or an interface.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
-    rdfs:subClassOf ietfSiFe3:simap-common ;
+    rdfs:subClassOf ietfSiFe2:simap-common ;
     prov:wasAttributedTo modu:ietf-network-topology ;
     prov:wasDerivedFrom "nt:termination-point?list" .
 
@@ -699,7 +727,7 @@ modu:ietf-simap-features a owl:Ontology ;
 net:node a owl:Class ;
     rdfs:label "node" ;
     rdfs:comment "The inventory of nodes of this network." ;
-    rdfs:subClassOf ietfSiFe3:simap-common,
+    rdfs:subClassOf ietfSiFe2:simap-common,
         sharedRange:node-ref ;
     owl:hasKey ( nw-node:node-id ) ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list" .
@@ -710,7 +738,7 @@ netNetworks:network a owl:Class ;
 A network typically contains an inventory of nodes,
 topological information (augmented through the
 network-topology data model), and layering information.""" ;
-    rdfs:subClassOf ietfSiFe3:simap-common,
+    rdfs:subClassOf ietfSiFe2:simap-common,
         sharedDomain:live-network-ref,
         sharedDomain:timestamp,
         sharedRange:network-ref ;

@@ -121,11 +121,11 @@ Committed in `output/`; every `.ttl`/`.shacl` pair is reproduced exactly by the 
 
 | Output | Source | Triples (TBox / SHACL) |
 |---|---|---|
-| `ietf-model-python2.*` | all layers + `common/` | 13,878 / 8,650 |
-| `ietf-network-topology@2018-02-26-python2.*` | RFC 8345 network-topology + imports | 395 / 388 |
-| `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 608 / 512 |
-| `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 545 / 567 |
-| `simap-ontology-python.ttl` | same as the SIMAP topology TBox | 608 |
+| `ietf-model-python2.*` | all layers + `common/` | 13,918 / 8,650 |
+| `ietf-network-topology@2018-02-26-python2.*` | RFC 8345 network-topology + imports | 423 / 388 |
+| `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 636 / 512 |
+| `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 573 / 567 |
+| `simap-ontology-python.ttl` | same as the SIMAP topology TBox | 636 |
 
 The combined TBox has no references to undefined classes, identities or groupings in the ontology namespace.
 
@@ -543,9 +543,10 @@ ex:ne-ref  a owl:ObjectProperty ;
     rdfs:range   nwiNEs:network-element .
 
 ex:component-ref  a owl:ObjectProperty ;
-    rdfs:domain  cab:a-end, cab:z-end, cabChild:a-end, cabChild:z-end ;
-    rdfs:range   nwiComp:component .
+    rdfs:range   nwiComps:component .
 ```
+
+In the generated TBox, a property with several domains like these gets one generated superclass as its domain (`ex:ne-ref rdfs:domain sharedDomain:ne-ref`, with `cab:a-end rdfs:subClassOf sharedDomain:ne-ref` and so on), because several `rdfs:domain` values would mean their intersection; see "Shared leaf properties" under [Notes and known limitations](#notes-and-known-limitations).
 
 With these definitions in the TBox and corresponding IRI-valued triples in the ABox, a graph engine can now traverse from a cable end-point to the actual device resource. However, the path from device to device still requires traversing through: `cable → z-end → device` and `cable → a-end → next-device`, which is still a multi-hop property chain — not a single step.
 
@@ -1186,5 +1187,7 @@ WHERE {
 | `l2svcId:spoke-role` | RFC 8466 | Leaf/spoke node role (OLT in E-TREE) |
 | `l2svcId:any-to-any` | RFC 8466 | Any-to-any topology (used for point-to-point E-LINE in RFC 9291) |
 | `nwiPassId:ODF` | ietf-nwi-passive | Optical Distribution Frame device type |
-| `nwiPassId:aggregation-cable` | ietf-nwi-passive | Cable tier 4 — OLT to Switch |
-| `nwiPassId:core-cable` | ietf-nwi-passive | Cable tier — Switch to BNG |
+| `nwiPassId:aggregation-cable` | ietf-nwi-passive (overlay) | Cable tier 4 — OLT to Switch |
+| `nwiPassId:trunk-cable` | ietf-nwi-passive (overlay) | Cable tier 6 — Switch to BNG |
+
+The `*-cable` roles (`internal`, `drop`, `access`, `branch`, `aggregation`, `distribution`, `trunk`) are declared by the pragmatics overlay as `cable-role` identities, each `rdfs:subClassOf` the matching YANG identity where one exists (e.g. `access-cable` → `access`); YANG has no `drop` or `internal` role. Fibre types use the YANG identities (`nwiPassId:G652D`, `nwiPassId:G657A2`).

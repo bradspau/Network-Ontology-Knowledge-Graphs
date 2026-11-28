@@ -124,19 +124,47 @@ ex:has_supporting-termination-point a owl:ObjectProperty ;
     rdfs:range nw-tp:supporting-termination-point ;
     prov:wasAttributedTo modu:ietf-network-topology .
 
-nwiPassId:access-cable ex:rolePriority 2 .
+nwiPassId:access-cable a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "access-cable" ;
+    ex:rolePriority 2 ;
+    rdfs:comment "Pragmatic cable role (tier 2 in CABLE_RANK_MAP); refines YANG identity access." .
 
-nwiPassId:aggregation-cable ex:rolePriority 4 .
+nwiPassId:aggregation-cable a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "aggregation-cable" ;
+    ex:rolePriority 4 ;
+    rdfs:comment "Pragmatic cable role (tier 4 in CABLE_RANK_MAP); refines YANG identity aggregation." .
 
-nwiPassId:branch-cable ex:rolePriority 3 .
+nwiPassId:branch-cable a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "branch-cable" ;
+    ex:rolePriority 3 ;
+    rdfs:comment "Pragmatic cable role (tier 3 in CABLE_RANK_MAP); refines YANG identity branch." .
 
-nwiPassId:distribution-cable ex:rolePriority 5 .
+nwiPassId:distribution-cable a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "distribution-cable" ;
+    ex:rolePriority 5 ;
+    rdfs:comment "Pragmatic cable role (tier 5 in CABLE_RANK_MAP); refines YANG identity distribution." .
 
-nwiPassId:drop-cable ex:rolePriority 1 .
+nwiPassId:drop-cable a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "drop-cable" ;
+    ex:rolePriority 1 ;
+    rdfs:comment "Pragmatic cable role (tier 1 in CABLE_RANK_MAP); no YANG cable-role identity." .
 
-nwiPassId:internal-cable ex:rolePriority 0 .
+nwiPassId:internal-cable a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "internal-cable" ;
+    ex:rolePriority 0 ;
+    rdfs:comment "Pragmatic cable role (tier 0 in CABLE_RANK_MAP); no YANG cable-role identity." .
 
-nwiPassId:trunk-cable ex:rolePriority 6 .
+nwiPassId:trunk-cable a owl:Class,
+        owl:NamedIndividual ;
+    rdfs:label "trunk-cable" ;
+    ex:rolePriority 6 ;
+    rdfs:comment "Pragmatic cable role (tier 6 in CABLE_RANK_MAP); refines YANG identity trunk." .
 
 ietfSiTo:link-direction-bi a owl:Class,
         owl:NamedIndividual ;

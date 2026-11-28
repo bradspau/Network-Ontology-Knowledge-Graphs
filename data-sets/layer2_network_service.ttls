@@ -5,6 +5,7 @@
 
 # ── Inventory / Physical ─────────────────────────────────────────────────────
 @prefix ex:           <http://www.huawei.com/ontology/> .
+@prefix nwiPassId:    <http://www.huawei.com/ontology/identity/ietf-nwi-passive-inventory/> .
 @prefix cab:          <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/> .
 
 # ── Topology ─────────────────────────────────────────────────────────────────
@@ -41,7 +42,7 @@
 
 cab:Cable_OLT_Switch_1 a cab:optical-cable ;
     ex:id "FIBRE-OLT-SW-001" ;
-    ex:cable-role "aggregation-cable" ;
+    ex:cable-role nwiPassId:aggregation-cable ;
     cab:hasAEnd cab:Cable_OLT_Switch_1_EndA ;
     cab:hasZEnd cab:Cable_OLT_Switch_1_EndZ .
 
@@ -53,7 +54,7 @@ cab:Cable_OLT_Switch_1_EndZ
 
 cab:Cable_Switch_BNG_1 a cab:optical-cable ;
     ex:id "FIBRE-SW-BNG-001" ;
-    ex:cable-role "core-cable" ;
+    ex:cable-role nwiPassId:trunk-cable ;
     cab:hasAEnd cab:Cable_Switch_BNG_1_EndA ;
     cab:hasZEnd cab:Cable_Switch_BNG_1_EndZ .
 
@@ -220,7 +221,7 @@ ex:Site_Customer_SNAs a l2svcSite:site-network-accesses ;
     ex:has_site-network-access ex:UNI_ONT_001 .
 
 ex:UNI_ONT_001 a l2svcTps:site-network-access ;
-    ex:site-network-access-id "uni-ont-001" ;
+    ex:network-access-id "uni-ont-001" ;
     ex:vpn-policy-id "CUSTOMER-BB-ELINE-001" ;
     l2svcTp:hasConnection ex:UNI_ONT_001_Conn .
 
@@ -242,7 +243,7 @@ ex:Site_BNG_SNAs a l2svcSite:site-network-accesses ;
     ex:has_site-network-access ex:UNI_BNG_001 .
 
 ex:UNI_BNG_001 a l2svcTps:site-network-access ;
-    ex:site-network-access-id "uni-bng-001" ;
+    ex:network-access-id "uni-bng-001" ;
     ex:vpn-policy-id "CUSTOMER-BB-ELINE-001" .
 
 
