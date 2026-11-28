@@ -121,10 +121,10 @@ Committed in `output/`; every `.ttl`/`.shacl` pair is reproduced exactly by the 
 
 | Output | Source | Triples (TBox / SHACL) |
 |---|---|---|
-| `ietf-model-python2.*` | all layers + `common/` | 13,878 / 7,053 |
+| `ietf-model-python2.*` | all layers + `common/` | 13,878 / 8,650 |
 | `ietf-network-topology@2018-02-26-python2.*` | RFC 8345 network-topology + imports | 395 / 388 |
-| `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 608 / 479 |
-| `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 545 / 562 |
+| `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 608 / 512 |
+| `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 545 / 567 |
 | `simap-ontology-python.ttl` | same as the SIMAP topology TBox | 608 |
 
 The combined TBox has no references to undefined classes, identities or groupings in the ontology namespace.
@@ -132,7 +132,7 @@ The combined TBox has no references to undefined classes, identities or grouping
 #### Notes and known limitations
 
 - **Overlay references in partial TBoxes (by design).** The `ex:` pragmatics overlay always refers to the inventory classes it connects (`network-element`, `component`, `passive-device` and the cable `a-end` / `z-end` classes). A TBox built from only part of the YANG (network-topology only, SIMAP) therefore contains 7 references to inventory classes that are defined only in the combined TBox. They are defined in the combined TBox (and in any TBox that includes the inventory modules), which has no such references.
-- **Shared leaf properties.** Leaf properties are named by leaf name (`ex:name`, `ex:id`, ...), not by YANG path, so one property can come from many leaves. Several `rdfs:domain`/`rdfs:range` values would mean their *intersection* in OWL, so a property used in more than one class gets a single generated superclass instead (`sharedDomain:<prop>`, `sharedRange:<prop>`), and each original class is `rdfs:subClassOf` it. This uses only named classes, which Stardog's SL reasoner supports (no `owl:unionOf`). Several datatype ranges are widened to `rdfs:Literal`; SHACL keeps the per-path datatypes. If a leaf name is used by both object-valued leaves (leafref, identityref, enumeration) and literal-valued ones, `ex:<name>` keeps the literal meaning and the object leaves use `ex:<name>-ref`, except names listed in `SHARED_LEAF_PROPERTY_KIND` in `yang4owl.py` (currently `class`, which keeps the object meaning; its literal leaves use `ex:class-value`). The split follows how the ABox uses each property.
+- **Shared leaf properties.** Leaf properties are named by leaf name (`ex:name`, `ex:id`, ...), not by YANG path, so one property can come from many leaves. Several `rdfs:domain`/`rdfs:range` values would mean their *intersection* in OWL, so a property used in more than one class gets a single generated superclass instead (`sharedDomain:<prop>`, `sharedRange:<prop>`), and each original class is `rdfs:subClassOf` it. This uses only named classes, which Stardog's SL reasoner supports (no `owl:unionOf`). Several datatype ranges are widened to `rdfs:Literal`; SHACL keeps the exact constraints per class, with one property shape per class and property (`<class>/shape.<prop>`), so different leaves that share a property name don't merge their constraints. If a leaf name is used by both object-valued leaves (leafref, identityref, enumeration) and literal-valued ones, `ex:<name>` keeps the literal meaning and the object leaves use `ex:<name>-ref`, except names listed in `SHARED_LEAF_PROPERTY_KIND` in `yang4owl.py` (currently `class`, which keeps the object meaning; its literal leaves use `ex:class-value`). The split follows how the ABox uses each property.
 - The `yang/simap/` modules are corrected copies of the draft YANG (see the SIMAP note above and the comment header in each file); re-check them when newer draft revisions are published.
 
 ---

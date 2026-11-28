@@ -973,6 +973,13 @@ class YANGToOWL:
     def _shape_uri_for_class(self, class_uri: URIRef) -> URIRef:
         return URIRef(str(class_uri) + "/shape")
 
+    def _property_shape_uri(self, class_uri: URIRef, prop_name: str) -> URIRef:
+        """Property shape for one leaf property on one class: <class>/shape.<prop>, next to the class's
+        NodeShape <class>/shape. Leaf properties are shared by leaf name, so a shape per property name
+        (the old shapes/<prop>) collected every leaf's constraints, e.g. both xsd:unsignedShort and
+        xsd:decimal for 'height', and no value could satisfy it. The '.' cannot clash with a child class."""
+        return URIRef(f"{class_uri}/shape.{prop_name}")
+
     def _ensure_node_shape(self, class_uri: URIRef) -> URIRef:
         shape_uri = self._shape_uri_for_class(class_uri)
         if (shape_uri, RDF.type, SH.NodeShape) not in self.shacl_graph:
@@ -1512,7 +1519,8 @@ SELECT $this WHERE {{
             range_uri = self._get_inline_enum_class(name, resolved_type_stmt)
             self.graph.add((uri, RDF.type, OWL.ObjectProperty))
             self.graph.add((uri, RDFS.range, range_uri))
-            self.inline_enum_props.setdefault(uri, set()).add((range_uri, self.ex[f"shapes/{prop_name}"]))
+            if parent_uri:
+                self.inline_enum_props.setdefault(uri, set()).add((range_uri, self._property_shape_uri(parent_uri, prop_name)))
         else:
             range_uri = self.type_resolver.resolve_type(type_stmt, self.current_module_name, self._get_target_module_from_prefix)
             self.graph.add((uri, RDF.type, OWL.DatatypeProperty))
@@ -1556,7 +1564,7 @@ SELECT $this WHERE {{
 
         # 3. Pure SHACL Property Shape
         if parent_uri and not self.leafref_resolver.is_leafref(resolved_type_stmt):
-            shape_uri = self.ex[f"shapes/{prop_name}"]
+            shape_uri = self._property_shape_uri(parent_uri, prop_name)
             self.shacl_graph.add((shape_uri, RDF.type, SH.PropertyShape))
             self.shacl_graph.add((shape_uri, SH.path, uri))
             
