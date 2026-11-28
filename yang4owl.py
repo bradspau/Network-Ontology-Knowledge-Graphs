@@ -815,6 +815,29 @@ class YANGToOWL:
                     self._add_pattern(uri, pattern)
                     self.constraint_count += 1
 
+    def _find_leaf_in(self, node: Any, name: str) -> Optional[Any]:
+        """The leaf/leaf-list called `name` among the data children of node (through choice/case and
+        uses -> grouping); None if not found."""
+        seen = set()
+        def search(n: Any) -> Optional[Any]:
+            if id(n) in seen:
+                return None
+            seen.add(id(n))
+            for sub in getattr(n, 'substmts', []) or []:
+                kw = getattr(sub, 'keyword', None)
+                if kw in ('leaf', 'leaf-list') and sub.arg.split(':')[-1] == name:
+                    return sub
+                if kw in ('choice', 'case'):
+                    hit = search(sub)
+                    if hit is not None: return hit
+                if kw == 'uses':
+                    grp = getattr(sub, 'i_grouping', None) or self._resolve_uses_grouping(sub)
+                    if grp is not None:
+                        hit = search(grp)
+                        if hit is not None: return hit
+            return None
+        return search(node)
+
     def _find_sibling_leaf(self, stmt: Any, name: str) -> Optional[Any]:
         """The leaf/leaf-list called `name` among the data siblings of stmt (looking through choice/case,
         and uses -> grouping); None if not found."""
@@ -1490,20 +1513,24 @@ class YANGToOWL:
         if message is not None:
             self.shacl_graph.add((ps, SH.message, Literal(message)))
             
-    def _add_key_uniqueness_sparql(self, list_class_uri: URIRef, key_prop_uris: List[URIRef], message: str) -> None:
+    def _add_key_uniqueness_sparql(self, list_class_uri: URIRef, key_prop_uris: List[URIRef], message: str,
+                                   parent_link: Optional[URIRef] = None) -> None:
+        """Two entries of the list with the same key values. Scoped to one parent entry when the list has a
+        parent (YANG keys are unique per parent); global for top-level lists."""
         shape_uri = self._ensure_node_shape(list_class_uri)
         sparql_bn = BNode()
         self.shacl_graph.add((shape_uri, SH.sparql, sparql_bn))
 
         where_self = "\n".join([f"  $this <{kp}> ?k{i} ." for i, kp in enumerate(key_prop_uris, start=1)])
         where_other = "\n".join([f"  ?other <{kp}> ?k{i} ." for i, kp in enumerate(key_prop_uris, start=1)])
+        scope = f"\n  ?parent <{parent_link}> $this .\n  ?parent <{parent_link}> ?other ." if parent_link else ""
 
         query = f"""
 SELECT $this WHERE {{
   $this a <{list_class_uri}> .
 {where_self}
   ?other a <{list_class_uri}> .
-{where_other}
+{where_other}{scope}
   FILTER(?other != $this)
 }}
 """.strip()
@@ -1946,6 +1973,7 @@ SELECT $this WHERE {{
         self.graph.add((uri, PROV.wasDerivedFrom, Literal(full_prov)))
 
         self.class_paths[full_path] = uri
+        self.prov_paths[full_path] = full_prov
         key_names = []
         is_config = True
 
@@ -1989,19 +2017,34 @@ SELECT $this WHERE {{
                     self._process_uses_in_container(sub, full_path, uri)
 
         if key_names:
-            key_uris = [self.ex[f"{full_path.lstrip('/')}/{k}"] for k in key_names]
-            
-            # 1. Maintain standard OWL logic 
-            current_node = BNode()
-            self.graph.add((uri, OWL.hasKey, current_node))
-            for i, key_uri in enumerate(key_uris):
-                self.graph.add((current_node, RDF.first, key_uri))
-                if i < len(key_uris) - 1:
-                    next_node = BNode()
-                    self.graph.add((current_node, RDF.rest, next_node))
-                    current_node = next_node
+            # The key leaves' actual properties: leaf properties are flat (ex:<name>, or the -ref/-value
+            # split), not path-based. (<list path>/<key> was never declared, so every instance failed the
+            # 'key required' shape and the uniqueness query matched nothing.)
+            key_uris = []
+            for k in key_names:
+                leaf = self._find_leaf_in(stmt, k.split(':')[-1])
+                info = self._leaf_type_info(leaf) if leaf is not None else None
+                if info is None:
+                    log.warning(f"  ⚠ key leaf '{k}' of list {name} not found; using ex:{k}")
+                    key_uris.append(self.ex[k.split(':')[-1]])
                 else:
-                    self.graph.add((current_node, RDF.rest, RDF.nil))
+                    key_uris.append(self.ex[self._leaf_property_name(leaf.arg, self._leaf_kind(info))])
+            parent_path = full_path.rsplit('/', 1)[0]
+            parent_link = self._child_link(parent_path, full_path) if (parent_uri is not None and parent_path in self.class_paths) else None
+
+            # 1. OWL key: owl:hasKey is global (equal key values => same individual), but a YANG key is unique
+            #    only within one parent entry (tp-id "port_1" on two nodes is fine). Only top-level lists get it.
+            if parent_link is None:
+                current_node = BNode()
+                self.graph.add((uri, OWL.hasKey, current_node))
+                for i, key_uri in enumerate(key_uris):
+                    self.graph.add((current_node, RDF.first, key_uri))
+                    if i < len(key_uris) - 1:
+                        next_node = BNode()
+                        self.graph.add((current_node, RDF.rest, next_node))
+                        current_node = next_node
+                    else:
+                        self.graph.add((current_node, RDF.rest, RDF.nil))
             
             # 2. Add SHACL property shapes for keys (presence)
             for k, key_uri in zip(key_names, key_uris):
@@ -2017,8 +2060,15 @@ SELECT $this WHERE {{
             self._add_key_uniqueness_sparql(
                 uri,
                 key_uris,
+                parent_link=parent_link,
                 message=f"Duplicate key combination in list {name}"
             )
+
+        # must/when on the list itself (same handling as containers)
+        list_parent_path = full_path.rsplit('/', 1)[0]
+        list_link = (self._child_link(list_parent_path, full_path)
+                     if parent_uri is not None and list_parent_path in self.class_paths else None)
+        self._process_xpath_constraints(stmt, uri, parent_uri, link_uri=list_link)
 
 
     def _process_leaf(self, stmt: Any, path: str, parent_uri: Optional[URIRef] = None, parent_prov: str = "", is_leaf_list: bool = False) -> None:
@@ -2266,8 +2316,11 @@ SELECT $this WHERE {{
                     self._process_leaf(sub, child_path, target_uri, parent_prov)
                 elif keyword == 'uses':
                     self._process_uses_in_container(sub, target_path, target_uri)
-                elif keyword in ('container', 'list'):
+                elif keyword == 'container':
                     self._process_container(sub, child_path, target_uri, parent_prov)
+                elif keyword == 'list':
+                    # lists need _process_list (keys, key constraints), not container handling
+                    self._process_list(sub, child_path, target_uri, parent_prov)
                 elif keyword == 'choice':
                     self._process_choice(sub, target_path, target_uri, parent_prov)
 

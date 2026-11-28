@@ -40,10 +40,6 @@ dest:shape a sh:NodeShape ;
 netLink:shape a sh:NodeShape ;
     rdfs:label "Shape for link" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class netLink:destination ;
-            sh:nodeKind sh:IRI ;
-            sh:path netLink:hasDestination ],
-        [ a sh:PropertyShape ;
             sh:class netLink:source ;
             sh:nodeKind sh:IRI ;
             sh:path netLink:hasSource ],
@@ -51,7 +47,27 @@ netLink:shape a sh:NodeShape ;
             sh:class netLink:supporting-link ;
             sh:nodeKind sh:IRI ;
             sh:path netLink:hasSupportingLink ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'link-id' is required" ;
+            sh:minCount 1 ;
+            sh:path ex:link-id ],
+        [ a sh:PropertyShape ;
+            sh:class netLink:destination ;
+            sh:nodeKind sh:IRI ;
+            sh:path netLink:hasDestination ],
         netLink:shape.link-id ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "Duplicate key combination in list link" ;
+            sh:select """SELECT $this WHERE {
+  $this a <http://www.huawei.com/ontology/ietf-network/networks/network/link> .
+  $this <http://www.huawei.com/ontology/link-id> ?k1 .
+  ?other a <http://www.huawei.com/ontology/ietf-network/networks/network/link> .
+  ?other <http://www.huawei.com/ontology/link-id> ?k1 .
+  ?parent <http://www.huawei.com/ontology/ietf-network/networks/network/hasLink> $this .
+  ?parent <http://www.huawei.com/ontology/ietf-network/networks/network/hasLink> ?other .
+  FILTER(?other != $this)
+}""" ] ;
     sh:targetClass net:link .
 
 sour:shape a sh:NodeShape ;
@@ -73,6 +89,17 @@ sour:shape a sh:NodeShape ;
 netSuppLink:shape a sh:NodeShape ;
     rdfs:label "Shape for supporting-link" ;
     sh:property [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'link-ref' is required" ;
+            sh:minCount 1 ;
+            sh:path ex:link-ref ],
+        [ a sh:PropertyShape ;
+            sh:class net:link ;
+            sh:maxCount 1 ;
+            sh:message "Leafref link-ref must target an instance of link" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:link-ref ],
+        [ a sh:PropertyShape ;
             sh:class net:supporting-network ;
             sh:maxCount 1 ;
             sh:message "Leafref network-ref must target an instance of supporting-network" ;
@@ -82,27 +109,18 @@ netSuppLink:shape a sh:NodeShape ;
             sh:maxCount 1 ;
             sh:message "List key 'network-ref' is required" ;
             sh:minCount 1 ;
-            sh:path netSuppLink:network-ref ],
-        [ a sh:PropertyShape ;
-            sh:class net:link ;
-            sh:maxCount 1 ;
-            sh:message "Leafref link-ref must target an instance of link" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ex:link-ref ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'link-ref' is required" ;
-            sh:minCount 1 ;
-            sh:path netSuppLink:link-ref ] ;
+            sh:path ex:network-ref ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list supporting-link" ;
             sh:select """SELECT $this WHERE {
   $this a <http://www.huawei.com/ontology/ietf-network/networks/network/link/supporting-link> .
-  $this <http://www.huawei.com/ontology/ietf-network/networks/network/link/supporting-link/network-ref> ?k1 .
-  $this <http://www.huawei.com/ontology/ietf-network/networks/network/link/supporting-link/link-ref> ?k2 .
+  $this <http://www.huawei.com/ontology/network-ref> ?k1 .
+  $this <http://www.huawei.com/ontology/link-ref> ?k2 .
   ?other a <http://www.huawei.com/ontology/ietf-network/networks/network/link/supporting-link> .
-  ?other <http://www.huawei.com/ontology/ietf-network/networks/network/link/supporting-link/network-ref> ?k1 .
-  ?other <http://www.huawei.com/ontology/ietf-network/networks/network/link/supporting-link/link-ref> ?k2 .
+  ?other <http://www.huawei.com/ontology/network-ref> ?k1 .
+  ?other <http://www.huawei.com/ontology/link-ref> ?k2 .
+  ?parent <http://www.huawei.com/ontology/ietf-network/networks/network/link/hasSupportingLink> $this .
+  ?parent <http://www.huawei.com/ontology/ietf-network/networks/network/link/hasSupportingLink> ?other .
   FILTER(?other != $this)
 }""" ] ;
     sh:targetClass netLink:supporting-link .
@@ -110,14 +128,14 @@ netSuppLink:shape a sh:NodeShape ;
 nw-node:shape a sh:NodeShape ;
     rdfs:label "Shape for node" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class nw-node:supporting-node ;
-            sh:nodeKind sh:IRI ;
-            sh:path nw-node:hasSupportingNode ],
-        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'node-id' is required" ;
             sh:minCount 1 ;
-            sh:path nw-node:node-id ],
+            sh:path ex:node-id ],
+        [ a sh:PropertyShape ;
+            sh:class nw-node:supporting-node ;
+            sh:nodeKind sh:IRI ;
+            sh:path nw-node:hasSupportingNode ],
         [ a sh:PropertyShape ;
             sh:class nw-node:termination-point ;
             sh:nodeKind sh:IRI ;
@@ -127,9 +145,11 @@ nw-node:shape a sh:NodeShape ;
             sh:message "Duplicate key combination in list node" ;
             sh:select """SELECT $this WHERE {
   $this a <http://www.huawei.com/ontology/ietf-network/networks/network/node> .
-  $this <http://www.huawei.com/ontology/ietf-network/networks/network/node/node-id> ?k1 .
+  $this <http://www.huawei.com/ontology/node-id> ?k1 .
   ?other a <http://www.huawei.com/ontology/ietf-network/networks/network/node> .
-  ?other <http://www.huawei.com/ontology/ietf-network/networks/network/node/node-id> ?k1 .
+  ?other <http://www.huawei.com/ontology/node-id> ?k1 .
+  ?parent <http://www.huawei.com/ontology/ietf-network/networks/network/hasNode> $this .
+  ?parent <http://www.huawei.com/ontology/ietf-network/networks/network/hasNode> ?other .
   FILTER(?other != $this)
 }""" ] ;
     sh:targetClass net:node .
@@ -137,36 +157,38 @@ nw-node:shape a sh:NodeShape ;
 netSuppNode:shape a sh:NodeShape ;
     rdfs:label "Shape for supporting-node" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class net:node ;
-            sh:maxCount 1 ;
-            sh:message "Leafref node-ref must target an instance of node" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ex:node-ref ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'network-ref' is required" ;
-            sh:minCount 1 ;
-            sh:path netSuppNode:network-ref ],
-        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'node-ref' is required" ;
             sh:minCount 1 ;
-            sh:path netSuppNode:node-ref ],
+            sh:path ex:node-ref ],
         [ a sh:PropertyShape ;
             sh:class net:supporting-network ;
             sh:maxCount 1 ;
             sh:message "Leafref network-ref must target an instance of supporting-network" ;
             sh:nodeKind sh:IRI ;
-            sh:path ex:network-ref ] ;
+            sh:path ex:network-ref ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'network-ref' is required" ;
+            sh:minCount 1 ;
+            sh:path ex:network-ref ],
+        [ a sh:PropertyShape ;
+            sh:class net:node ;
+            sh:maxCount 1 ;
+            sh:message "Leafref node-ref must target an instance of node" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:node-ref ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list supporting-node" ;
             sh:select """SELECT $this WHERE {
   $this a <http://www.huawei.com/ontology/ietf-network/networks/network/node/supporting-node> .
-  $this <http://www.huawei.com/ontology/ietf-network/networks/network/node/supporting-node/network-ref> ?k1 .
-  $this <http://www.huawei.com/ontology/ietf-network/networks/network/node/supporting-node/node-ref> ?k2 .
+  $this <http://www.huawei.com/ontology/network-ref> ?k1 .
+  $this <http://www.huawei.com/ontology/node-ref> ?k2 .
   ?other a <http://www.huawei.com/ontology/ietf-network/networks/network/node/supporting-node> .
-  ?other <http://www.huawei.com/ontology/ietf-network/networks/network/node/supporting-node/network-ref> ?k1 .
-  ?other <http://www.huawei.com/ontology/ietf-network/networks/network/node/supporting-node/node-ref> ?k2 .
+  ?other <http://www.huawei.com/ontology/network-ref> ?k1 .
+  ?other <http://www.huawei.com/ontology/node-ref> ?k2 .
+  ?parent <http://www.huawei.com/ontology/ietf-network/networks/network/node/hasSupportingNode> $this .
+  ?parent <http://www.huawei.com/ontology/ietf-network/networks/network/node/hasSupportingNode> ?other .
   FILTER(?other != $this)
 }""" ] ;
     sh:targetClass nw-node:supporting-node .
@@ -174,10 +196,26 @@ netSuppNode:shape a sh:NodeShape ;
 nw-tp:shape a sh:NodeShape ;
     rdfs:label "Shape for termination-point" ;
     sh:property [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'tp-id' is required" ;
+            sh:minCount 1 ;
+            sh:path ex:tp-id ],
+        [ a sh:PropertyShape ;
             sh:class nw-tp:supporting-termination-point ;
             sh:nodeKind sh:IRI ;
             sh:path nw-tp:hasSupportingTerminationPoint ],
         nw-tp:shape.tp-id ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "Duplicate key combination in list termination-point" ;
+            sh:select """SELECT $this WHERE {
+  $this a <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point> .
+  $this <http://www.huawei.com/ontology/tp-id> ?k1 .
+  ?other a <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point> .
+  ?other <http://www.huawei.com/ontology/tp-id> ?k1 .
+  ?parent <http://www.huawei.com/ontology/ietf-network/networks/network/node/hasTerminationPoint> $this .
+  ?parent <http://www.huawei.com/ontology/ietf-network/networks/network/node/hasTerminationPoint> ?other .
+  FILTER(?other != $this)
+}""" ] ;
     sh:targetClass nw-node:termination-point .
 
 netSuppTP:shape a sh:NodeShape ;
@@ -185,14 +223,19 @@ netSuppTP:shape a sh:NodeShape ;
     sh:property [ a sh:PropertyShape ;
             sh:class nw-node:supporting-node ;
             sh:maxCount 1 ;
-            sh:message "Leafref node-ref must target an instance of supporting-node" ;
+            sh:message "Leafref network-ref must target an instance of supporting-node" ;
             sh:nodeKind sh:IRI ;
-            sh:path ex:node-ref ],
+            sh:path ex:network-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "List key 'tp-ref' is required" ;
+            sh:message "List key 'network-ref' is required" ;
             sh:minCount 1 ;
-            sh:path netSuppTP:tp-ref ],
+            sh:path ex:network-ref ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'node-ref' is required" ;
+            sh:minCount 1 ;
+            sh:path ex:node-ref ],
         [ a sh:PropertyShape ;
             sh:class nw-node:termination-point ;
             sh:maxCount 1 ;
@@ -201,31 +244,28 @@ netSuppTP:shape a sh:NodeShape ;
             sh:path ex:tp-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "List key 'network-ref' is required" ;
+            sh:message "List key 'tp-ref' is required" ;
             sh:minCount 1 ;
-            sh:path netSuppTP:network-ref ],
+            sh:path ex:tp-ref ],
         [ a sh:PropertyShape ;
             sh:class nw-node:supporting-node ;
             sh:maxCount 1 ;
-            sh:message "Leafref network-ref must target an instance of supporting-node" ;
+            sh:message "Leafref node-ref must target an instance of supporting-node" ;
             sh:nodeKind sh:IRI ;
-            sh:path ex:network-ref ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'node-ref' is required" ;
-            sh:minCount 1 ;
-            sh:path netSuppTP:node-ref ] ;
+            sh:path ex:node-ref ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list supporting-termination-point" ;
             sh:select """SELECT $this WHERE {
   $this a <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/supporting-termination-point> .
-  $this <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/supporting-termination-point/network-ref> ?k1 .
-  $this <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/supporting-termination-point/node-ref> ?k2 .
-  $this <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/supporting-termination-point/tp-ref> ?k3 .
+  $this <http://www.huawei.com/ontology/network-ref> ?k1 .
+  $this <http://www.huawei.com/ontology/node-ref> ?k2 .
+  $this <http://www.huawei.com/ontology/tp-ref> ?k3 .
   ?other a <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/supporting-termination-point> .
-  ?other <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/supporting-termination-point/network-ref> ?k1 .
-  ?other <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/supporting-termination-point/node-ref> ?k2 .
-  ?other <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/supporting-termination-point/tp-ref> ?k3 .
+  ?other <http://www.huawei.com/ontology/network-ref> ?k1 .
+  ?other <http://www.huawei.com/ontology/node-ref> ?k2 .
+  ?other <http://www.huawei.com/ontology/tp-ref> ?k3 .
+  ?parent <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/hasSupportingTerminationPoint> $this .
+  ?parent <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/hasSupportingTerminationPoint> ?other .
   FILTER(?other != $this)
 }""" ] ;
     sh:targetClass nw-tp:supporting-termination-point .
@@ -233,18 +273,13 @@ netSuppTP:shape a sh:NodeShape ;
 net:shape a sh:NodeShape ;
     rdfs:label "Shape for network" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class net:network-types ;
-            sh:nodeKind sh:IRI ;
-            sh:path net:hasNetworkTypes ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'network-id' is required" ;
-            sh:minCount 1 ;
-            sh:path net:network-id ],
-        [ a sh:PropertyShape ;
             sh:class net:supporting-network ;
             sh:nodeKind sh:IRI ;
             sh:path net:hasSupportingNetwork ],
+        [ a sh:PropertyShape ;
+            sh:class net:network-types ;
+            sh:nodeKind sh:IRI ;
+            sh:path net:hasNetworkTypes ],
         [ a sh:PropertyShape ;
             sh:class net:node ;
             sh:nodeKind sh:IRI ;
@@ -253,14 +288,21 @@ net:shape a sh:NodeShape ;
             sh:class net:link ;
             sh:nodeKind sh:IRI ;
             sh:path net:hasLink ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'network-id' is required" ;
+            sh:minCount 1 ;
+            sh:path ex:network-id ],
         net:shape.network-id ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list network" ;
             sh:select """SELECT $this WHERE {
   $this a <http://www.huawei.com/ontology/ietf-network/networks/network> .
-  $this <http://www.huawei.com/ontology/ietf-network/networks/network/network-id> ?k1 .
+  $this <http://www.huawei.com/ontology/network-id> ?k1 .
   ?other a <http://www.huawei.com/ontology/ietf-network/networks/network> .
-  ?other <http://www.huawei.com/ontology/ietf-network/networks/network/network-id> ?k1 .
+  ?other <http://www.huawei.com/ontology/network-id> ?k1 .
+  ?parent <http://www.huawei.com/ontology/ietf-network/networks/hasNetwork> $this .
+  ?parent <http://www.huawei.com/ontology/ietf-network/networks/hasNetwork> ?other .
   FILTER(?other != $this)
 }""" ] ;
     sh:targetClass netNetworks:network .
@@ -268,23 +310,25 @@ net:shape a sh:NodeShape ;
 netSuppNet:shape a sh:NodeShape ;
     rdfs:label "Shape for supporting-network" ;
     sh:property [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'network-ref' is required" ;
-            sh:minCount 1 ;
-            sh:path netSuppNet:network-ref ],
-        [ a sh:PropertyShape ;
             sh:class netNetworks:network ;
             sh:maxCount 1 ;
             sh:message "Leafref network-ref must target an instance of network" ;
             sh:nodeKind sh:IRI ;
+            sh:path ex:network-ref ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'network-ref' is required" ;
+            sh:minCount 1 ;
             sh:path ex:network-ref ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list supporting-network" ;
             sh:select """SELECT $this WHERE {
   $this a <http://www.huawei.com/ontology/ietf-network/networks/network/supporting-network> .
-  $this <http://www.huawei.com/ontology/ietf-network/networks/network/supporting-network/network-ref> ?k1 .
+  $this <http://www.huawei.com/ontology/network-ref> ?k1 .
   ?other a <http://www.huawei.com/ontology/ietf-network/networks/network/supporting-network> .
-  ?other <http://www.huawei.com/ontology/ietf-network/networks/network/supporting-network/network-ref> ?k1 .
+  ?other <http://www.huawei.com/ontology/network-ref> ?k1 .
+  ?parent <http://www.huawei.com/ontology/ietf-network/networks/network/hasSupportingNetwork> $this .
+  ?parent <http://www.huawei.com/ontology/ietf-network/networks/network/hasSupportingNetwork> ?other .
   FILTER(?other != $this)
 }""" ] ;
     sh:targetClass net:supporting-network .

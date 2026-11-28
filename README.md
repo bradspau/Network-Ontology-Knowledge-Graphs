@@ -121,11 +121,11 @@ Committed in `output/`; every `.ttl`/`.shacl` pair is reproduced exactly by the 
 
 | Output | Source | Triples (TBox / SHACL) |
 |---|---|---|
-| `ietf-model-python2.*` | all layers + `common/` | 15,425 / 9,548 |
-| `ietf-network-topology@2018-02-26-python2.*` | RFC 8345 network-topology + imports | 423 / 388 |
-| `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 645 / 512 |
-| `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 581 / 567 |
-| `simap-ontology-python.ttl` | same as the SIMAP topology TBox | 645 |
+| `ietf-model-python2.*` | all layers + `common/` | 15,362 / 9,588 |
+| `ietf-network-topology@2018-02-26-python2.*` | RFC 8345 network-topology + imports | 415 / 408 |
+| `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 653 / 564 |
+| `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 581 / 625 |
+| `simap-ontology-python.ttl` | same as the SIMAP topology TBox | 653 |
 
 The combined TBox has no references to undefined classes, identities or groupings in the ontology namespace.
 
@@ -337,7 +337,7 @@ The converter uses [pyang](https://github.com/mbj4668/pyang) to parse and resolv
 | YANG Construct | OWL Output |
 |----------------|------------|
 | `container` | `owl:Class` with path-based URI; parent `owl:ObjectProperty` |
-| `list` | `owl:Class` (list entry); key leaves become `owl:DatatypeProperty` |
+| `list` | `owl:Class` (list entry); key leaves become `owl:DatatypeProperty`; SHACL requires each key and checks key uniqueness among the entries of one parent (YANG keys are per parent); `owl:hasKey` only on top-level lists, since it is global |
 | `leaf` (scalar type) | `owl:DatatypeProperty` with mapped `xsd:` range |
 | `leaf` (leafref) | `owl:ObjectProperty` with resolved range class (Pass 2) |
 | `leaf` (identityref) | `owl:ObjectProperty` with identity class as range |

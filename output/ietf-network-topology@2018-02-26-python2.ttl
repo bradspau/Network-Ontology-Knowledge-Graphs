@@ -9,10 +9,6 @@
 @prefix net: <http://www.huawei.com/ontology/ietf-network/networks/network/> .
 @prefix netLink: <http://www.huawei.com/ontology/ietf-network/networks/network/link/> .
 @prefix netNetworks: <http://www.huawei.com/ontology/ietf-network/networks/> .
-@prefix netSuppLink: <http://www.huawei.com/ontology/ietf-network/networks/network/link/supporting-link/> .
-@prefix netSuppNet: <http://www.huawei.com/ontology/ietf-network/networks/network/supporting-network/> .
-@prefix netSuppNode: <http://www.huawei.com/ontology/ietf-network/networks/network/node/supporting-node/> .
-@prefix netSuppTP: <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/supporting-termination-point/> .
 @prefix nw: <http://www.huawei.com/ontology/ietf-network/> .
 @prefix nw-node: <http://www.huawei.com/ontology/ietf-network/networks/network/node/> .
 @prefix nw-tp: <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/> .
@@ -22,7 +18,6 @@
 @prefix nwiPassId: <http://www.huawei.com/ontology/identity/ietf-nwi-passive-inventory/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sharedDomain: <http://www.huawei.com/ontology/shared-domain/> .
 @prefix sharedRange: <http://www.huawei.com/ontology/shared-range/> .
@@ -45,7 +40,7 @@ network.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
     rdfs:range net:node ;
     prov:wasAttributedTo modu:ietf-network-topology ;
-    prov:wasDerivedFrom "nt:link?list/nt:destination?container/nt:dest-node?leaf" .
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/nt:destination?container/nt:dest-node?leaf" .
 
 ex:dest-tp a owl:ObjectProperty ;
     rdfs:label "dest-tp" ;
@@ -56,7 +51,7 @@ destination node and terminates the link.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
     rdfs:range nw-node:termination-point ;
     prov:wasAttributedTo modu:ietf-network-topology ;
-    prov:wasDerivedFrom "nt:link?list/nt:destination?container/nt:dest-tp?leaf" .
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/nt:destination?container/nt:dest-tp?leaf" .
 
 ex:device-ref a owl:ObjectProperty ;
     rdfs:label "device-ref" ;
@@ -95,6 +90,13 @@ ex:hasDownstreamDevice a owl:ObjectProperty ;
     rdfs:comment "Inverse of ex:hasUpstreamDevice." ;
     owl:inverseOf ex:hasUpstreamDevice .
 
+ex:has_link a owl:ObjectProperty ;
+    rdfs:label "has link" ;
+    rdfs:domain netNetworks:network ;
+    rdfs:isDefinedBy modu:ietf-network-topology ;
+    rdfs:range net:link ;
+    prov:wasAttributedTo modu:ietf-network-topology .
+
 ex:has_network a owl:ObjectProperty ;
     rdfs:label "has network" ;
     rdfs:domain nw:networks ;
@@ -127,6 +129,13 @@ ex:has_supporting-termination-point a owl:ObjectProperty ;
     rdfs:domain nw-node:termination-point ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
     rdfs:range nw-tp:supporting-termination-point ;
+    prov:wasAttributedTo modu:ietf-network-topology .
+
+ex:has_termination-point a owl:ObjectProperty ;
+    rdfs:label "has termination-point" ;
+    rdfs:domain net:node ;
+    rdfs:isDefinedBy modu:ietf-network-topology ;
+    rdfs:range nw-node:termination-point ;
     prov:wasAttributedTo modu:ietf-network-topology .
 
 nwiPassId:access-cable a owl:Class,
@@ -194,65 +203,71 @@ net:hasLink a owl:ObjectProperty ;
     rdfs:label "hasLink" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain netNetworks:network ;
-    rdfs:range net:link .
+    rdfs:range net:link ;
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/hasLink" .
 
 net:hasNetworkTypes a owl:ObjectProperty ;
     rdfs:label "hasNetworkTypes" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain netNetworks:network ;
-    rdfs:range net:network-types .
+    rdfs:range net:network-types ;
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/hasNetworkTypes" .
 
 net:hasNode a owl:ObjectProperty ;
     rdfs:label "hasNode" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain netNetworks:network ;
-    rdfs:range net:node .
+    rdfs:range net:node ;
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/hasNode" .
 
 net:hasSupportingNetwork a owl:ObjectProperty ;
     rdfs:label "hasSupportingNetwork" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain netNetworks:network ;
-    rdfs:range net:supporting-network .
+    rdfs:range net:supporting-network ;
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/hasSupportingNetwork" .
 
 netLink:hasDestination a owl:ObjectProperty ;
     rdfs:label "hasDestination" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain net:link ;
     rdfs:range netLink:destination ;
-    prov:wasDerivedFrom "nt:link?list/hasDestination" .
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/hasDestination" .
 
 netLink:hasSource a owl:ObjectProperty ;
     rdfs:label "hasSource" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain net:link ;
     rdfs:range netLink:source ;
-    prov:wasDerivedFrom "nt:link?list/hasSource" .
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/hasSource" .
 
 netLink:hasSupportingLink a owl:ObjectProperty ;
     rdfs:label "hasSupportingLink" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain net:link ;
     rdfs:range netLink:supporting-link ;
-    prov:wasDerivedFrom "nt:link?list/hasSupportingLink" .
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/hasSupportingLink" .
 
 nw-node:hasSupportingNode a owl:ObjectProperty ;
     rdfs:label "hasSupportingNode" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain net:node ;
-    rdfs:range nw-node:supporting-node .
+    rdfs:range nw-node:supporting-node ;
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list/hasSupportingNode" .
 
 nw-node:hasTerminationPoint a owl:ObjectProperty ;
     rdfs:label "hasTerminationPoint" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain net:node ;
-    rdfs:range nw-node:termination-point .
+    rdfs:range nw-node:termination-point ;
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list/hasTerminationPoint" .
 
 nw-tp:hasSupportingTerminationPoint a owl:ObjectProperty ;
     rdfs:label "hasSupportingTerminationPoint" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain nw-node:termination-point ;
     rdfs:range nw-tp:supporting-termination-point ;
-    prov:wasDerivedFrom "nt:termination-point?list/hasSupportingTerminationPoint" .
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list/nt:termination-point?list/hasSupportingTerminationPoint" .
 
 ex:link-id a owl:DatatypeProperty ;
     rdfs:label "link-id" ;
@@ -262,7 +277,7 @@ A link is specific to a topology to which it belongs.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
     rdfs:range xsd:anyURI ;
     prov:wasAttributedTo modu:ietf-network-topology ;
-    prov:wasDerivedFrom "nt:link?list/nt:link-id?leaf" .
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/nt:link-id?leaf" .
 
 ex:link-ref a owl:ObjectProperty ;
     rdfs:label "link-ref" ;
@@ -275,7 +290,7 @@ directly or transitively, are not allowed.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
     rdfs:range net:link ;
     prov:wasAttributedTo modu:ietf-network-topology ;
-    prov:wasDerivedFrom "nt:link?list/nt:supporting-link?list/nt:link-ref?leaf" .
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/nt:supporting-link?list/nt:link-ref?leaf" .
 
 ex:logicallyConnectedTo a owl:ObjectProperty,
         owl:SymmetricProperty ;
@@ -308,8 +323,8 @@ supporting termination point is present.""",
 the supporting link is present.""" ;
     rdfs:domain sharedDomain:network-ref ;
     rdfs:range sharedRange:network-ref ;
-    prov:wasDerivedFrom "nt:link?list/nt:supporting-link?list/nt:network-ref?leaf",
-        "nt:termination-point?list/nt:supporting-termination-point?list/nt:network-ref?leaf",
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/nt:supporting-link?list/nt:network-ref?leaf",
+        "nw:networks?container/nw:network?list/nw:node?list/nt:termination-point?list/nt:supporting-termination-point?list/nt:network-ref?leaf",
         "nw:networks?container/nw:network?list/nw:node?list/nw:supporting-node?list/nw:network-ref?leaf",
         "nw:networks?container/nw:network?list/nw:supporting-network?list/nw:network-ref?leaf" .
 
@@ -330,7 +345,7 @@ ex:node-ref a owl:ObjectProperty ;
 termination point is present.""" ;
     rdfs:domain sharedDomain:node-ref ;
     rdfs:range sharedRange:node-ref ;
-    prov:wasDerivedFrom "nt:termination-point?list/nt:supporting-termination-point?list/nt:node-ref?leaf",
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list/nt:termination-point?list/nt:supporting-termination-point?list/nt:node-ref?leaf",
         "nw:networks?container/nw:network?list/nw:node?list/nw:supporting-node?list/nw:node-ref?leaf" .
 
 ex:rank a owl:DatatypeProperty ;
@@ -350,7 +365,7 @@ ex:source-node a owl:ObjectProperty ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
     rdfs:range net:node ;
     prov:wasAttributedTo modu:ietf-network-topology ;
-    prov:wasDerivedFrom "nt:link?list/nt:source?container/nt:source-node?leaf" .
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/nt:source?container/nt:source-node?leaf" .
 
 ex:source-tp a owl:ObjectProperty ;
     rdfs:label "source-tp" ;
@@ -361,7 +376,7 @@ and terminates the link.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
     rdfs:range nw-node:termination-point ;
     prov:wasAttributedTo modu:ietf-network-topology ;
-    prov:wasDerivedFrom "nt:link?list/nt:source?container/nt:source-tp?leaf" .
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/nt:source?container/nt:source-tp?leaf" .
 
 ex:tp-id a owl:DatatypeProperty ;
     rdfs:label "tp-id" ;
@@ -370,7 +385,7 @@ ex:tp-id a owl:DatatypeProperty ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
     rdfs:range xsd:anyURI ;
     prov:wasAttributedTo modu:ietf-network-topology ;
-    prov:wasDerivedFrom "nt:termination-point?list/nt:tp-id?leaf" .
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list/nt:termination-point?list/nt:tp-id?leaf" .
 
 ex:tp-ref a owl:ObjectProperty ;
     rdfs:label "tp-ref" ;
@@ -381,7 +396,7 @@ be in a different topology).""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
     rdfs:range nw-node:termination-point ;
     prov:wasAttributedTo modu:ietf-network-topology ;
-    prov:wasDerivedFrom "nt:termination-point?list/nt:supporting-termination-point?list/nt:tp-ref?leaf" .
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list/nt:termination-point?list/nt:supporting-termination-point?list/nt:tp-ref?leaf" .
 
 inetIpVer:ipv4 a inetTypes:ip-version,
         owl:NamedIndividual ;
@@ -428,7 +443,6 @@ structure.""" ;
         sharedDomain:node-ref,
         sharedRange:network-ref,
         sharedRange:node-ref ;
-    owl:hasKey ( netSuppNode:network-ref netSuppNode:node-ref ) ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list/nw:supporting-node?list" .
 
 net:supporting-network a owl:Class ;
@@ -437,7 +451,6 @@ net:supporting-network a owl:Class ;
 topologies.""" ;
     rdfs:subClassOf sharedDomain:network-ref,
         sharedRange:network-ref ;
-    owl:hasKey ( netSuppNet:network-ref ) ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:supporting-network?list" .
 
 netLink:destination a owl:Class ;
@@ -446,7 +459,7 @@ netLink:destination a owl:Class ;
 particular link.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
     prov:wasAttributedTo modu:ietf-network-topology ;
-    prov:wasDerivedFrom "nt:link?list/nt:destination?container" .
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/nt:destination?container" .
 
 netLink:source a owl:Class ;
     rdfs:label "source" ;
@@ -454,16 +467,15 @@ netLink:source a owl:Class ;
 link.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
     prov:wasAttributedTo modu:ietf-network-topology ;
-    prov:wasDerivedFrom "nt:link?list/nt:source?container" .
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/nt:source?container" .
 
 netLink:supporting-link a owl:Class ;
     rdfs:label "supporting-link" ;
     rdfs:comment "Identifies the link or links on which this link depends." ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
     rdfs:subClassOf sharedDomain:network-ref ;
-    owl:hasKey ( netSuppLink:network-ref netSuppLink:link-ref ) ;
     prov:wasAttributedTo modu:ietf-network-topology ;
-    prov:wasDerivedFrom "nt:link?list/nt:supporting-link?list" .
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/nt:supporting-link?list" .
 
 nw-tp:supporting-termination-point a owl:Class ;
     rdfs:label "supporting-termination-point" ;
@@ -479,9 +491,8 @@ implementing system.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
     rdfs:subClassOf sharedDomain:network-ref,
         sharedDomain:node-ref ;
-    owl:hasKey ( netSuppTP:network-ref netSuppTP:node-ref netSuppTP:tp-ref ) ;
     prov:wasAttributedTo modu:ietf-network-topology ;
-    prov:wasDerivedFrom "nt:termination-point?list/nt:supporting-termination-point?list" .
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list/nt:termination-point?list/nt:supporting-termination-point?list" .
 
 sharedDomain:node-ref a owl:Class ;
     rdfs:label "node-ref domain" ;
@@ -523,7 +534,7 @@ is identified by a dedicated link identifier.  Note that a
 link models a point-to-point link, not a multipoint link.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
     prov:wasAttributedTo modu:ietf-network-topology ;
-    prov:wasDerivedFrom "nt:link?list" .
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list" .
 
 nw-node:termination-point a owl:Class ;
     rdfs:label "termination-point" ;
@@ -532,13 +543,12 @@ Depending on the type of topology, a termination point
 could, for example, refer to a port or an interface.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
     prov:wasAttributedTo modu:ietf-network-topology ;
-    prov:wasDerivedFrom "nt:termination-point?list" .
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list/nt:termination-point?list" .
 
 net:node a owl:Class ;
     rdfs:label "node" ;
     rdfs:comment "The inventory of nodes of this network." ;
     rdfs:subClassOf sharedRange:node-ref ;
-    owl:hasKey ( nw-node:node-id ) ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list" .
 
 netNetworks:network a owl:Class ;
@@ -548,7 +558,6 @@ A network typically contains an inventory of nodes,
 topological information (augmented through the
 network-topology data model), and layering information.""" ;
     rdfs:subClassOf sharedRange:network-ref ;
-    owl:hasKey ( net:network-id ) ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list" .
 
 modu:ietf-network-topology a owl:Ontology ;
