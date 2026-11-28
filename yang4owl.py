@@ -197,13 +197,15 @@ class XPathToSparql:
         pass
 
     _TOKEN = re.compile(r"\s*(?:(?P<str>'[^']*'|\"[^\"]*\")|(?P<num>\d+(?:\.\d+)?)|(?P<op><=|>=|!=|=|<|>)"
-                        r"|(?P<punc>[(),])|(?P<path>(?:\.\./\s*)*[A-Za-z_][\w.:-]*(?:/[A-Za-z_][\w.:-]*)*|\.\.?))")
+                        r"|(?P<punc>[(),])|(?P<path>/?(?:\.\./\s*)*[A-Za-z_][\w.:-]*(?:/\s*[A-Za-z_][\w.:-]*)*|\.\.?))")
     _SUBCLASS = "<http://www.w3.org/2000/01/rdf-schema#subClassOf>"
 
-    def __init__(self, expr: str, subject: str, sibling, identity, has_current: bool):
+    def __init__(self, expr: str, subject: str, sibling, identity, has_current: bool, resolver=None):
         self.toks = self._lex(expr)
         self.i = 0
         self.subject, self.sibling, self.identity, self.has_current = subject, sibling, identity, has_current
+        # resolver(path) -> [(op, uri)] with op in root/up/down/leaf, for multi-step and absolute paths
+        self.resolver = resolver
         self.n = 0
 
     def _lex(self, s: str) -> List[Tuple[str, str]]:
@@ -275,6 +277,8 @@ class XPathToSparql:
             if val in (".",):
                 return ("cur",)
             steps = val.replace(" ", "")
+            if self.resolver is not None:
+                return ("rpath", steps)
             if steps.startswith("../") and steps.count("../") == 1 and "/" not in steps[3:]:
                 return ("path", steps[3:].split(":")[-1])
             raise self.Unsupported(f"path '{val}'")
@@ -309,6 +313,20 @@ class XPathToSparql:
             prop = self.sibling(operand[1])
             if prop is None: raise self.Unsupported(f"sibling '{operand[1]}' not found")
             return f"{self.subject} <{prop}> {var} .", var
+        if operand[0] == "rpath":
+            ops = self.resolver(operand[1])
+            if not ops: raise self.Unsupported(f"path '{operand[1]}' not resolvable")
+            cur, pats = self.subject, []
+            for op, uri in ops:
+                v = self._var()
+                if op == "root":
+                    pats.append(f"{v} a <{uri}> .")
+                elif op == "up":
+                    pats.append(f"{v} <{uri}> {cur} .")
+                else:  # down / leaf
+                    pats.append(f"{cur} <{uri}> {v} .")
+                cur = v
+            return " ".join(pats), cur
         raise self.Unsupported("not a node-set")
 
     def _comparison(self) -> str:
@@ -317,7 +335,7 @@ class XPathToSparql:
         if kind != "op":
             if left[0] == "bool": return left[1]
             if left[0] == "cur": return "true"
-            if left[0] == "path":
+            if left[0] in ("path", "rpath"):
                 return f"EXISTS {{ {self._bind(left, self._var())[0]} }}"
             raise self.Unsupported("bare value")
         self._take()
@@ -682,6 +700,9 @@ class YANGToOWL:
         # Same for config false: leaf property -> state flag of each contributing leaf (see _apply_leaf_state).
         self.leaf_state: Dict[URIRef, List[bool]] = {}
         self.xpath_translated = 0      # must/when -> sh:sparql
+        # must/when translated at the end (_resolve_pending_xpath), when every class and link exists:
+        # augment/case 'when', and node must/when that need multi-step or absolute paths.
+        self.pending_xpath: List[Dict[str, Any]] = []
         self.xpath_untranslated = 0    # must/when kept as ex:yangMust / ex:yangWhen annotations
         # Leaf property -> effective YANG units of each contributing leaf (None = no units).
         self.leaf_units: Dict[URIRef, List[Optional[str]]] = {}
@@ -831,6 +852,145 @@ class YANGToOWL:
             mod = self._get_typedef_module(uses_stmt)
         return self.grouping_resolver.get_grouping(arg, mod) if self.grouping_resolver else None
 
+    def _xpath_identity(self, stmt: Any, ident: str) -> URIRef:
+        """Identity named in a must/when XPath. An unprefixed name means the module containing the
+        expression; if that module has no such identity, use the unique identity of that name among the
+        modules it imports (RFC 9291 ietf-l2vpn-ntw writes 'pbb-evpn' for vpn-common:pbb-evpn)."""
+        uri = self._get_identity_uri(stmt, ident)
+        if ':' in ident or not self.identity_resolver:
+            return uri
+        own = self._get_typedef_module(stmt)
+        idmap = self.identity_resolver.identity_map
+        if f"{own}:{ident}" in idmap:
+            return uri
+        module = getattr(stmt, 'i_module', None) or getattr(stmt, 'top', None)
+        imported = {extract_module_name(i.arg) for i in (module.search('import') if module is not None else [])}
+        hits = [k for k in idmap if k.split(':', 1)[1] == ident and k.split(':', 1)[0] in imported]
+        if len(hits) == 1:
+            log.info(f"  ✓ XPath identity '{ident}' in {own} is not defined there; using {hits[0]}")
+            return self.ex[f"identity/{hits[0].replace(':', '/', 1)}"]
+        return uri
+
+    def _class_path_of(self, class_uri: Optional[URIRef]) -> Optional[str]:
+        if class_uri is None:
+            return None
+        for path, uri in self.class_paths.items():
+            if uri == class_uri:
+                return path
+        return None
+
+    def _child_link(self, parent_path: str, child_path: str) -> URIRef:
+        """Step 8 containment property from a class to a child class: <parent path>/has<ChildCamel>."""
+        child = child_path.rsplit('/', 1)[-1]
+        return self.ex[parent_path.lstrip('/') + '/has' + ''.join(w.capitalize() for w in child.split('-'))]
+
+    def _contribution_snapshot(self, class_path: str, class_uri: URIRef) -> Tuple[Set[str], Set[URIRef]]:
+        """Direct child class paths and leaf properties (by rdfs:domain) of a class, to diff before/after."""
+        kids = {p for p in self.class_paths if p.startswith(class_path + '/') and p.count('/') == class_path.count('/') + 1}
+        props = set(self.graph.subjects(RDFS.domain, class_uri))
+        return kids, props
+
+    def _queue_contributed_when(self, stmt: Any, kind: str, ctx_path: str, class_path: str, class_uri: URIRef,
+                                before: Tuple[Set[str], Set[URIRef]]) -> None:
+        """'when' on an augment / case: the nodes it contributes to class_uri exist only when the condition
+        holds. Queue an sh:sparql constraint on the class that reports an instance carrying any of them."""
+        whens = stmt.search('when') if hasattr(stmt, 'search') else []
+        if not whens:
+            return
+        kids, props = self._contribution_snapshot(class_path, class_uri)
+        links = [self._child_link(class_path, k) for k in sorted(kids - before[0])]
+        leaves = sorted(props - before[1], key=str)
+        alts = [f"{{ $this <{u}> ?contributed }}" for u in links + leaves]
+        owner = self._ensure_node_shape(class_uri)
+        for w in whens:
+            expr = " ".join(w.arg.split())
+            if not alts:
+                self.graph.add((class_uri, RDFS.comment, Literal(f"{kind} {stmt.arg} applies when {expr}")))
+                continue
+            self.pending_xpath.append(dict(
+                kw='when', expr=expr, stmt=w, ctx_path=ctx_path, leaf_ctx=False, guard=" UNION ".join(alts),
+                owner=owner, note_on=owner,
+                message=f"YANG when on {kind} {stmt.arg}: its nodes exist only when {expr}"))
+
+    def _xpath_hops(self, ctx_path: str, leaf_ctx: bool, raw: str, stmt: Any) -> Optional[List[Tuple[str, URIRef]]]:
+        """Walk an XPath location path over the class tree. ctx_path is the context node's class (for a leaf
+        context, its parent class; the leaf's first '..' stays there). Returns [(op, uri)]: 'root' class for
+        an absolute path, 'up'/'down' containment links, and a final 'leaf' property; None if not resolvable."""
+        parts = [p for p in raw.replace(' ', '').split('/')]
+        ops: List[Tuple[str, URIRef]] = []
+        cur = ctx_path
+        if raw.startswith('/'):
+            first = parts[1]
+            pfx, name = (first.split(':', 1) if ':' in first else (None, first))
+            mod = self._get_target_module_from_prefix(stmt, pfx) if pfx else self.current_module_name
+            cur = f"/{mod}/{name}"
+            if cur not in self.class_paths:
+                return None
+            ops.append(('root', self.class_paths[cur]))
+            parts = parts[2:]
+            leaf_ctx = False
+        steps = [p for p in parts if p not in ('', '.')]
+        for i, step in enumerate(steps):
+            if step == '..':
+                if leaf_ctx:
+                    leaf_ctx = False
+                    continue
+                parent = cur.rsplit('/', 1)[0]
+                link = self._child_link(parent, cur)
+                if parent not in self.class_paths or (link, RDF.type, OWL.ObjectProperty) not in self.graph:
+                    return None
+                ops.append(('up', link))
+                cur = parent
+                continue
+            if leaf_ctx:
+                return None                      # a child of a leaf
+            name = step.split(':')[-1]
+            child = f"{cur}/{name}"
+            if child in self.class_paths:
+                link = self._child_link(cur, child)
+                if (link, RDF.type, OWL.ObjectProperty) not in self.graph:
+                    return None
+                ops.append(('down', link))
+                cur = child
+            elif i == len(steps) - 1:
+                cls = self.class_paths.get(cur)
+                hits = [self.ex[n] for n in (name, f"{name}-ref", f"{name}-value")
+                        if cls is not None and (self.ex[n], RDFS.domain, cls) in self.graph]
+                if len(hits) != 1:
+                    return None
+                ops.append(('leaf', hits[0]))
+            else:
+                return None
+        return ops
+
+    def _resolve_pending_xpath(self) -> None:
+        """Translate the queued must/when (needs the full class tree and Step 8 links); annotate the rest."""
+        for item in self.pending_xpath:
+            cond = None
+            try:
+                cond = XPathToSparql(
+                    item['expr'], "$this", lambda n: None,
+                    lambda ident, st=item['stmt']: self._xpath_identity(st, ident), item['leaf_ctx'],
+                    resolver=lambda raw, it=item: self._xpath_hops(it['ctx_path'], it['leaf_ctx'], raw, it['stmt'])).translate()
+            except XPathToSparql.Unsupported as e:
+                log.debug(f"  {item['kw']} '{item['expr']}' not translated: {e}")
+            if cond is not None:
+                bn = BNode()
+                self.shacl_graph.add((item['owner'], SH.sparql, bn))
+                self.shacl_graph.add((bn, RDF.type, SH.SPARQLConstraint))
+                self.shacl_graph.add((bn, SH.message, Literal(item['message'])))
+                guard = item['guard']
+                self.shacl_graph.add((bn, SH.select, Literal(
+                    "SELECT $this WHERE {\n" + (f"  {guard}\n" if guard else "") + f"  FILTER(!({cond}))\n}}")))
+                self.shacl_graph.add((bn, self.ex.yangExpression, Literal(f"{item['kw']} {item['expr']}")))
+                self.xpath_translated += 1
+            else:
+                if item['note_on'] is not None:
+                    self.shacl_graph.add((item['note_on'], self.ex.yangMust if item['kw'] == 'must' else self.ex.yangWhen,
+                                          Literal(item['expr'])))
+                self.xpath_untranslated += 1
+        self.pending_xpath = []
+
     def _sibling_property(self, stmt: Any, name: str) -> Optional[URIRef]:
         sib = self._find_sibling_leaf(stmt, name)
         if sib is None:
@@ -877,9 +1037,20 @@ class YANGToOWL:
             if owner is not None:
                 try:
                     cond = XPathToSparql(expr, subject, lambda n: self._sibling_property(stmt, n),
-                                         lambda ident: self._get_identity_uri(sub, ident), is_leaf).translate()
+                                         lambda ident: self._xpath_identity(sub, ident), is_leaf).translate()
                 except XPathToSparql.Unsupported as e:
-                    log.debug(f"  {kw} '{expr}' on {stmt.arg} not translated: {e}")
+                    log.debug(f"  {kw} '{expr}' on {stmt.arg}: retry with path resolution at the end ({e})")
+            if cond is None and owner is not None:
+                # Multi-step / absolute paths need the whole class tree: retry in _resolve_pending_xpath.
+                ctx_path = self._class_path_of(parent_uri) if is_leaf else self._class_path_of(uri)
+                if ctx_path is not None:
+                    self.pending_xpath.append(dict(
+                        kw=kw, expr=expr, stmt=sub, message=message, ctx_path=ctx_path, leaf_ctx=is_leaf,
+                        guard=f"$this <{uri}> ?cur ." if is_leaf else "",
+                        owner=owner if is_leaf else self._ensure_node_shape(uri), note_on=note_on))
+                    if kw == 'when' and not is_leaf:
+                        self.graph.add((uri, RDFS.comment, Literal(f"Conditional: exists when {expr}")))
+                    continue
             if cond is not None:
                 bn = BNode()
                 self.shacl_graph.add((owner, SH.sparql, bn))
@@ -1208,6 +1379,7 @@ class YANGToOWL:
         # ==========================================
         shacl_file = str(Path(output_file).with_suffix('.shacl'))
 
+        self._resolve_pending_xpath()
         self._resolve_inline_enum_conflicts()
         self._check_leaf_kind_scan()
         self._unify_shared_domains_ranges()
@@ -1557,6 +1729,7 @@ SELECT $this WHERE {{
             children_to_process = (
                 sub.substmts if (is_case and hasattr(sub, 'substmts')) else [sub]
             )
+            case_before = self._contribution_snapshot(parent_path, parent_uri) if is_case and sub.search('when') else None
 
             for child in children_to_process:
                 if not hasattr(child, 'keyword'):
@@ -1579,6 +1752,10 @@ SELECT $this WHERE {{
                     self._process_uses_in_container(child, parent_path, parent_uri)
                 elif keyword == 'choice':
                     self._process_choice(child, parent_path, parent_uri, parent_prov)
+
+            if case_before is not None:
+                # 'when' on a case: context node is the closest ancestor data node, i.e. the parent class
+                self._queue_contributed_when(sub, 'case', parent_path, parent_path, parent_uri, case_before)
 
 
     def _process_container(self, stmt: Any, path: str, parent_uri: Optional[URIRef] = None, parent_prov: str = "") -> URIRef:
@@ -2075,6 +2252,7 @@ SELECT $this WHERE {{
 
         # Snapshot subjects before processing so we can stamp new ones with provenance
         before_subjects = set(self.graph.subjects())
+        before_contrib = self._contribution_snapshot(target_path, target_uri)
 
         if hasattr(stmt, 'substmts'):
             for sub in stmt.substmts:
@@ -2092,6 +2270,9 @@ SELECT $this WHERE {{
                     self._process_container(sub, child_path, target_uri, parent_prov)
                 elif keyword == 'choice':
                     self._process_choice(sub, target_path, target_uri, parent_prov)
+
+        # 'when' on the augment: the augmenting nodes exist only when it holds (context = the target node)
+        self._queue_contributed_when(stmt, 'augment', target_path, target_path, target_uri, before_contrib)
 
         # Stamp newly-created subjects with augmenting-module provenance
         aug_module_uri = self.ex[f"module/{self.current_module_name}"]
