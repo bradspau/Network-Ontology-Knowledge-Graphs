@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "Network_Ontology_Knowledge_Graphs",
+  "project_id": "afa003d3-5a34-434b-abfe-2c37775e7357"
+}
