@@ -178,6 +178,169 @@ class YANGConstraintExtractor:
                         pass
         return result
 
+class XPathToSparql:
+    """Translate the subset of YANG must/when XPath that maps onto the flattened graph into a SPARQL
+    boolean expression (for a SHACL sh:sparql constraint).
+
+    Supported, relative to the node's parent instance (bound to `subject`):
+      ../x (sibling leaf), current() / . (the constrained leaf's value, bound to ?cur),
+      derived-from(path, 'id'), derived-from-or-self(path, 'id'), count(path) < N (N <= 3),
+      path = | != | < | <= | > | >= 'literal' | number | path, bare path (existence),
+      not(...), and, or, parentheses.
+    Anything else (multi-level ../../, absolute paths, other functions) raises Unsupported.
+    `sibling(name)` maps a sibling leaf name to its property URI (or None); `identity(name)` maps an
+    identity name to its URI."""
+
+    class Unsupported(Exception):
+        pass
+
+    _TOKEN = re.compile(r"\s*(?:(?P<str>'[^']*'|\"[^\"]*\")|(?P<num>\d+(?:\.\d+)?)|(?P<op><=|>=|!=|=|<|>)"
+                        r"|(?P<punc>[(),])|(?P<path>(?:\.\./\s*)*[A-Za-z_][\w.:-]*(?:/[A-Za-z_][\w.:-]*)*|\.\.?))")
+    _SUBCLASS = "<http://www.w3.org/2000/01/rdf-schema#subClassOf>"
+
+    def __init__(self, expr: str, subject: str, sibling, identity, has_current: bool):
+        self.toks = self._lex(expr)
+        self.i = 0
+        self.subject, self.sibling, self.identity, self.has_current = subject, sibling, identity, has_current
+        self.n = 0
+
+    def _lex(self, s: str) -> List[Tuple[str, str]]:
+        out, pos = [], 0
+        s = " ".join(s.split())
+        while pos < len(s):
+            m = self._TOKEN.match(s, pos)
+            if not m or m.end() == pos:
+                raise self.Unsupported(f"cannot tokenise at '{s[pos:pos + 15]}'")
+            kind = m.lastgroup
+            out.append((kind, m.group(kind)))
+            pos = m.end()
+        return out
+
+    def _peek(self, k: int = 0) -> Tuple[str, str]:
+        return self.toks[self.i + k] if self.i + k < len(self.toks) else ("eof", "")
+
+    def _take(self, val: Optional[str] = None) -> Tuple[str, str]:
+        t = self._peek()
+        if val is not None and t[1] != val:
+            raise self.Unsupported(f"expected '{val}', got '{t[1]}'")
+        self.i += 1
+        return t
+
+    def _var(self) -> str:
+        self.n += 1
+        return f"?v{self.n}"
+
+    def translate(self) -> str:
+        out = self._or()
+        if self._peek()[0] != "eof":
+            raise self.Unsupported(f"trailing '{self._peek()[1]}'")
+        return out
+
+    def _or(self) -> str:
+        parts = [self._and()]
+        while self._peek() == ("path", "or"):
+            self._take(); parts.append(self._and())
+        return parts[0] if len(parts) == 1 else "(" + " || ".join(parts) + ")"
+
+    def _and(self) -> str:
+        parts = [self._unary()]
+        while self._peek() == ("path", "and"):
+            self._take(); parts.append(self._unary())
+        return parts[0] if len(parts) == 1 else "(" + " && ".join(parts) + ")"
+
+    def _unary(self) -> str:
+        if self._peek() == ("path", "not") and self._peek(1) == ("punc", "("):
+            self._take(); self._take("(")
+            inner = self._or()
+            self._take(")")
+            return f"!({inner})"
+        return self._comparison()
+
+    # operands: ('path', step) | ('cur',) | ('lit', sparql literal) | ('bool', expr)
+    def _operand(self):
+        kind, val = self._peek()
+        if (kind, val) == ("punc", "("):
+            self._take(); inner = self._or(); self._take(")")
+            return ("bool", inner)
+        if kind == "str":
+            self._take(); return ("lit", '"' + val[1:-1].replace('"', '\\"') + '"')
+        if kind == "num":
+            self._take(); return ("lit", val)
+        if kind == "path" and self._peek(1) == ("punc", "("):
+            return self._function()
+        if kind == "path":
+            self._take()
+            if val in (".",):
+                return ("cur",)
+            steps = val.replace(" ", "")
+            if steps.startswith("../") and steps.count("../") == 1 and "/" not in steps[3:]:
+                return ("path", steps[3:].split(":")[-1])
+            raise self.Unsupported(f"path '{val}'")
+        raise self.Unsupported(f"unexpected '{val}'")
+
+    def _function(self):
+        name = self._take()[1]
+        self._take("(")
+        if name == "current":
+            self._take(")")
+            return ("cur",)
+        if name in ("derived-from", "derived-from-or-self"):
+            target = self._operand(); self._take(",")
+            kind, ident = self._take()
+            if kind != "str": raise self.Unsupported("identity argument")
+            self._take(")")
+            path = "*" if name.endswith("or-self") else "+"
+            pat, term = self._bind(target, self._var())
+            return ("bool", f"EXISTS {{ {pat} {term} {self._SUBCLASS}{path} <{self.identity(ident[1:-1])}> . }}")
+        if name == "count":
+            target = self._operand(); self._take(")")
+            return ("count", target)
+        raise self.Unsupported(f"function {name}()")
+
+    def _bind(self, operand, var: str) -> Tuple[str, str]:
+        """(graph pattern, term) giving the operand's value(s). current() is ?cur itself: no BIND, since
+        some engines (rdflib/pyshacl) don't substitute outer variables into a BIND inside EXISTS."""
+        if operand[0] == "cur":
+            if not self.has_current: raise self.Unsupported("current() outside a leaf")
+            return "", "?cur"
+        if operand[0] == "path":
+            prop = self.sibling(operand[1])
+            if prop is None: raise self.Unsupported(f"sibling '{operand[1]}' not found")
+            return f"{self.subject} <{prop}> {var} .", var
+        raise self.Unsupported("not a node-set")
+
+    def _comparison(self) -> str:
+        left = self._operand()
+        kind, op = self._peek()
+        if kind != "op":
+            if left[0] == "bool": return left[1]
+            if left[0] == "cur": return "true"
+            if left[0] == "path":
+                return f"EXISTS {{ {self._bind(left, self._var())[0]} }}"
+            raise self.Unsupported("bare value")
+        self._take()
+        right = self._operand()
+        if left[0] == "count":
+            if right[0] != "lit" or not right[1].isdigit(): raise self.Unsupported("count comparison")
+            n = int(right[1])
+            if op != "<" or not 1 <= n <= 3: raise self.Unsupported(f"count {op} {n}")
+            vs = [self._var() for _ in range(n)]
+            binds = " ".join(self._bind(left[1], v)[0] for v in vs)
+            distinct = " && ".join(f"{a} != {b}" for k, a in enumerate(vs) for b in vs[k + 1:]) or "true"
+            return f"NOT EXISTS {{ {binds} FILTER({distinct}) }}"
+        pats, terms = [], []
+        for side in (left, right):
+            if side[0] == "lit":
+                terms.append(side[1])
+            else:
+                pat, term = self._bind(side, self._var())
+                pats.append(pat); terms.append(term)
+        a, b = terms
+        if (left[0] == "lit" or right[0] == "lit") and op in ("=", "!="):
+            a, b = f"STR({a})", f"STR({b})"   # YANG compares string values ('true' vs xsd:boolean true)
+        return f"EXISTS {{ {' '.join(p for p in pats if p)} FILTER({a} {op} {b}) }}"
+
+
 class YANGTypeResolver:
     BUILTIN_TYPES = {
         'binary': XSD.hexBinary, 'bits': RDFS.Literal, 'boolean': XSD.boolean,
@@ -516,6 +679,8 @@ class YANGToOWL:
         self.leaf_deprecation: Dict[URIRef, List[bool]] = {}
         # Same for config false: leaf property -> state flag of each contributing leaf (see _apply_leaf_state).
         self.leaf_state: Dict[URIRef, List[bool]] = {}
+        self.xpath_translated = 0      # must/when -> sh:sparql
+        self.xpath_untranslated = 0    # must/when kept as ex:yangMust / ex:yangWhen annotations
         # Leaf property -> effective YANG units of each contributing leaf (None = no units).
         self.leaf_units: Dict[URIRef, List[Optional[str]]] = {}
         # Inline (non-typedef) enumerations: (module, leaf name, enum values) -> enum class URI,
@@ -627,20 +792,107 @@ class YANGToOWL:
                     self._add_pattern(uri, pattern)
                     self.constraint_count += 1
 
-    def _process_xpath_constraints(self, stmt: Any, uri: URIRef) -> None:
-        if not hasattr(stmt, 'substmts'): return
-        for sub in stmt.substmts:
-            if not hasattr(sub, 'keyword'): continue
-            if sub.keyword == 'must':
-                xpath_expr = sub.arg if hasattr(sub, 'arg') else ""
-                self.shacl_graph.add((uri, SH.condition, Literal(xpath_expr)))
-                for detail in sub.substmts:
-                    if detail.keyword == 'error-message':
-                        self.shacl_graph.add((uri, SH.message, Literal(detail.arg)))
-            elif sub.keyword == 'when':
-                xpath_expr = sub.arg if hasattr(sub, 'arg') else ""
-                self.shacl_graph.add((uri, SH.deactivated, Literal(xpath_expr)))
-                self.shacl_graph.add((uri, RDFS.comment, Literal(f"Conditional: exists when {xpath_expr}")))
+    def _find_sibling_leaf(self, stmt: Any, name: str) -> Optional[Any]:
+        """The leaf/leaf-list called `name` among the data siblings of stmt (looking through choice/case,
+        and uses -> grouping); None if not found."""
+        parent = getattr(stmt, 'parent', None)
+        while parent is not None and parent.keyword in ('choice', 'case'):
+            parent = getattr(parent, 'parent', None)
+        if parent is None:
+            return None
+        seen = set()
+        def search(node: Any) -> Optional[Any]:
+            if id(node) in seen:
+                return None
+            seen.add(id(node))
+            for sub in getattr(node, 'substmts', []) or []:
+                kw = getattr(sub, 'keyword', None)
+                if kw in ('leaf', 'leaf-list') and sub.arg.split(':')[-1] == name:
+                    return sub
+                if kw in ('choice', 'case'):
+                    hit = search(sub)
+                    if hit is not None: return hit
+                if kw == 'uses':
+                    grp = getattr(sub, 'i_grouping', None) or self._resolve_uses_grouping(sub)
+                    if grp is not None:
+                        hit = search(grp)
+                        if hit is not None: return hit
+            return None
+        return search(parent)
+
+    def _resolve_uses_grouping(self, uses_stmt: Any) -> Optional[Any]:
+        """Grouping statement a 'uses' refers to (pyang validation, which sets i_grouping, is not run)."""
+        arg = getattr(uses_stmt, 'arg', '') or ''
+        if ':' in arg:
+            mod = self._get_target_module_from_prefix(uses_stmt, arg.split(':')[0])
+        else:
+            mod = self._get_typedef_module(uses_stmt)
+        return self.grouping_resolver.get_grouping(arg, mod) if self.grouping_resolver else None
+
+    def _sibling_property(self, stmt: Any, name: str) -> Optional[URIRef]:
+        sib = self._find_sibling_leaf(stmt, name)
+        if sib is None:
+            # A node defined in a grouping only meets its siblings where the grouping is used (e.g.
+            # optical-cable vs cable-type); fall back to the flat property name when it is unambiguous.
+            parent = getattr(stmt, 'parent', None)
+            while parent is not None and parent.keyword in ('choice', 'case'):
+                parent = getattr(parent, 'parent', None)
+            split = self.leaf_kind_split or {}
+            if parent is not None and parent.keyword == 'grouping' and (name, 'object') not in split and (name, 'datatype') not in split:
+                return self.ex[name]
+            return None
+        info = self._leaf_type_info(sib)
+        kind = self._leaf_kind(info) if info is not None else 'datatype'
+        return self.ex[self._leaf_property_name(sib.arg, kind)]
+
+    def _process_xpath_constraints(self, stmt: Any, uri: URIRef, parent_uri: Optional[URIRef] = None,
+                                   prop_shape: Optional[URIRef] = None, link_uri: Optional[URIRef] = None) -> None:
+        """YANG must/when -> SHACL. A translatable expression (see XPathToSparql) becomes a sh:sparql
+        constraint that reports the node when it is present but the condition is false:
+          leaf L (property uri) of class P: on P's NodeShape, $this = the P instance, ?cur = L's value;
+          container/list C (class uri) linked from its parent by link_uri: on C's NodeShape, the parent
+          instance is ?p. Untranslatable expressions are kept as ex:yangMust / ex:yangWhen annotations on
+        the leaf's property shape or the container's NodeShape (not enforced)."""
+        is_leaf = getattr(stmt, 'keyword', None) in ('leaf', 'leaf-list')
+        for sub in getattr(stmt, 'substmts', []) or []:
+            kw = getattr(sub, 'keyword', None)
+            if kw not in ('must', 'when') or not getattr(sub, 'arg', None):
+                continue
+            expr = " ".join(sub.arg.split())
+            err = sub.search_one('error-message')
+            message = err.arg if err is not None else (
+                f"YANG {kw} on {stmt.arg}: " + ("must hold" if kw == 'must' else "node exists only when") + f" {expr}")
+            if is_leaf and parent_uri is not None:
+                subject, guard, owner = "$this", f"$this <{uri}> ?cur .", self._ensure_node_shape(parent_uri)
+                # leafref leaves have no named property shape; annotate the parent's NodeShape instead
+                note_on = prop_shape if prop_shape is not None and (prop_shape, RDF.type, SH.PropertyShape) in self.shacl_graph else owner
+            elif not is_leaf and parent_uri is not None and link_uri is not None:
+                subject, guard, owner = "?p", f"?p <{link_uri}> $this .", self._ensure_node_shape(uri)
+                note_on = owner
+            else:
+                subject = guard = owner = note_on = None
+            cond = None
+            if owner is not None:
+                try:
+                    cond = XPathToSparql(expr, subject, lambda n: self._sibling_property(stmt, n),
+                                         lambda ident: self._get_identity_uri(sub, ident), is_leaf).translate()
+                except XPathToSparql.Unsupported as e:
+                    log.debug(f"  {kw} '{expr}' on {stmt.arg} not translated: {e}")
+            if cond is not None:
+                bn = BNode()
+                self.shacl_graph.add((owner, SH.sparql, bn))
+                self.shacl_graph.add((bn, RDF.type, SH.SPARQLConstraint))
+                self.shacl_graph.add((bn, SH.message, Literal(message)))
+                self.shacl_graph.add((bn, SH.select, Literal(f"SELECT $this WHERE {{\n  {guard}\n  FILTER(!({cond}))\n}}")))
+                self.shacl_graph.add((bn, self.ex.yangExpression, Literal(f"{kw} {expr}")))
+                self.xpath_translated += 1
+            else:
+                if note_on is not None:
+                    self.shacl_graph.add((note_on, self.ex.yangMust if kw == 'must' else self.ex.yangWhen, Literal(expr)))
+                self.xpath_untranslated += 1
+            if kw == 'when' and not is_leaf:
+                # container/list classes are per-path, so the condition can document the class itself
+                self.graph.add((uri, RDFS.comment, Literal(f"Conditional: exists when {expr}")))
 
     def _get_stmt_prefix(self, stmt: Any) -> str:
         if hasattr(stmt, 'i_module') and stmt.i_module:
@@ -972,6 +1224,7 @@ class YANGToOWL:
         log.info(f"✓ SHACL triples generated: {len(self.shacl_graph)}")
         log.info(f"✓ SHACL Shapes created: {len(self.typedef_restrictions)}")
         log.info(f"✓ Enumeration individuals created: {self.enumeration_count}")
+        log.info(f"✓ must/when translated to SHACL SPARQL: {self.xpath_translated}; kept as annotations: {self.xpath_untranslated}")
         log.info(f"✓ Grouping abstract classes created: {self.grouping_count}")
         log.info(f"✓ Uses statements expanded: {self.uses_count}")
         log.info(f"✓ Leafref resolved: {self.leafref_resolved_count}")
@@ -1348,8 +1601,13 @@ SELECT $this WHERE {{
                     self._process_uses_in_container(sub, full_path, uri)
                 elif keyword == 'choice':
                     self._process_choice(sub, full_path, uri, full_prov)
-                    
-        self._process_xpath_constraints(stmt, uri)
+
+        parent_path = full_path.rsplit('/', 1)[0]
+        link_uri = None
+        if parent_uri is not None and parent_path in self.class_paths:
+            # the Step 8 containment property <parent-path>/has<Child> that links the parent to this class
+            link_uri = self.ex[parent_path.lstrip('/') + '/has' + ''.join(w.capitalize() for w in name.split('-'))]
+        self._process_xpath_constraints(stmt, uri, parent_uri, link_uri=link_uri)
         return uri
 
     def _get_inline_enum_class(self, leaf_name: str, type_stmt: Any) -> URIRef:
@@ -1698,7 +1956,8 @@ SELECT $this WHERE {{
             parent_node_shape = self._ensure_node_shape(parent_uri)
             self.shacl_graph.add((parent_node_shape, SH.property, shape_uri))
 
-        self._process_xpath_constraints(stmt, uri)
+        self._process_xpath_constraints(stmt, uri, parent_uri,
+                                        prop_shape=self._property_shape_uri(parent_uri, prop_name) if parent_uri else None)
 
 
     def _process_leaf_list(self, stmt: Any, path: str, parent_uri: Optional[URIRef] = None, parent_prov: str = "") -> None:

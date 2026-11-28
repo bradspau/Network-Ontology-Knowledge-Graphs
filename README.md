@@ -121,7 +121,7 @@ Committed in `output/`; every `.ttl`/`.shacl` pair is reproduced exactly by the 
 
 | Output | Source | Triples (TBox / SHACL) |
 |---|---|---|
-| `ietf-model-python2.*` | all layers + `common/` | 14,735 / 8,761 |
+| `ietf-model-python2.*` | all layers + `common/` | 14,755 / 8,891 |
 | `ietf-network-topology@2018-02-26-python2.*` | RFC 8345 network-topology + imports | 423 / 388 |
 | `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 645 / 512 |
 | `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 578 / 567 |
@@ -133,6 +133,7 @@ The combined TBox has no references to undefined classes, identities or grouping
 
 - **Overlay references in partial TBoxes (by design).** The `ex:` pragmatics overlay always refers to the inventory classes it connects (`network-element`, `component`, `passive-device` and the cable `a-end` / `z-end` classes). A TBox built from only part of the YANG (network-topology only, SIMAP) therefore contains 7 references to inventory classes that are defined only in the combined TBox. They are defined in the combined TBox (and in any TBox that includes the inventory modules), which has no such references.
 - **Shared leaf properties.** Leaf properties are named by leaf name (`ex:name`, `ex:id`, ...), not by YANG path, so one property can come from many leaves. Several `rdfs:domain`/`rdfs:range` values would mean their *intersection* in OWL, so a property used in more than one class gets a single generated superclass instead (`sharedDomain:<prop>`, `sharedRange:<prop>`), and each original class is `rdfs:subClassOf` it. This uses only named classes, which Stardog's SL reasoner supports (no `owl:unionOf`). Several datatype ranges are widened to `rdfs:Literal`; SHACL keeps the exact constraints per class, with one property shape per class and property (`<class>/shape.<prop>`), so different leaves that share a property name don't merge their constraints. If a leaf name is used by both object-valued leaves (leafref, identityref, enumeration) and literal-valued ones, `ex:<name>` keeps the literal meaning and the object leaves use `ex:<name>-ref`, except names listed in `SHARED_LEAF_PROPERTY_KIND` in `yang4owl.py` (currently `class`, which keeps the object meaning; its literal leaves use `ex:class-value`). The split follows how the ABox uses each property. Per-path flags stay with the path's class: `owl:deprecated` and `ex:isStateData` (YANG `config false`, inherited from parent containers/lists as in YANG) are set on a container/list class for its own path, and on a shared leaf property only if *every* leaf using it is deprecated / state. Units work the same way: each class's SHACL property shape carries its leaf's YANG `units` (inherited from the typedef if the leaf has none) as `ex:unit`, e.g. `nwiGeo:shape.height ex:unit "meters"` and `niLocRack:shape.height ex:unit "millimeter"`, and the shared property has `ex:unit` only if all its leaves agree.
+- **YANG `must` / `when`.** Translated to SHACL `sh:sparql` constraints (reporting a node that is present while its condition is false) when the XPath stays on the node's parent: one-step sibling paths `../x`, `current()` / `.`, `derived-from(-or-self)(…, 'identity')`, `count(…) < N`, comparisons with literals or siblings, `not` / `and` / `or`. Paths that climb further (`../../x`), go into child containers (`../a/b`) or are absolute can't be followed in the flattened graph and are kept as `ex:yangMust` / `ex:yangWhen` annotations on the property shape (not enforced). Combined TBox: 39 conditions enforced, 10 kept as annotations. Each constraint carries the YANG text as `ex:yangExpression`.
 - The `yang/simap/` modules are corrected copies of the draft YANG (see the SIMAP note above and the comment header in each file); re-check them when newer draft revisions are published.
 
 ---
@@ -349,6 +350,7 @@ The converter uses [pyang](https://github.com/mbj4668/pyang) to parse and resolv
 | `enumeration` | Set of `owl:NamedIndividual` instances |
 | `rpc` / `notification` | Stub `owl:Class` nodes with I/O sub-classes |
 | XSD constraints (`range`, `pattern`, `length`) | SHACL `sh:NodeShape` / `sh:PropertyShape` |
+| `must` / `when` | SHACL `sh:sparql` constraint where the XPath is translatable, else an `ex:yangMust` / `ex:yangWhen` annotation (see Notes) |
 
 YANG to OWL/RDF Processing Map
 
@@ -370,7 +372,7 @@ YANG to OWL/RDF Processing Map
 | enum (Definition) | owl:Class & Named Individual | Categorical Hierarchy | N/A | N/A |
 | rpc | owl:Class | Functional Modelling | N/A | N/A |
 | notification | owl:Class | Functional Modelling | N/A | N/A |
-| must/when | sh:condition/sh:deactivated | Conditional Logic | Property/Class URI | N/A (SHACL Filter) |
+| must/when | `sh:sparql` constraint (translatable XPath) or `ex:yangMust`/`ex:yangWhen` annotation | Conditional Logic | Parent class NodeShape (leaf) / class NodeShape (container) | N/A (SHACL SPARQL) |
 | augment | Property injection + provenance | Monolithic integration | Augmented Target Class | Injected Node Class Type |
 | Child Containment | has[ChildName] (ObjectProperty) | Structural Integrity | Parent Class URI | Child Class URI |
 
