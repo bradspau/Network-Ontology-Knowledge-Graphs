@@ -66,6 +66,20 @@ python3 yang4owl.py --yang-root yang --only ietf-network-topology@2018-02-26.yan
     --output ietf-network-topology@2018-02-26-python2.ttl --html ietf-network-topology@2018-02-26.html
 ```
 
+#### Output files and options
+
+Each run writes `<name>.ttl`, `<name>.shacl` and, with `--html`, a parse-tree HTML file.
+
+- **Output location.** Generated files go into **`output/`** by default: a bare file name given to `--output` / `--html` is written to `--output-dir` (default `output`, created if missing). Use `--output-dir <dir>` to change it, or pass a path that includes a directory (`--output build/x.ttl`) or an absolute path to bypass it. The committed `output/` files are the results of the commands in this section.
+- **Namespace.** `--base-uri` is an input: use the namespace your ABox uses (`http://www.huawei.com/ontology` for the committed data).
+- **Raw mode.** Add `--raw` to skip the semantic overlays.
+
+`--modules` only names the "main" module for logging in a `--layer` run; it does not restrict what is converted (use `--only` for that). The older flat form `--yang-dir <dir>` still works and converts every `.yang` file in that directory.
+
+Module names in the generated URIs come from the **file name** (version suffix removed), not from the `module` statement, so keep file names equal to their module names.
+
+Layer outputs are close to, but not strictly, additive: leaf properties are named by leaf name only, so when a same-named leaf appears in another module the `isDefinedBy` attribution can change (a handful of triples per layer).
+
 #### SIMAP ontology
 
 The SIMAP modules are IETF drafts held in `yang/simap/`, outside the four layers, so `--layer` never includes them. Generate a SIMAP ontology explicitly with `--only`; its imports (`ietf-network`, `ietf-network-topology`, `ietf-yang-types`, `ietf-inet-types`) are found automatically in the other folders:
@@ -101,15 +115,9 @@ The combined output is exactly the union of the two separate TBoxes (no non-blan
 
 To refresh the SIMAP modules from a newer draft revision, extract the YANG with [`xym`](https://pypi.org/project/xym/) (`mkdir` the destination first; `xym` does not create it). Check which module `xym` wrote: drafts contain an illustrative snippet (with `/* … other statements … */` placeholders) in the early sections as well as the full module in the "YANG Module" section, and `xym` may pick the snippet. Then validate with `pyang -p <dir-with-ietf-network-etc> <module>.yang` and fix any errors before using it.
 
-Each run writes `<name>.ttl`, `<name>.shacl` and, with `--html`, a parse-tree HTML file. Generated files go into **`output/`** by default: a bare file name given to `--output` / `--html` is written to `--output-dir` (default `output`, created if missing). Use `--output-dir <dir>` to change it, or pass a path that includes a directory (`--output build/x.ttl`) or an absolute path to bypass it. The committed `output/` files are the results of the commands above. `--base-uri` is an input: use the namespace your ABox uses (`http://www.huawei.com/ontology` for the committed data). Output paths may include subdirectories, which are created automatically. Add `--raw` to skip the semantic overlays.
+#### Current outputs
 
-`--modules` only names the "main" module for logging in a `--layer` run; it does not restrict what is converted (use `--only` for that). The older flat form `--yang-dir <dir>` still works and converts every `.yang` file in that directory.
-
-Module names in the generated URIs come from the **file name** (version suffix removed), not from the `module` statement, so keep file names equal to their module names.
-
-Layer outputs are close to, but not strictly, additive: leaf properties are named by leaf name only, so when a same-named leaf appears in another module the `isDefinedBy` attribution can change (a handful of triples per layer).
-
-**Current outputs** (committed in `output/`; every `.ttl`/`.shacl` pair is reproduced exactly by the commands above):
+Committed in `output/`; every `.ttl`/`.shacl` pair is reproduced exactly by the commands above (the combined SIMAP example writes `ietf-simap-python2.*`, which is not committed):
 
 | Output | Source | Triples (TBox / SHACL) |
 |---|---|---|
@@ -121,9 +129,10 @@ Layer outputs are close to, but not strictly, additive: leaf properties are name
 
 The combined TBox has no references to undefined classes, identities or groupings in the ontology namespace.
 
-**Known limitations**
-- `yang/simap/` modules were extracted from the IETF drafts with `xym`-style extraction and then corrected so they parse (see the comment header in each file for the exact changes). The draft text itself contains the errors; re-extract when newer draft revisions are published.
-- SIMAP-only TBoxes still contain a few overlay terms that refer to inventory classes (for example `network-element`), because the semantic overlay is always applied unless `--raw` is used.
+#### Known limitations
+
+- The partial TBoxes (network-topology only, SIMAP) each contain 7 overlay terms that refer to inventory classes (for example `network-element`), because the semantic overlay is always applied unless `--raw` is used. The combined TBox has none.
+- The `yang/simap/` modules are corrected copies of the draft YANG (see the SIMAP note above and the comment header in each file); re-check them when newer draft revisions are published.
 
 ---
 
