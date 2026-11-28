@@ -698,6 +698,7 @@ class YANGToOWL:
 
         log.info("[Step 3] Registering module namespaces...")
         self._register_module_namespaces()
+        self._register_all_typedefs()
 
         log.info("[Step 4] ⭐ Processing grouping definitions as OWL abstract classes...")
         self._process_grouping_definitions()
@@ -1005,6 +1006,19 @@ SELECT $this WHERE {{
                 elif keyword == 'leaf': self._process_leaf(stmt, normalized_path)
             elif keyword == 'augment':
                 self.deferred_augments.append((self.current_module_name, stmt))
+
+    def _register_all_typedefs(self) -> None:
+        """Register every module's top-level typedefs before any data tree or grouping is walked,
+        so a typedef from a module that sorts later (e.g. yang:gauge64 used by ietf-interfaces)
+        resolves to its real base type instead of the xsd:string fallback."""
+        count = 0
+        for module_name, module in self.resolver.modules.items():
+            mod = extract_module_name(module_name)
+            for stmt in getattr(module, 'substmts', []):
+                if getattr(stmt, 'keyword', None) == 'typedef' and hasattr(stmt, 'arg'):
+                    self.type_resolver.register_typedef(mod, stmt.arg, stmt)
+                    count += 1
+        log.info(f"  ✓ Pre-registered {count} typedefs from {len(self.resolver.modules)} modules")
 
     def _process_typedef(self, stmt: Any) -> None:
         if hasattr(stmt, 'arg'): self.type_resolver.register_typedef(self.current_module_name, stmt.arg, stmt)
