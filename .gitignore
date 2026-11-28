@@ -3,3 +3,9 @@ venv/
 .venv/
 __pycache__/
 *.pyc
+
+# Claude Code files (local only)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.claude.local.md
