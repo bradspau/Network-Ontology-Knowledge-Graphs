@@ -315,9 +315,9 @@ niLocRack:rack-location a owl:Class ;
 
 ```bash
 python3 yang4owl.py \
-    --yang-dir ./yang_models \
-    --modules ietf-ni-location.yang \
-    --base-uri http://www.huawei.com/ontology \
+    --yang-dir ./yang-ivy \
+    --modules ietf-ni-location-txt.yang \
+    --base-uri http://example.org/ontology \
     --output ietf-model-python2.ttl \
     --html ietf-model-python2.html
 ```
@@ -327,8 +327,8 @@ Output files are written to the path specified in `--output`. If a relative path
 To bypass semantic overlays and obtain a raw TBox representation from the YANG:
 
 ```bash
-python3 yang4owl.py --yang-dir ./yang_models --modules ietf-ni-location.yang \
-    --base-uri http://www.huawei.com/ontology --output ietf-model-python2.ttl --raw
+python3 yang4owl.py --yang-dir ./yang-ivy --modules ietf-ni-location-txt.yang \
+    --base-uri http://example.org/ontology --output ietf-model-python2.ttl --raw
 ```
 
 ---
@@ -653,26 +653,29 @@ For **AI grounding and automated reasoning**, the enriched OWL knowledge graph i
 ## Repository Structure
 
 ```
-owl4yang/
-├── yang4owl.py                  # TBox converter (v4.7.35)
-├── yang_models/                 # IETF YANG source files
-│   ├── ietf-network-inventory   # Active device inventory (ietf-network-inventory)
-│   ├── ietf-nwi-passive-inventory  # Passive OSP inventory
-│   ├── ietf-ni-location         # Location and rack augmentation
-│   ├── ietf-hardware            # Hardware component model
-│   ├── ietf-network             # Base network topology (RFC 8345)
-│   ├── ietf-network-topology    # Base topology links/TPs (RFC 8345)
-│   ├── ietf-l2-topology         # L2 topology augmentation (RFC 8944)
-│   ├── ietf-l2vpn-ntw           # L2VPN network management (RFC 9291)
-│   ├── ietf-l2vpn-svc           # L2VPN customer service delivery (RFC 8466)
-│   └── ...                      # Supporting modules (iana-hardware, ietf-inet-types, etc.)
-├── yang_docs/                   # Supporting RFC documentation
-├── output/                      # Generated output — gitignored
-│   ├── *.ttl                    # OWL TBox (Turtle)
-│   ├── *.shacl                  # SHACL validation shapes
-│   └── *.html                   # HTML parse-tree visualisation
+Network-Ontology-Knowledge-Graphs/
+├── yang4owl.py                  # TBox converter + ABox enricher (v4.7.35)
+├── requirements.txt             # Python dependencies (pyang, rdflib)
+├── yang-ivy/                    # IETF YANG source files (inventory, passive inventory,
+│                                #   location, hardware, L2 topology, power & energy, types)
+├── simap-yang/                  # SIMAP topology YANG + RFC 8345 base modules
+├── yang-ivy-tree/               # pyang tree output for the inventory/topology modules
+├── data-sets/                   # ABox instance data (real network build)
+│   ├── ietf-data.ttls           # Main ABox, RDF-star (Turtle-star)
+│   ├── layer2_network_service.ttls  # L2VPN (RFC 9291) / customer service (RFC 8466) data
+│   ├── chassis-instance-data.ttl
+│   ├── rack-row-data.ttl
+│   └── power-energy-data.ttl
+├── ietf-model-python2.{ttl,shacl,html}                  # Generated TBox / SHACL / parse tree
+├── ietf-network-topology@2018-02-26-python2.{ttl,shacl} # Generated TBox for RFC 8345 topology
+├── ietf-simap-topology-02-python2.{ttl,shacl}           # Generated TBox for SIMAP topology
+├── simap-ontology-python.ttl, ietf124-simap-rdfs-schema.ttl  # SIMAP ontology references
+├── eurecom/yang2rdf/mapping/    # yang2rdf (KG-Morph) mapping reference
 └── README.md
 ```
+
+> **Note:** The `ietf-l2vpn-ntw` (RFC 9291) and `ietf-l2vpn-svc` (RFC 8466) YANG modules are not committed. Their TBox content is part of `ietf-model-python2.ttl`; place the `.yang` files in `yang-ivy/` to regenerate it.
+> `.ttls` files use RDF-star and require an RDF-star capable parser (Stardog, Jena, RDF4J); plain `rdflib` cannot load `ietf-data.ttls`.
 
 ---
 
@@ -680,19 +683,21 @@ owl4yang/
 
 ### Prerequisites
 
+Python 3.9+. The base namespace is an input, not hard-coded: pass `--base-uri` and make sure it matches the namespace used in your ABox (the committed data uses `http://www.huawei.com/ontology`).
+
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install pyang rdflib
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt   # pyang (YANG parser) + rdflib (RDF graph/Turtle)
 ```
 
 ### 1. Generate the TBox
 
 ```bash
 python3 yang4owl.py \
-    --yang-dir ./yang_models \
-    --modules ietf-ni-location.yang \
-    --base-uri http://www.huawei.com/ontology \
+    --yang-dir ./yang-ivy \
+    --modules ietf-ni-location-txt.yang \
+    --base-uri http://example.org/ontology \
     --output ietf-model.ttl \
     --html ietf-model.html
 ```
@@ -701,15 +706,15 @@ Output goes to the path given in `--output`. Subdirectories are created automati
 
 ```bash
 # Write into ./output/ subdirectory:
-python3 yang4owl.py --yang-dir ./yang_models --modules ietf-ni-location.yang \
-    --base-uri http://www.huawei.com/ontology --output output/ietf-model.ttl
+python3 yang4owl.py --yang-dir ./yang-ivy --modules ietf-ni-location-txt.yang \
+    --base-uri http://example.org/ontology --output output/ietf-model.ttl
 ```
 
 To bypass semantic overlays and obtain a raw TBox:
 
 ```bash
-python3 yang4owl.py --yang-dir ./yang_models --modules ietf-ni-location.yang \
-    --base-uri http://www.huawei.com/ontology --output ietf-model.ttl --raw
+python3 yang4owl.py --yang-dir ./yang-ivy --modules ietf-ni-location-txt.yang \
+    --base-uri http://example.org/ontology --output ietf-model.ttl --raw
 ```
 
 ### 2. Load TBox
@@ -730,7 +735,7 @@ It is recommended to load the TBox and ABox data into different named graphs. Wh
 
 ```bash
 stardog data add --named-graph ietf:tbox mydb ietf-model-python2.ttl
-stardog data add --named-graph ietf:abox mydb ietf-data.ttl
+stardog data add --named-graph ietf:abox mydb data-sets/ietf-data.ttlss
 ```
 
 > **Note:** Queries using `ex:rolePriority` must include `FROM <ietf:tbox>` in addition to `FROM <ietf:abox>`, as priority values are defined in the TBox.
