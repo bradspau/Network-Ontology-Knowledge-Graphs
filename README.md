@@ -121,7 +121,7 @@ Committed in `output/`; every `.ttl`/`.shacl` pair is reproduced exactly by the 
 
 | Output | Source | Triples (TBox / SHACL) |
 |---|---|---|
-| `ietf-model-python2.*` | all layers + `common/` | 12,810 / 6,642 |
+| `ietf-model-python2.*` | all layers + `common/` | 12,787 / 6,642 |
 | `ietf-network-topology@2018-02-26-python2.*` | RFC 8345 network-topology + imports | 371 / 341 |
 | `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 568 / 432 |
 | `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 509 / 515 |

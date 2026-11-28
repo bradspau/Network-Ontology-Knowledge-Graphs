@@ -492,6 +492,10 @@ class YANGToOWL:
         self.ex = Namespace(self.base_uri + '/')
         self.resolver = YANGDependencyResolver(self.yang_dir)
         self.type_resolver = YANGTypeResolver()
+        # Leaf properties are shared by leaf name (self.ex[name]), so one property can come from
+        # current and deprecated YANG leaves. Record each contributing leaf's status and mark the
+        # property owl:deprecated only if all of them are deprecated/obsolete (see _apply_leaf_deprecation).
+        self.leaf_deprecation: Dict[URIRef, List[bool]] = {}
         
         # Dual Graph Architecture: Separate standard OWL and SHACL rules
         self.graph = Graph()
@@ -865,7 +869,8 @@ class YANGToOWL:
         # --- END OF CUSTOM TBOX PATCH ---
         # ==========================================
         shacl_file = str(Path(output_file).with_suffix('.shacl'))
-        
+
+        self._apply_leaf_deprecation()
         self._bind_ontology_prefixes()
         self._autobind_missing_prefixes()
         log.info(f"\n[Output] Saving Core OWL Ontology to {output_file}...")
@@ -1139,6 +1144,16 @@ SELECT $this WHERE {{
         self._process_xpath_constraints(stmt, uri)
         return uri
 
+    def _apply_leaf_deprecation(self) -> None:
+        """Mark a shared leaf property owl:deprecated only if every YANG leaf mapped to it is
+        deprecated/obsolete. Deprecation of a single schema path is carried by its container/list class."""
+        count = 0
+        for uri, flags in self.leaf_deprecation.items():
+            if flags and all(flags):
+                self.graph.add((uri, OWL.deprecated, Literal(True, datatype=XSD.boolean)))
+                count += 1
+        log.info(f"  ✓ Leaf properties marked owl:deprecated (all contributing leaves deprecated): {count}")
+
     def _process_list(self, stmt: Any, path: str, parent_uri: Optional[URIRef] = None, parent_prov: str = "") -> None:
         if not hasattr(stmt, 'arg'): return
         name = stmt.arg
@@ -1164,6 +1179,8 @@ SELECT $this WHERE {{
                     is_config = False
                 elif sub.keyword == 'key' and hasattr(sub, 'arg'):
                     key_names = sub.arg.split()
+                elif sub.keyword == 'status' and getattr(sub, 'arg', '') in ('deprecated', 'obsolete'):
+                    self.graph.add((uri, OWL.deprecated, Literal(True, datatype=XSD.boolean)))
 
         if not is_config:
             self.graph.add((uri, self.ex.isStateData, Literal(True, datatype=XSD.boolean)))
@@ -1367,9 +1384,8 @@ SELECT $this WHERE {{
 
         if not is_config:
             self.graph.add((uri, self.ex.isStateData, Literal(True, datatype=XSD.boolean)))
-            
-        if status_val in ('deprecated', 'obsolete'):
-            self.graph.add((uri, OWL.deprecated, Literal(True, datatype=XSD.boolean)))
+
+        self.leaf_deprecation.setdefault(uri, []).append(status_val in ('deprecated', 'obsolete'))
 
         # 3. Pure SHACL Property Shape
         if parent_uri and not self.leafref_resolver.is_leafref(resolved_type_stmt):
