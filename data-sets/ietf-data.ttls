@@ -75402,6 +75402,38 @@ ex:TP_BNG_1 a nw-node:termination-point ;
     ] .
 
 
+# --- L2 network holding the termination points (RFC 8345 + RFC 8944) ---
+# RFC 8944 allows L2 termination-point attributes only in a network whose network-types
+# contains l2-topology, so the termination points above live in this network's nodes.
+ex:L2_Networks a <http://www.huawei.com/ontology/ietf-network/networks> ;
+    <http://www.huawei.com/ontology/ietf-network/networks/hasNetwork> ex:L2_Access_Network .
+
+ex:L2_Access_Network a <http://www.huawei.com/ontology/ietf-network/networks/network> ;
+    ex:network-id "l2-access-network"^^xsd:anyURI ;
+    net:hasNetworkTypes ex:L2_Access_Network_Types ;
+    net:hasNode ex:Node_ONT , ex:Node_OLT , ex:Node_Switch , ex:Node_BNG .
+
+ex:L2_Access_Network_Types a net:network-types ;
+    <http://www.huawei.com/ontology/ietf-network/networks/network/network-types/hasL2Topology> ex:L2_Access_Network_L2_Topology .
+
+ex:L2_Access_Network_L2_Topology a <http://www.huawei.com/ontology/ietf-network/networks/network/network-types/l2-topology> .
+
+ex:Node_ONT a net:node ;
+    ex:node-id "ont"^^xsd:anyURI ;
+    nw-node:hasTerminationPoint ex:TP_ONT_UNI .
+
+ex:Node_OLT a net:node ;
+    ex:node-id "olt"^^xsd:anyURI ;
+    nw-node:hasTerminationPoint ex:TP_OLT_PON , ex:TP_OLT_Uplink .
+
+ex:Node_Switch a net:node ;
+    ex:node-id "switch"^^xsd:anyURI ;
+    nw-node:hasTerminationPoint ex:TP_SW_Port1 , ex:TP_SW_Port24 .
+
+ex:Node_BNG a net:node ;
+    ex:node-id "bng"^^xsd:anyURI ;
+    nw-node:hasTerminationPoint ex:TP_BNG_1 .
+
 # ====================================================================
 # 3. RFC 9291 L2NM — Network Implementation
 #
