@@ -383,6 +383,8 @@ niLocRack:rack-location a owl:Class ;
     prov:wasAttributedTo modu:ietf-ni-location .
 ```
 
+---
+
 ## The Traversal Problem: Direct YANG→OWL vs YANG
 
 ### Traversal in Native YANG
