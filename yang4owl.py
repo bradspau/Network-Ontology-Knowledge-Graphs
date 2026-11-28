@@ -2605,7 +2605,7 @@ def main():
     log.info(f" Raw Mode       : {args.raw_mode}")
     log.info("")
 
-    converter = YANGToOWL(yang_dir, args.base_uri)
+    converter = YANGToOWL(yang_dir, args.base_uri, raw_mode=args.raw_mode)
     converter.convert(args.modules, output_file)
 
     if args.html_output:
