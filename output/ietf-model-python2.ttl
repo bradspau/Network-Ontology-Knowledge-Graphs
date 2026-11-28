@@ -23,16 +23,16 @@
 @prefix entr: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/> .
 @prefix ex: <http://www.huawei.com/ontology/> .
 @prefix exteCoId: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-profiles/valid-provider-identifiers/external-connectivity-identifier/> .
-@prefix extrVp: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/vpn-service/extranet-vpns/> .
-@prefix extrVp2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/vpn-service/extranet-vpns/extranet-vpn/> .
-@prefix filt: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/filters/> .
-@prefix filt2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/filters/filter/> .
+@prefix extrVp: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/vpn-service/extranet-vpns/extranet-vpn/> .
+@prefix extrVp2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/vpn-service/extranet-vpns/> .
+@prefix filt: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/filters/filter/> .
+@prefix filt2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/vpn-policy/entries/filters/> .
 @prefix forwPrId: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-profiles/valid-provider-identifiers/forwarding-profile-identifier/> .
 @prefix grou: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/groups/> .
-@prefix grou2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/access-diversity/groups/group/> .
-@prefix grou3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/group/> .
+@prefix grou2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/group/> .
+@prefix grou3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-diversity/groups/group/> .
 @prefix grou4: <http://www.huawei.com/ontology/ietf-netconf-acm/nacm/groups/group/> .
-@prefix grou5: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-diversity/groups/group/> .
+@prefix grou5: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/access-diversity/groups/group/> .
 @prefix grpGeo: <http://www.huawei.com/ontology/grouping/ietf-geo-location/> .
 @prefix grpL2t: <http://www.huawei.com/ontology/grouping/ietf-l2-topology/> .
 @prefix grpNet: <http://www.huawei.com/ontology/grouping/ietf-network/> .
@@ -57,8 +57,8 @@
 @prefix ianaHw: <http://www.huawei.com/ontology/identity/iana-hardware/> .
 @prefix ianaIfId: <http://www.huawei.com/ontology/identity/iana-if-type/> .
 @prefix ianaPsTy: <http://www.huawei.com/ontology/identity/iana-pseudowire-types/> .
-@prefix ieeeDoTy: <http://www.huawei.com/ontology/identity/ieee802-dot1q-types/> .
-@prefix ieeeDoTy2: <http://www.huawei.com/ontology/grouping/ieee802-dot1q-types/> .
+@prefix ieeeDoTy: <http://www.huawei.com/ontology/grouping/ieee802-dot1q-types/> .
+@prefix ieeeDoTy2: <http://www.huawei.com/ontology/identity/ieee802-dot1q-types/> .
 @prefix ieeeDoTy3: <http://www.huawei.com/ontology/types/ieee802-dot1q-types/> .
 @prefix ietfEtSe: <http://www.huawei.com/ontology/identity/ietf-ethernet-segment/> .
 @prefix ietfEtSe2: <http://www.huawei.com/ontology/ietf-ethernet-segment/> .
@@ -77,8 +77,8 @@
 @prefix ietfVpCo2: <http://www.huawei.com/ontology/grouping/ietf-vpn-common/> .
 @prefix inetIpVer: <http://www.huawei.com/ontology/types/ietf-inet-types/ip-version/> .
 @prefix inetTypes: <http://www.huawei.com/ontology/types/ietf-inet-types/> .
-@prefix inte: <http://www.huawei.com/ontology/ietf-interfaces/interfaces/> .
-@prefix inte2: <http://www.huawei.com/ontology/ietf-interfaces/interfaces-state/interface/> .
+@prefix inte: <http://www.huawei.com/ontology/ietf-interfaces/interfaces-state/interface/> .
+@prefix inte2: <http://www.huawei.com/ontology/ietf-interfaces/interfaces/> .
 @prefix inte3: <http://www.huawei.com/ontology/ietf-interfaces/interfaces/interface/> .
 @prefix inteSt: <http://www.huawei.com/ontology/ietf-interfaces/interfaces-state/> .
 @prefix l2esSeg: <http://www.huawei.com/ontology/ietf-ethernet-segment/ethernet-segments/> .
@@ -189,8 +189,8 @@
 @prefix mepUpDo: <http://www.huawei.com/ontology/types/ietf-l2vpn-svc/mep-up-down/> .
 @prefix mepUpDo2: <http://www.huawei.com/ontology/types/ietf-l2vpn-ntw/mep-up-down/> .
 @prefix modu: <http://www.huawei.com/ontology/module/> .
-@prefix mult: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/active-global-parameters-profiles/global-parameters-profile/multicast/> .
-@prefix mult2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/multicast/> .
+@prefix mult: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/multicast/> .
+@prefix mult2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/active-global-parameters-profiles/global-parameters-profile/multicast/> .
 @prefix multGpAdMa: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
 @prefix multGpAdMa2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/service/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
 @prefix multGpAdMa3: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/broadcast-unknown-unicast-multicast/multicast-gp-address-mapping/> .
@@ -267,8 +267,8 @@
 @prefix sharedDomain: <http://www.huawei.com/ontology/shared-domain/> .
 @prefix sharedRange: <http://www.huawei.com/ontology/shared-range/> .
 @prefix siteDi: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-diversity/> .
-@prefix stat: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/status/> .
-@prefix stat2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/status/> .
+@prefix stat: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/status/> .
+@prefix stat2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/status/> .
 @prefix stat3: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/status/> .
 @prefix untaIn: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/untagged-interface/> .
 @prefix valiPrId: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-profiles/valid-provider-identifiers/> .
@@ -277,8 +277,8 @@
 @prefix vpnPo2: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/vpn-policies/> .
 @prefix vpnPr: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-profiles/> .
 @prefix vpnSe: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/> .
-@prefix vpnTa: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/vpn-target/> .
-@prefix vpnTa2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/bgp-auto-discovery/vpn-target/> .
+@prefix vpnTa: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/bgp-auto-discovery/vpn-target/> .
+@prefix vpnTa2: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/global-parameters-profiles/global-parameters-profile/vpn-target/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix y17: <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/sites/site/site-network-accesses/site-network-access/connection/oam/y-1731/> .
 @prefix y172: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/vpn-network-accesses/vpn-network-access/ethernet-service-oam/y-1731/> .
@@ -493,6 +493,7 @@ groups the customer is managing.""" ;
 
 ex:alternate-system a owl:DatatypeProperty ;
     rdfs:label "alternate-system" ;
+    ex:isStateData true ;
     rdfs:comment """The system in which the astronomical body and
 geodetic-datum is defined.  Normally, this value is not
 present and the system is the natural universe; however,
@@ -563,6 +564,7 @@ scope of this document.""" ;
 
 ex:astronomical-body a owl:DatatypeProperty ;
     rdfs:label "astronomical-body" ;
+    ex:isStateData true ;
     rdfs:comment """An astronomical body as named by the International
 Astronomical Union (IAU) or according to the alternate
 system if specified.  Examples include 'sun' (our star),
@@ -581,6 +583,7 @@ included.""" ;
 
 ex:attenuation a owl:DatatypeProperty ;
     rdfs:label "attenuation" ;
+    ex:isStateData true ;
     ex:unit "dB" ;
     rdfs:comment "The fiber attenuation in dB." ;
     rdfs:domain cab:optical-cable ;
@@ -778,6 +781,7 @@ ex:c-tag a owl:DatatypeProperty ;
 
 ex:cable-role a owl:ObjectProperty ;
     rdfs:label "cable-role" ;
+    ex:isStateData true ;
     rdfs:comment "Role of cable." ;
     rdfs:domain nwi:cable ;
     rdfs:isDefinedBy modu:ietf-nwi-passive-inventory ;
@@ -787,6 +791,7 @@ ex:cable-role a owl:ObjectProperty ;
 
 ex:cable-type a owl:ObjectProperty ;
     rdfs:label "cable-type" ;
+    ex:isStateData true ;
     rdfs:comment "Type of cable." ;
     rdfs:domain nwi:cable ;
     rdfs:isDefinedBy modu:ietf-nwi-passive-inventory ;
@@ -913,6 +918,7 @@ ingress service frames having CE-VLAN IDs 1 through 4094.""" ;
 
 ex:channel-id a owl:DatatypeProperty ;
     rdfs:label "channel-id" ;
+    ex:isStateData true ;
     rdfs:comment """Unique identifier for the breakout channel within the
 scope of the parent port.""" ;
     rdfs:domain nwit-s-bo:breakout-channel ;
@@ -923,6 +929,7 @@ scope of the parent port.""" ;
 
 ex:child a owl:ObjectProperty ;
     rdfs:label "child" ;
+    ex:isStateData true ;
     ex:xpathPath "../../location/id" ;
     rdfs:comment "The name of the contained child locations." ;
     rdfs:domain nwiLocs:location ;
@@ -974,6 +981,7 @@ internal to the administration.""" ;
 
 ex:class-value a owl:DatatypeProperty ;
     rdfs:label "class-value" ;
+    ex:isStateData true ;
     rdfs:comment "The type of the component." ;
     rdfs:domain nwiComps:component ;
     prov:wasDerivedFrom "nwi:class?leaf" .
@@ -1007,6 +1015,7 @@ ex:color-type a owl:ObjectProperty ;
 
 ex:column-number a owl:DatatypeProperty ;
     rdfs:label "column-number" ;
+    ex:isStateData true ;
     rdfs:comment """Identifies the physical location of the rack within
 the column.""" ;
     rdfs:domain niLocRack:rack-location ;
@@ -1024,6 +1033,7 @@ ex:comment a owl:DatatypeProperty ;
 
 ex:component-id a owl:DatatypeProperty ;
     rdfs:label "component-id" ;
+    ex:isStateData true ;
     rdfs:comment """An identifier that uniquely identifies the component
 in a node.""" ;
     rdfs:domain nwiComps:component ;
@@ -1032,6 +1042,7 @@ in a node.""" ;
 
 ex:component-ref a owl:ObjectProperty ;
     rdfs:label "component-ref" ;
+    ex:isStateData true ;
     ex:xpathPath "/nwi:network-inventory/nwi:network-elements/nwi:network-element[nwi:ne-id=current()/../ne-ref]/nwi:components/nwi:component/nwi:component-id" ;
     rdfs:comment """Referenced connected active device's component,
 e.g. port component.""",
@@ -1070,6 +1081,7 @@ ex:control-word-negotiation a owl:DatatypeProperty ;
 
 ex:coord-accuracy a owl:DatatypeProperty ;
     rdfs:label "coord-accuracy" ;
+    ex:isStateData true ;
     rdfs:comment """The accuracy of the latitude/longitude pair for
 ellipsoidal coordinates, or the X, Y, and Z components
 for Cartesian coordinates.  When coord-accuracy is
@@ -1138,6 +1150,7 @@ Expressed as ISO ALPHA-2 code.""" ;
 
 ex:custom-tags a owl:DatatypeProperty ;
     rdfs:label "custom-tags" ;
+    ex:isStateData true ;
     rdfs:comment """Customized tags, e.g. RFID, QR code that are
 attached to the device.""" ;
     rdfs:domain nwi:passive-device ;
@@ -1249,6 +1262,7 @@ ex:deny-site a owl:ObjectProperty ;
 
 ex:depth a owl:DatatypeProperty ;
     rdfs:label "depth" ;
+    ex:isStateData true ;
     ex:unit "millimeter" ;
     rdfs:comment "Rack depth." ;
     rdfs:domain niLocRacks:rack ;
@@ -1259,7 +1273,6 @@ ex:depth a owl:DatatypeProperty ;
 
 ex:description a owl:DatatypeProperty ;
     rdfs:label "description" ;
-    ex:isStateData true ;
     rdfs:comment """A textual description of the VPN network
 access.""",
         """A textual description of the component.  This node should
@@ -1336,6 +1349,7 @@ ex:device-reference a owl:ObjectProperty ;
 
 ex:device-type a owl:ObjectProperty ;
     rdfs:label "device-type" ;
+    ex:isStateData true ;
     rdfs:comment "Type of connected device.",
         "Type of passive device." ;
     rdfs:domain sharedDomain:device-type ;
@@ -1408,6 +1422,7 @@ enabled.""" ;
 
 ex:discontinuity-time a owl:DatatypeProperty ;
     rdfs:label "discontinuity-time" ;
+    ex:isStateData true ;
     rdfs:comment """The time on the most recent occasion at which any one or
 more of this interface's counters suffered a
 discontinuity.  If no such discontinuities have occurred
@@ -1810,6 +1825,7 @@ ex:export-policy a owl:DatatypeProperty ;
 
 ex:fiber-core-num a owl:DatatypeProperty ;
     rdfs:label "fiber-core-num" ;
+    ex:isStateData true ;
     rdfs:comment "Number of fiber cores within the cable.",
         "Number of fiber cores within the port." ;
     rdfs:domain sharedDomain:fiber-core-num ;
@@ -1821,6 +1837,7 @@ ex:fiber-core-num a owl:DatatypeProperty ;
 
 ex:fiber-type a owl:ObjectProperty ;
     rdfs:label "fiber-type" ;
+    ex:isStateData true ;
     rdfs:comment "Type of fiber contained in the cable." ;
     rdfs:domain cab:optical-cable ;
     rdfs:isDefinedBy modu:ietf-nwi-passive-inventory ;
@@ -1936,6 +1953,7 @@ ex:garp-mrp a owl:ObjectProperty ;
 
 ex:geodetic-datum a owl:DatatypeProperty ;
     rdfs:label "geodetic-datum" ;
+    ex:isStateData true ;
     rdfs:comment """A geodetic-datum defining the meaning of latitude,
 longitude, and height.  The default when the
 astronomical body is 'earth' is 'wgs-84', which is
@@ -1989,79 +2007,79 @@ ex:group-name a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:lag-interface?container/l2vpn-ntw:split-horizon?container/l2vpn-ntw:group-name?leaf" .
 
-ieeeDoTy2:base-gate-control-entries a owl:Class ;
+ieeeDoTy:base-gate-control-entries a owl:Class ;
     rdfs:label "base-gate-control-entries" ;
     rdfs:comment "Grouping definition: base-gate-control-entries",
         "Grouping of gate control entries." .
 
-ieeeDoTy2:bridge-port-statistics-grouping a owl:Class ;
+ieeeDoTy:bridge-port-statistics-grouping a owl:Class ;
     rdfs:label "bridge-port-statistics-grouping" ;
     rdfs:comment "Grouping definition: bridge-port-statistics-grouping",
         "Grouping of bridge port statistics." .
 
-ieeeDoTy2:dot1q-tag-classifier-grouping a owl:Class ;
+ieeeDoTy:dot1q-tag-classifier-grouping a owl:Class ;
     rdfs:label "dot1q-tag-classifier-grouping" ;
     rdfs:comment """A grouping which represents an 802.1Q VLAN, matching both the
 EtherType and a single VLAN ID.""",
         "Grouping definition: dot1q-tag-classifier-grouping" .
 
-ieeeDoTy2:dot1q-tag-or-any-classifier-grouping a owl:Class ;
+ieeeDoTy:dot1q-tag-or-any-classifier-grouping a owl:Class ;
     rdfs:label "dot1q-tag-or-any-classifier-grouping" ;
     rdfs:comment """A grouping which represents an 802.1Q VLAN, matching both the
 EtherType and a single VLAN ID or 'any' to match on any VLAN ID.""",
         "Grouping definition: dot1q-tag-or-any-classifier-grouping" .
 
-ieeeDoTy2:dot1q-tag-ranges-classifier-grouping a owl:Class ;
+ieeeDoTy:dot1q-tag-ranges-classifier-grouping a owl:Class ;
     rdfs:label "dot1q-tag-ranges-classifier-grouping" ;
     rdfs:comment """A grouping which represents an 802.1Q VLAN that matches a range of
 VLAN IDs.""",
         "Grouping definition: dot1q-tag-ranges-classifier-grouping" .
 
-ieeeDoTy2:dot1q-tag-ranges-or-any-classifier-grouping a owl:Class ;
+ieeeDoTy:dot1q-tag-ranges-or-any-classifier-grouping a owl:Class ;
     rdfs:label "dot1q-tag-ranges-or-any-classifier-grouping" ;
     rdfs:comment """A grouping which represents an 802.1Q VLAN, matching both the
 EtherType and a single VLAN ID, ordered list of ranges, or 'any' to
 match on any VLAN ID.""",
         "Grouping definition: dot1q-tag-ranges-or-any-classifier-grouping" .
 
-ieeeDoTy2:pcp-decoding-table-grouping a owl:Class ;
+ieeeDoTy:pcp-decoding-table-grouping a owl:Class ;
     rdfs:label "pcp-decoding-table-grouping" ;
     rdfs:comment "Grouping definition: pcp-decoding-table-grouping",
         """The Priority Code Point decoding table enables the decoding of the
 priority and drop-eligible parameters from the PCP.""" .
 
-ieeeDoTy2:pcp-encoding-table-grouping a owl:Class ;
+ieeeDoTy:pcp-encoding-table-grouping a owl:Class ;
     rdfs:label "pcp-encoding-table-grouping" ;
     rdfs:comment "Grouping definition: pcp-encoding-table-grouping",
         """The Priority Code Point encoding table encodes the priority and
 drop-eligible parameters in the PCP field of the VLAN tag.""" .
 
-ieeeDoTy2:port-map-grouping a owl:Class ;
+ieeeDoTy:port-map-grouping a owl:Class ;
     rdfs:label "port-map-grouping" ;
     rdfs:comment """A set of control indicators, one for each Port. A Port Map,
 containing a control element for each outbound Port""",
         "Grouping definition: port-map-grouping" .
 
-ieeeDoTy2:priority-regeneration-table-grouping a owl:Class ;
+ieeeDoTy:priority-regeneration-table-grouping a owl:Class ;
     rdfs:label "priority-regeneration-table-grouping" ;
     rdfs:comment "Grouping definition: priority-regeneration-table-grouping",
         """The priority regeneration table provides the ability to map incoming
 priority values on a per-Port basis, under management control.""" .
 
-ieeeDoTy2:service-access-priority-table-grouping a owl:Class ;
+ieeeDoTy:service-access-priority-table-grouping a owl:Class ;
     rdfs:label "service-access-priority-table-grouping" ;
     rdfs:comment "Grouping definition: service-access-priority-table-grouping",
         """The Service Access Priority Table associates a received priority with
 a service access priority.""" .
 
-ieeeDoTy2:traffic-class-table-grouping a owl:Class ;
+ieeeDoTy:traffic-class-table-grouping a owl:Class ;
     rdfs:label "traffic-class-table-grouping" ;
     rdfs:comment "Grouping definition: traffic-class-table-grouping",
         """The Traffic Class Table models the operations that can be
 performed on, or can inquire about, the current contents of the
 Traffic Class Table (8.6.6) for a given Port.""" .
 
-ieeeDoTy2:transmission-selection-table-grouping a owl:Class ;
+ieeeDoTy:transmission-selection-table-grouping a owl:Class ;
     rdfs:label "transmission-selection-table-grouping" ;
     rdfs:comment "Grouping definition: transmission-selection-table-grouping",
         """The Transmission Selection Algorithm Table models the operations that
@@ -2295,12 +2313,12 @@ ex:has_external-connectivity-identifier a owl:ObjectProperty ;
 ex:has_extranet-vpn a owl:ObjectProperty ;
     rdfs:label "has extranet-vpn" ;
     rdfs:domain l2svcVpnSvc:extranet-vpns ;
-    rdfs:range extrVp:extranet-vpn .
+    rdfs:range extrVp2:extranet-vpn .
 
 ex:has_filter a owl:ObjectProperty ;
     rdfs:label "has filter" ;
     rdfs:domain entr:filters ;
-    rdfs:range filt:filter .
+    rdfs:range filt2:filter .
 
 ex:has_forwarding-profile-identifier a owl:ObjectProperty ;
     rdfs:label "has forwarding-profile-identifier" ;
@@ -2534,6 +2552,7 @@ ex:has_y-1731 a owl:ObjectProperty ;
 
 ex:height a owl:DatatypeProperty ;
     rdfs:label "height" ;
+    ex:isStateData true ;
     ex:unit "meters",
         "millimeter" ;
     rdfs:comment """Height from a reference 0 value.  The precision and
@@ -2548,6 +2567,7 @@ ex:height a owl:DatatypeProperty ;
 
 ex:height-accuracy a owl:DatatypeProperty ;
     rdfs:label "height-accuracy" ;
+    ex:isStateData true ;
     ex:unit "meters" ;
     rdfs:comment """The accuracy of the height value for ellipsoidal
 coordinates; this value is not used with Cartesian
@@ -5567,67 +5587,67 @@ ianaPsTy:wildcard a ianaPsTy:iana-pw-types,
     rdfs:subClassOf ianaPsTy:iana-pw-types ;
     prov:wasDerivedFrom "iana-pw-types:wildcard?identity" .
 
-ieeeDoTy:asynchronous-traffic-shaping a ieeeDoTy:transmission-selection-algorithm,
+ieeeDoTy2:asynchronous-traffic-shaping a ieeeDoTy2:transmission-selection-algorithm,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "asynchronous-traffic-shaping" ;
     rdfs:comment "Indicates the asynchronous transmission selection algorithm." ;
-    rdfs:subClassOf ieeeDoTy:transmission-selection-algorithm ;
+    rdfs:subClassOf ieeeDoTy2:transmission-selection-algorithm ;
     prov:wasDerivedFrom "dot1q-types:asynchronous-traffic-shaping?identity" .
 
-ieeeDoTy:c-vlan a ieeeDoTy:dot1q-vlan-type,
+ieeeDoTy2:c-vlan a ieeeDoTy2:dot1q-vlan-type,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "c-vlan" ;
     rdfs:comment "An 802.1Q Customer VLAN, using the 81-00 EtherType." ;
-    rdfs:subClassOf ieeeDoTy:dot1q-vlan-type ;
+    rdfs:subClassOf ieeeDoTy2:dot1q-vlan-type ;
     prov:wasDerivedFrom "dot1q-types:c-vlan?identity" .
 
-ieeeDoTy:credit-based-shaper a ieeeDoTy:transmission-selection-algorithm,
+ieeeDoTy2:credit-based-shaper a ieeeDoTy2:transmission-selection-algorithm,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "credit-based-shaper" ;
     rdfs:comment "Indicates the credit-based shaper transmission selection algorithm." ;
-    rdfs:subClassOf ieeeDoTy:transmission-selection-algorithm ;
+    rdfs:subClassOf ieeeDoTy2:transmission-selection-algorithm ;
     prov:wasDerivedFrom "dot1q-types:credit-based-shaper?identity" .
 
-ieeeDoTy:enhanced-transmission-selection a ieeeDoTy:transmission-selection-algorithm,
+ieeeDoTy2:enhanced-transmission-selection a ieeeDoTy2:transmission-selection-algorithm,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "enhanced-transmission-selection" ;
     rdfs:comment "Indicates the enhanced transmission selection algorithm." ;
-    rdfs:subClassOf ieeeDoTy:transmission-selection-algorithm ;
+    rdfs:subClassOf ieeeDoTy2:transmission-selection-algorithm ;
     prov:wasDerivedFrom "dot1q-types:enhanced-transmission-selection?identity" .
 
-ieeeDoTy:s-vlan a ieeeDoTy:dot1q-vlan-type,
+ieeeDoTy2:s-vlan a ieeeDoTy2:dot1q-vlan-type,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "s-vlan" ;
     rdfs:comment """An 802.1Q Service VLAN, using the 88-A8 EtherType originally
 introduced in 802.1ad, and incorporated into 802.1Q (2011)""" ;
-    rdfs:subClassOf ieeeDoTy:dot1q-vlan-type ;
+    rdfs:subClassOf ieeeDoTy2:dot1q-vlan-type ;
     prov:wasDerivedFrom "dot1q-types:s-vlan?identity" .
 
-ieeeDoTy:strict-priority a ieeeDoTy:transmission-selection-algorithm,
+ieeeDoTy2:strict-priority a ieeeDoTy2:transmission-selection-algorithm,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "strict-priority" ;
     rdfs:comment "Indicates the strict priority transmission selection algorithm." ;
-    rdfs:subClassOf ieeeDoTy:transmission-selection-algorithm ;
+    rdfs:subClassOf ieeeDoTy2:transmission-selection-algorithm ;
     prov:wasDerivedFrom "dot1q-types:strict-priority?identity" .
 
-ieeeDoTy:type-of-operation a owl:Class,
+ieeeDoTy2:type-of-operation a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "type-of-operation" ;
     rdfs:comment "Represents the operation type (name)." ;
     prov:wasDerivedFrom "dot1q-types:type-of-operation?identity" .
 
-ieeeDoTy:vendor-specific a ieeeDoTy:transmission-selection-algorithm,
+ieeeDoTy2:vendor-specific a ieeeDoTy2:transmission-selection-algorithm,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "vendor-specific" ;
     rdfs:comment "Indicates a vendor specific transmission selection algorithm." ;
-    rdfs:subClassOf ieeeDoTy:transmission-selection-algorithm ;
+    rdfs:subClassOf ieeeDoTy2:transmission-selection-algorithm ;
     prov:wasDerivedFrom "dot1q-types:vendor-specific?identity" .
 
 ietfEtSe:all-active a ietfEtSe:es-redundancy-mode,
@@ -8674,23 +8694,23 @@ inteSt:hasInterface a owl:ObjectProperty ;
     rdfs:range inteSt:interface ;
     prov:wasDerivedFrom "if:interfaces-state?container/hasInterface" .
 
-inte2:hasStatistics a owl:ObjectProperty ;
+inte:hasStatistics a owl:ObjectProperty ;
     rdfs:label "hasStatistics" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain inteSt:interface ;
-    rdfs:range inte2:statistics .
+    rdfs:range inte:statistics .
 
-inte:hasInterface a owl:ObjectProperty ;
+inte2:hasInterface a owl:ObjectProperty ;
     rdfs:label "hasInterface" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain ietfIn3:interfaces ;
-    rdfs:range inte:interface ;
+    rdfs:range inte2:interface ;
     prov:wasDerivedFrom "if:interfaces?container/hasInterface" .
 
 inte3:hasStatistics a owl:ObjectProperty ;
     rdfs:label "hasStatistics" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain inte:interface ;
+    rdfs:domain inte2:interface ;
     rdfs:range inte3:statistics .
 
 l2t-s-attr:vxlan a owl:Class ;
@@ -8829,18 +8849,18 @@ l2nmGlbMac:hasMacLoopPrevention a owl:ObjectProperty ;
     rdfs:range l2nmGlbMac:mac-loop-prevention ;
     prov:wasDerivedFrom "l2vpn-ntw:mac-policies?container/hasMacLoopPrevention" .
 
-mult2:hasCustomerTreeFlavors a owl:ObjectProperty ;
+mult:hasCustomerTreeFlavors a owl:ObjectProperty ;
     rdfs:label "hasCustomerTreeFlavors" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmGlbProfD:multicast ;
-    rdfs:range mult2:customer-tree-flavors ;
+    rdfs:range mult:customer-tree-flavors ;
     prov:wasDerivedFrom "l2vpn-ntw:multicast?container/hasCustomerTreeFlavors" .
 
-vpnTa:hasRouteTargets a owl:ObjectProperty ;
+vpnTa2:hasRouteTargets a owl:ObjectProperty ;
     rdfs:label "hasRouteTargets" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmGlbProfD:vpn-target ;
-    rdfs:range vpnTa:route-targets .
+    rdfs:range vpnTa2:route-targets .
 
 l2nmGlbProf:hasGlobalParametersProfile a owl:ObjectProperty ;
     rdfs:label "hasGlobalParametersProfile" ;
@@ -8920,11 +8940,11 @@ l2nmNdMac:hasMacLoopPrevention a owl:ObjectProperty ;
     rdfs:range l2nmNdMac:mac-loop-prevention ;
     prov:wasDerivedFrom "l2vpn-ntw:mac-policies?container/hasMacLoopPrevention" .
 
-mult:hasCustomerTreeFlavors a owl:ObjectProperty ;
+mult2:hasCustomerTreeFlavors a owl:ObjectProperty ;
     rdfs:label "hasCustomerTreeFlavors" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmNdProfD:multicast ;
-    rdfs:range mult:customer-tree-flavors ;
+    rdfs:range mult2:customer-tree-flavors ;
     prov:wasDerivedFrom "l2vpn-ntw:multicast?container/hasCustomerTreeFlavors" .
 
 l2nmNdProf:hasGlobalParametersProfile a owl:ObjectProperty ;
@@ -8962,11 +8982,11 @@ bgpAuDi:hasVpnTarget a owl:ObjectProperty ;
     rdfs:range bgpAuDi:vpn-target ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:bgp-auto-discovery?container/hasVpnTarget" .
 
-vpnTa2:hasRouteTargets a owl:ObjectProperty ;
+vpnTa:hasRouteTargets a owl:ObjectProperty ;
     rdfs:label "hasRouteTargets" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain bgpAuDi:vpn-target ;
-    rdfs:range vpnTa2:route-targets .
+    rdfs:range vpnTa:route-targets .
 
 l2nmNode:hasActiveGlobalParametersProfiles a owl:ObjectProperty ;
     rdfs:label "hasActiveGlobalParametersProfiles" ;
@@ -9068,18 +9088,18 @@ l2nmNdLdp:hasRemoteTargets a owl:ObjectProperty ;
     rdfs:range l2nmNdLdp:remote-targets ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:signaling-option?container/l2vpn-ntw:ldp-or-l2tp?container/hasRemoteTargets" .
 
-stat:hasAdminStatus a owl:ObjectProperty ;
+stat2:hasAdminStatus a owl:ObjectProperty ;
     rdfs:label "hasAdminStatus" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmNode:status ;
-    rdfs:range stat:admin-status ;
+    rdfs:range stat2:admin-status ;
     prov:wasDerivedFrom "vpn-common:status?container/hasAdminStatus" .
 
-stat:hasOperStatus a owl:ObjectProperty ;
+stat2:hasOperStatus a owl:ObjectProperty ;
     rdfs:label "hasOperStatus" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmNode:status ;
-    rdfs:range stat:oper-status ;
+    rdfs:range stat2:oper-status ;
     prov:wasDerivedFrom "vpn-common:status?container/hasOperStatus" .
 
 l2nmTps:hasVpnNetworkAccess a owl:ObjectProperty ;
@@ -9371,18 +9391,18 @@ l2nmPeCeBw:hasCos a owl:ObjectProperty ;
     rdfs:domain l2nmSvcPeBw:pe-to-ce-bandwidth ;
     rdfs:range l2nmPeCeBw:cos .
 
-stat2:hasAdminStatus a owl:ObjectProperty ;
+stat:hasAdminStatus a owl:ObjectProperty ;
     rdfs:label "hasAdminStatus" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmTp:status ;
-    rdfs:range stat2:admin-status ;
+    rdfs:range stat:admin-status ;
     prov:wasDerivedFrom "vpn-common:status?container/hasAdminStatus" .
 
-stat2:hasOperStatus a owl:ObjectProperty ;
+stat:hasOperStatus a owl:ObjectProperty ;
     rdfs:label "hasOperStatus" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2nmTp:status ;
-    rdfs:range stat2:oper-status ;
+    rdfs:range stat:oper-status ;
     prov:wasDerivedFrom "vpn-common:status?container/hasOperStatus" .
 
 l2nmVpws:hasLocalVsiAuto a owl:ObjectProperty ;
@@ -10021,11 +10041,11 @@ vpnPo2:hasVpnPolicy a owl:ObjectProperty ;
     rdfs:range vpnPo2:vpn-policy ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/hasVpnPolicy" .
 
-filt:hasFilter a owl:ObjectProperty ;
+filt2:hasFilter a owl:ObjectProperty ;
     rdfs:label "hasFilter" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain entr:filters ;
-    rdfs:range filt:filter ;
+    rdfs:range filt2:filter ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/l2vpn-svc:vpn-policy?list/l2vpn-svc:entries?list/l2vpn-svc:filters?container/hasFilter" .
 
 entr:hasFilters a owl:ObjectProperty ;
@@ -10067,11 +10087,11 @@ l2svcCloud:hasCloudAccess a owl:ObjectProperty ;
     rdfs:range l2svcCloud:cloud-access ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:vpn-services?container/l2vpn-svc:vpn-service?list/l2vpn-svc:cloud-accesses?container/hasCloudAccess" .
 
-extrVp:hasExtranetVpn a owl:ObjectProperty ;
+extrVp2:hasExtranetVpn a owl:ObjectProperty ;
     rdfs:label "hasExtranetVpn" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain l2svcVpnSvc:extranet-vpns ;
-    rdfs:range extrVp:extranet-vpn ;
+    rdfs:range extrVp2:extranet-vpn ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:vpn-services?container/l2vpn-svc:vpn-service?list/l2vpn-svc:extranet-vpns?container/hasExtranetVpn" .
 
 l2svcBumDel:hasBumDelivery a owl:ObjectProperty ;
@@ -10480,6 +10500,7 @@ ex:import-policy a owl:DatatypeProperty ;
 
 ex:in-broadcast-pkts a owl:DatatypeProperty ;
     rdfs:label "in-broadcast-pkts" ;
+    ex:isStateData true ;
     rdfs:comment """The number of packets, delivered by this sub-layer to a
 higher (sub-)layer, that were addressed to a broadcast
 address at this sub-layer.
@@ -10495,6 +10516,7 @@ other times as indicated by the value of
 
 ex:in-discards a owl:DatatypeProperty ;
     rdfs:label "in-discards" ;
+    ex:isStateData true ;
     rdfs:comment """The number of inbound packets that were chosen to be
 discarded even though no errors had been detected to
 prevent their being deliverable to a higher-layer
@@ -10512,6 +10534,7 @@ other times as indicated by the value of
 
 ex:in-errors a owl:DatatypeProperty ;
     rdfs:label "in-errors" ;
+    ex:isStateData true ;
     rdfs:comment """For packet-oriented interfaces, the number of inbound
 packets that contained errors preventing them from being
 deliverable to a higher-layer protocol.  For character-
@@ -10531,6 +10554,7 @@ other times as indicated by the value of
 
 ex:in-multicast-pkts a owl:DatatypeProperty ;
     rdfs:label "in-multicast-pkts" ;
+    ex:isStateData true ;
     rdfs:comment """The number of packets, delivered by this sub-layer to a
 higher (sub-)layer, that were addressed to a multicast
 address at this sub-layer.  For a MAC-layer protocol,
@@ -10557,6 +10581,7 @@ other times as indicated by the value of
 
 ex:in-octets a owl:DatatypeProperty ;
     rdfs:label "in-octets" ;
+    ex:isStateData true ;
     rdfs:comment """The total number of octets received on the interface,
 including framing characters.
 
@@ -10571,6 +10596,7 @@ other times as indicated by the value of
 
 ex:in-unicast-pkts a owl:DatatypeProperty ;
     rdfs:label "in-unicast-pkts" ;
+    ex:isStateData true ;
     rdfs:comment """The number of packets, delivered by this sub-layer to a
 higher (sub-)layer, that were not addressed to a
 multicast or broadcast address at this sub-layer.
@@ -10593,6 +10619,7 @@ other times as indicated by the value of
 
 ex:in-unknown-protos a owl:DatatypeProperty ;
     rdfs:label "in-unknown-protos" ;
+    ex:isStateData true ;
     rdfs:comment """For packet-oriented interfaces, the number of packets
 received via the interface that were discarded because
 of an unknown or unsupported protocol.  For
@@ -10659,7 +10686,7 @@ ex:inner-tpid a owl:ObjectProperty ;
     rdfs:comment "Identifies a specific 802.1Q tag type of inner VLAN tag." ;
     rdfs:domain nw-s-tp:l2-termination-point-attributes ;
     rdfs:isDefinedBy modu:ietf-l2-topology-state ;
-    rdfs:range ieeeDoTy:dot1q-vlan-type ;
+    rdfs:range ieeeDoTy2:dot1q-vlan-type ;
     prov:wasAttributedTo modu:ietf-l2-topology-state ;
     prov:wasDerivedFrom "l2t:l2-termination-point-attributes?container/l2t:inner-tpid?leaf" .
 
@@ -10763,6 +10790,7 @@ node.""" ;
 
 ex:is-main a owl:DatatypeProperty ;
     rdfs:label "is-main" ;
+    ex:isStateData true ;
     rdfs:comment """This node indicates whether the chassis is taking or
 not the 'main' role.
 
@@ -10831,13 +10859,12 @@ ex:lan-tag a owl:DatatypeProperty ;
     rdfs:comment """List of Ethernet LAN tags to be matched.  An
 Ethernet LAN tag identifies a particular
 broadcast domain in a VPN.""" ;
-    rdfs:domain filt:filter ;
+    rdfs:domain filt2:filter ;
     rdfs:range xsd:unsignedInt ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/l2vpn-svc:vpn-policy?list/l2vpn-svc:entries?list/l2vpn-svc:filters?container/l2vpn-svc:filter?list/l2vpn-svc:lan-tag?leaf-list" .
 
 ex:last-change a owl:DatatypeProperty ;
     rdfs:label "last-change" ;
-    ex:isStateData true ;
     rdfs:comment """Indicates the actual date and time of the service
 status change.""",
         """Indicates the actual date and time of the service status
@@ -10858,6 +10885,7 @@ subsystem, then this node is not present.""" ;
 
 ex:latitude a owl:DatatypeProperty ;
     rdfs:label "latitude" ;
+    ex:isStateData true ;
     ex:unit "decimal degrees" ;
     rdfs:comment """The latitude value on the astronomical body.  The
 definition and precision of this measurement is
@@ -10870,6 +10898,7 @@ indicated by the reference-frame.""" ;
 
 ex:length a owl:DatatypeProperty ;
     rdfs:label "length" ;
+    ex:isStateData true ;
     ex:unit "meter" ;
     rdfs:comment "Length of the cable in meter." ;
     rdfs:domain sharedDomain:length ;
@@ -10956,7 +10985,7 @@ If this node is not configured, the value 'enabled' is
 operationally used by the server for interfaces that do
 not operate on top of any other interface (i.e., there are
 no 'lower-layer-if' entries), and 'disabled' otherwise.""" ;
-    rdfs:domain inte:interface ;
+    rdfs:domain inte2:interface ;
     rdfs:range ietfIn2:link-up-down-trap-enable ;
     prov:wasDerivedFrom "if:interfaces?container/if:interface?list/if:link-up-down-trap-enable?leaf" .
 
@@ -11001,7 +11030,7 @@ the local sites must have the same role, which will be
 topology or the Hub-and-Spoke-Disjoint VPN service
 topology, the local sites must have a Hub role or a
 Spoke role.""" ;
-    rdfs:domain extrVp:extranet-vpn ;
+    rdfs:domain extrVp2:extranet-vpn ;
     rdfs:range l2svcId:site-role ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:vpn-services?container/l2vpn-svc:vpn-service?list/l2vpn-svc:extranet-vpns?container/l2vpn-svc:extranet-vpn?list/l2vpn-svc:local-sites-role?leaf" .
 
@@ -11033,6 +11062,7 @@ ex:location-id a owl:DatatypeProperty ;
 
 ex:location-ref a owl:ObjectProperty ;
     rdfs:label "location-ref" ;
+    ex:isStateData true ;
     ex:xpathPath "/nwi:network-inventory/nil:locations/nil:location/nil:id" ;
     rdfs:comment "Name of location where this rack is located.",
         "Referenced location for the passive device." ;
@@ -11058,6 +11088,7 @@ ex:logicallyConnectedTo a owl:ObjectProperty,
 
 ex:longitude a owl:DatatypeProperty ;
     rdfs:label "longitude" ;
+    ex:isStateData true ;
     ex:unit "decimal degrees" ;
     rdfs:comment """The longitude value on the astronomical body.  The
 definition and precision of this measurement is
@@ -11181,6 +11212,7 @@ ex:match-application a owl:ObjectProperty ;
 
 ex:max-allocated-power a owl:DatatypeProperty ;
     rdfs:label "max-allocated-power" ;
+    ex:isStateData true ;
     ex:unit "watts" ;
     rdfs:comment "The maximum allocated power to the rack." ;
     rdfs:domain niLocRacks:rack ;
@@ -11191,6 +11223,7 @@ ex:max-allocated-power a owl:DatatypeProperty ;
 
 ex:max-voltage a owl:DatatypeProperty ;
     rdfs:label "max-voltage" ;
+    ex:isStateData true ;
     ex:unit "volt" ;
     rdfs:comment "The maximum voltage could be supported by the rack." ;
     rdfs:domain niLocRacks:rack ;
@@ -11551,6 +11584,7 @@ the chassis component.""" ;
 
 ex:ne-type a owl:ObjectProperty ;
     rdfs:label "ne-type" ;
+    ex:isStateData true ;
     rdfs:comment "The network element type." ;
     rdfs:domain nwiNEs:network-element ;
     rdfs:range nwiInvId:ne-type ;
@@ -11691,6 +11725,7 @@ This leaf has the same semantics as ifOperStatus.""",
 
 ex:out-broadcast-pkts a owl:DatatypeProperty ;
     rdfs:label "out-broadcast-pkts" ;
+    ex:isStateData true ;
     rdfs:comment """The total number of packets that higher-level protocols
 requested be transmitted and that were addressed to a
 broadcast address at this sub-layer, including those
@@ -11707,6 +11742,7 @@ other times as indicated by the value of
 
 ex:out-discards a owl:DatatypeProperty ;
     rdfs:label "out-discards" ;
+    ex:isStateData true ;
     rdfs:comment """The number of outbound packets that were chosen to be
 discarded even though no errors had been detected to
 prevent their being transmitted.  One possible reason
@@ -11735,6 +11771,7 @@ other times as indicated by the value of
 
 ex:out-errors a owl:DatatypeProperty ;
     rdfs:label "out-errors" ;
+    ex:isStateData true ;
     rdfs:comment """For packet-oriented interfaces, the number of outbound
 packets that could not be transmitted because of errors.
 For character-oriented or fixed-length interfaces, the
@@ -11752,6 +11789,7 @@ other times as indicated by the value of
 
 ex:out-multicast-pkts a owl:DatatypeProperty ;
     rdfs:label "out-multicast-pkts" ;
+    ex:isStateData true ;
     rdfs:comment """The total number of packets that higher-level protocols
 requested be transmitted and that were addressed to a
 multicast address at this sub-layer, including those
@@ -11770,6 +11808,7 @@ other times as indicated by the value of
 
 ex:out-octets a owl:DatatypeProperty ;
     rdfs:label "out-octets" ;
+    ex:isStateData true ;
     rdfs:comment """The total number of octets transmitted out of the
 interface, including framing characters.
 
@@ -11784,6 +11823,7 @@ other times as indicated by the value of
 
 ex:out-unicast-pkts a owl:DatatypeProperty ;
     rdfs:label "out-unicast-pkts" ;
+    ex:isStateData true ;
     rdfs:comment """The total number of packets that higher-level protocols
 requested be transmitted and that were not addressed
 to a multicast or broadcast address at this sub-layer,
@@ -11814,7 +11854,7 @@ ex:outer-tpid a owl:ObjectProperty ;
 tag.""" ;
     rdfs:domain nw-s-tp:l2-termination-point-attributes ;
     rdfs:isDefinedBy modu:ietf-l2-topology-state ;
-    rdfs:range ieeeDoTy:dot1q-vlan-type ;
+    rdfs:range ieeeDoTy2:dot1q-vlan-type ;
     prov:wasAttributedTo modu:ietf-l2-topology-state ;
     prov:wasDerivedFrom "l2t:l2-termination-point-attributes?container/l2t:outer-tpid?leaf" .
 
@@ -11897,6 +11937,7 @@ triggered the L2NM.""" ;
 
 ex:part-number a owl:DatatypeProperty ;
     rdfs:label "part-number" ;
+    ex:isStateData true ;
     rdfs:comment """The vendor-specific part number of the component
 type. It is expected that vendors assign unique part
 numbers to different component types within the
@@ -12097,6 +12138,7 @@ Note: the class of the referenced port component MUST be
 
 ex:port-type a owl:ObjectProperty ;
     rdfs:label "port-type" ;
+    ex:isStateData true ;
     rdfs:comment "Type of passive port." ;
     rdfs:domain pdev:passive-port ;
     rdfs:isDefinedBy modu:ietf-nwi-passive-inventory ;
@@ -12125,6 +12167,7 @@ network.""" ;
 
 ex:product-name a owl:DatatypeProperty ;
     rdfs:label "product-name" ;
+    ex:isStateData true ;
     rdfs:comment """The vendor-specific and human-interpretable string
 describing the entity (e.g., component) type. It is expected
 that vendors assign unique product names to different entity
@@ -12135,6 +12178,7 @@ that vendors assign unique product names to different entity
 
 ex:product-rev a owl:DatatypeProperty ;
     rdfs:label "product-rev" ;
+    ex:isStateData true ;
     rdfs:comment """The vendor-specific product revision string for the
 network-element.""" ;
     rdfs:domain nwiNEs:network-element ;
@@ -12271,6 +12315,7 @@ Local to each administration.""" ;
 
 ex:rack a owl:ObjectProperty ;
     rdfs:label "rack" ;
+    ex:isStateData true ;
     ex:xpathPath "/nwi:network-inventory/nil:locations/nil:racks/nil:rack/nil:id" ;
     rdfs:comment "The reference to the rack." ;
     rdfs:domain nwiNE:locations ;
@@ -12350,6 +12395,7 @@ particular read request.""" ;
 
 ex:relative-position a owl:DatatypeProperty ;
     rdfs:label "relative-position" ;
+    ex:isStateData true ;
     rdfs:comment """A relative position of chassis within
 the rack""" ;
     rdfs:domain niLocRack:contained-chassis ;
@@ -12444,6 +12490,7 @@ setting 'revertive' leaf to 'false'.""" ;
 
 ex:revision a owl:DatatypeProperty ;
     rdfs:label "revision" ;
+    ex:isStateData true ;
     rdfs:comment """The vendor-specific revision string of the software
 module when not implicitly defined as part of the name of
 the software module.""",
@@ -12498,6 +12545,7 @@ Autonomous System (AS).""" ;
 
 ex:row-number a owl:DatatypeProperty ;
     rdfs:label "row-number" ;
+    ex:isStateData true ;
     rdfs:comment """Identifies the row within the equipment room where
 the rack is located.""" ;
     rdfs:domain niLocRack:rack-location ;
@@ -12542,6 +12590,7 @@ present).""" ;
 
 ex:serial-number a owl:DatatypeProperty ;
     rdfs:label "serial-number" ;
+    ex:isStateData true ;
     rdfs:comment """The vendor-specific serial number of the component instance.
 
 It is expected that vendors assign unique serial numbers to
@@ -12662,7 +12711,6 @@ and terminates the link.""" ;
 
 ex:speed a owl:DatatypeProperty ;
     rdfs:label "speed" ;
-    ex:isStateData true ;
     ex:unit "bits/second",
         "mbps" ;
     rdfs:comment """An estimate of the interface's current bandwidth in bits
@@ -12775,7 +12823,6 @@ contains the date and time of the insertion.""" ;
 
 ex:status a owl:ObjectProperty ;
     rdfs:label "status" ;
-    ex:isStateData true ;
     rdfs:comment "Administrative service status.",
         "Operational status." ;
     rdfs:domain sharedDomain:status ;
@@ -12899,7 +12946,7 @@ ex:tag-1-type a owl:ObjectProperty ;
     rdfs:comment """Specifies a specific 802.1Q tag type
 of tag-1.""" ;
     rdfs:domain sharedDomain:tag-1-type ;
-    rdfs:range ieeeDoTy:dot1q-vlan-type ;
+    rdfs:range ieeeDoTy2:dot1q-vlan-type ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:encapsulation?container/l2vpn-ntw:dot1q?container/l2vpn-ntw:tag-operations?container/l2vpn-ntw:tag-1-type?leaf",
         "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:encapsulation?container/l2vpn-ntw:qinq?container/l2vpn-ntw:tag-operations?container/l2vpn-ntw:tag-1-type?leaf" .
 
@@ -12919,7 +12966,7 @@ ex:tag-2-type a owl:ObjectProperty ;
     rdfs:comment """Specifies a specific 802.1Q tag type
 of tag-2.""" ;
     rdfs:domain sharedDomain:tag-2-type ;
-    rdfs:range ieeeDoTy:dot1q-vlan-type ;
+    rdfs:range ieeeDoTy2:dot1q-vlan-type ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:encapsulation?container/l2vpn-ntw:dot1q?container/l2vpn-ntw:tag-operations?container/l2vpn-ntw:tag-2-type?leaf",
         "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:connection?container/l2vpn-ntw:encapsulation?container/l2vpn-ntw:qinq?container/l2vpn-ntw:tag-operations?container/l2vpn-ntw:tag-2-type?leaf" .
 
@@ -12994,6 +13041,7 @@ the aging time is set to 300 seconds.""" ;
 
 ex:timestamp a owl:DatatypeProperty ;
     rdfs:label "timestamp" ;
+    ex:isStateData true ;
     rdfs:comment "Reference time when location was recorded." ;
     rdfs:domain sharedDomain:timestamp ;
     rdfs:isDefinedBy modu:ietf-ni-location ;
@@ -13736,6 +13784,7 @@ loopback is detected.""" ;
 
 ex:units-display a owl:DatatypeProperty ;
     rdfs:label "units-display" ;
+    ex:isStateData true ;
     rdfs:comment """A textual description of the data units that should be
 used in the display of the sensor value.""" ;
     rdfs:domain hwComp:sensor-data ;
@@ -13827,6 +13876,7 @@ ex:uuid a owl:DatatypeProperty ;
 
 ex:v-east a owl:DatatypeProperty ;
     rdfs:label "v-east" ;
+    ex:isStateData true ;
     ex:unit "meters per second" ;
     rdfs:comment """v-east is the rate of change (i.e., speed) perpendicular
 to the right of true north as defined by
@@ -13839,6 +13889,7 @@ the geodetic-system.""" ;
 
 ex:v-north a owl:DatatypeProperty ;
     rdfs:label "v-north" ;
+    ex:isStateData true ;
     ex:unit "meters per second" ;
     rdfs:comment """v-north is the rate of change (i.e., speed) towards
 true north as defined by the geodetic-system.""" ;
@@ -13850,6 +13901,7 @@ true north as defined by the geodetic-system.""" ;
 
 ex:v-up a owl:DatatypeProperty ;
     rdfs:label "v-up" ;
+    ex:isStateData true ;
     ex:unit "meters per second" ;
     rdfs:comment """v-up is the rate of change (i.e., speed) away from the
 center of mass.""" ;
@@ -13861,6 +13913,7 @@ center of mass.""" ;
 
 ex:valid-until a owl:DatatypeProperty ;
     rdfs:label "valid-until" ;
+    ex:isStateData true ;
     rdfs:comment """The timestamp for which this geo-location is valid until.
 If unspecified, the geo-location has no specific
 expiration time.""",
@@ -13877,6 +13930,7 @@ expiration time.""" ;
 
 ex:value a owl:DatatypeProperty ;
     rdfs:label "value" ;
+    ex:isStateData true ;
     rdfs:comment """The most recent measurement obtained by the server
 for this sensor.
 
@@ -13890,6 +13944,7 @@ is changed.""" ;
 
 ex:value-precision a owl:DatatypeProperty ;
     rdfs:label "value-precision" ;
+    ex:isStateData true ;
     rdfs:comment """The number of decimal places of precision
 associated with the sensor value""" ;
     rdfs:domain hwComp:sensor-data ;
@@ -13898,6 +13953,7 @@ associated with the sensor value""" ;
 
 ex:value-scale a owl:ObjectProperty ;
     rdfs:label "value-scale" ;
+    ex:isStateData true ;
     rdfs:comment """The (power of 10) scaling factor associated
 with the sensor value""" ;
     rdfs:domain hwComp:sensor-data ;
@@ -13906,6 +13962,7 @@ with the sensor value""" ;
 
 ex:value-timestamp a owl:DatatypeProperty ;
     rdfs:label "value-timestamp" ;
+    ex:isStateData true ;
     rdfs:comment """The time the status and/or value of this sensor was last
 obtained by the server.""" ;
     rdfs:domain hwComp:sensor-data ;
@@ -13914,6 +13971,7 @@ obtained by the server.""" ;
 
 ex:value-type a owl:ObjectProperty ;
     rdfs:label "value-type" ;
+    ex:isStateData true ;
     rdfs:comment """The type of data units associated with the
 sensor value""" ;
     rdfs:domain hwComp:sensor-data ;
@@ -13922,6 +13980,7 @@ sensor value""" ;
 
 ex:value-update-rate a owl:DatatypeProperty ;
     rdfs:label "value-update-rate" ;
+    ex:isStateData true ;
     ex:unit "milliseconds" ;
     rdfs:comment """An indication of the frequency that the server updates
 the associated 'value' node, represented in
@@ -14114,6 +14173,7 @@ made from this pool.""" ;
 
 ex:width a owl:DatatypeProperty ;
     rdfs:label "width" ;
+    ex:isStateData true ;
     ex:unit "millimeter" ;
     rdfs:comment "Rack width." ;
     rdfs:domain niLocRacks:rack ;
@@ -14147,6 +14207,7 @@ particular write request.""" ;
 
 ex:x a owl:DatatypeProperty ;
     rdfs:label "x" ;
+    ex:isStateData true ;
     ex:unit "meters" ;
     rdfs:comment "The X value as defined by the reference-frame." ;
     rdfs:domain niLocLoc:geo-location ;
@@ -14157,6 +14218,7 @@ ex:x a owl:DatatypeProperty ;
 
 ex:y a owl:DatatypeProperty ;
     rdfs:label "y" ;
+    ex:isStateData true ;
     ex:unit "meters" ;
     rdfs:comment "The Y value as defined by the reference-frame." ;
     rdfs:domain niLocLoc:geo-location ;
@@ -14167,6 +14229,7 @@ ex:y a owl:DatatypeProperty ;
 
 ex:z a owl:DatatypeProperty ;
     rdfs:label "z" ;
+    ex:isStateData true ;
     ex:unit "meters" ;
     rdfs:comment "The Z value as defined by the reference-frame." ;
     rdfs:domain niLocLoc:geo-location ;
@@ -14359,8 +14422,9 @@ ietfIn3:interfaces-state a owl:Class ;
     owl:deprecated true ;
     prov:wasDerivedFrom "if:interfaces-state?container" .
 
-inte2:statistics a owl:Class ;
+inte:statistics a owl:Class ;
     rdfs:label "statistics" ;
+    ex:isStateData true ;
     rdfs:comment "A collection of interface-related statistics objects." ;
     rdfs:subClassOf sharedDomain:discontinuity-time,
         sharedDomain:in-broadcast-pkts,
@@ -14416,7 +14480,7 @@ l2nmGlbMac:mac-loop-prevention a owl:Class ;
         sharedDomain:window ;
     prov:wasDerivedFrom "l2vpn-ntw:mac-policies?container/l2vpn-ntw:mac-loop-prevention?container" .
 
-mult2:customer-tree-flavors a owl:Class ;
+mult:customer-tree-flavors a owl:Class ;
     rdfs:label "customer-tree-flavors" ;
     rdfs:comment "Type of trees used by the customer." ;
     rdfs:subClassOf sharedDomain:tree-flavor ;
@@ -14447,7 +14511,7 @@ the VPN service.""" ;
         sharedDomain:import-policy ;
     prov:wasDerivedFrom "vpn-common:vpn-policies?container" .
 
-vpnTa:route-targets a owl:Class ;
+vpnTa2:route-targets a owl:Class ;
     rdfs:label "route-targets" ;
     rdfs:comment "List of RTs." ;
     rdfs:subClassOf sharedDomain:route-target,
@@ -14488,7 +14552,7 @@ l2nmNdMac:mac-loop-prevention a owl:Class ;
         sharedDomain:window ;
     prov:wasDerivedFrom "l2vpn-ntw:mac-policies?container/l2vpn-ntw:mac-loop-prevention?container" .
 
-mult:customer-tree-flavors a owl:Class ;
+mult2:customer-tree-flavors a owl:Class ;
     rdfs:label "customer-tree-flavors" ;
     rdfs:comment "Type of trees used by the customer." ;
     rdfs:subClassOf sharedDomain:tree-flavor ;
@@ -14519,7 +14583,7 @@ the VPN service.""" ;
         sharedDomain:import-policy ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:bgp-auto-discovery?container/vpn-common:vpn-policies?container" .
 
-vpnTa2:route-targets a owl:Class ;
+vpnTa:route-targets a owl:Class ;
     rdfs:label "route-targets" ;
     rdfs:comment "List of RTs." ;
     rdfs:subClassOf sharedDomain:route-target,
@@ -14533,14 +14597,14 @@ l2nmNdEvpn:pbb a owl:Class ;
     rdfs:subClassOf sharedDomain:backbone-src-mac ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:signaling-option?container/l2vpn-ntw:evpn-policies?container/l2vpn-ntw:pbb?container" .
 
-stat:admin-status a owl:Class ;
+stat2:admin-status a owl:Class ;
     rdfs:label "admin-status" ;
     rdfs:comment "Administrative service status." ;
     rdfs:subClassOf sharedDomain:last-change,
         sharedDomain:status ;
     prov:wasDerivedFrom "vpn-common:status?container/vpn-common:admin-status?container" .
 
-stat:oper-status a owl:Class ;
+stat2:oper-status a owl:Class ;
     rdfs:label "oper-status" ;
     ex:isStateData true ;
     rdfs:comment "Operational service status." ;
@@ -14680,14 +14744,14 @@ l2nmPeCeBw:cos a owl:Class ;
     owl:hasKey ( l2nmPeBwCos:cos-id ) ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:service?container/l2vpn-ntw:svc-pe-to-ce-bandwidth?container/l2vpn-ntw:pe-to-ce-bandwidth?list/l2vpn-ntw:cos?list" .
 
-stat2:admin-status a owl:Class ;
+stat:admin-status a owl:Class ;
     rdfs:label "admin-status" ;
     rdfs:comment "Administrative service status." ;
     rdfs:subClassOf sharedDomain:last-change,
         sharedDomain:status ;
     prov:wasDerivedFrom "vpn-common:status?container/vpn-common:admin-status?container" .
 
-stat2:oper-status a owl:Class ;
+stat:oper-status a owl:Class ;
     rdfs:label "oper-status" ;
     ex:isStateData true ;
     rdfs:comment "Operational service status." ;
@@ -14796,7 +14860,7 @@ l2svcSiteDiv:group a owl:Class ;
     rdfs:comment "List of group-ids." ;
     rdfs:subClassOf sharedDomain:group-id,
         sharedRange:has_group ;
-    owl:hasKey ( grou5:group-id ) ;
+    owl:hasKey ( grou3:group-id ) ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-diversity?container/l2vpn-svc:groups?container/l2vpn-svc:group?list" .
 
 acceCoLi2:mac a owl:Class ;
@@ -14820,7 +14884,7 @@ l2svcAccessDiv:group a owl:Class ;
     rdfs:comment "List of group-ids." ;
     rdfs:subClassOf sharedDomain:group-id,
         sharedRange:has_group ;
-    owl:hasKey ( grou2:group-id ) ;
+    owl:hasKey ( grou5:group-id ) ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:site-network-accesses?container/l2vpn-svc:site-network-access?list/l2vpn-svc:access-diversity?container/l2vpn-svc:groups?container/l2vpn-svc:group?list" .
 
 l2svcTpBum:bum-rate-per-type a owl:Class ;
@@ -14954,6 +15018,7 @@ l2svcFrame:customer-tree-flavors a owl:Class ;
 
 cab:a-end a owl:Class ;
     rdfs:label "a-end" ;
+    ex:isStateData true ;
     rdfs:comment "A-end device reference" ;
     rdfs:isDefinedBy modu:ietf-nwi-passive-inventory ;
     rdfs:subClassOf grpNwiPass:connected-device-end,
@@ -14966,6 +15031,7 @@ cab:a-end a owl:Class ;
 
 cabChild:a-end a owl:Class ;
     rdfs:label "a-end" ;
+    ex:isStateData true ;
     rdfs:comment "A-end device reference" ;
     rdfs:isDefinedBy modu:ietf-nwi-passive-inventory ;
     rdfs:subClassOf grpNwiPass:connected-device-end,
@@ -14978,6 +15044,7 @@ cabChild:a-end a owl:Class ;
 
 cabChild:z-end a owl:Class ;
     rdfs:label "z-end" ;
+    ex:isStateData true ;
     rdfs:comment "Z-end device reference" ;
     rdfs:isDefinedBy modu:ietf-nwi-passive-inventory ;
     rdfs:subClassOf grpNwiPass:connected-device-end,
@@ -14990,6 +15057,7 @@ cabChild:z-end a owl:Class ;
 
 cab:z-end a owl:Class ;
     rdfs:label "z-end" ;
+    ex:isStateData true ;
     rdfs:comment "Z-end device reference" ;
     rdfs:isDefinedBy modu:ietf-nwi-passive-inventory ;
     rdfs:subClassOf grpNwiPass:connected-device-end,
@@ -15002,6 +15070,7 @@ cab:z-end a owl:Class ;
 
 niLocLoc:physical-address a owl:Class ;
     rdfs:label "physical-address" ;
+    ex:isStateData true ;
     rdfs:comment "Top level container for the physical address." ;
     rdfs:isDefinedBy modu:ietf-ni-location ;
     rdfs:subClassOf sharedDomain:address,
@@ -15014,6 +15083,7 @@ niLocLoc:physical-address a owl:Class ;
 
 nwiCompSwRev:patch a owl:Class ;
     rdfs:label "patch" ;
+    ex:isStateData true ;
     rdfs:comment """The list of software patches configured to be active for
 the software module.""" ;
     rdfs:subClassOf sharedDomain:revision,
@@ -15023,6 +15093,7 @@ the software module.""" ;
 
 nwiSwRev:patch a owl:Class ;
     rdfs:label "patch" ;
+    ex:isStateData true ;
     rdfs:comment """The list of software patches configured to be active for
 the software module.""" ;
     rdfs:subClassOf sharedDomain:revision,
@@ -15211,6 +15282,7 @@ l2esSegItem:member a owl:Class ;
 
 inteSt:interface a owl:Class ;
     rdfs:label "interface" ;
+    ex:isStateData true ;
     rdfs:comment """The list of interfaces on the device.
 
 System-controlled interfaces created by the system are
@@ -15230,7 +15302,7 @@ configured.""" ;
         sharedRange:higher-layer-if,
         sharedRange:lower-layer-if ;
     owl:deprecated true ;
-    owl:hasKey ( inte2:name ) ;
+    owl:hasKey ( inte:name ) ;
     prov:wasDerivedFrom "if:interfaces-state?container/if:interface?list" .
 
 l2nm:l2vpn-ntw a owl:Class ;
@@ -15322,7 +15394,7 @@ assigned RTs.""" ;
         sharedDomain:id,
         sharedDomain:route-target-type,
         sharedRange:has_vpn-target ;
-    owl:hasKey ( vpnTa:id ) ;
+    owl:hasKey ( vpnTa2:id ) ;
     prov:wasDerivedFrom "vpn-common:vpn-target?list" .
 
 l2nmNode:active-global-parameters-profiles a owl:Class ;
@@ -15346,7 +15418,7 @@ assigned RTs.""" ;
         sharedDomain:id,
         sharedDomain:route-target-type,
         sharedRange:has_vpn-target ;
-    owl:hasKey ( vpnTa2:id ) ;
+    owl:hasKey ( vpnTa:id ) ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:bgp-auto-discovery?container/vpn-common:vpn-target?list" .
 
 l2nmNdEvpn:arp-proxy a owl:Class ;
@@ -15711,6 +15783,7 @@ multiple independent channels (e.g., 400G to 4x100G).""" ;
 
 nwiNE:components a owl:Class ;
     rdfs:label "components" ;
+    ex:isStateData true ;
     rdfs:comment """The top-level container for the list of components
 within a network element.""" ;
     rdfs:subClassOf sharedDomain:has_component ;
@@ -15718,6 +15791,7 @@ within a network element.""" ;
 
 nwiComp:software-rev a owl:Class ;
     rdfs:label "software-rev" ;
+    ex:isStateData true ;
     rdfs:comment """The list of the software modules representing the software
 images intended to be running within the entity
 (e.g., component).""" ;
@@ -15730,6 +15804,7 @@ images intended to be running within the entity
 
 nwiNE:locations a owl:Class ;
     rdfs:label "locations" ;
+    ex:isStateData true ;
     rdfs:comment "The container for the location." ;
     rdfs:isDefinedBy modu:ietf-ni-location ;
     rdfs:subClassOf sharedDomain:location ;
@@ -15738,6 +15813,7 @@ nwiNE:locations a owl:Class ;
 
 nwiNE:software-rev a owl:Class ;
     rdfs:label "software-rev" ;
+    ex:isStateData true ;
     rdfs:comment """The list of the software modules representing the software
 images intended to be running within the entity
 (e.g., component).""" ;
@@ -15861,7 +15937,7 @@ l2esSegItem:esi-auto a owl:Class ;
     rdfs:subClassOf sharedDomain:auto ;
     prov:wasDerivedFrom "l2vpn-es:ethernet-segments?container/l2vpn-es:ethernet-segment?list/l2vpn-es:esi-auto?container" .
 
-inte:interface a owl:Class ;
+inte2:interface a owl:Class ;
     rdfs:label "interface" ;
     rdfs:comment """The list of interfaces on the device.
 
@@ -15970,7 +16046,7 @@ l2nmTp:group a owl:Class ;
     rdfs:comment "List of group-ids." ;
     rdfs:subClassOf sharedDomain:group-id,
         sharedRange:has_group ;
-    owl:hasKey ( grou3:group-id ) ;
+    owl:hasKey ( grou2:group-id ) ;
     prov:wasDerivedFrom "l2vpn-ntw:l2vpn-ntw?container/l2vpn-ntw:vpn-services?container/l2vpn-ntw:vpn-service?list/l2vpn-ntw:vpn-nodes?container/l2vpn-ntw:vpn-node?list/l2vpn-ntw:vpn-network-accesses?container/l2vpn-ntw:vpn-network-access?list/l2vpn-ntw:group?list" .
 
 l2nmTpSvc:qos a owl:Class ;
@@ -16191,12 +16267,12 @@ the LAN prefix.  If no filter is used, all the LANs
 will be part of the same VPNs with the same role.""" ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/l2vpn-svc:vpn-policy?list/l2vpn-svc:entries?list/l2vpn-svc:filters?container" .
 
-filt:filter a owl:Class ;
+filt2:filter a owl:Class ;
     rdfs:label "filter" ;
     rdfs:comment """List of filters used on the site.  This list can
 be augmented.""" ;
     rdfs:subClassOf sharedDomain:type-ref ;
-    owl:hasKey ( filt2:type ) ;
+    owl:hasKey ( filt:type ) ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:sites?container/l2vpn-svc:site?list/l2vpn-svc:vpn-policies?container/l2vpn-svc:vpn-policy?list/l2vpn-svc:entries?list/l2vpn-svc:filters?container/l2vpn-svc:filter?list" .
 
 l2svcVpnSvc:cloud-accesses a owl:Class ;
@@ -16209,12 +16285,12 @@ l2svcVpnSvc:extranet-vpns a owl:Class ;
     rdfs:comment "Container for extranet VPN configurations." ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:vpn-services?container/l2vpn-svc:vpn-service?list/l2vpn-svc:extranet-vpns?container" .
 
-extrVp:extranet-vpn a owl:Class ;
+extrVp2:extranet-vpn a owl:Class ;
     rdfs:label "extranet-vpn" ;
     rdfs:comment """List of extranet VPNs to which the local VPN
 is attached.""" ;
     rdfs:subClassOf sharedDomain:vpn-id ;
-    owl:hasKey ( extrVp2:vpn-id ) ;
+    owl:hasKey ( extrVp:vpn-id ) ;
     prov:wasDerivedFrom "l2vpn-svc:l2vpn-svc?container/l2vpn-svc:vpn-services?container/l2vpn-svc:vpn-service?list/l2vpn-svc:extranet-vpns?container/l2vpn-svc:extranet-vpn?list" .
 
 l2svcFrame:bum-deliveries a owl:Class ;
@@ -16224,6 +16300,7 @@ l2svcFrame:bum-deliveries a owl:Class ;
 
 nwit-s-bo:breakout-channel a owl:Class ;
     rdfs:label "breakout-channel" ;
+    ex:isStateData true ;
     rdfs:comment """List of breakout channels available on this port.
 Each entry represents an independent lane or sub-port
 that can be used for channelized interfaces.""" ;
@@ -16234,6 +16311,7 @@ that can be used for channelized interfaces.""" ;
 
 cab:optical-cable a owl:Class ;
     rdfs:label "optical-cable" ;
+    ex:isStateData true ;
     rdfs:comment """Container for attributes associated with fiber
 optic cables.""" ;
     rdfs:isDefinedBy modu:ietf-nwi-passive-inventory ;
@@ -16243,6 +16321,7 @@ optic cables.""" ;
 
 nwi:locations a owl:Class ;
     rdfs:label "locations" ;
+    ex:isStateData true ;
     rdfs:comment "The container for the NE location information." ;
     rdfs:isDefinedBy modu:ietf-ni-location ;
     rdfs:subClassOf grpNiLoc:racks,
@@ -16252,6 +16331,7 @@ nwi:locations a owl:Class ;
 
 nwiLocs:racks a owl:Class ;
     rdfs:label "racks" ;
+    ex:isStateData true ;
     rdfs:comment "Top level container for the list of racks." ;
     rdfs:isDefinedBy modu:ietf-ni-location ;
     prov:wasAttributedTo modu:ietf-ni-location ;
@@ -16259,6 +16339,7 @@ nwiLocs:racks a owl:Class ;
 
 niLocRack:contained-chassis a owl:Class ;
     rdfs:label "contained-chassis" ;
+    ex:isStateData true ;
     rdfs:comment "The list of chassis within a rack." ;
     rdfs:isDefinedBy modu:ietf-ni-location ;
     rdfs:subClassOf sharedDomain:ne-ref ;
@@ -16268,6 +16349,7 @@ niLocRack:contained-chassis a owl:Class ;
 
 niLocRack:rack-location a owl:Class ;
     rdfs:label "rack-location" ;
+    ex:isStateData true ;
     rdfs:comment """The location information of the rack, which
 comprises the name of the location, row number, and
 column number.""" ;
@@ -16278,12 +16360,14 @@ column number.""" ;
 
 nwi:network-elements a owl:Class ;
     rdfs:label "network-elements" ;
+    ex:isStateData true ;
     rdfs:comment """The top-level container for the list of network elements
 within the network.""" ;
     prov:wasDerivedFrom "nwi:network-inventory?container/nwi:network-elements?container" .
 
 pdev:passive-port a owl:Class ;
     rdfs:label "passive-port" ;
+    ex:isStateData true ;
     rdfs:comment "List of ports on a passive device." ;
     rdfs:isDefinedBy modu:ietf-nwi-passive-inventory ;
     rdfs:subClassOf grpNwi:basic-common-entity-attributes,
@@ -17242,6 +17326,7 @@ nacm:rule-list a owl:Class ;
 
 cab:child-cable a owl:Class ;
     rdfs:label "child-cable" ;
+    ex:isStateData true ;
     rdfs:comment "Ordered list of concatenated child cables." ;
     rdfs:isDefinedBy modu:ietf-nwi-passive-inventory ;
     rdfs:subClassOf grpNwiPass:common-cable-attributes,
@@ -17255,6 +17340,7 @@ cab:child-cable a owl:Class ;
 
 nwiGeo:reference-frame a owl:Class ;
     rdfs:label "reference-frame" ;
+    ex:isStateData true ;
     rdfs:comment "The Frame of Reference for the location values." ;
     rdfs:isDefinedBy modu:ietf-ni-location ;
     prov:wasAttributedTo modu:ietf-ni-location ;
@@ -17262,6 +17348,7 @@ nwiGeo:reference-frame a owl:Class ;
 
 nwiRefFrame:geodetic-system a owl:Class ;
     rdfs:label "geodetic-system" ;
+    ex:isStateData true ;
     rdfs:comment "The geodetic system of the location data." ;
     rdfs:isDefinedBy modu:ietf-ni-location ;
     prov:wasAttributedTo modu:ietf-ni-location ;
@@ -17269,6 +17356,7 @@ nwiRefFrame:geodetic-system a owl:Class ;
 
 nwiGeo:velocity a owl:Class ;
     rdfs:label "velocity" ;
+    ex:isStateData true ;
     rdfs:comment """If the object is in motion, the velocity vector describes
 this motion at the time given by the timestamp.  For a
 formula to convert these values to speed and heading, see
@@ -17928,6 +18016,7 @@ nwiRoot:network-inventory a owl:Class ;
 
 nwiLocs:location a owl:Class ;
     rdfs:label "location" ;
+    ex:isStateData true ;
     rdfs:comment "The list of locations within the network." ;
     rdfs:isDefinedBy modu:ietf-ni-location ;
     rdfs:subClassOf grpGeo:geo-location,
@@ -17951,6 +18040,7 @@ nwiLocs:location a owl:Class ;
 
 nwi:passive-device a owl:Class ;
     rdfs:label "passive-device" ;
+    ex:isStateData true ;
     rdfs:comment "List of passive devices." ;
     rdfs:isDefinedBy modu:ietf-nwi-passive-inventory ;
     rdfs:subClassOf grpNwi:basic-common-entity-attributes,
@@ -18223,7 +18313,7 @@ ietfIn2:oper-status a owl:Class ;
     rdfs:comment "Inline enumeration of leaf 'oper-status' in ietf-interfaces" ;
     rdfs:subClassOf sharedRange:oper-status .
 
-ieeeDoTy:dot1q-vlan-type a owl:Class,
+ieeeDoTy2:dot1q-vlan-type a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "dot1q-vlan-type" ;
     rdfs:comment "Base identity from which all 802.1Q VLAN tag types are derived." ;
@@ -18270,6 +18360,7 @@ l2svcVpnProfs:valid-provider-identifiers a owl:Class ;
 
 niLocLoc:geo-location a owl:Class ;
     rdfs:label "geo-location" ;
+    ex:isStateData true ;
     rdfs:comment """A location on an astronomical body (e.g., 'earth')
 somewhere in a universe.""" ;
     rdfs:isDefinedBy modu:ietf-ni-location ;
@@ -18281,6 +18372,7 @@ somewhere in a universe.""" ;
 
 nwiNEs:network-element a owl:Class ;
     rdfs:label "network-element" ;
+    ex:isStateData true ;
     rdfs:comment "The list of network elements within the network." ;
     rdfs:subClassOf grpNwi:basic-common-entity-attributes,
         grpNwi:ne-component-common-entity-attributes,
@@ -18395,6 +18487,7 @@ vpnSe:vpn-service a owl:Class ;
 
 nwi:cable a owl:Class ;
     rdfs:label "cable" ;
+    ex:isStateData true ;
     rdfs:comment "List of cables." ;
     rdfs:isDefinedBy modu:ietf-nwi-passive-inventory ;
     rdfs:subClassOf grpNwi:basic-common-entity-attributes,
@@ -18415,6 +18508,7 @@ nwi:cable a owl:Class ;
 
 nwiComps:component a owl:Class ;
     rdfs:label "component" ;
+    ex:isStateData true ;
     rdfs:comment "The list of components within a network element." ;
     rdfs:subClassOf grpNwi:basic-common-entity-attributes,
         grpNwi:component-attributes,
@@ -18450,7 +18544,7 @@ sharedRange:type-ref a owl:Class ;
     rdfs:label "type-ref range" ;
     rdfs:comment "Generated superclass of the 8 classes that type-ref can point to; its single rdfs:range." .
 
-ieeeDoTy:transmission-selection-algorithm a owl:Class,
+ieeeDoTy2:transmission-selection-algorithm a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "transmission-selection-algorithm" ;
     rdfs:comment """Specify the transmission selection algorithms of IEEE Std 802.1Q
@@ -18488,6 +18582,7 @@ l2svcTpConn:l2cp-control a owl:Class ;
 
 niLocRacks:rack a owl:Class ;
     rdfs:label "rack" ;
+    ex:isStateData true ;
     rdfs:comment """The list of racks within a location,
 e.g. equipment room.""" ;
     rdfs:isDefinedBy modu:ietf-ni-location ;

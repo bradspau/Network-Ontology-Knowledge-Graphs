@@ -514,6 +514,8 @@ class YANGToOWL:
         # current and deprecated YANG leaves. Record each contributing leaf's status and mark the
         # property owl:deprecated only if all of them are deprecated/obsolete (see _apply_leaf_deprecation).
         self.leaf_deprecation: Dict[URIRef, List[bool]] = {}
+        # Same for config false: leaf property -> state flag of each contributing leaf (see _apply_leaf_state).
+        self.leaf_state: Dict[URIRef, List[bool]] = {}
         # Inline (non-typedef) enumerations: (module, leaf name, enum values) -> enum class URI,
         # and per leaf property the (enum class, SHACL shape) pairs it was given (see _resolve_inline_enum_conflicts).
         self.inline_enum_classes: Dict[Tuple[str, str, Tuple[str, ...]], URIRef] = {}
@@ -954,6 +956,7 @@ class YANGToOWL:
         self._check_leaf_kind_scan()
         self._unify_shared_domains_ranges()
         self._apply_leaf_deprecation()
+        self._apply_leaf_state()
         self._bind_ontology_prefixes()
         self._autobind_missing_prefixes()
         log.info(f"\n[Output] Saving Core OWL Ontology to {output_file}...")
@@ -1315,7 +1318,7 @@ SELECT $this WHERE {{
                     elif sub.keyword == 'status' and hasattr(sub, 'arg'):
                         status_val = sub.arg
 
-        if not is_config:
+        if self._is_state_node(not is_config, parent_uri):
             self.graph.add((uri, self.ex.isStateData, Literal(True, datatype=XSD.boolean)))
             
         if status_val in ('deprecated', 'obsolete'):
@@ -1384,6 +1387,28 @@ SELECT $this WHERE {{
             log.warning(f"  ⚠ {uri} is shared by inline-enum and scalar leaves; kept as DatatypeProperty "
                         f"without the enum range (enum class still generated)")
 
+    def _is_state_node(self, own_config_false: bool, parent_uri: Optional[URIRef]) -> Optional[bool]:
+        """Is this data node state (config false)? YANG inherits config from the parent, so a node is state
+        if it says config false or its parent class is state. Returns None for nodes under a grouping
+        definition, whose config is only known where the grouping is used."""
+        if own_config_false:
+            return True
+        if parent_uri is None:
+            return False
+        if str(parent_uri).startswith(str(self.ex["grouping/"])):
+            return None
+        return (parent_uri, self.ex.isStateData, Literal(True, datatype=XSD.boolean)) in self.graph
+
+    def _apply_leaf_state(self) -> None:
+        """Flag a shared leaf property ex:isStateData only if every contributing leaf is state (config false).
+        Whether one schema path is state is carried by its container/list class."""
+        count = 0
+        for uri, flags in self.leaf_state.items():
+            if flags and all(flags):
+                self.graph.add((uri, self.ex.isStateData, Literal(True, datatype=XSD.boolean)))
+                count += 1
+        log.info(f"  ✓ Leaf properties marked ex:isStateData (all contributing leaves are state): {count}")
+
     def _apply_leaf_deprecation(self) -> None:
         """Mark a shared leaf property owl:deprecated only if every YANG leaf mapped to it is
         deprecated/obsolete. Deprecation of a single schema path is carried by its container/list class."""
@@ -1422,7 +1447,7 @@ SELECT $this WHERE {{
                 elif sub.keyword == 'status' and getattr(sub, 'arg', '') in ('deprecated', 'obsolete'):
                     self.graph.add((uri, OWL.deprecated, Literal(True, datatype=XSD.boolean)))
 
-        if not is_config:
+        if self._is_state_node(not is_config, parent_uri):
             self.graph.add((uri, self.ex.isStateData, Literal(True, datatype=XSD.boolean)))
 
         if parent_uri:
@@ -1586,8 +1611,10 @@ SELECT $this WHERE {{
                             if sub.arg != 'unbounded': max_elements = int(sub.arg)
                         except: pass
 
-        if not is_config:
-            self.graph.add((uri, self.ex.isStateData, Literal(True, datatype=XSD.boolean)))
+        # Recorded per contributing leaf; the shared property is flagged only if all are state (_apply_leaf_state).
+        leaf_state = self._is_state_node(not is_config, parent_uri)
+        if leaf_state is not None:
+            self.leaf_state.setdefault(uri, []).append(leaf_state)
 
         self.leaf_deprecation.setdefault(uri, []).append(status_val in ('deprecated', 'obsolete'))
 
