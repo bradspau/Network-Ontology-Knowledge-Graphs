@@ -313,24 +313,7 @@ niLocRack:rack-location a owl:Class ;
 
 ### Running the TBox Converter
 
-`yang4owl.py` loads **every** `.yang` file in `--yang-dir` and writes a single combined ontology. `--modules` only names the "main" module for logging; it does not restrict which modules are converted. Module names in the generated URIs are taken from the **file name** (version suffix removed), not from the `module` statement, so keep file names equal to their module names.
-
-The committed `ietf-model-python2.*` files are produced by:
-
-```bash
-python3 yang4owl.py \
-    --yang-dir ./yang-ivy \
-    --modules ietf-ni-location.yang \
-    --base-uri http://www.huawei.com/ontology \
-    --output ietf-model-python2.ttl \
-    --html ietf-model-python2.html
-```
-
-This writes `ietf-model-python2.ttl`, `ietf-model-python2.shacl` and `ietf-model-python2.html`. `--base-uri` is an input: use the namespace your ABox uses (`http://www.huawei.com/ontology` for the committed data).
-
-### Layered YANG repository
-
-YANG sources live in `yang/`, organised by the four layers (plus an extension folder):
+YANG sources live in `yang/`, organised by the four layers plus an extension folder:
 
 ```
 yang/
@@ -342,42 +325,48 @@ yang/
 └── simap/                     # SIMAP topology module (extension)
 ```
 
-```bash
-# One combined ontology: common + all layers (identical to the committed ietf-model-python2.*)
-python3 yang4owl.py --yang-root yang --layer all --base-uri http://www.huawei.com/ontology \
-    --output ietf-model-python2.ttl --html ietf-model-python2.html
-
-# Everything up to and including layer N
-python3 yang4owl.py --yang-root yang --layer 2 --base-uri http://www.huawei.com/ontology --output layer2.ttl
-
-# A single module plus its transitive imports (searched in every folder, incl. simap/)
-python3 yang4owl.py --yang-root yang --only simap-yang.yang --base-uri http://www.huawei.com/ontology --output simap.ttl
-```
-
 Layers are a bundling convention: the YANG `import` statements do not link layer 4 to layers 1–3 (that link is made in the data via `prov:wasDerivedFrom`).
 
-Output files are written to the path specified in `--output`. If a relative path is given, it is relative to the current working directory. Subdirectories are created automatically (e.g. `--output output/ietf-model-python2.ttl` writes into `./output/`).
+`--yang-root yang` selects the layered repository, and one of `--layer` / `--only` selects what to convert:
 
-To bypass semantic overlays and obtain a raw TBox representation from the YANG, add `--raw`.
-
-SIMAP topology and RFC 8345 network-topology (separate, smaller TBoxes). Because the whole directory is converted, point `--yang-dir` at a directory that holds only the module and its imports. `simap-yang/` already does; for network-topology stage the module with `ietf-network` and `ietf-inet-types`:
+| Option | Converts |
+|---|---|
+| `--layer all` (default) | `common/` + every layer, as **one combined ontology** |
+| `--layer N` | `common/` + layers 1..N |
+| `--only MODULE.yang` | that module plus its transitive imports (searched in every folder, including `simap/`) |
 
 ```bash
-python3 yang4owl.py --yang-dir ./simap-yang --modules simap-yang.yang \
+# The committed ietf-model-python2.* (single combined ontology, all layers)
+python3 yang4owl.py --yang-root yang --layer all \
+    --modules ietf-ni-location.yang \
+    --base-uri http://www.huawei.com/ontology \
+    --output ietf-model-python2.ttl --html ietf-model-python2.html
+
+# RFC 8345 network-topology only (+ ietf-network, ietf-inet-types)
+python3 yang4owl.py --yang-root yang --only ietf-network-topology@2018-02-26.yang \
+    --base-uri http://www.huawei.com/ontology \
+    --output ietf-network-topology@2018-02-26-python2.ttl --html ietf-network-topology@2018-02-26.html
+
+# SIMAP topology only
+python3 yang4owl.py --yang-root yang --only simap-yang.yang \
     --base-uri http://www.huawei.com/ontology \
     --output ietf-simap-topology-02-python2.ttl --html ietf-simap-topology-02.html
 
-STAGE=$(mktemp -d)
-cp yang-ivy/ietf-network-topology@2018-02-26.yang yang-ivy/ietf-network@2018-02-26.yang \
-   yang-ivy/ietf-inet-types@2013-07-15.yang "$STAGE"/
-python3 yang4owl.py --yang-dir "$STAGE" --modules ietf-network-topology@2018-02-26.yang \
-    --base-uri http://www.huawei.com/ontology \
-    --output ietf-network-topology@2018-02-26-python2.ttl --html ietf-network-topology@2018-02-26.html
+# Layers 1-2 only (physical + topology)
+python3 yang4owl.py --yang-root yang --layer 2 --base-uri http://www.huawei.com/ontology --output layer2.ttl
 ```
 
+Each run writes `<name>.ttl`, `<name>.shacl` and, with `--html`, a parse-tree HTML file. `--base-uri` is an input: use the namespace your ABox uses (`http://www.huawei.com/ontology` for the committed data). Output paths may include subdirectories, which are created automatically. Add `--raw` to skip the semantic overlays.
+
+`--modules` only names the "main" module for logging in a `--layer` run; it does not restrict what is converted (use `--only` for that). The older flat form `--yang-dir <dir>` still works and converts every `.yang` file in that directory.
+
+Module names in the generated URIs come from the **file name** (version suffix removed), not from the `module` statement, so keep file names equal to their module names.
+
+Layer outputs are close to, but not strictly, additive: leaf properties are named by leaf name only, so when a same-named leaf appears in another module the `isDefinedBy` attribution can change (a handful of triples per layer).
+
 **Known limitations**
-- `ietf-l2-topology` imports `iana-if-type`, which is not in `yang-ivy/`; one identity reference (`identity/iana-if-type/iana-interface-type`) is therefore undefined.
-- `ieee802-dot1x-types.yang` in `yang-ivy/` is not imported by any module.
+- `ietf-l2-topology` imports `iana-if-type`, which is not in `yang/`; one identity reference (`identity/iana-if-type/iana-interface-type`) is therefore undefined.
+- `ieee802-dot1x-types.yang` in `yang/layer2-topology/` is not imported by any module.
 
 ---
 
@@ -704,11 +693,7 @@ For **AI grounding and automated reasoning**, the enriched OWL knowledge graph i
 Network-Ontology-Knowledge-Graphs/
 ├── yang4owl.py                  # TBox converter + ABox enricher (v4.7.35)
 ├── requirements.txt             # Python dependencies (pyang, rdflib)
-├── yang-ivy/                    # IETF YANG source files: inventory, passive inventory, location,
-│                                #   hardware, RFC 8345 network/topology, RFC 8944 L2 topology,
-│                                #   RFC 8466 l2vpn-svc, RFC 9291 l2vpn-ntw (+ vpn-common, ethernet-segment,
-│                                #   iana-*, routing-types, netconf-acm, dot1q types), power & energy
-├── simap-yang/                  # SIMAP topology YANG + RFC 8345 base modules
+├── yang/                        # YANG sources by layer (see Running the TBox Converter)
 ├── yang-ivy-tree/               # pyang tree output for the inventory/topology modules
 ├── data-sets/                   # ABox instance data (real network build)
 │   ├── ietf-data.ttls           # Main ABox, RDF-star (Turtle-star)
@@ -742,14 +727,12 @@ pip install -r requirements.txt   # pyang (YANG parser) + rdflib (RDF graph/Turt
 
 ### 1. Generate the TBox
 
-See [Running the TBox Converter](#running-the-tbox-converter) for the exact commands, including how the committed `ietf-model-python2.*` files are reproduced. In short:
+See [Running the TBox Converter](#running-the-tbox-converter) for the full set of commands. In short:
 
 ```bash
-python3 yang4owl.py --yang-dir <dir-of-yang-files> --modules <main-module>.yang \
+python3 yang4owl.py --yang-root yang --layer all \
     --base-uri <ontology-namespace> --output <out>.ttl [--html <out>.html] [--raw]
 ```
-
-All `.yang` files in the directory are converted into one combined ontology (plus a matching `.shacl` file).
 
 ### 2. Load TBox
 
