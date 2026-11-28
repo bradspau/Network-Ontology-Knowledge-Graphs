@@ -24,7 +24,8 @@ YANG sources live in `yang/`, organised by the four layers plus an extension fol
 
 ```
 yang/
-├── common/                    # shared types (yang-types, inet-types, routing-types, iana-hardware, geo-location)
+├── common/                    # shared modules: yang-types, inet-types, routing-types, ietf-interfaces, iana-if-type,
+│                              #   iana-hardware, geo-location
 ├── layer1-physical/           # inventory, passive inventory, location, hardware, power & energy
 ├── layer2-topology/           # RFC 8345 network/topology, RFC 8944 L2 topology, dot1q types
 ├── layer3-network-service/    # RFC 9291 l2vpn-ntw, vpn-common, ethernet-segment, iana-*, netconf-acm
@@ -92,6 +93,18 @@ Each run writes `<name>.ttl`, `<name>.shacl` and, with `--html`, a parse-tree HT
 Module names in the generated URIs come from the **file name** (version suffix removed), not from the `module` statement, so keep file names equal to their module names.
 
 Layer outputs are close to, but not strictly, additive: leaf properties are named by leaf name only, so when a same-named leaf appears in another module the `isDefinedBy` attribution can change (a handful of triples per layer).
+
+**Current outputs** (committed in `output/`; every `.ttl`/`.shacl` pair is reproduced exactly by the commands above):
+
+| Output | Source | Triples (TBox / SHACL) |
+|---|---|---|
+| `ietf-model-python2.*` | all layers + `common/` | 12,828 / 6,687 |
+| `ietf-network-topology@2018-02-26-python2.*` | RFC 8345 network-topology + imports | 371 / 341 |
+| `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 568 / 432 |
+| `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 509 / 515 |
+| `simap-ontology-python.ttl` | same as the SIMAP topology TBox | 568 |
+
+The combined TBox has no references to undefined classes, identities or groupings in the ontology namespace.
 
 **Known limitations**
 - `yang/simap/` modules were extracted from the IETF drafts with `xym`-style extraction and then corrected so they parse (see the comment header in each file for the exact changes). The draft text itself contains the errors; re-extract when newer draft revisions are published.
@@ -271,7 +284,7 @@ ex:QinQ_CVLAN_100 a cvlaIdToSvMa:cvlan-id ;
 
 ## yang4owl.py — Generic YANG to OWL Conversion
 
-`yang4owl.py` is a general-purpose YANG-to-OWL converter that takes any directory of IETF YANG module files and produces a fully structured OWL 2 TBox in Turtle/RDF format, along with a companion SHACL shapes file for validation.
+`yang4owl.py` is a general-purpose YANG-to-OWL converter that takes a layered YANG repository (`--yang-root`, with `--layer` / `--only` to choose what is converted) or any flat directory of IETF YANG module files (`--yang-dir`) and produces a fully structured OWL 2 TBox in Turtle/RDF format, along with a companion SHACL shapes file for validation. Generated files are written to `output/` by default. See [Running the TBox Converter](#running-the-tbox-converter).
 
 ### How It Works
 
@@ -279,7 +292,7 @@ The converter uses [pyang](https://github.com/mbj4668/pyang) to parse and resolv
 
 | Step | Description |
 |------|-------------|
-| 1 | Load all YANG modules from the source directory, resolving imports and includes |
+| 1 | Load the selected YANG modules (a whole directory, a layer selection, or one module plus its imports), resolving imports and includes |
 | 2 | Initialise type resolvers, leafref resolvers, grouping resolvers, and context trackers |
 | 3 | Register per-module namespaces as OWL ontology prefixes |
 | 4 | Process YANG `grouping` definitions as OWL abstract classes |
@@ -784,7 +797,7 @@ It is recommended to load the TBox and ABox data into different named graphs. Wh
 
 ```bash
 stardog data add --named-graph ietf:tbox mydb output/ietf-model-python2.ttl
-stardog data add --named-graph ietf:abox mydb data-sets/ietf-data.ttlss
+stardog data add --named-graph ietf:abox mydb data-sets/ietf-data.ttls
 ```
 
 > **Note:** Queries using `ex:rolePriority` must include `FROM <ietf:tbox>` in addition to `FROM <ietf:abox>`, as priority values are defined in the TBox.
