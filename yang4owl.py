@@ -516,6 +516,8 @@ class YANGToOWL:
         self.leaf_deprecation: Dict[URIRef, List[bool]] = {}
         # Same for config false: leaf property -> state flag of each contributing leaf (see _apply_leaf_state).
         self.leaf_state: Dict[URIRef, List[bool]] = {}
+        # Leaf property -> effective YANG units of each contributing leaf (None = no units).
+        self.leaf_units: Dict[URIRef, List[Optional[str]]] = {}
         # Inline (non-typedef) enumerations: (module, leaf name, enum values) -> enum class URI,
         # and per leaf property the (enum class, SHACL shape) pairs it was given (see _resolve_inline_enum_conflicts).
         self.inline_enum_classes: Dict[Tuple[str, str, Tuple[str, ...]], URIRef] = {}
@@ -957,6 +959,7 @@ class YANGToOWL:
         self._unify_shared_domains_ranges()
         self._apply_leaf_deprecation()
         self._apply_leaf_state()
+        self._apply_leaf_units()
         self._bind_ontology_prefixes()
         self._autobind_missing_prefixes()
         log.info(f"\n[Output] Saving Core OWL Ontology to {output_file}...")
@@ -1399,6 +1402,32 @@ SELECT $this WHERE {{
             return None
         return (parent_uri, self.ex.isStateData, Literal(True, datatype=XSD.boolean)) in self.graph
 
+    def _effective_units(self, stmt: Any, type_stmt: Any) -> Optional[str]:
+        """The leaf's 'units', else the units of its typedef chain (YANG: a leaf inherits its type's units)."""
+        u = stmt.search_one('units') if hasattr(stmt, 'search_one') else None
+        if u is not None:
+            return u.arg
+        t, seen = type_stmt, 0
+        while t is not None and seen < 10:
+            td = self._lookup_typedef(t)
+            if td is None:
+                return None
+            tu = td[2].search_one('units')
+            if tu is not None:
+                return tu.arg
+            t, seen = td[2].search_one('type'), seen + 1
+        return None
+
+    def _apply_leaf_units(self) -> None:
+        """ex:unit on a shared leaf property only if every contributing leaf has the same units; otherwise
+        the unit is only on each class's property shape in the SHACL (<class>/shape.<prop> ex:unit ...)."""
+        count = 0
+        for uri, units in self.leaf_units.items():
+            if units and units[0] is not None and all(x == units[0] for x in units):
+                self.graph.add((uri, self.ex.unit, Literal(units[0])))
+                count += 1
+        log.info(f"  ✓ Leaf properties with a single ex:unit: {count}")
+
     def _apply_leaf_state(self) -> None:
         """Flag a shared leaf property ex:isStateData only if every contributing leaf is state (config false).
         Whether one schema path is state is carried by its container/list class."""
@@ -1595,8 +1624,6 @@ SELECT $this WHERE {{
                 if hasattr(sub, 'keyword'):
                     if sub.keyword == 'description' and hasattr(sub, 'arg'):
                         self.graph.add((uri, RDFS.comment, Literal(sub.arg)))
-                    elif sub.keyword == 'units' and hasattr(sub, 'arg'):
-                        self.graph.add((uri, self.ex.unit, Literal(sub.arg)))
                     elif sub.keyword == 'mandatory' and getattr(sub, 'arg', '') == 'true':
                         is_mandatory = True
                     elif sub.keyword == 'config' and getattr(sub, 'arg', '') == 'false':
@@ -1618,11 +1645,18 @@ SELECT $this WHERE {{
 
         self.leaf_deprecation.setdefault(uri, []).append(status_val in ('deprecated', 'obsolete'))
 
+        # Units belong to the path: recorded per leaf (the shared property gets ex:unit only if all
+        # contributing leaves agree, _apply_leaf_units) and put on this class's property shape below.
+        units_val = self._effective_units(stmt, type_stmt)
+        self.leaf_units.setdefault(uri, []).append(units_val)
+
         # 3. Pure SHACL Property Shape
         if parent_uri and not self.leafref_resolver.is_leafref(resolved_type_stmt):
             shape_uri = self._property_shape_uri(parent_uri, prop_name)
             self.shacl_graph.add((shape_uri, RDF.type, SH.PropertyShape))
             self.shacl_graph.add((shape_uri, SH.path, uri))
+            if units_val:
+                self.shacl_graph.add((shape_uri, self.ex.unit, Literal(units_val)))
             
             # SAFE Datatype, Class Range, or UNION mapped to SHACL
             if isinstance(range_uri, tuple) and range_uri[0] == 'union':
