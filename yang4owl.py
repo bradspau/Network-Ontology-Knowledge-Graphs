@@ -1922,7 +1922,10 @@ SELECT $this WHERE {{
             if parent_uri:
                 self.inline_enum_props.setdefault(uri, set()).add((range_uri, self._property_shape_uri(parent_uri, prop_name)))
         else:
-            range_uri = self.type_resolver.resolve_type(type_stmt, self.current_module_name, self._get_target_module_from_prefix)
+            # target_mod is where _leaf_type_info found the typedef: for an unprefixed type used in another
+            # module's grouping (e.g. ietf-l2-topology 'type vni' expanded into ietf-l2-topology-state) the
+            # module being walked would miss it and fall back to xsd:string.
+            range_uri = self.type_resolver.resolve_type(type_stmt, target_mod, self._get_target_module_from_prefix)
             self.graph.add((uri, RDF.type, OWL.DatatypeProperty))
             self.graph.add((uri, RDFS.range, range_uri))
 
