@@ -56,6 +56,8 @@ from pathlib import Path
 from typing import Dict, List, Optional, Any, Set, Tuple
 import logging
 import re
+import shutil
+import tempfile
 
 try:
     from pyang import context, repository
@@ -2449,6 +2451,72 @@ class ABoxConnectivityEnricher:
         out.write_text(base_ttl + "\n".join(rdfstar_lines) + "\n", encoding='utf-8')
 
 
+# ── Layered YANG repository support ──────────────────────────────────────────
+
+def _yang_module_name(path: Path) -> str:
+    m = re.search(r'^\s*(?:sub)?module\s+([\w.-]+)', path.read_text(encoding='utf-8'), re.M)
+    return m.group(1) if m else path.stem
+
+def stage_yang_root(root: Path, layer: Optional[int], only: Optional[str], dest: Path) -> List[str]:
+    """Copy the selected YANG files from a layered repository into `dest`.
+
+    Layout:  <root>/common/            shared types (always included)
+             <root>/layerN-*/          one folder per layer, N = 1, 2, ...
+             <root>/<other>/           extension sets (e.g. simap), only reachable via `only`
+
+    layer=None  -> common + every layerN-* folder (single combined ontology)
+    layer=N     -> common + layer1..layerN
+    only=FILE   -> that module plus its transitive imports/includes, searched in ALL folders
+    """
+    root = Path(root)
+    layer_dirs = {}
+    for d in sorted(p for p in root.iterdir() if p.is_dir()):
+        m = re.match(r'layer(\d+)-', d.name)
+        if m: layer_dirs[int(m.group(1))] = d
+    common = root / 'common'
+
+    if only:
+        search = ([common] if common.is_dir() else []) + list(layer_dirs.values()) + \
+                 [d for d in sorted(root.iterdir()) if d.is_dir() and d not in layer_dirs.values() and d != common]
+    else:
+        wanted = [n for n in sorted(layer_dirs) if layer is None or n <= layer]
+        search = ([common] if common.is_dir() else []) + [layer_dirs[n] for n in wanted]
+
+    by_file: Dict[str, Path] = {}
+    for d in search:
+        for f in sorted(d.glob('*.yang')):
+            if f.name in by_file:
+                if by_file[f.name].read_bytes() != f.read_bytes():
+                    log.warning(f" {f.name} exists in several folders with different content; using {by_file[f.name]}")
+                continue
+            by_file[f.name] = f
+
+    if only:
+        by_module: Dict[str, Path] = {}
+        for f in by_file.values():
+            by_module.setdefault(_yang_module_name(f), f)
+        start = next((f for f in by_file.values() if f.name == only), None) or by_module.get(Path(only).stem)
+        if start is None:
+            raise SystemExit(f"ERROR: --only module '{only}' not found under {root}")
+        keep: Dict[str, Path] = {}
+        todo = [start]
+        while todo:
+            f = todo.pop()
+            if f.name in keep: continue
+            keep[f.name] = f
+            for dep in re.findall(r'^\s*(?:import|include)\s+([\w.-]+)\s*[;{]', f.read_text(encoding='utf-8'), re.M):
+                if dep not in by_module:
+                    log.warning(f" Import '{dep}' of {f.name} not found under {root}")
+                else:
+                    todo.append(by_module[dep])
+        by_file = keep
+
+    dest.mkdir(parents=True, exist_ok=True)
+    for name, f in by_file.items():
+        shutil.copy(f, dest / name)
+    return sorted(by_file)
+
+
 def main():
     parser = argparse.ArgumentParser(
         description=(
@@ -2469,6 +2537,13 @@ def main():
     parser.add_argument('--raw',          action='store_true', dest='raw_mode', help='Skip custom TBox semantic overlays for a raw YANG-to-OWL conversion')
     parser.add_argument('--html',         dest='html_output', default=None,
                         help='Optional: output path for HTML parse-tree visualisation')
+    layer_grp = parser.add_argument_group('Layered YANG repository',
+        'Select YANG inputs from a layered repository (common/, layer1-*/, layer2-*/, ... plus extension folders) instead of one flat --yang-dir.')
+    layer_grp.add_argument('--yang-root', default=None, help='Root of a layered YANG repository')
+    layer_grp.add_argument('--layer', default='all',
+                           help="With --yang-root: 'all' (default) = one combined ontology of common + every layer; N = common + layers 1..N")
+    layer_grp.add_argument('--only', default=None, metavar='MODULE.yang',
+                           help='With --yang-root: convert only this module and its transitive imports (searched in every folder)')
 
     # ── ABox RDF-star enrichment (standalone pass) ────────────────────────────
     abox_grp = parser.add_argument_group(
@@ -2501,6 +2576,15 @@ def main():
 
     # ── Mode B: Full YANG → TBox conversion ───────────────────────────────────
     yang_dir    = args.yang_dir_opt    or args.yang_dir    or 'simap-yang'
+    _stage_tmp  = None
+    if args.yang_root:
+        layer_n = None if str(args.layer).lower() == 'all' else int(args.layer)
+        _stage_tmp = tempfile.TemporaryDirectory(prefix='yang4owl-')
+        staged = stage_yang_root(Path(args.yang_root), layer_n, args.only, Path(_stage_tmp.name))
+        log.info(f" Layered root   : {args.yang_root} (layer={args.layer}, only={args.only}) -> {len(staged)} modules")
+        yang_dir = _stage_tmp.name
+        if args.only:
+            args.modules = args.only
     output_file = args.output_file_opt or args.output_file or 'simap-ontology.ttl'
     output_path = Path(output_file)
 

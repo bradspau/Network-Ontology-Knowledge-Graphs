@@ -328,6 +328,34 @@ python3 yang4owl.py \
 
 This writes `ietf-model-python2.ttl`, `ietf-model-python2.shacl` and `ietf-model-python2.html`. `--base-uri` is an input: use the namespace your ABox uses (`http://www.huawei.com/ontology` for the committed data).
 
+### Layered YANG repository
+
+YANG sources live in `yang/`, organised by the four layers (plus an extension folder):
+
+```
+yang/
+├── common/                    # shared types (yang-types, inet-types, routing-types, iana-hardware, geo-location)
+├── layer1-physical/           # inventory, passive inventory, location, hardware, power & energy
+├── layer2-topology/           # RFC 8345 network/topology, RFC 8944 L2 topology, dot1q types
+├── layer3-network-service/    # RFC 9291 l2vpn-ntw, vpn-common, ethernet-segment, iana-*, netconf-acm
+├── layer4-customer-service/   # RFC 8466 l2vpn-svc
+└── simap/                     # SIMAP topology module (extension)
+```
+
+```bash
+# One combined ontology: common + all layers (identical to the committed ietf-model-python2.*)
+python3 yang4owl.py --yang-root yang --layer all --base-uri http://www.huawei.com/ontology \
+    --output ietf-model-python2.ttl --html ietf-model-python2.html
+
+# Everything up to and including layer N
+python3 yang4owl.py --yang-root yang --layer 2 --base-uri http://www.huawei.com/ontology --output layer2.ttl
+
+# A single module plus its transitive imports (searched in every folder, incl. simap/)
+python3 yang4owl.py --yang-root yang --only simap-yang.yang --base-uri http://www.huawei.com/ontology --output simap.ttl
+```
+
+Layers are a bundling convention: the YANG `import` statements do not link layer 4 to layers 1–3 (that link is made in the data via `prov:wasDerivedFrom`).
+
 Output files are written to the path specified in `--output`. If a relative path is given, it is relative to the current working directory. Subdirectories are created automatically (e.g. `--output output/ietf-model-python2.ttl` writes into `./output/`).
 
 To bypass semantic overlays and obtain a raw TBox representation from the YANG, add `--raw`.
