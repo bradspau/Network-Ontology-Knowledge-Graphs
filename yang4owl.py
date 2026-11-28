@@ -1370,28 +1370,8 @@ SELECT $this WHERE {{
             # Stardog lacks support for union axioms. We bypass OWL ranges 
             # and rely entirely on SHACL sh:or lists for validation.
             self.graph.add((uri, RDF.type, OWL.DatatypeProperty))
-            
-            union_members = []
-            if hasattr(resolved_type_stmt, 'substmts'):
-                for union_sub in resolved_type_stmt.substmts:
-                    if hasattr(union_sub, 'keyword') and union_sub.keyword == 'type':
-                        if union_sub.arg == 'identityref':
-                            base_id = None
-                            for sub in union_sub.substmts:
-                                if sub.keyword == 'base':
-                                    base_id = sub.arg  # keep prefix (see identityref above)
-                                    break
-                            if base_id:
-                                union_members.append(('class', self._get_identity_uri(union_sub, base_id)))
-                        else:
-                            member_uri = self.type_resolver.resolve_type(union_sub, self.current_module_name, self._get_target_module_from_prefix)
-                            if "www.w3.org/2001/XMLSchema#" in str(member_uri):
-                                union_members.append(('datatype', member_uri))
-                            elif member_uri == RDFS.Literal:
-                                union_members.append(('literal', member_uri))
-                            else:
-                                union_members.append(('class', member_uri))
-            range_uri = ('union', union_members)
+            # Members become an sh:or in the property shape (see _add_type_constraints).
+            range_uri = ('union', resolved_type_stmt)
 
         elif hasattr(resolved_type_stmt, 'arg') and resolved_type_stmt.arg == 'instance-identifier':
             self.graph.add((uri, RDF.type, OWL.ObjectProperty))
@@ -1459,30 +1439,8 @@ SELECT $this WHERE {{
             
             # SAFE Datatype, Class Range, or UNION mapped to SHACL
             if isinstance(range_uri, tuple) and range_uri[0] == 'union':
-                union_members = range_uri[1]
-                if union_members:
-                    or_list_node = BNode()
-                    self.shacl_graph.add((shape_uri, SH['or'], or_list_node))
-                    
-                    # Convert to SHACL RDF List
-                    current_node = or_list_node
-                    for i, (m_type, m_uri) in enumerate(union_members):
-                        member_shape = BNode()
-                        if m_type == 'datatype':
-                            self.shacl_graph.add((member_shape, SH.datatype, m_uri))
-                        elif m_type == 'literal':
-                            self.shacl_graph.add((member_shape, SH.nodeKind, SH.Literal))
-                        else:
-                            self.shacl_graph.add((member_shape, SH['class'], m_uri))
-                            self.shacl_graph.add((member_shape, SH.nodeKind, SH.IRI))
-                        
-                        self.shacl_graph.add((current_node, RDF.first, member_shape))
-                        if i < len(union_members) - 1:
-                            next_node = BNode()
-                            self.shacl_graph.add((current_node, RDF.rest, next_node))
-                            current_node = next_node
-                        else:
-                            self.shacl_graph.add((current_node, RDF.rest, RDF.nil))
+                union_mod = self._get_typedef_module(typedef_stmt if typedef_stmt is not None else range_uri[1])
+                self._add_type_constraints(shape_uri, range_uri[1], union_mod)
 
             elif range_uri:
                 if "http://www.w3.org/2001/XMLSchema#" in str(range_uri):
@@ -1501,8 +1459,9 @@ SELECT $this WHERE {{
             elif max_elements > 0:
                 self.shacl_graph.add((shape_uri, SH.maxCount, Literal(max_elements)))
 
-            # Apply String/Numeric Constraints
-            if resolved_type_stmt:
+            # Apply String/Numeric Constraints (not for unions: member facets live in the sh:or members,
+            # and applying them all to the leaf would require a value to satisfy every member at once)
+            if resolved_type_stmt and not is_union:
                 extractor = YANGConstraintExtractor()
                 constraints = extractor.extract_constraints(resolved_type_stmt)
                 if 'range' in constraints and isinstance(constraints['range'], dict):
@@ -1772,6 +1731,82 @@ SELECT $this WHERE {{
                         self.graph.add((uri, RDF.type, OWL.Class))
                         self.class_paths[normalized_path] = uri
 
+    def _add_rdf_list(self, subject: Any, predicate: URIRef, items: List[Any]) -> None:
+        """Attach items to subject as an RDF list in the SHACL graph (for sh:or / sh:in)."""
+        if not items:
+            return
+        head = BNode()
+        self.shacl_graph.add((subject, predicate, head))
+        node = head
+        for i, item in enumerate(items):
+            self.shacl_graph.add((node, RDF.first, item))
+            nxt = BNode() if i < len(items) - 1 else RDF.nil
+            self.shacl_graph.add((node, RDF.rest, nxt))
+            node = nxt
+
+    def _lookup_typedef(self, type_stmt: Any) -> Optional[Tuple[str, str, Any]]:
+        """(module, name, typedef stmt) for a type statement that names a top-level typedef, else None."""
+        arg = getattr(type_stmt, 'arg', '') or ''
+        name = arg.split(':')[-1]
+        if ':' in arg:
+            mod = self._get_target_module_from_prefix(type_stmt, arg.split(':')[0])
+        else:
+            mod = self._get_typedef_module(type_stmt)
+        td = self.type_resolver.typedefs.get(f"{mod}:{name}")
+        return (mod, name, td) if td is not None else None
+
+    def _add_scalar_facets(self, shape: Any, type_stmt: Any) -> None:
+        """range / length / pattern given directly on a (non-union) type statement."""
+        c = YANGConstraintExtractor().extract_constraints(type_stmt)
+        r, ln = c.get('range') or {}, c.get('length') or {}
+        if 'min' in r: self.shacl_graph.add((shape, SH.minInclusive, Literal(r['min'])))
+        if 'max' in r: self.shacl_graph.add((shape, SH.maxInclusive, Literal(r['max'])))
+        if 'minLength' in ln: self.shacl_graph.add((shape, SH.minLength, Literal(ln['minLength'])))
+        if 'maxLength' in ln: self.shacl_graph.add((shape, SH.maxLength, Literal(ln['maxLength'])))
+        for p in c.get('patterns', []):
+            self.shacl_graph.add((shape, SH.pattern, Literal(p)))
+
+    def _add_type_constraints(self, shape: Any, type_stmt: Any, module: str, in_union: bool = False) -> None:
+        """SHACL constraints for a YANG type statement, added to shape (a NodeShape, PropertyShape or
+        sh:or member). union -> sh:or of one member shape per member type (a value need only match one);
+        enumeration inside a union -> sh:in of the value strings; identityref -> sh:class of the base
+        identity; typedef -> sh:node to the typedef's NodeShape; built-in -> sh:datatype + facets."""
+        arg = getattr(type_stmt, 'arg', None)
+        if arg == 'union':
+            members = []
+            for m in type_stmt.search('type'):
+                b = BNode()
+                self._add_type_constraints(b, m, module, in_union=True)
+                members.append(b)
+            self._add_rdf_list(shape, SH['or'], members)
+            return
+        if arg == 'enumeration':
+            self._add_rdf_list(shape, SH['in'], [Literal(e.arg) for e in type_stmt.search('enum')])
+            return
+        if arg == 'identityref':
+            base = type_stmt.search_one('base')
+            if base is not None:
+                self.shacl_graph.add((shape, SH['class'], self._get_identity_uri(type_stmt, base.arg)))
+                self.shacl_graph.add((shape, SH.nodeKind, SH.IRI))
+            return
+        td = self._lookup_typedef(type_stmt)
+        if td:
+            tmod, tname, tstmt = td
+            tbase = tstmt.search_one('type')
+            if in_union and tbase is not None and tbase.arg == 'enumeration':
+                # Inside a union the value is a plain literal, not the enum individual.
+                self._add_rdf_list(shape, SH['in'], [Literal(e.arg) for e in tbase.search('enum')])
+            else:
+                self.shacl_graph.add((shape, SH.node, self.ex[f"typedef/{tmod}/{tname}"]))
+            self._add_scalar_facets(shape, type_stmt)  # restrictions on the use itself
+            return
+        dt = self.type_resolver.resolve_type(type_stmt, module, self._get_target_module_from_prefix)
+        if "http://www.w3.org/2001/XMLSchema#" in str(dt):
+            self.shacl_graph.add((shape, SH.datatype, dt))
+        else:
+            self.shacl_graph.add((shape, SH.nodeKind, SH.Literal))
+        self._add_scalar_facets(shape, type_stmt)
+
     def _create_shacl_typedef_shapes(self) -> None:
         constraint_extractor = YANGConstraintExtractor()
         for module_name, module in self.resolver.modules.items():
@@ -1786,20 +1821,30 @@ SELECT $this WHERE {{
                         for sub in stmt.substmts:
                             if sub.keyword == 'type' and self._is_enumeration_type(sub):
                                 is_enum = True
-                    if is_enum: continue
-                    
-                    is_union_typedef = False
-                    if hasattr(stmt, 'substmts'):
-                        for sub in stmt.substmts:
-                            if sub.keyword == 'type' and hasattr(sub, 'arg') and sub.arg == 'union':
-                                is_union_typedef = True
-                    if is_union_typedef: continue
+
+                    shape_uri = self.ex[f"typedef/{self.current_module_name}/{typedef_name}"]
+                    base_stmt = stmt.search_one('type')
+                    base_arg = getattr(base_stmt, 'arg', None)
+                    if is_enum or base_arg in ('union', 'identityref'):
+                        self.shacl_graph.add((shape_uri, RDF.type, SH.NodeShape))
+                        self.shacl_graph.add((shape_uri, RDFS.label, Literal(typedef_name)))
+                        if is_enum:
+                            # Enum typedef leaves are ObjectProperties onto the enum individuals.
+                            enum_cls = self.ex[f"types/{self.current_module_name}/{typedef_name}"]
+                            self.shacl_graph.add((shape_uri, SH['class'], enum_cls))
+                            self.shacl_graph.add((shape_uri, SH.nodeKind, SH.IRI))
+                            self._add_rdf_list(shape_uri, SH['in'],
+                                               [self.ex[f"types/{self.current_module_name}/{typedef_name}/{e.arg}"]
+                                                for e in base_stmt.search('enum')])
+                        else:
+                            self._add_type_constraints(shape_uri, base_stmt, self.current_module_name)
+                        self.typedef_restrictions[typedef_name] = shape_uri
+                        continue
 
                     constraints = constraint_extractor.extract_constraints(stmt)
-                    shape_uri = self.ex[f"typedef/{self.current_module_name}/{typedef_name}"]
                     self.shacl_graph.add((shape_uri, RDF.type, SH.NodeShape))
                     self.shacl_graph.add((shape_uri, RDFS.label, Literal(typedef_name)))
-                    
+
                     base_type = XSD.string
                     if hasattr(stmt, 'substmts'):
                         for sub in stmt.substmts:

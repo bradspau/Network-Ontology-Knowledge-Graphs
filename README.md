@@ -121,10 +121,10 @@ Committed in `output/`; every `.ttl`/`.shacl` pair is reproduced exactly by the 
 
 | Output | Source | Triples (TBox / SHACL) |
 |---|---|---|
-| `ietf-model-python2.*` | all layers + `common/` | 12,930 / 6,674 |
-| `ietf-network-topology@2018-02-26-python2.*` | RFC 8345 network-topology + imports | 371 / 341 |
-| `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 568 / 432 |
-| `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 509 / 515 |
+| `ietf-model-python2.*` | all layers + `common/` | 12,930 / 7,043 |
+| `ietf-network-topology@2018-02-26-python2.*` | RFC 8345 network-topology + imports | 371 / 388 |
+| `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 568 / 479 |
+| `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 509 / 562 |
 | `simap-ontology-python.ttl` | same as the SIMAP topology TBox | 568 |
 
 The combined TBox has no references to undefined classes, identities or groupings in the ontology namespace.
