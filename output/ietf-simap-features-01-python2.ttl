@@ -3,8 +3,8 @@
 @prefix ex: <http://www.huawei.com/ontology/> .
 @prefix grpNet: <http://www.huawei.com/ontology/grouping/ietf-network/> .
 @prefix grpNetTop: <http://www.huawei.com/ontology/grouping/ietf-network-topology/> .
-@prefix ietfSiFe: <http://www.huawei.com/ontology/identity/ietf-simap-features/> .
-@prefix ietfSiFe2: <http://www.huawei.com/ontology/ietf-simap-features/> .
+@prefix ietfSiFe: <http://www.huawei.com/ontology/ietf-simap-features/> .
+@prefix ietfSiFe2: <http://www.huawei.com/ontology/identity/ietf-simap-features/> .
 @prefix ietfSiFe3: <http://www.huawei.com/ontology/grouping/ietf-simap-features/> .
 @prefix inetIpVer: <http://www.huawei.com/ontology/types/ietf-inet-types/ip-version/> .
 @prefix inetTypes: <http://www.huawei.com/ontology/types/ietf-inet-types/> .
@@ -22,6 +22,7 @@
 @prefix nwiPassId: <http://www.huawei.com/ontology/identity/ietf-nwi-passive-inventory/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sharedDomain: <http://www.huawei.com/ontology/shared-domain/> .
 @prefix sharedRange: <http://www.huawei.com/ontology/shared-range/> .
@@ -66,6 +67,22 @@ ex:device-ref a owl:ObjectProperty ;
 ex:enumValue a owl:AnnotationProperty ;
     rdfs:label "enumValue" ;
     rdfs:comment "YANG enum value of an enumeration individual (explicit 'value', else assigned as in RFC 7950 9.6.4.2); used by XPath enum-value()." .
+
+ex:extension a owl:DatatypeProperty ;
+    rdfs:label "extension" ;
+    rdfs:comment """The extension point for any other meta info or data or any
+unknown extensions. Proposed solution for SIMAP requirement
+REQ-EXTENSIBLE. Any additional info that is topologically
+significant can also be added this way for requirement
+REQ-TOPO-ONLY or REQ-PROPERTIES.""" ;
+    rdfs:domain sharedDomain:extension ;
+    rdfs:isDefinedBy modu:ietf-simap-features ;
+    rdfs:range rdf:JSON ;
+    prov:wasAttributedTo modu:ietf-simap-features ;
+    prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/st:extension?anydata",
+        "nw:networks?container/nw:network?list/nw:node?list/nt:termination-point?list/st:extension?anydata",
+        "nw:networks?container/nw:network?list/nw:node?list/st:extension?anydata",
+        "nw:networks?container/nw:network?list/st:extension?anydata" .
 
 ex:file-id a owl:DatatypeProperty ;
     rdfs:label "file-id" ;
@@ -114,7 +131,7 @@ ex:has_network a owl:ObjectProperty ;
 
 ex:has_network-history a owl:ObjectProperty ;
     rdfs:label "has network-history" ;
-    rdfs:domain ietfSiFe2:networks-history ;
+    rdfs:domain ietfSiFe:networks-history ;
     rdfs:range netwHi:network-history .
 
 ex:has_node a owl:ObjectProperty ;
@@ -195,40 +212,40 @@ nwiPassId:trunk-cable a owl:Class,
     ex:rolePriority 6 ;
     rdfs:comment "Pragmatic cable role (tier 6 in CABLE_RANK_MAP); refines YANG identity trunk." .
 
-ietfSiFe:network-category-intended a ietfSiFe:network-category,
+ietfSiFe2:network-category-intended a ietfSiFe2:network-category,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "network-category-intended" ;
     rdfs:comment """Intended topology, there is optionally 1 instance of
 intended network related to the live network
 instance""" ;
-    rdfs:subClassOf ietfSiFe:network-category ;
+    rdfs:subClassOf ietfSiFe2:network-category ;
     prov:wasDerivedFrom "st:network-category-intended?identity" .
 
-ietfSiFe:network-category-live a ietfSiFe:network-category,
+ietfSiFe2:network-category-live a ietfSiFe2:network-category,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "network-category-live" ;
     rdfs:comment """Live topology, there is only 1 instance of the live
 network""" ;
-    rdfs:subClassOf ietfSiFe:network-category ;
+    rdfs:subClassOf ietfSiFe2:network-category ;
     prov:wasDerivedFrom "st:network-category-live?identity" .
 
-ietfSiFe:network-category-none a owl:Class,
+ietfSiFe2:network-category-none a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "network-category-none" ;
     rdfs:comment """This is used when endpoint selection identifies if
 live, potential or intended. This is the default""" ;
     prov:wasDerivedFrom "st:network-category-none?identity" .
 
-ietfSiFe:network-category-potential a ietfSiFe:network-category,
+ietfSiFe2:network-category-potential a ietfSiFe2:network-category,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "network-category-potential" ;
     rdfs:comment """Potential topology. There may be optionally one or
 multiple instances of the potential network,
 related to the current network""" ;
-    rdfs:subClassOf ietfSiFe:network-category ;
+    rdfs:subClassOf ietfSiFe2:network-category ;
     prov:wasDerivedFrom "st:network-category-potential?identity" .
 
 cab:a-end rdfs:subClassOf sharedDomain:device-ref,
@@ -337,9 +354,13 @@ nw-tp:hasSupportingTerminationPoint a owl:ObjectProperty ;
 netwHi:hasNetworkHistory a owl:ObjectProperty ;
     rdfs:label "hasNetworkHistory" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain ietfSiFe2:networks-history ;
+    rdfs:domain ietfSiFe:networks-history ;
     rdfs:range netwHi:network-history ;
     prov:wasDerivedFrom "st:networks-history?container/hasNetworkHistory" .
+
+ex:importsModule a owl:AnnotationProperty ;
+    rdfs:label "importsModule" ;
+    rdfs:comment "A module imported by the module (RFC 7950 7.1.5)." .
 
 ex:isStateData a owl:AnnotationProperty ;
     rdfs:label "isStateData" ;
@@ -394,7 +415,7 @@ ex:network-category a owl:ObjectProperty ;
 Default is live.""" ;
     rdfs:domain netNetworks:network ;
     rdfs:isDefinedBy modu:ietf-simap-features ;
-    rdfs:range ietfSiFe:network-category ;
+    rdfs:range ietfSiFe2:network-category ;
     prov:wasAttributedTo modu:ietf-simap-features ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/st:network-category?leaf" .
 
@@ -541,6 +562,18 @@ ex:viaCable a owl:ObjectProperty ;
     rdfs:label "via cable" ;
     rdfs:comment "RDF-star annotation on ex:hasUpstreamDevice: the physical cable realising this hop." .
 
+ex:yangNamespace a owl:AnnotationProperty ;
+    rdfs:label "yangNamespace" ;
+    rdfs:comment "XML namespace of the module (RFC 7950 7.1.3)." .
+
+ex:yangPrefix a owl:AnnotationProperty ;
+    rdfs:label "yangPrefix" ;
+    rdfs:comment "Prefix of the module (RFC 7950 7.1.4)." .
+
+ex:yangVersion a owl:AnnotationProperty ;
+    rdfs:label "yangVersion" ;
+    rdfs:comment "yang-version of the module (RFC 7950 7.1.2)." .
+
 grpNetTop:tp-ref a owl:Class ;
     rdfs:label "tp-ref" ;
     rdfs:comment "Grouping definition: tp-ref",
@@ -559,6 +592,26 @@ net:network-types a owl:Class ;
 The network type is indicated through corresponding
 presence containers augmented into this container.""" ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:network-types?container" .
+
+modu:ietf-yang-types ex:yangNamespace "urn:ietf:params:xml:ns:yang:ietf-yang-types" ;
+    ex:yangPrefix "yang" ;
+    ex:yangVersion "1" ;
+    rdfs:comment """This module contains a collection of generally useful derived
+YANG data types.
+
+Copyright (c) 2013 IETF Trust and the persons identified as
+authors of the code.  All rights reserved.
+
+Redistribution and use in source and binary forms, with or
+without modification, is permitted pursuant to, and subject
+to the license terms contained in, the Simplified BSD License
+set forth in Section 4.c of the IETF Trust's Legal Provisions
+Relating to IETF Documents
+(http://trustee.ietf.org/license-info).
+
+This version of this YANG module is part of RFC 6991; see
+the RFC itself for full legal notices.""" ;
+    owl:versionInfo "2013-07-15" .
 
 grpNet:network-ref a owl:Class ;
     rdfs:label "network-ref" ;
@@ -643,10 +696,32 @@ topologies.""" ;
         sharedRange:network-ref ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:supporting-network?list" .
 
-ietfSiFe2:networks-history a owl:Class ;
+ietfSiFe:networks-history a owl:Class ;
     rdfs:label "networks-history" ;
     ex:isStateData true ;
     prov:wasDerivedFrom "st:networks-history?container" .
+
+modu:ietf-network ex:importsModule modu:ietf-inet-types ;
+    ex:yangNamespace "urn:ietf:params:xml:ns:yang:ietf-network" ;
+    ex:yangPrefix "nw" ;
+    ex:yangVersion "1.1" ;
+    rdfs:comment """This module defines a common base data model for a collection
+of nodes in a network.  Node definitions are further used
+in network topologies and inventories.
+
+Copyright (c) 2018 IETF Trust and the persons identified as
+authors of the code.  All rights reserved.
+
+Redistribution and use in source and binary forms, with or
+without modification, is permitted pursuant to, and subject
+to the license terms contained in, the Simplified BSD License
+set forth in Section 4.c of the IETF Trust's Legal Provisions
+Relating to IETF Documents
+(https://trustee.ietf.org/license-info).
+
+This version of this YANG module is part of RFC 8345;
+see the RFC itself for full legal notices.""" ;
+    owl:versionInfo "2018-02-26" .
 
 netLink:destination a owl:Class ;
     rdfs:label "destination" ;
@@ -680,6 +755,26 @@ instance, network-ref is the reference for the live network""" ;
     rdfs:subClassOf sharedDomain:live-network-ref,
         sharedDomain:timestamp ;
     prov:wasDerivedFrom "st:networks-history?container/st:network-history?list" .
+
+modu:ietf-inet-types ex:yangNamespace "urn:ietf:params:xml:ns:yang:ietf-inet-types" ;
+    ex:yangPrefix "inet" ;
+    ex:yangVersion "1" ;
+    rdfs:comment """This module contains a collection of generally useful derived
+YANG data types for Internet addresses and related things.
+
+Copyright (c) 2013 IETF Trust and the persons identified as
+authors of the code.  All rights reserved.
+
+Redistribution and use in source and binary forms, with or
+without modification, is permitted pursuant to, and subject
+to the license terms contained in, the Simplified BSD License
+set forth in Section 4.c of the IETF Trust's Legal Provisions
+Relating to IETF Documents
+(http://trustee.ietf.org/license-info).
+
+This version of this YANG module is part of RFC 6991; see
+the RFC itself for full legal notices.""" ;
+    owl:versionInfo "2013-07-15" .
 
 sharedDomain:live-network-ref a owl:Class ;
     rdfs:label "live-network-ref domain" ;
@@ -715,6 +810,10 @@ sharedDomain:device-ref a owl:Class ;
     rdfs:label "device-ref domain" ;
     rdfs:comment "Generated superclass of the 4 classes that use device-ref; its single rdfs:domain." .
 
+sharedDomain:extension a owl:Class ;
+    rdfs:label "extension domain" ;
+    rdfs:comment "Generated superclass of the 4 classes that use extension; its single rdfs:domain." .
+
 sharedDomain:ne-ref a owl:Class ;
     rdfs:label "ne-ref domain" ;
     rdfs:comment "Generated superclass of the 4 classes that use ne-ref; its single rdfs:domain." .
@@ -723,7 +822,7 @@ sharedDomain:node-ref a owl:Class ;
     rdfs:label "node-ref domain" ;
     rdfs:comment "Generated superclass of the 4 classes that use node-ref; its single rdfs:domain." .
 
-ietfSiFe:network-category a owl:Class,
+ietfSiFe2:network-category a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "network-category" ;
     rdfs:comment "Base identity for the network category" ;
@@ -745,7 +844,8 @@ would always know to distinguish between links, every link
 is identified by a dedicated link identifier.  Note that a
 link models a point-to-point link, not a multipoint link.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
-    rdfs:subClassOf ietfSiFe3:simap-common ;
+    rdfs:subClassOf ietfSiFe3:simap-common,
+        sharedDomain:extension ;
     prov:wasAttributedTo modu:ietf-network-topology ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list" .
 
@@ -755,7 +855,8 @@ nw-node:termination-point a owl:Class ;
 Depending on the type of topology, a termination point
 could, for example, refer to a port or an interface.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
-    rdfs:subClassOf ietfSiFe3:simap-common ;
+    rdfs:subClassOf ietfSiFe3:simap-common,
+        sharedDomain:extension ;
     prov:wasAttributedTo modu:ietf-network-topology ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list/nt:termination-point?list" .
 
@@ -763,6 +864,7 @@ net:node a owl:Class ;
     rdfs:label "node" ;
     rdfs:comment "The inventory of nodes of this network." ;
     rdfs:subClassOf ietfSiFe3:simap-common,
+        sharedDomain:extension,
         sharedRange:node-ref ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list" .
 
@@ -773,6 +875,7 @@ A network typically contains an inventory of nodes,
 topological information (augmented through the
 network-topology data model), and layering information.""" ;
     rdfs:subClassOf ietfSiFe3:simap-common,
+        sharedDomain:extension,
         sharedDomain:live-network-ref,
         sharedDomain:timestamp,
         sharedRange:network-ref ;
@@ -780,11 +883,57 @@ network-topology data model), and layering information.""" ;
 
 modu:ietf-simap-features a owl:Ontology ;
     rdfs:label "ietf-simap-features" ;
-    rdfs:isDefinedBy modu:ietf-simap-features ;
-    prov:wasAttributedTo modu:ietf-simap-features .
+    ex:importsModule modu:ietf-inet-types,
+        modu:ietf-network,
+        modu:ietf-network-topology,
+        modu:ietf-yang-types ;
+    ex:yangNamespace "urn:ietf:params:xml:ns:yang:ietf-simap-features" ;
+    ex:yangPrefix "st" ;
+    ex:yangVersion "1.1" ;
+    rdfs:comment """This module defines the SIMAP features model based on the
+requirements defined in
+https://datatracker.ietf.org/doc/draft-ietf-nmop-simap-concept/.
+
+Copyright (c) 2025 IETF Trust and the persons identified as
+authors of the code.  All rights reserved.
+
+Redistribution and use in source and binary forms, with or
+without modification, is permitted pursuant to, and subject to
+the license terms contained in, the Simplified BSD License set
+forth in Section 4.c of the IETF Trust's Legal Provisions
+Relating to IETF Documents
+(https://trustee.ietf.org/license-info).
+
+This version of this YANG module is part of RFC XXXX
+(https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
+for full legal notices.
+
+""" ;
+    owl:versionInfo "2025-10-27" .
 
 modu:ietf-network-topology a owl:Ontology ;
     rdfs:label "ietf-network-topology" ;
-    rdfs:isDefinedBy modu:ietf-network-topology ;
-    prov:wasAttributedTo modu:ietf-network-topology .
+    ex:importsModule modu:ietf-inet-types,
+        modu:ietf-network ;
+    ex:yangNamespace "urn:ietf:params:xml:ns:yang:ietf-network-topology" ;
+    ex:yangPrefix "nt" ;
+    ex:yangVersion "1.1" ;
+    rdfs:comment """This module defines a common base model for a network topology,
+augmenting the base network data model with links to connect
+nodes, as well as termination points to terminate links
+on nodes.
+
+Copyright (c) 2018 IETF Trust and the persons identified as
+authors of the code.  All rights reserved.
+
+Redistribution and use in source and binary forms, with or
+without modification, is permitted pursuant to, and subject
+to the license terms contained in, the Simplified BSD License
+set forth in Section 4.c of the IETF Trust's Legal Provisions
+Relating to IETF Documents
+(https://trustee.ietf.org/license-info).
+
+This version of this YANG module is part of RFC 8345;
+see the RFC itself for full legal notices.""" ;
+    owl:versionInfo "2018-02-26" .
 

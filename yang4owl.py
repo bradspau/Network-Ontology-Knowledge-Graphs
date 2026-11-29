@@ -107,12 +107,16 @@ SHARED_LEAF_PROPERTY_KIND = {
     "class": "object",
 }
 
+# submodule name -> the module it belongs to (RFC 7950 7.2): a submodule's definitions are the module's
+SUBMODULE_PARENT: Dict[str, str] = {}
+
+
 def extract_module_name(filename: str) -> str:
-    """Safely normalizes a module name from a filename or argument."""
+    """Safely normalizes a module name from a filename or argument (a submodule maps to its module)."""
     name = filename.replace('.yang', '')
     if '@' in name: name = name.split('@')[0]
     name = re.sub(r'-\d{4}-\d{2}-\d{2}$', '', name)
-    return name
+    return SUBMODULE_PARENT.get(name, name)
 
 
 class YangFacets:
@@ -1214,7 +1218,7 @@ class GroupingResolver:
         children = []
         for sub in grouping.substmts:
             if hasattr(sub, 'keyword') and hasattr(sub, 'arg'):
-                if sub.keyword in ('leaf', 'leaf-list', 'container', 'list', 'choice', 'rpc', 'notification', 'uses', 'anydata'):
+                if sub.keyword in ('leaf', 'leaf-list', 'container', 'list', 'choice', 'rpc', 'notification', 'action', 'uses', 'anydata', 'anyxml'):
                     children.append((sub.arg, sub, sub.keyword))
         return children
 
@@ -1354,6 +1358,8 @@ class YANGToOWL:
                     if own:
                         return extract_module_name(own)
             for sub in root_module.substmts:
+                if sub.keyword == 'belongs-to' and any(x.keyword == 'prefix' and x.arg == prefix for x in sub.substmts):
+                    return extract_module_name(sub.arg)     # a submodule's prefix for its own module
                 if sub.keyword == 'import':
                     if hasattr(sub, 'substmts'):
                         for s in sub.substmts:
@@ -1582,6 +1588,9 @@ class YANGToOWL:
                 self.shacl_graph.add((bn, SH.select, Literal(
                     "SELECT $this WHERE {\n" + (f"  {guard}\n" if guard else "") + f"  FILTER(!({cond}))\n}}")))
                 self.shacl_graph.add((bn, self.ex.yangExpression, Literal(f"{item['kw']} {item['expr']}")))
+                tag = item['stmt'].search_one('error-app-tag')
+                if tag is not None:
+                    self.shacl_graph.add((bn, self.ex.errorAppTag, Literal(tag.arg)))
                 self.xpath_translated += 1
             else:
                 if item['note_on'] is not None:
@@ -1614,7 +1623,7 @@ class YANGToOWL:
           container/list C (class uri) linked from its parent by link_uri: on C's NodeShape, the parent
           instance is ?p. Untranslatable expressions are kept as ex:yangMust / ex:yangWhen annotations on
         the leaf's property shape or the container's NodeShape (not enforced)."""
-        is_leaf = getattr(stmt, 'keyword', None) in ('leaf', 'leaf-list')
+        is_leaf = getattr(stmt, 'keyword', None) in ('leaf', 'leaf-list', 'anydata', 'anyxml')
         for sub in getattr(stmt, 'substmts', []) or []:
             kw = getattr(sub, 'keyword', None)
             if kw not in ('must', 'when') or not getattr(sub, 'arg', None):
@@ -1660,6 +1669,9 @@ class YANGToOWL:
                 self.shacl_graph.add((bn, SH.message, Literal(message)))
                 self.shacl_graph.add((bn, SH.select, Literal(f"SELECT $this WHERE {{\n  {guard}\n  FILTER(!({cond}))\n}}")))
                 self.shacl_graph.add((bn, self.ex.yangExpression, Literal(f"{kw} {expr}")))
+                tag = sub.search_one('error-app-tag')
+                if tag is not None:
+                    self.shacl_graph.add((bn, self.ex.errorAppTag, Literal(tag.arg)))
                 self.xpath_translated += 1
             else:
                 if note_on is not None:
@@ -1783,6 +1795,8 @@ class YANGToOWL:
         log.info("\n[Step 1] Loading YANG modules...")
         self.resolver.load_all_modules([main_module])
 
+        self._register_submodules()
+
         log.info("[Step 1b] Applying features (if-feature) and deviations...")
         self._apply_features()
         self._apply_deviations()
@@ -1796,6 +1810,7 @@ class YANGToOWL:
         log.info("[Step 3] Registering module namespaces...")
         self._register_module_namespaces()
         self._record_features()
+        self._record_module_metadata()
         self._register_all_typedefs()
 
         log.info("[Step 4] ⭐ Processing grouping definitions as OWL abstract classes...")
@@ -2137,13 +2152,96 @@ SELECT $this WHERE {{
             elif keyword == 'identity': self._process_identity(stmt)
             elif keyword == 'rpc': self._process_rpc(stmt)
             elif keyword == 'notification': self._process_notification(stmt)
-            elif keyword in ('container', 'list', 'leaf'):
-                normalized_path = self._normalize_path(f"/{stmt.arg}")
-                if keyword == 'container': self._process_container(stmt, normalized_path)
-                elif keyword == 'list': self._process_list(stmt, normalized_path)
-                elif keyword == 'leaf': self._process_leaf(stmt, normalized_path)
+            elif keyword in ('container', 'list', 'leaf', 'leaf-list', 'anydata', 'anyxml', 'choice', 'uses'):
+                self._process_top_node(stmt)
             elif keyword == 'augment':
                 self.deferred_augments.append((self.current_module_name, stmt))
+
+    def _default_value(self, value: str, range_uri: Any, type_stmt: Any, src: Any) -> Any:
+        """A YANG default as an RDF term of the leaf's value space: typed literal, enum individual or identity."""
+        if getattr(type_stmt, 'arg', None) == 'identityref':
+            return self._get_identity_uri(src, value)
+        if isinstance(range_uri, URIRef):
+            if str(range_uri).startswith(str(XSD)):
+                if range_uri == XSD.boolean:
+                    return Literal(value == 'true', datatype=XSD.boolean)
+                return Literal(value, datatype=range_uri)
+            if '/types/' in str(range_uri):
+                return URIRef(f"{range_uri}/{value}")
+        return Literal(value)
+
+    def _process_top_node(self, stmt: Any) -> None:
+        """A data definition at module level (also from a module-level uses or choice, 7.1)."""
+        keyword = getattr(stmt, 'keyword', None)
+        if keyword in ('uses', 'choice'):
+            mpath = f"/{self.current_module_name}"
+            if keyword == 'uses':
+                self._process_uses_in_container(stmt, mpath, None)
+            else:
+                self._process_choice(stmt, mpath, None)
+            return
+        if keyword not in ('container', 'list', 'leaf', 'leaf-list', 'anydata', 'anyxml'):
+            return
+        path = self._normalize_path(f"/{stmt.arg}")
+        if keyword == 'container':
+            self._process_container(stmt, path)
+        elif keyword == 'list':
+            self._process_list(stmt, path)
+        elif keyword in ('leaf', 'leaf-list'):
+            self._process_leaf(stmt, path, is_leaf_list=(keyword == 'leaf-list'))
+        else:
+            self._process_anydata(stmt, path, None)
+
+    def _process_other_child(self, stmt: Any, class_path: str, class_uri: URIRef, parent_prov: str) -> None:
+        """Children of a container/list/case/augment/uses other than leaf/container/list/choice/uses:
+        anydata / anyxml (7.10, 7.11), action (7.15) and nested notification (7.16)."""
+        kw = getattr(stmt, 'keyword', None)
+        if kw in ('anydata', 'anyxml'):
+            self._process_anydata(stmt, f"{class_path}/{stmt.arg}", class_uri, parent_prov)
+        elif kw in ('action', 'notification'):
+            self._process_operation(stmt, kw, class_path, class_uri)
+
+    def _process_anydata(self, stmt: Any, path: str, parent_uri: Optional[URIRef], parent_prov: str = "") -> None:
+        """anydata / anyxml: an unknown subtree, kept as one literal (anyxml as rdf:XMLLiteral, anydata as
+        rdf:JSON, its RFC 7951 encoding), with the node's cardinality and must/when."""
+        if not hasattr(stmt, 'arg') or self._feature_disabled(stmt):
+            return
+        name = stmt.arg
+        uri = self.ex[self._leaf_property_name(name, 'datatype')]
+        full_prov = f"{parent_prov}/{self._get_prov_segment(stmt)}" if parent_prov else self._get_prov_segment(stmt)
+        rng = RDF.XMLLiteral if stmt.keyword == 'anyxml' else URIRef(str(RDF) + "JSON")
+        self.graph.add((uri, RDF.type, OWL.DatatypeProperty))
+        self.graph.add((uri, RDFS.range, rng))
+        self.graph.add((uri, RDFS.label, Literal(name)))
+        self.graph.add((uri, PROV.wasDerivedFrom, Literal(full_prov)))
+        d = stmt.search_one('description')
+        if d is not None and d.arg:
+            self.graph.add((uri, RDFS.comment, Literal(d.arg)))
+        if parent_uri is None:
+            return
+        self.graph.add((uri, RDFS.domain, parent_uri))
+        shape_uri = self._property_shape_uri(parent_uri, self._leaf_property_name(name, 'datatype'))
+        self.shacl_graph.add((shape_uri, RDF.type, SH.PropertyShape))
+        self.shacl_graph.add((shape_uri, SH.path, uri))
+        self.shacl_graph.add((shape_uri, SH.datatype, rng))
+        self.shacl_graph.add((shape_uri, SH.maxCount, Literal(1)))
+        self._annotate_if_feature(stmt, shape_uri, self.shacl_graph)
+        m = stmt.search_one('mandatory')
+        if m is not None and m.arg == 'true' and self._require_child(parent_uri, uri, 1, name, stmt):
+            self.shacl_graph.add((shape_uri, SH.minCount, Literal(1)))
+        self.shacl_graph.add((self._ensure_node_shape(parent_uri), SH.property, shape_uri))
+        self._process_xpath_constraints(stmt, uri, parent_uri, prop_shape=shape_uri)
+
+    def _process_operation(self, stmt: Any, kind: str, class_path: str, class_uri: URIRef) -> None:
+        """An action (7.15) or a notification inside a data node (7.16): a stub class like a top-level rpc /
+        notification, linked to the data class it is defined on by ex:operationOf."""
+        if not hasattr(stmt, 'arg') or self._feature_disabled(stmt):
+            return
+        uri = self.ex[f"{kind}{class_path}/{stmt.arg}"]
+        self.graph.add((uri, RDF.type, OWL.Class))
+        self.graph.add((uri, RDFS.label, Literal(stmt.arg)))
+        self.graph.add((uri, self.ex.operationOf, class_uri))
+        self._annotate_operation(stmt, uri)
 
     def _register_all_typedefs(self) -> None:
         """Register every module's top-level typedefs before any data tree or grouping is walked,
@@ -2331,7 +2429,18 @@ SELECT $this WHERE {{
         only while that case is present. A choice nested in a case depends on that case."""
         if not hasattr(choice_stmt, 'substmts') or self._feature_disabled(choice_stmt):
             return
+        if parent_uri is None:
+            # a choice at module level: no parent instance to constrain; its nodes are top-level nodes
+            for sub in choice_stmt.substmts:
+                kids = list(sub.substmts or []) if getattr(sub, 'keyword', None) == 'case' else [sub]
+                for k in kids:
+                    self._process_top_node(k)
+            return
         key = (parent_path, choice_stmt.arg.split(':')[-1])
+        dflt = choice_stmt.search_one('default')
+        if dflt is not None:
+            self.shacl_graph.add((self._ensure_node_shape(parent_uri), self.ex.defaultCase,
+                                  Literal(f"{choice_stmt.arg}: {dflt.arg}")))
         outer = self._case_context(parent_uri)
         mand = choice_stmt.search_one('mandatory')
         entry = self.choice_registry.setdefault(key, {'class': parent_uri, 'name': key[1], 'cases': {},
@@ -2373,6 +2482,8 @@ SELECT $this WHERE {{
                     self._process_uses_in_container(child, parent_path, parent_uri)
                 elif kw == 'choice':
                     self._process_choice(child, parent_path, parent_uri, parent_prov)
+                else:
+                    self._process_other_child(child, parent_path, parent_uri, parent_prov)
         finally:
             self._case_stack.pop()
         kids, props = self._contribution_snapshot(parent_path, parent_uri)
@@ -2475,6 +2586,8 @@ SELECT $this WHERE {{
                     self._process_uses_in_container(sub, full_path, uri)
                 elif keyword == 'choice':
                     self._process_choice(sub, full_path, uri, full_prov)
+                else:
+                    self._process_other_child(sub, full_path, uri, full_prov)
 
         parent_path = full_path.rsplit('/', 1)[0]
         link_uri = None
@@ -2564,6 +2677,15 @@ SELECT $this WHERE {{
             "isStateData": "YANG config false: state data (on classes per path; on a shared leaf property only if every leaf using it is state).",
             "isInstanceIdentifier": "The YANG leaf is an instance-identifier.",
             "yangPayload": "Name of a top-level node in the payload (input/output/notification content) of a YANG rpc or notification.",
+            "orderedBy": "YANG ordered-by user: the order of list entries / leaf-list values is significant (RFC 7950 7.7.7); RDF keeps no order.",
+            "operationOf": "The data class a YANG action or nested notification is defined on (RFC 7950 7.15, 7.16).",
+            "yangExtension": "A YANG extension statement on the node: 'module:extension argument' (RFC 7950 7.19).",
+            "extensionArgument": "Name of the argument of a YANG extension.",
+            "yangVersion": "yang-version of the module (RFC 7950 7.1.2).",
+            "yangNamespace": "XML namespace of the module (RFC 7950 7.1.3).",
+            "yangPrefix": "Prefix of the module (RFC 7950 7.1.4).",
+            "importsModule": "A module imported by the module (RFC 7950 7.1.5).",
+            "includesSubmodule": "A submodule of the module, whose definitions are converted as the module's (RFC 7950 7.2).",
             "ifFeature": "YANG if-feature expression the node (class, SHACL property shape or identity) depends on; with --features, nodes whose expression is false are not converted.",
             "featureSupported": "Whether a YANG feature is supported in this conversion (--features; a feature's own if-features must hold).",
             "enumValue": "YANG enum value of an enumeration individual (explicit 'value', else assigned as in RFC 7950 9.6.4.2); used by XPath enum-value().",
@@ -2621,6 +2743,10 @@ SELECT $this WHERE {{
         self.class_paths[full_path] = uri
         self.prov_paths[full_path] = full_prov
         self._annotate_if_feature(stmt, uri)
+        ob = stmt.search_one('ordered-by')
+        if ob is not None and ob.arg == 'user':
+            # 7.7.7: entry order is significant (set by the user); RDF has no order, so it is recorded only
+            self.graph.add((uri, self.ex.orderedBy, Literal('user')))
         key_names = []
         is_config = True
 
@@ -2662,6 +2788,8 @@ SELECT $this WHERE {{
                     self._process_choice(sub, full_path, uri, full_prov)
                 elif sub.keyword == 'uses':
                     self._process_uses_in_container(sub, full_path, uri)
+                else:
+                    self._process_other_child(sub, full_path, uri, full_prov)
 
         parent_path = full_path.rsplit('/', 1)[0]
         parent_link = self._child_link(parent_path, full_path) if (parent_uri is not None and parent_path in self.class_paths) else None
@@ -2903,6 +3031,22 @@ SELECT $this WHERE {{
             elif max_elements > 0:
                 self.shacl_graph.add((shape_uri, SH.maxCount, Literal(max_elements)))
 
+            # default (7.6.1, 7.7.4): the node's own, else the nearest typedef's. A leaf has one
+            # (sh:defaultValue, not validated); a leaf-list may have several (ex:yangDefault).
+            dflts, src = stmt.search('default'), stmt
+            if not dflts:
+                for t in self._type_chain(type_stmt):
+                    td = self._lookup_typedef(t)
+                    if td is not None and td[2].search_one('default') is not None:
+                        dflts, src = [td[2].search_one('default')], td[2]
+                        break
+            for d in dflts:
+                self.shacl_graph.add((shape_uri, self.ex.yangDefault if is_leaf_list else SH.defaultValue,
+                                      self._default_value(d.arg, range_uri, resolved_type_stmt, src)))
+            ob = stmt.search_one('ordered-by')
+            if ob is not None and ob.arg == 'user':
+                self.shacl_graph.add((shape_uri, self.ex.orderedBy, Literal('user')))
+
             # range / length / pattern / fraction-digits / bits of the leaf's type and every typedef it
             # derives from (not for unions: member facets live in the sh:or members).
             if resolved_type_stmt and not is_union:
@@ -2980,7 +3124,7 @@ SELECT $this WHERE {{
                 self.graph.add((new_uri, RDFS.isDefinedBy, aug_module_uri))
                 self.graph.add((new_uri, PROV.wasAttributedTo, aug_module_uri))
 
-    DATA_KEYWORDS = ('leaf', 'leaf-list', 'container', 'list', 'choice', 'uses', 'anydata', 'anyxml')
+    DATA_KEYWORDS = ('leaf', 'leaf-list', 'container', 'list', 'choice', 'uses', 'anydata', 'anyxml', 'action', 'notification')
 
     def _augment_into(self, stmt: Any, target_path: str, target_uri: URIRef,
                       choice_target: Optional[Tuple[Tuple[str, str], Optional[str]]] = None) -> None:
@@ -3026,6 +3170,8 @@ SELECT $this WHERE {{
                     self._process_list(sub, child_path, target_uri, parent_prov)
                 elif keyword == 'choice':
                     self._process_choice(sub, target_path, target_uri, parent_prov)
+                else:
+                    self._process_other_child(sub, target_path, target_uri, parent_prov)
 
     def _process_rpc(self, stmt: Any) -> None:
         if not hasattr(stmt, 'arg'): return
@@ -3072,17 +3218,17 @@ SELECT $this WHERE {{
         self.graph.add((uri, RDFS.label, Literal(name)))
         self._annotate_operation(stmt, uri)
 
-    def _process_uses_in_container(self, uses_stmt: Any, target_path: str, target_uri: URIRef) -> None:
-        """
-        Processes 'uses' statements by creating subClassOf links to groupings 
-        and mapping 'refine' constraints to SHACL shapes on the target class.
-        """
+    def _process_uses_in_container(self, uses_stmt: Any, target_path: str, target_uri: Optional[URIRef]) -> None:
+        """Expand a uses (7.13) into the target class: the class becomes rdfs:subClassOf the grouping class and
+        the grouping's nodes are converted on it, after refine / deviation edits. target_uri None: a uses at
+        module level, whose nodes are top-level nodes."""
         if not hasattr(uses_stmt, 'arg') or self._feature_disabled(uses_stmt): return
         grouping_name = uses_stmt.arg
-        
+
         # 1. Maintain semantic link to the grouping class
         grouping_uri = self._get_grouping_uri(uses_stmt, grouping_name)
-        self.graph.add((target_uri, RDFS.subClassOf, grouping_uri))
+        if target_uri is not None:
+            self.graph.add((target_uri, RDFS.subClassOf, grouping_uri))
         
         if not self.grouping_resolver: return
         target_mod = self._grouping_scope_module or self.current_module_name
@@ -3097,7 +3243,8 @@ SELECT $this WHERE {{
             return
 
         # Ensure the target class has a NodeShape to hold the grouping's constraints
-        self._ensure_node_shape(target_uri)
+        if target_uri is not None:
+            self._ensure_node_shape(target_uri)
 
         # refine (7.13.2) edits the copied nodes before they are converted, so refined mandatory /
         # min-elements / presence / must / default / config ... take effect through the normal code paths.
@@ -3106,8 +3253,8 @@ SELECT $this WHERE {{
         edits += [([st for st in e.arg.split('/') if st], e.x_edit) for e in uses_stmt.substmts
                   if getattr(e, 'keyword', None) == '_edit']
         direct = {n.split(':')[-1] for n, _, kw in grouping_children if kw != 'uses'}
-        before = self._contribution_snapshot(target_path, target_uri)
-        has_when = uses_stmt.search_one('when') is not None
+        before = self._contribution_snapshot(target_path, target_uri) if target_uri is not None else None
+        has_when = uses_stmt.search_one('when') is not None and target_uri is not None
         if has_when:
             self._when_stack.append(target_uri)
 
@@ -3147,6 +3294,10 @@ SELECT $this WHERE {{
                     self._process_list(child_stmt, child_path, target_uri, parent_prov)
                 elif keyword == 'choice':
                     self._process_choice(child_stmt, target_path, target_uri, parent_prov)
+                elif target_uri is None:
+                    self._process_top_node(child_stmt)
+                else:
+                    self._process_other_child(child_stmt, target_path, target_uri, parent_prov)
         finally:
             self._grouping_scope_module = saved_scope
             if has_when:
@@ -3157,7 +3308,8 @@ SELECT $this WHERE {{
             self._augment_in_uses(aug, target_path, target_uri)
 
         # 'when' on the uses (7.21.5): the grouping's nodes exist only when it holds (context = the parent)
-        self._queue_contributed_when(uses_stmt, 'uses', target_path, target_path, target_uri, before)
+        if target_uri is not None:
+            self._queue_contributed_when(uses_stmt, 'uses', target_path, target_path, target_uri, before)
 
         self.uses_count += 1
 
@@ -3317,8 +3469,73 @@ SELECT $this WHERE {{
                     self.graph.add((uri, RDFS.comment, Literal(d.arg)))
 
     def _annotate_if_feature(self, stmt: Any, subject: Any, graph: Optional[Graph] = None) -> None:
+        """ex:ifFeature for each if-feature, and ex:yangExtension 'module:extension argument' for each
+        extension statement (7.19) on the node."""
+        g = graph if graph is not None else self.graph
         for x in (stmt.search('if-feature') if hasattr(stmt, 'search') else []):
-            (graph if graph is not None else self.graph).add((subject, self.ex.ifFeature, Literal(x.arg)))
+            g.add((subject, self.ex.ifFeature, Literal(x.arg)))
+        for x in getattr(stmt, 'substmts', []) or []:
+            if isinstance(getattr(x, 'keyword', None), tuple):
+                pfx, name = x.keyword
+                mod = self._get_target_module_from_prefix(x, pfx)
+                g.add((subject, self.ex.yangExtension, Literal(f"{mod}:{name}" + (f" {x.arg}" if x.arg else ""))))
+
+    def _register_submodules(self) -> None:
+        """Submodules belong to their module (7.2): their names map to it (extract_module_name)."""
+        for key, m in self.resolver.modules.items():
+            if getattr(m, 'keyword', None) == 'submodule':
+                bt = m.search_one('belongs-to')
+                if bt is not None:
+                    SUBMODULE_PARENT[extract_module_name(key)] = bt.arg
+                    SUBMODULE_PARENT[m.arg] = bt.arg
+
+    @staticmethod
+    def _latest_revision(m: Any) -> Optional[str]:
+        revs = sorted((r.arg for r in m.search('revision')), reverse=True)
+        return revs[0] if revs else None
+
+    def _record_module_metadata(self) -> None:
+        """Per module (ex:module/<name>): yang-version, latest revision (owl:versionInfo), namespace, prefix,
+        description, imported modules and included submodules; extension definitions as individuals (7.19).
+        An import's revision-date (7.1.5) that differs from the loaded revision is reported."""
+        for key, m in sorted(self.resolver.modules.items()):
+            mod = extract_module_name(key)
+            uri = self.ex[f"module/{mod}"]
+            if m.keyword == 'submodule':
+                self.graph.add((uri, self.ex.includesSubmodule, Literal(m.arg)))
+            else:
+                yv = m.search_one('yang-version')
+                self.graph.add((uri, self.ex.yangVersion, Literal(yv.arg if yv is not None else "1")))
+                rev = self._latest_revision(m)
+                if rev:
+                    self.graph.add((uri, OWL.versionInfo, Literal(rev)))
+                for kw, prop in (('namespace', self.ex.yangNamespace), ('prefix', self.ex.yangPrefix)):
+                    x = m.search_one(kw)
+                    if x is not None:
+                        self.graph.add((uri, prop, Literal(x.arg)))
+                d = m.search_one('description')
+                if d is not None and d.arg:
+                    self.graph.add((uri, RDFS.comment, Literal(d.arg)))
+            for imp in m.search('import'):
+                target = extract_module_name(imp.arg)
+                self.graph.add((uri, self.ex.importsModule, self.ex[f"module/{target}"]))
+                rd = imp.search_one('revision-date')
+                loaded = self._module_stmt(target)
+                if rd is not None and loaded is not None and self._latest_revision(loaded) not in (None, rd.arg):
+                    log.warning(f"  ⚠ {mod} imports {target} revision {rd.arg}, but revision "
+                                f"{self._latest_revision(loaded)} is loaded")
+            for ext in m.search('extension'):
+                e = self.ex[f"extension/{mod}/{ext.arg}"]
+                self.graph.add((e, RDF.type, OWL.NamedIndividual))
+                self.graph.add((e, RDFS.label, Literal(ext.arg)))
+                self.graph.add((e, RDFS.isDefinedBy, uri))
+                arg = ext.search_one('argument')
+                if arg is not None:
+                    self.graph.add((e, self.ex.extensionArgument, Literal(arg.arg)))
+                d = ext.search_one('description')
+                if d is not None and d.arg:
+                    self.graph.add((e, RDFS.comment, Literal(d.arg)))
+            self._annotate_if_feature(m, uri)
 
     # ------------------------------------------------------------------ deviations (7.20.3)
     def _apply_deviations(self) -> None:
@@ -3654,16 +3871,41 @@ SELECT $this WHERE {{
         if builtin == 'decimal64' and fd and full:
             self._add_pattern(shape, YangFacets.fraction_digits_pattern(fd))
 
+        # error-message / error-app-tag of range, length, pattern (7.5.4): recorded on the shape
+        for t in levels:
+            for r in [x for kw in ('range', 'length', 'pattern') for x in t.search(kw)]:
+                for kw, prop in (('error-message', self.ex.errorMessage), ('error-app-tag', self.ex.errorAppTag)):
+                    x = r.search_one(kw)
+                    if x is not None:
+                        self.shacl_graph.add((shape, prop, Literal(f"{r.keyword} {r.arg}: {x.arg}")))
+
         # bits: a set of the bit names of the most derived level that lists them (9.7.5)
         if builtin == 'bits':
+            positions = self._bit_positions(chain)
             for t in levels:
                 names = [b.arg for b in t.search('bit')]
                 if names:
+                    for n in names:
+                        self.shacl_graph.add((shape, self.ex.bitPosition, Literal(f"{n} {positions.get(n)}")))
                     self._add_pattern(shape, YangFacets.bits_pattern(names))
                     neg = BNode()
                     self._add_pattern(neg, YangFacets.bits_duplicate_pattern())
                     self.shacl_graph.add((shape, SH['not'], neg))
                     break
+
+    @staticmethod
+    def _bit_positions(chain: List[Any]) -> Dict[str, int]:
+        """Bit name -> position (9.7.4.2), from the base bits definition (a YANG 1.1 restriction keeps them):
+        an explicit 'position', else one more than the highest so far (0 for the first)."""
+        base = next((t for t in reversed(chain) if t.search('bit')), None)
+        out: Dict[str, int] = {}
+        highest = None
+        for b in (base.search('bit') if base is not None else []):
+            pos = b.search_one('position')
+            val = int(pos.arg) if pos is not None else (0 if highest is None else highest + 1)
+            out[b.arg] = val
+            highest = val if highest is None else max(highest, val)
+        return out
 
     def _add_scalar_facets(self, shape: Any, type_stmt: Any) -> None:
         """Restrictions given directly on a (non-union) type statement."""

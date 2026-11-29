@@ -1,0 +1,72 @@
+module misc-test {
+  yang-version 1.1;
+  namespace "urn:test:misc";
+  prefix mt;
+  import ietf-yang-types { prefix yang; revision-date 2013-07-15; }
+  include misc-sub;
+  description
+    "Fixture: default (7.6.1, 7.7.4, 7.9.3), ordered-by (7.7.7), anydata/anyxml (7.10, 7.11),
+     module-level leaf-list/anyxml/uses/choice, action and nested notification (7.15, 7.16),
+     submodule (7.2), extension (7.19), module metadata, bit positions (9.7.4.2),
+     error-message / error-app-tag (7.5.4).";
+  revision 2026-01-02;
+  revision 2025-06-01;
+
+  extension note { argument text; description "A note."; }
+
+  typedef port { type uint16; default 8080; }
+  typedef flags {
+    type bits {
+      bit a { position 3; }
+      bit b;
+      bit c { position 1; }
+    }
+  }
+  identity proto;
+  identity tcp { base proto; }
+
+  grouping gstuff {
+    leaf g1 { type string; }
+    anydata gdata;
+  }
+
+  leaf top-leaf { type yang:counter32; }
+  leaf-list top-list { type string; }
+  anyxml top-xml;
+  uses gstuff;
+  choice top-choice {
+    leaf tc1 { type string; }
+    case b { leaf tc2 { type string; } }
+  }
+
+  container c {
+    mt:note "container note";
+    leaf p { type port; }
+    leaf p2 { type port; default 9090; }
+    leaf en { type enumeration { enum x; enum y; } default y; }
+    leaf id { type identityref { base proto; } default tcp; }
+    leaf on { type boolean; default true; }
+    leaf-list ll { type string; default a; default b; ordered-by user; }
+    leaf fl { type flags; }
+    leaf pat {
+      type string {
+        pattern "[a-z]+" { error-message "lowercase only"; error-app-tag "bad-case"; }
+      }
+      must "string-length(.) > 1" { error-message "too short"; error-app-tag "short"; }
+    }
+    list entries { key k; ordered-by user; leaf k { type string; } }
+    anydata blob { mandatory true; }
+    anyxml doc;
+    choice ch {
+      default two;
+      leaf one { type string; }
+      leaf two { type string; }
+    }
+    action reset {
+      input { leaf delay { type uint32; } }
+      output { leaf ok { type boolean; } }
+    }
+    notification changed { leaf what { type string; } }
+    container sc { uses misc-sub-g; }
+  }
+}

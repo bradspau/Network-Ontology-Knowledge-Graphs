@@ -273,6 +273,10 @@ nw-tp:hasSupportingTerminationPoint a owl:ObjectProperty ;
     rdfs:range nw-tp:supporting-termination-point ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list/nt:termination-point?list/hasSupportingTerminationPoint" .
 
+ex:importsModule a owl:AnnotationProperty ;
+    rdfs:label "importsModule" ;
+    rdfs:comment "A module imported by the module (RFC 7950 7.1.5)." .
+
 ex:link-id a owl:DatatypeProperty ;
     rdfs:label "link-id" ;
     rdfs:comment """The identifier of a link in the topology.
@@ -425,6 +429,18 @@ ex:viaCable a owl:ObjectProperty ;
     rdfs:label "via cable" ;
     rdfs:comment "RDF-star annotation on ex:hasUpstreamDevice: the physical cable realising this hop." .
 
+ex:yangNamespace a owl:AnnotationProperty ;
+    rdfs:label "yangNamespace" ;
+    rdfs:comment "XML namespace of the module (RFC 7950 7.1.3)." .
+
+ex:yangPrefix a owl:AnnotationProperty ;
+    rdfs:label "yangPrefix" ;
+    rdfs:comment "Prefix of the module (RFC 7950 7.1.4)." .
+
+ex:yangVersion a owl:AnnotationProperty ;
+    rdfs:label "yangVersion" ;
+    rdfs:comment "yang-version of the module (RFC 7950 7.1.2)." .
+
 ex:hasUpstreamDevice a owl:ObjectProperty ;
     rdfs:label "has upstream device" ;
     rdfs:comment "Materialised shortcut: device at Z-end of a cable -> device at A-end (upstream). Annotated via RDF-star with ex:viaCable and ex:cableRole. Enables: ?device ex:hasUpstreamDevice+ ?odf ." .
@@ -435,6 +451,28 @@ net:network-types a owl:Class ;
 The network type is indicated through corresponding
 presence containers augmented into this container.""" ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:network-types?container" .
+
+modu:ietf-network ex:importsModule modu:ietf-inet-types ;
+    ex:yangNamespace "urn:ietf:params:xml:ns:yang:ietf-network" ;
+    ex:yangPrefix "nw" ;
+    ex:yangVersion "1.1" ;
+    rdfs:comment """This module defines a common base data model for a collection
+of nodes in a network.  Node definitions are further used
+in network topologies and inventories.
+
+Copyright (c) 2018 IETF Trust and the persons identified as
+authors of the code.  All rights reserved.
+
+Redistribution and use in source and binary forms, with or
+without modification, is permitted pursuant to, and subject
+to the license terms contained in, the Simplified BSD License
+set forth in Section 4.c of the IETF Trust's Legal Provisions
+Relating to IETF Documents
+(https://trustee.ietf.org/license-info).
+
+This version of this YANG module is part of RFC 8345;
+see the RFC itself for full legal notices.""" ;
+    owl:versionInfo "2018-02-26" .
 
 nw:networks a owl:Class ;
     rdfs:label "networks" ;
@@ -459,6 +497,26 @@ topologies.""" ;
     rdfs:subClassOf sharedDomain:network-ref,
         sharedRange:network-ref ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:supporting-network?list" .
+
+modu:ietf-inet-types ex:yangNamespace "urn:ietf:params:xml:ns:yang:ietf-inet-types" ;
+    ex:yangPrefix "inet" ;
+    ex:yangVersion "1" ;
+    rdfs:comment """This module contains a collection of generally useful derived
+YANG data types for Internet addresses and related things.
+
+Copyright (c) 2013 IETF Trust and the persons identified as
+authors of the code.  All rights reserved.
+
+Redistribution and use in source and binary forms, with or
+without modification, is permitted pursuant to, and subject
+to the license terms contained in, the Simplified BSD License
+set forth in Section 4.c of the IETF Trust's Legal Provisions
+Relating to IETF Documents
+(http://trustee.ietf.org/license-info).
+
+This version of this YANG module is part of RFC 6991; see
+the RFC itself for full legal notices.""" ;
+    owl:versionInfo "2013-07-15" .
 
 netLink:destination a owl:Class ;
     rdfs:label "destination" ;
@@ -569,6 +627,27 @@ network-topology data model), and layering information.""" ;
 
 modu:ietf-network-topology a owl:Ontology ;
     rdfs:label "ietf-network-topology" ;
-    rdfs:isDefinedBy modu:ietf-network-topology ;
-    prov:wasAttributedTo modu:ietf-network-topology .
+    ex:importsModule modu:ietf-inet-types,
+        modu:ietf-network ;
+    ex:yangNamespace "urn:ietf:params:xml:ns:yang:ietf-network-topology" ;
+    ex:yangPrefix "nt" ;
+    ex:yangVersion "1.1" ;
+    rdfs:comment """This module defines a common base model for a network topology,
+augmenting the base network data model with links to connect
+nodes, as well as termination points to terminate links
+on nodes.
+
+Copyright (c) 2018 IETF Trust and the persons identified as
+authors of the code.  All rights reserved.
+
+Redistribution and use in source and binary forms, with or
+without modification, is permitted pursuant to, and subject
+to the license terms contained in, the Simplified BSD License
+set forth in Section 4.c of the IETF Trust's Legal Provisions
+Relating to IETF Documents
+(https://trustee.ietf.org/license-info).
+
+This version of this YANG module is part of RFC 8345;
+see the RFC itself for full legal notices.""" ;
+    owl:versionInfo "2018-02-26" .
 

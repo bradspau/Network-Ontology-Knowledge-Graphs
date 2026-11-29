@@ -1,0 +1,7 @@
+module rev-mismatch {
+  namespace "urn:test:rev";
+  prefix rv;
+  import ietf-inet-types { prefix inet; revision-date 2010-09-24; }
+  description "Fixture: imports a revision that is not the loaded one (7.1.5).";
+  leaf addr { type inet:ip-address; }
+}
