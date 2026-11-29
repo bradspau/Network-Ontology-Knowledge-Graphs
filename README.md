@@ -285,11 +285,12 @@ ONT            OLT PON port      OLT Uplink       Switch        BNG
 
 ```turtle
 ex:TP_OLT_Uplink a nw-node:termination-point ;
-    nw-tp:hasL2TerminationPointAttributes [
-        a nw-tp:l2-termination-point-attributes ;
-        ex:outer-tag "1000" ;    # S-TAG pushed by OLT
-        ex:inner-tag "100"       # C-TAG preserved inside
-    ] .
+    ex:tp-id "nt1_uplink_1"^^xsd:anyURI ;
+    nw-tp:hasL2TerminationPointAttributes ex:TP_OLT_Uplink_L2_Attributes .
+
+ex:TP_OLT_Uplink_L2_Attributes a nw-tp:l2-termination-point-attributes ;
+    ex:outer-tag "1000" ;    # S-TAG pushed by OLT
+    ex:inner-tag "100" .     # C-TAG preserved inside
 ```
 
 **At the customer service layer (Layer 4):** The customer UNI declares the C-VLAN-to-service mapping via `cvlan-id-to-svc-map`, expressing that C-VLAN 100 maps into the customer E-LINE service:
@@ -299,6 +300,7 @@ ex:UNI_ONT_001_Conn a l2svcTp:connection ;
     ex:has_cvlan-id-to-svc-map ex:QinQ_Map_ONT .
 
 ex:QinQ_Map_ONT a l2svcTpConn:cvlan-id-to-svc-map ;
+    ex:svc-id ex:CustomerELINE_BB_001 ;   # list key: the service C-VLAN 100 maps to
     ex:has_cvlan-id ex:QinQ_CVLAN_100 .
 
 ex:QinQ_CVLAN_100 a cvlaIdToSvMa:cvlan-id ;
@@ -1061,7 +1063,8 @@ WHERE {
                 l2nmVpn:hasVpnNodes ?vpnNodes .
     ?vpnNodes ex:has_vpn-node ?vpnNode .
     ?vpnNode ex:source-tp ?tp .
-    ?tp ex:tp-id "nt1_uplink_1" .
+    ?tp ex:tp-id ?tpIdent .
+    FILTER(STR(?tpIdent) = "nt1_uplink_1")   # tp-id is xsd:anyURI
 }
 ```
 
@@ -1087,7 +1090,7 @@ WHERE {
     OPTIONAL {
         { ?cable cab:hasAEnd ?end . } UNION { ?cable cab:hasZEnd ?end . }
         ?end ex:ne-ref ?neRef .
-        FILTER(CONTAINS(STR(?neRef), ?tpId))
+        FILTER(CONTAINS(STR(?neRef), STR(?tpId)))   # tp-id is xsd:anyURI; CONTAINS needs strings
     }
 }
 ```
@@ -1113,7 +1116,7 @@ WHERE {
     FILTER NOT EXISTS {
         { ?cable cab:hasAEnd ?end . } UNION { ?cable cab:hasZEnd ?end . }
         ?end ex:ne-ref ?neRef .
-        FILTER(CONTAINS(STR(?neRef), ?tpId))
+        FILTER(CONTAINS(STR(?neRef), STR(?tpId)))   # tp-id is xsd:anyURI; CONTAINS needs strings
     }
 }
 ```

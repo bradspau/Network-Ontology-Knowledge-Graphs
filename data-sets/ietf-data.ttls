@@ -75359,47 +75359,47 @@ cab:Cable_Switch_BNG_1_EndZ
 # ====================================================================
 
 ex:TP_ONT_UNI a nw-node:termination-point ;
-    ex:tp-id "uni_1" ; 
-    nw-tp:hasL2TerminationPointAttributes [
-        a nw-tp:l2-termination-point-attributes ;
-        ex:outer-tag "100"          # C-TAG from customer CPE
-    ] .
+    ex:tp-id "uni_1"^^xsd:anyURI ;
+    nw-tp:hasL2TerminationPointAttributes ex:TP_ONT_UNI_L2_Attributes .
+
+ex:TP_ONT_UNI_L2_Attributes a nw-tp:l2-termination-point-attributes ;
+    ex:outer-tag "100" .          # C-TAG from customer CPE
 
 ex:TP_OLT_PON a nw-node:termination-point ;
-    ex:tp-id "lt1_pon_1" ;
-    nw-tp:hasL2TerminationPointAttributes [
-        a nw-tp:l2-termination-point-attributes ;
-        ex:outer-tag "100"          # C-TAG received from ONT
-    ] .   
+    ex:tp-id "lt1_pon_1"^^xsd:anyURI ;
+    nw-tp:hasL2TerminationPointAttributes ex:TP_OLT_PON_L2_Attributes .
+
+ex:TP_OLT_PON_L2_Attributes a nw-tp:l2-termination-point-attributes ;
+    ex:outer-tag "100" .          # C-TAG received from ONT
 
 ex:TP_OLT_Uplink a nw-node:termination-point ;
-    ex:tp-id "nt1_uplink_1" ; 
-    nw-tp:hasL2TerminationPointAttributes [
-        a nw-tp:l2-termination-point-attributes ;
-        ex:outer-tag "1000" ;       # S-TAG pushed by OLT (Q-in-Q outer)
-        ex:inner-tag "100"          # C-TAG preserved inside (Q-in-Q inner)
-    ] .   
+    ex:tp-id "nt1_uplink_1"^^xsd:anyURI ;
+    nw-tp:hasL2TerminationPointAttributes ex:TP_OLT_Uplink_L2_Attributes .
+
+ex:TP_OLT_Uplink_L2_Attributes a nw-tp:l2-termination-point-attributes ;
+    ex:outer-tag "1000" ;       # S-TAG pushed by OLT (Q-in-Q outer)
+    ex:inner-tag "100" .          # C-TAG preserved inside (Q-in-Q inner)
 
 ex:TP_SW_Port1 a nw-node:termination-point ;
-    ex:tp-id "port_1" ;
-    nw-tp:hasL2TerminationPointAttributes [
-        a nw-tp:l2-termination-point-attributes ;
-        ex:outer-tag "1000"         # Switch operates on S-TAG only
-    ] .   
+    ex:tp-id "port_1"^^xsd:anyURI ;
+    nw-tp:hasL2TerminationPointAttributes ex:TP_SW_Port1_L2_Attributes .
+
+ex:TP_SW_Port1_L2_Attributes a nw-tp:l2-termination-point-attributes ;
+    ex:outer-tag "1000" .         # Switch operates on S-TAG only
 
 ex:TP_SW_Port24 a nw-node:termination-point ;
-    ex:tp-id "port_24" ;
-    nw-tp:hasL2TerminationPointAttributes [
-        a nw-tp:l2-termination-point-attributes ;
-        ex:outer-tag "1000"
-    ] .   
+    ex:tp-id "port_24"^^xsd:anyURI ;
+    nw-tp:hasL2TerminationPointAttributes ex:TP_SW_Port24_L2_Attributes .
+
+ex:TP_SW_Port24_L2_Attributes a nw-tp:l2-termination-point-attributes ;
+    ex:outer-tag "1000" .
 
 ex:TP_BNG_1 a nw-node:termination-point ;
-    ex:tp-id "port_1" ;
-    nw-tp:hasL2TerminationPointAttributes [
-        a nw-tp:l2-termination-point-attributes ;
-        ex:outer-tag "1000"         # S-TAG received and terminated at BNG
-    ] .
+    ex:tp-id "port_1"^^xsd:anyURI ;
+    nw-tp:hasL2TerminationPointAttributes ex:TP_BNG_1_L2_Attributes .
+
+ex:TP_BNG_1_L2_Attributes a nw-tp:l2-termination-point-attributes ;
+    ex:outer-tag "1000" .         # S-TAG received and terminated at BNG
 
 
 # --- L2 network holding the termination points (RFC 8345 + RFC 8944) ---
@@ -75518,6 +75518,8 @@ ex:BB_VpnServices a l2vpSv:vpn-services ;
 ex:CustomerELINE_BB_001 a vpnSe:vpn-service ;
     ex:vpn-id "CUSTOMER-BB-ELINE-001" ;
     ex:vpn-svc-type l2svcId:vpws ;
+    ex:ce-vlan-preservation true ;       # C-TAG 100 is preserved end to end (inner tag of the Q-in-Q)
+    ex:ce-vlan-cos-preservation true ;   # the intact C-TAG carries its PCP bits inside the S-TAG
     prov:wasDerivedFrom ex:ACCESS_100_VPN ,
                         ex:ETREE_1000_VPN ,
                         ex:ELINE_1000_VPN .
@@ -75530,6 +75532,7 @@ ex:BB_Sites a l2vpSv:sites ;
 # Subscriber premises (ONT side) 
 ex:Site_Customer_Premises a l2svcSites:site ;
     ex:site-id "site-customer-001" ;
+    ex:default-ce-vlan-id "100"^^xsd:unsignedInt ;   # customer C-TAG 100
     l2svcSite:hasSiteNetworkAccesses ex:Site_Customer_SNAs .
 
 ex:Site_Customer_SNAs a l2svcSite:site-network-accesses ;
@@ -75544,6 +75547,7 @@ ex:UNI_ONT_001_Conn a l2svcTp:connection ;
     ex:has_cvlan-id-to-svc-map ex:QinQ_Map_ONT .
 
 ex:QinQ_Map_ONT a l2svcTpConn:cvlan-id-to-svc-map ;
+    ex:svc-id ex:CustomerELINE_BB_001 ;   # C-VLAN 100 maps to the customer E-LINE service
     ex:has_cvlan-id ex:QinQ_CVLAN_100 .
 
 ex:QinQ_CVLAN_100 a cvlaIdToSvMa:cvlan-id ;
@@ -75552,6 +75556,7 @@ ex:QinQ_CVLAN_100 a cvlaIdToSvMa:cvlan-id ;
 # BNG (network PE side — where broadband service terminates)
 ex:Site_BNG a l2svcSites:site ;
     ex:site-id "site-bng-001" ;
+    ex:default-ce-vlan-id "100"^^xsd:unsignedInt ;   # customer C-TAG 100
     l2svcSite:hasSiteNetworkAccesses ex:Site_BNG_SNAs .
 
 ex:Site_BNG_SNAs a l2svcSite:site-network-accesses ;
@@ -75564,6 +75569,6 @@ ex:UNI_BNG_001 a l2svcTps:site-network-access ;
 
 # ── Logical link overlay (ONT UNI to OLT PON) ────────────────────────────────
 ex:Logical_Link_ONT_OLT_1 a net:link ;
-    ex:link-id "link-ont1-olt-ctag100" ;
+    ex:link-id "link-ont1-olt-ctag100"^^xsd:anyURI ;
     ex:source-tp ex:TP_ONT_UNI ;
     ex:dest-tp   ex:TP_OLT_PON .
