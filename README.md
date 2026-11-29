@@ -415,11 +415,11 @@ A key design decision is the use of **OWL 2 punning** to represent YANG `identit
 
 A YANG `base` is expressed in both views: `rdfs:subClassOf <base>` for the class, and `rdf:type <base>` for the individual. The individual view is what an `identityref` value needs: its SHACL shape requires `sh:class <base>`, and queries such as `?role a nwiPassId:cable-role` match it. For example, `nwiPassId:access` is `rdfs:subClassOf` and `rdf:type` `nwiPassId:cable-role`.
 
-This dual representation mirrors how YANG identities are used: as both a type taxonomy and as enumerated values on `identityref` leaves. It also applies to the service identities: RFC 9181 VPN topologies such as `ietfVpCo:hub-spoke` and `ietfVpCo:any-to-any` (used by the RFC 9291 `vpn-service-topology`), RFC 8466 service types such as `l2svcId:vpws`, and site roles such as `l2svcId:hub-role` and `l2svcId:spoke-role`.
+This dual representation mirrors how YANG identities are used: as both a type taxonomy and as enumerated values on `identityref` leaves. It also applies to the L2 service identities: RFC 8944 encapsulation types such as `l2tId:vlan` and `l2tId:qinq`, and the IEEE 802.1Q tag types `dot1qId:c-vlan` and `dot1qId:s-vlan`, which are the values of the S-VLAN termination points' `encapsulation-type` and `outer-tpid` / `inner-tpid` leaves.
 
 ### Namespace Prefix Handling (v4.7.35+)
 
-YANG models generate deeply hierarchical URIs (e.g. `http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/vpn-node/`). Turtle serialisation requires a registered prefix for every URI namespace — otherwise `rdflib` falls back to full `<IRI>` notation in the output.
+YANG models generate deeply hierarchical URIs (e.g. `http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/`). Turtle serialisation requires a registered prefix for every URI namespace — otherwise `rdflib` falls back to full `<IRI>` notation in the output.
 
 The converter uses a two-stage approach:
 
@@ -730,7 +730,7 @@ The enriched OWL knowledge graph addresses each of these limitations directly.
 
 **Explicit semantics.** The TBox expresses machine-interpretable facts: `ex:hasDownstreamDevice owl:inverseOf ex:hasUpstreamDevice` means a reasoning engine can infer downstream links from upstream links without them being explicitly stored. Disjoint class declarations, domain/range constraints, and cardinality restrictions allow automatic consistency checking and inference that YANG cannot express.
 
-**Grounded identity.** Cable roles, device types, equipment classes, and service topology types are OWL named individuals with stable IRIs and `rdfs:label`/`rdfs:comment` annotations. An LLM grounded on the TBox understands that `ietfVpCo:hub-spoke` is the service topology for E-TREE, that `ietfVpCo:any-to-any` is used for E-LINE and `l2svcId:vpws` is the E-LINE service type, and that `nwiPassId:trunk-cable` is the highest-tier cable in the hierarchy (`ex:rolePriority 6`).
+**Grounded identity.** Cable roles, device types, equipment classes, and L2 encapsulation and tag types are OWL named individuals with stable IRIs and `rdfs:label`/`rdfs:comment` annotations. An LLM grounded on the TBox understands that `l2tId:qinq` is 802.1ad double tagging, that `dot1qId:s-vlan` is the outer (operator) tag type, and that `nwiPassId:trunk-cable` is the highest-tier cable in the hierarchy (`ex:rolePriority 6`).
 
 **Cross-layer federation in a single graph.** Because the physical and topology layers are loaded into the same OWL graph and linked via the termination points' `port-ref`, `ex:ne-ref`, and `cab:hasAEnd/hasZEnd`, a single SPARQL query can span them. No separate protocol sessions or join orchestration required.
 
@@ -759,7 +759,7 @@ The enriched OWL knowledge graph addresses each of these limitations directly.
 
 ### Verdict
 
-For **AI grounding and automated reasoning**, the enriched OWL knowledge graph is significantly more capable than native YANG. The combination of materialised shortcut properties, RDF-star edge annotations, OWL 2 semantics, a well-labelled TBox, and cross-layer provenance links gives AI systems everything they need to reason declaratively over a complete network: a traversable graph, self-describing terms, semantic constraints, and rich edge metadata spanning from customer service contract down to physical cable. YANG remains the authoritative source-of-truth protocol schema for device management; OWL is the superior representation for intelligence and reasoning over the data that schema describes.
+For **AI grounding and automated reasoning**, the enriched OWL knowledge graph is significantly more capable than native YANG. The combination of materialised shortcut properties, RDF-star edge annotations, OWL 2 semantics, a well-labelled TBox, and cross-layer provenance links gives AI systems everything they need to reason declaratively over a complete network: a traversable graph, self-describing terms, semantic constraints, and rich edge metadata spanning from the customer's S-VLAN service down to physical cable. YANG remains the authoritative source-of-truth protocol schema for device management; OWL is the superior representation for intelligence and reasoning over the data that schema describes.
 
 ---
 
