@@ -90,12 +90,12 @@ Layer outputs are close to, but not strictly, additive: leaf properties are name
 The SIMAP modules are IETF drafts held in `yang/simap/`, outside the layer folders, so `--layer` never includes them. Generate a SIMAP ontology explicitly with `--only`; its imports (`ietf-network`, `ietf-network-topology`, `ietf-yang-types`, `ietf-inet-types`) are found automatically in the other folders:
 
 ```bash
-# SIMAP core topology (draft-havel-nmop-simap-yang-04)  ->  568 triples
+# SIMAP core topology (draft-havel-nmop-simap-yang-04)  ->  692 TBox / 535 SHACL triples
 python3 yang4owl.py --yang-root yang --only ietf-simap-topology.yang \
     --base-uri http://www.huawei.com/ontology \
     --output ietf-simap-topology-04-python2.ttl --html ietf-simap-topology-04.html
 
-# SIMAP additional features (draft-havel-nmop-simap-features-yang-01)  ->  509 triples
+# SIMAP additional features (draft-havel-nmop-simap-features-yang-01)  ->  645 TBox / 614 SHACL triples
 python3 yang4owl.py --yang-root yang --only ietf-simap-features.yang \
     --base-uri http://www.huawei.com/ontology \
     --output ietf-simap-features-01-python2.ttl --html ietf-simap-features-01.html
@@ -109,10 +109,10 @@ python3 yang4owl.py --yang-root yang --only ietf-simap-topology.yang ietf-simap-
     --base-uri http://www.huawei.com/ontology --output ietf-simap-python2.ttl --html ietf-simap.html
 ```
 
-The combined output is exactly the union of the two separate TBoxes (no non-blank triples are lost or added), 670 distinct triples from 542 + 478, of which 350 are shared.
+The combined output (879 TBox / 762 SHACL triples) is the union of the two separate TBoxes: of their non-blank triples (692 + 645, 457 shared) none is lost or added, except that the `rdfs:comment` of the generated `sharedDomain:` superclasses (`network-ref`, `node-ref`, `tp-ref`) counts the classes from both modules.
 
 > **Issue in the SIMAP YANG drafts.** The two drafts overlap and neither is self-consistent as published:
-> - **Duplicated content.** Both modules use prefix `st` and both define the same `simap-common` grouping and the same augments of `ietf-network` / `ietf-network-topology`. The topology draft (-04) also carried a leftover copy of the `network-category`, `live-network-ref` and `timestamp` augment that belongs in the features module; it referenced an identity (`st:network-category`) and the `yang:` prefix that the topology module does not define. That copy was removed from `ietf-simap-topology.yang`. This is the reason for the 350 shared triples when the two are combined.
+> - **Duplicated content.** Both modules use prefix `st` and both define the same `simap-common` grouping and the same augments of `ietf-network` / `ietf-network-topology`. The topology draft (-04) also carried a leftover copy of the `network-category`, `live-network-ref` and `timestamp` augment that belongs in the features module; it referenced an identity (`st:network-category`) and the `yang:` prefix that the topology module does not define. That copy was removed from `ietf-simap-topology.yang`. This is the reason for the 457 shared triples when the two are combined.
 > - **Syntax errors in the draft text** (not in the extraction): the `link-type-hybrid` description in the topology draft closes its string early (`"…combination of the other three"` followed by a paragraph with no `;`), and the features draft is missing the closing braces of `list linked-termination-point` and `list linked-node` and does not import `ietf-yang-types` / `ietf-inet-types`. Both drafts also give revision dates in an impossible `YYYY-DD-MM` form (`2026-27-10`, `2025-27-10`).
 > - **`xym` extracts the wrong block.** Each draft contains an illustrative snippet (`module … { /* … other statements … */ }`) in an early section before the full module in the "YANG Module" section, and `xym` takes the snippet first.
 >
