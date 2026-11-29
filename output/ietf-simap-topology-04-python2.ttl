@@ -74,6 +74,10 @@ ex:device-ref a owl:ObjectProperty ;
     rdfs:domain sharedDomain:device-ref ;
     rdfs:range nwi:passive-device .
 
+ex:enumValue a owl:AnnotationProperty ;
+    rdfs:label "enumValue" ;
+    rdfs:comment "YANG enum value of an enumeration individual (explicit 'value', else assigned as in RFC 7950 9.6.4.2); used by XPath enum-value()." .
+
 grpNetTop:link-ref a owl:Class ;
     rdfs:label "link-ref" ;
     rdfs:comment "Grouping definition: link-ref",
@@ -601,16 +605,19 @@ link-type spec.""" ;
 inetIpVer:ipv4 a inetTypes:ip-version,
         owl:NamedIndividual ;
     rdfs:label "ipv4" ;
+    ex:enumValue 1 ;
     rdfs:comment "The IPv4 protocol as defined in RFC 791." .
 
 inetIpVer:ipv6 a inetTypes:ip-version,
         owl:NamedIndividual ;
     rdfs:label "ipv6" ;
+    ex:enumValue 2 ;
     rdfs:comment "The IPv6 protocol as defined in RFC 2460." .
 
 inetIpVer:unknown a inetTypes:ip-version,
         owl:NamedIndividual ;
     rdfs:label "unknown" ;
+    ex:enumValue 0 ;
     rdfs:comment """An unknown or unspecified version of the Internet
 protocol.""" .
 

@@ -3,8 +3,8 @@
 @prefix ietfInTy: <http://www.huawei.com/ontology/typedef/ietf-inet-types/> .
 @prefix ietfNe: <http://www.huawei.com/ontology/typedef/ietf-network/> .
 @prefix ietfNeTo: <http://www.huawei.com/ontology/typedef/ietf-network-topology/> .
-@prefix ietfSiFe2: <http://www.huawei.com/ontology/identity/ietf-simap-features/> .
-@prefix ietfSiFe3: <http://www.huawei.com/ontology/ietf-simap-features/> .
+@prefix ietfSiFe: <http://www.huawei.com/ontology/identity/ietf-simap-features/> .
+@prefix ietfSiFe2: <http://www.huawei.com/ontology/ietf-simap-features/> .
 @prefix ietfYaTy: <http://www.huawei.com/ontology/typedef/ietf-yang-types/> .
 @prefix inetIpVer: <http://www.huawei.com/ontology/types/ietf-inet-types/ip-version/> .
 @prefix inetTypes: <http://www.huawei.com/ontology/types/ietf-inet-types/> .
@@ -43,22 +43,22 @@ dest:shape a sh:NodeShape ;
 netLink:shape a sh:NodeShape ;
     rdfs:label "Shape for link" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class netLink:destination ;
-            sh:nodeKind sh:IRI ;
-            sh:path netLink:hasDestination ],
-        [ a sh:PropertyShape ;
             sh:class netLink:supporting-link ;
             sh:nodeKind sh:IRI ;
             sh:path netLink:hasSupportingLink ],
+        [ a sh:PropertyShape ;
+            sh:class netLink:source ;
+            sh:nodeKind sh:IRI ;
+            sh:path netLink:hasSource ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'link-id' is required" ;
             sh:minCount 1 ;
             sh:path ex:link-id ],
         [ a sh:PropertyShape ;
-            sh:class netLink:source ;
+            sh:class netLink:destination ;
             sh:nodeKind sh:IRI ;
-            sh:path netLink:hasSource ],
+            sh:path netLink:hasDestination ],
         netLink:shape.link-id ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list link" ;
@@ -77,25 +77,17 @@ sour:shape a sh:NodeShape ;
     rdfs:label "Shape for source" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "Leafref source-node (require-instance false)" ;
-            sh:path ex:source-node ],
+            sh:message "Leafref source-tp (require-instance false)" ;
+            sh:path ex:source-tp ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "Leafref source-tp (require-instance false)" ;
-            sh:path ex:source-tp ] ;
+            sh:message "Leafref source-node (require-instance false)" ;
+            sh:path ex:source-node ] ;
     sh:targetClass netLink:source .
 
 netSuppLink:shape a sh:NodeShape ;
     rdfs:label "Shape for supporting-link" ;
     sh:property [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "Leafref network-ref (require-instance false)" ;
-            sh:path ex:network-ref ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "Leafref link-ref (require-instance false)" ;
-            sh:path ex:link-ref ],
-        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'link-ref' is required" ;
             sh:minCount 1 ;
@@ -104,6 +96,14 @@ netSuppLink:shape a sh:NodeShape ;
             sh:maxCount 1 ;
             sh:message "List key 'network-ref' is required" ;
             sh:minCount 1 ;
+            sh:path ex:network-ref ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "Leafref link-ref (require-instance false)" ;
+            sh:path ex:link-ref ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "Leafref network-ref (require-instance false)" ;
             sh:path ex:network-ref ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list supporting-link" ;
@@ -128,18 +128,18 @@ linkNo:shape a sh:NodeShape ;
             sh:path ex:network-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
+            sh:message "List key 'node-ref' is required" ;
+            sh:minCount 1 ;
+            sh:path ex:node-ref ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
             sh:message "Leafref node-ref (require-instance false)" ;
             sh:path ex:node-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'network-ref' is required" ;
             sh:minCount 1 ;
-            sh:path ex:network-ref ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'node-ref' is required" ;
-            sh:minCount 1 ;
-            sh:path ex:node-ref ] ;
+            sh:path ex:network-ref ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list linked-node" ;
             sh:select """SELECT $this WHERE {
@@ -158,9 +158,9 @@ linkNo:shape a sh:NodeShape ;
 nw-node:shape a sh:NodeShape ;
     rdfs:label "Shape for node" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class nw-node:supporting-node ;
+            sh:class nw-node:linked-node ;
             sh:nodeKind sh:IRI ;
-            sh:path nw-node:hasSupportingNode ],
+            sh:path nw-node:hasLinkedNode ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'node-id' is required" ;
@@ -171,9 +171,9 @@ nw-node:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path nw-node:hasTerminationPoint ],
         [ a sh:PropertyShape ;
-            sh:class nw-node:linked-node ;
+            sh:class nw-node:supporting-node ;
             sh:nodeKind sh:IRI ;
-            sh:path nw-node:hasLinkedNode ],
+            sh:path nw-node:hasSupportingNode ],
         nw-node:shape.node-id ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list node" ;
@@ -192,10 +192,6 @@ netSuppNode:shape a sh:NodeShape ;
     rdfs:label "Shape for supporting-node" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "Leafref network-ref (require-instance false)" ;
-            sh:path ex:network-ref ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
             sh:message "Leafref node-ref (require-instance false)" ;
             sh:path ex:node-ref ],
         [ a sh:PropertyShape ;
@@ -207,6 +203,10 @@ netSuppNode:shape a sh:NodeShape ;
             sh:maxCount 1 ;
             sh:message "List key 'network-ref' is required" ;
             sh:minCount 1 ;
+            sh:path ex:network-ref ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "Leafref network-ref (require-instance false)" ;
             sh:path ex:network-ref ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list supporting-node" ;
@@ -227,13 +227,13 @@ linkTePo:shape a sh:NodeShape ;
     rdfs:label "Shape for linked-termination-point" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "Leafref tp-ref (require-instance false)" ;
-            sh:path ex:tp-ref ],
+            sh:message "List key 'network-ref' is required" ;
+            sh:minCount 1 ;
+            sh:path ex:network-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "List key 'node-ref' is required" ;
-            sh:minCount 1 ;
-            sh:path ex:node-ref ],
+            sh:message "Leafref tp-ref (require-instance false)" ;
+            sh:path ex:tp-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "Leafref network-ref (require-instance false)" ;
@@ -249,9 +249,9 @@ linkTePo:shape a sh:NodeShape ;
             sh:path ex:tp-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "List key 'network-ref' is required" ;
+            sh:message "List key 'node-ref' is required" ;
             sh:minCount 1 ;
-            sh:path ex:network-ref ] ;
+            sh:path ex:node-ref ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list linked-termination-point" ;
             sh:select """SELECT $this WHERE {
@@ -272,14 +272,14 @@ linkTePo:shape a sh:NodeShape ;
 nw-tp:shape a sh:NodeShape ;
     rdfs:label "Shape for termination-point" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class nw-tp:linked-termination-point ;
-            sh:nodeKind sh:IRI ;
-            sh:path nw-tp:hasLinkedTerminationPoint ],
-        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'tp-id' is required" ;
             sh:minCount 1 ;
             sh:path ex:tp-id ],
+        [ a sh:PropertyShape ;
+            sh:class nw-tp:linked-termination-point ;
+            sh:nodeKind sh:IRI ;
+            sh:path nw-tp:hasLinkedTerminationPoint ],
         [ a sh:PropertyShape ;
             sh:class nw-tp:supporting-termination-point ;
             sh:nodeKind sh:IRI ;
@@ -302,18 +302,23 @@ netSuppTP:shape a sh:NodeShape ;
     rdfs:label "Shape for supporting-termination-point" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "List key 'network-ref' is required" ;
+            sh:message "List key 'node-ref' is required" ;
             sh:minCount 1 ;
-            sh:path ex:network-ref ],
+            sh:path ex:node-ref ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'tp-ref' is required" ;
+            sh:minCount 1 ;
+            sh:path ex:tp-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "Leafref tp-ref (require-instance false)" ;
             sh:path ex:tp-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "List key 'node-ref' is required" ;
+            sh:message "List key 'network-ref' is required" ;
             sh:minCount 1 ;
-            sh:path ex:node-ref ],
+            sh:path ex:network-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "Leafref node-ref (require-instance false)" ;
@@ -321,12 +326,7 @@ netSuppTP:shape a sh:NodeShape ;
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "Leafref network-ref (require-instance false)" ;
-            sh:path ex:network-ref ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'tp-ref' is required" ;
-            sh:minCount 1 ;
-            sh:path ex:tp-ref ] ;
+            sh:path ex:network-ref ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list supporting-termination-point" ;
             sh:select """SELECT $this WHERE {
@@ -347,30 +347,30 @@ netSuppTP:shape a sh:NodeShape ;
 net:shape a sh:NodeShape ;
     rdfs:label "Shape for network" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class net:supporting-network ;
-            sh:nodeKind sh:IRI ;
-            sh:path net:hasSupportingNetwork ],
-        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'network-id' is required" ;
             sh:minCount 1 ;
             sh:path ex:network-id ],
         [ a sh:PropertyShape ;
+            sh:class net:node ;
+            sh:nodeKind sh:IRI ;
+            sh:path net:hasNode ],
+        [ a sh:PropertyShape ;
+            sh:class net:supporting-network ;
+            sh:nodeKind sh:IRI ;
+            sh:path net:hasSupportingNetwork ],
+        [ a sh:PropertyShape ;
             sh:class net:link ;
             sh:nodeKind sh:IRI ;
             sh:path net:hasLink ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "Leafref live-network-ref (require-instance false)" ;
-            sh:path ex:live-network-ref ],
         [ a sh:PropertyShape ;
             sh:class net:network-types ;
             sh:nodeKind sh:IRI ;
             sh:path net:hasNetworkTypes ],
         [ a sh:PropertyShape ;
-            sh:class net:node ;
-            sh:nodeKind sh:IRI ;
-            sh:path net:hasNode ],
+            sh:maxCount 1 ;
+            sh:message "Leafref live-network-ref (require-instance false)" ;
+            sh:path ex:live-network-ref ],
         net:shape.network-category,
         net:shape.network-id,
         net:shape.timestamp ;
@@ -423,14 +423,14 @@ netwHi2:shape a sh:NodeShape ;
     rdfs:label "Shape for network-history" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "List key 'live-network-ref' is required" ;
-            sh:minCount 1 ;
-            sh:path ex:live-network-ref ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
             sh:message "List key 'timestamp' is required" ;
             sh:minCount 1 ;
             sh:path ex:timestamp ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'live-network-ref' is required" ;
+            sh:minCount 1 ;
+            sh:path ex:live-network-ref ],
         [ a sh:PropertyShape ;
             sh:class netNetworks:network ;
             sh:maxCount 1 ;
@@ -460,7 +460,7 @@ netwHi:shape a sh:NodeShape ;
             sh:class netwHi:network-history ;
             sh:nodeKind sh:IRI ;
             sh:path netwHi:hasNetworkHistory ] ;
-    sh:targetClass ietfSiFe3:networks-history .
+    sh:targetClass ietfSiFe2:networks-history .
 
 ietfInTy:as-number a sh:NodeShape ;
     rdfs:label "as-number" ;
@@ -622,7 +622,7 @@ nw-tp:shape.tp-id a sh:PropertyShape ;
     sh:path ex:tp-id .
 
 net:shape.network-category a sh:PropertyShape ;
-    sh:class ietfSiFe2:network-category ;
+    sh:class ietfSiFe:network-category ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
     sh:path ex:network-category .

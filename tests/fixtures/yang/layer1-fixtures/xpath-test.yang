@@ -1,0 +1,44 @@
+module xpath-test {
+  yang-version 1.1;
+  namespace "urn:test:xpath";
+  prefix xt;
+  description
+    "Fixture: must expressions covering the XPath 1.0 grammar and core function library and the YANG 1.1
+     functions (RFC 7950 section 10). Each leaf's must is checked with a passing and a failing value.";
+
+  container sys {
+    leaf name { type string; must "string-length(.) <= 8 and starts-with(., 'r')"; }
+    leaf code { type string; must "re-match(., '[A-Z]{2}[0-9]+')"; }
+    leaf code2 { type string; must "translate(., 'abc', 'ABC') = 'ABC'"; }
+    leaf pre { type string; must "substring-before(., '-') = 'ab' and substring-after(., '-') = 'cd'"; }
+    leaf sub { type string; must "substring(., 2, 3) = 'bcd'"; }
+    leaf spaced { type string; must "normalize-space(.) = 'a b'"; }
+    leaf cat { type string; must "concat(../name, '-', ../code) = ."; }
+    leaf low { type int32; }
+    leaf high { type int32; must ". > ../low + 1 and (. - ../low) mod 2 = 0"; }
+    leaf ratio { type int32; must "floor(. div 3) = 2 and ceiling(. div 3) = 3"; }
+    leaf neg { type int32; must "-. < 0"; }
+    leaf state {
+      type enumeration { enum down; enum up { value 5; } enum testing; }
+      must "enum-value(.) >= 5";
+    }
+    leaf flags { type bits { bit a; bit b; } must "bit-is-set(., 'b')"; }
+    leaf-list tag { type string; }
+    leaf tagcheck { type string; must "count(../tag) >= 2 and count(../tag) <= 3"; }
+    leaf anytag { type string; must "../tag = ."; }
+    leaf notag { type string; must "not(../tag = 'x')"; }
+    leaf ln { type string; must "local-name(..) = 'sys' and name(.) = 'ln'"; }
+    list srv {
+      key id;
+      leaf id { type string; }
+      leaf port { type uint16; }
+    }
+    leaf pick { type leafref { path "../srv/id"; } must "deref(.)/../port = 80"; }
+    leaf any-srv { type string; must "../srv[port = 80]/id = ."; }
+    leaf abs { type string; must "/xt:sys/xt:name = 'r1'"; }
+    leaf anc { type string; must "ancestor::sys/name"; }
+    leaf u { type string; must "count(../low | ../high) = 2"; }
+    leaf flag { type boolean; must ". = 'true' or boolean(../neg)"; }
+    leaf num { type string; must "number(.) = 42 and string(number(.)) != 'x'"; }
+  }
+}

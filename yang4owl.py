@@ -207,43 +207,88 @@ class YangFacets:
         return "|".join(alts) if alts else "(?!)"
 
 
-class XPathToSparql:
-    """Translate the subset of YANG must/when XPath that maps onto the flattened graph into a SPARQL
-    boolean expression (for a SHACL sh:sparql constraint).
+XSD_NS = "http://www.w3.org/2001/XMLSchema#"
+RDFS_LABEL = "<http://www.w3.org/2000/01/rdf-schema#label>"
+RDFS_SUBCLASS = "<http://www.w3.org/2000/01/rdf-schema#subClassOf>"
 
-    Supported, relative to the node's parent instance (bound to `subject`):
-      ../x (sibling leaf), current() / . (the constrained leaf's value, bound to ?cur),
-      derived-from(path, 'id'), derived-from-or-self(path, 'id'), count(path) < N (N <= 3),
-      path = | != | < | <= | > | >= 'literal' | number | path, bare path (existence),
-      not(...), and, or, parentheses.
-    Anything else (multi-level ../../, absolute paths, other functions) raises Unsupported.
-    `sibling(name)` maps a sibling leaf name to its property URI (or None); `identity(name)` maps an
-    identity name to its URI."""
+
+class XNode:
+    """A node an XPath expression can stand on: `val` is the SPARQL term of the node (the instance IRI of a
+    container/list entry, the value of a leaf), `parent` the term of its parent instance when known, `cpath`
+    the class (for a leaf: its parent's class) as the environment understands it, `prop` a leaf's property."""
+    __slots__ = ("val", "parent", "cpath", "leaf", "prop", "name")
+
+    def __init__(self, val, parent, cpath, leaf=False, prop=None, name=None):
+        self.val, self.parent, self.cpath, self.leaf, self.prop, self.name = val, parent, cpath, leaf, prop, name
+
+
+class XPathEnv:
+    """Schema knowledge for XPathToSparql. child -> ('down', link, child cpath) | ('leaf', property, cpath);
+    parent -> (link from parent to child, parent cpath); root -> (class IRI, cpath). None: not resolvable."""
+    enum_value_prop = None
+
+    def child(self, cpath, name, prefix): return None
+    def parent(self, cpath): return None
+    def root(self, prefix, name): return None
+    def name_of(self, cpath): return None
+    def identity(self, name): raise XPathToSparql.Unsupported(f"identity {name}")
+    def is_object(self, prop): return False
+    def leafref_target(self, prop): return None
+
+
+class XPathToSparql:
+    """Translate a YANG must/when XPath 1.0 expression (RFC 7950 section 10) into a closed SPARQL boolean
+    expression over the flattened graph, for a SHACL sh:sparql constraint.
+
+    Node-sets become graph patterns; XPath's existential semantics (a node-set compared with a value is true
+    if some node matches) come from evaluating comparisons inside EXISTS over those patterns. Supported:
+    the full expression grammar (or/and, = != < <= > >=, + - * div mod, unary minus, |), location paths
+    (absolute and relative; child, parent, self, ancestor(-or-self) axes; predicates; current()/..., deref()/...),
+    the XPath 1.0 core functions except sum(), last(), position(), id(), lang(), namespace-uri() (they need
+    aggregates, document order or namespaces), and the YANG functions current(), re-match(), deref(),
+    derived-from(), derived-from-or-self(), enum-value(), bit-is-set(). Anything else raises Unsupported."""
 
     class Unsupported(Exception):
         pass
 
-    _TOKEN = re.compile(r"\s*(?:(?P<str>'[^']*'|\"[^\"]*\")|(?P<num>\d+(?:\.\d+)?)|(?P<op><=|>=|!=|=|<|>)"
-                        r"|(?P<punc>[(),])|(?P<path>/?(?:\.\./\s*)*[A-Za-z_][\w.:-]*(?:/\s*[A-Za-z_][\w.:-]*)*|\.\.?))")
-    _SUBCLASS = "<http://www.w3.org/2000/01/rdf-schema#subClassOf>"
+    _TOKEN = re.compile(r"""\s*(?:
+        (?P<str>"[^"]*"|'[^']*')
+      | (?P<num>\d+(?:\.\d*)?|\.\d+)
+      | (?P<sym>\.\.|::|//|!=|<=|>=|[./()\[\],|+\-*=<>@])
+      | (?P<name>[A-Za-z_][\w.\-]*(?::(?:[A-Za-z_][\w.\-]*|\*))?)
+    )""", re.X)
+    _NODE_TYPES = ("node", "text", "comment", "processing-instruction")
+    _AXES = ("ancestor", "ancestor-or-self", "attribute", "child", "descendant", "descendant-or-self", "following",
+             "following-sibling", "namespace", "parent", "preceding", "preceding-sibling", "self")
+    MAX_COUNT = 32
 
-    def __init__(self, expr: str, subject: str, sibling, identity, has_current: bool, resolver=None):
+    def __init__(self, expr: str, env: "XPathEnv", ctx: "XNode"):
+        self.env, self.ctx = env, ctx
         self.toks = self._lex(expr)
         self.i = 0
-        self.subject, self.sibling, self.identity, self.has_current = subject, sibling, identity, has_current
-        # resolver(path) -> [(op, uri)] with op in root/up/down/leaf, for multi-step and absolute paths
-        self.resolver = resolver
         self.n = 0
 
+    # ------------------------------------------------------------------ lexer / parser
     def _lex(self, s: str) -> List[Tuple[str, str]]:
         out, pos = [], 0
-        s = " ".join(s.split())
         while pos < len(s):
+            if s[pos:].strip() == "":
+                break
             m = self._TOKEN.match(s, pos)
             if not m or m.end() == pos:
                 raise self.Unsupported(f"cannot tokenise at '{s[pos:pos + 15]}'")
             kind = m.lastgroup
-            out.append((kind, m.group(kind)))
+            val = m.group(kind)
+            # XPath 1.0 section 3.7: after a token that can end an operand, '*' multiplies and
+            # and/or/div/mod are operators
+            if out and out[-1][1] not in ('@', '::', '(', '[', ',') and out[-1][0] != 'op':
+                if kind == 'sym' and val == '*':
+                    kind = 'op'
+                elif kind == 'name' and val in ('and', 'or', 'div', 'mod'):
+                    kind = 'op'
+            if kind == 'sym' and val in ('/', '//', '|', '+', '-', '=', '!=', '<', '<=', '>', '>='):
+                kind = 'op'
+            out.append((kind, val))
             pos = m.end()
         return out
 
@@ -257,135 +302,651 @@ class XPathToSparql:
         self.i += 1
         return t
 
+    def _binary(self, sub, ops, tag):
+        left = sub()
+        while self._peek()[0] == 'op' and self._peek()[1] in ops:
+            op = self._take()[1]
+            left = (tag, op, left, sub())
+        return left
+
+    def _parse(self):
+        e = self._or()
+        if self._peek()[0] != "eof":
+            raise self.Unsupported(f"trailing '{self._peek()[1]}'")
+        return e
+
+    def _or(self):
+        return self._binary(self._and, ('or',), 'bool')
+
+    def _and(self):
+        return self._binary(self._eq, ('and',), 'bool')
+
+    def _eq(self):
+        return self._binary(self._rel, ('=', '!='), 'cmp')
+
+    def _rel(self):
+        return self._binary(self._add, ('<', '<=', '>', '>='), 'cmp')
+
+    def _add(self):
+        return self._binary(self._mul, ('+', '-'), 'arith')
+
+    def _mul(self):
+        return self._binary(self._unary, ('*', 'div', 'mod'), 'arith')
+
+    def _unary(self):
+        if self._peek() == ('op', '-'):
+            self._take()
+            return ('neg', self._unary())
+        return self._union()
+
+    def _union(self):
+        left = self._path()
+        while self._peek() == ('op', '|'):
+            self._take()
+            left = ('union', left, self._path())
+        return left
+
+    def _starts_location_path(self) -> bool:
+        kind, val = self._peek()
+        if kind == 'op' and val in ('/', '//'):
+            return True
+        if kind == 'sym' and val in ('.', '..', '@', '*'):
+            return True
+        if kind == 'name':
+            nxt = self._peek(1)
+            if nxt == ('sym', '::'):
+                return True
+            if nxt == ('sym', '('):
+                return val in self._NODE_TYPES
+            return True
+        return False
+
+    def _path(self):
+        if self._starts_location_path():
+            if self._peek() == ('op', '/'):
+                self._take()
+                kind, val = self._peek()
+                steps = self._relative() if (kind == 'name' or (kind == 'sym' and val in ('.', '..', '@', '*'))) else []
+                return ('path', True, None, steps)
+            if self._peek() == ('op', '//'):
+                self._take()
+                return ('path', True, None, [('descendant-or-self', ('node',), [])] + self._relative())
+            return ('path', False, None, self._relative())
+        base = self._primary()
+        preds = []
+        while self._peek() == ('sym', '['):
+            preds.append(self._predicate())
+        if preds:
+            base = ('filter', base, preds)
+        if self._peek()[0] == 'op' and self._peek()[1] in ('/', '//'):
+            steps = []
+            if self._take()[1] == '//':
+                steps.append(('descendant-or-self', ('node',), []))
+            return ('path', False, base, steps + self._relative())
+        return base
+
+    def _relative(self):
+        steps = [self._step()]
+        while self._peek()[0] == 'op' and self._peek()[1] in ('/', '//'):
+            if self._take()[1] == '//':
+                steps.append(('descendant-or-self', ('node',), []))
+            steps.append(self._step())
+        return steps
+
+    def _step(self):
+        kind, val = self._peek()
+        if (kind, val) == ('sym', '.'):
+            self._take(); return ('self', ('node',), [])
+        if (kind, val) == ('sym', '..'):
+            self._take(); return ('parent', ('node',), [])
+        axis = 'child'
+        if (kind, val) == ('sym', '@'):
+            self._take(); axis = 'attribute'
+        elif kind == 'name' and self._peek(1) == ('sym', '::'):
+            axis = self._take()[1]; self._take('::')
+            if axis not in self._AXES:
+                raise self.Unsupported(f"axis {axis}")
+        kind, val = self._take()
+        if (kind, val) in (('sym', '*'), ('op', '*')):
+            test = ('any',)
+        elif kind == 'name' and val in self._NODE_TYPES and self._peek() == ('sym', '('):
+            self._take('('); self._take(')'); test = (val,)
+        elif kind == 'name':
+            pfx, _, local = val.rpartition(':')
+            test = ('any',) if local == '*' else ('name', pfx or None, local)
+        else:
+            raise self.Unsupported(f"unexpected '{val}' in a location step")
+        preds = []
+        while self._peek() == ('sym', '['):
+            preds.append(self._predicate())
+        return (axis, test, preds)
+
+    def _predicate(self):
+        self._take('[')
+        e = self._or()
+        self._take(']')
+        return e
+
+    def _primary(self):
+        kind, val = self._peek()
+        if (kind, val) == ('sym', '('):
+            self._take(); e = self._or(); self._take(')')
+            return e
+        if kind == 'str':
+            self._take(); return ('lit', val[1:-1])
+        if kind == 'num':
+            self._take(); return ('num', val)
+        if kind == 'sym' and val == '$':
+            raise self.Unsupported("variables")
+        if kind == 'name' and self._peek(1) == ('sym', '('):
+            name = self._take()[1]; self._take('(')
+            args = []
+            if self._peek() != ('sym', ')'):
+                args.append(self._or())
+                while self._peek() == ('sym', ','):
+                    self._take(); args.append(self._or())
+            self._take(')')
+            return ('call', name.split(':')[-1] if name.startswith('yang:') else name, args)
+        raise self.Unsupported(f"unexpected '{val}'")
+
+    # ------------------------------------------------------------------ values
+    # ('ns', [patterns], XNode) | (type, [patterns], sparql expression) with type in bool/num/str
     def _var(self) -> str:
         self.n += 1
         return f"?v{self.n}"
 
+    @staticmethod
+    def _q(s: str) -> str:
+        return '"' + s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n') + '"'
+
+    @staticmethod
+    def _close(pats: List[str], expr: str) -> str:
+        pats = [p for p in pats if p]
+        if not pats:
+            return expr
+        body = " ".join(pats)
+        return f"EXISTS {{ {body} }}" if expr == "true" else f"EXISTS {{ {body} FILTER({expr}) }}"
+
+    def _string_of(self, v):
+        """(patterns, SPARQL string expression) of a value; a node's string-value is its value, or the label
+        of an enum/identity individual it points to."""
+        kind, pats, x = v
+        if kind == 'ns':
+            node = x
+            if node.val is None:
+                raise self.Unsupported("value of a dereferenced node")
+            if node.prop is not None and self.env.is_object(node.prop):
+                lab = self._var()
+                return pats + [f"OPTIONAL {{ {node.val} {RDFS_LABEL} {lab} }}"], f"COALESCE(STR({lab}), STR({node.val}))"
+            return pats, f"STR({node.val})"
+        if kind == 'str':
+            return pats, x
+        if kind == 'num':
+            return pats, f"STR({x})"
+        return pats, f'IF({x}, "true", "false")'
+
+    def _number_of(self, v):
+        kind, pats, x = v
+        if kind == 'ns':
+            if x.val is None:
+                raise self.Unsupported("value of a dereferenced node")
+            return pats, f"<{XSD_NS}double>(STR({x.val}))"
+        if kind == 'num':
+            return pats, x
+        if kind == 'str':
+            return pats, f"<{XSD_NS}double>({x})"
+        return pats, f"IF({x}, 1, 0)"
+
+    def _bool_of(self, v):
+        kind, pats, x = v
+        if kind == 'ns':
+            return pats, "true"
+        if kind == 'num':
+            return pats, f"({x} != 0)"
+        if kind == 'str':
+            return pats, f"(STRLEN({x}) > 0)"
+        return pats, x
+
+    def _closed_bool(self, v) -> str:
+        return self._close(*self._bool_of(v))
+
+    # ------------------------------------------------------------------ compile
     def translate(self) -> str:
-        out = self._or()
-        if self._peek()[0] != "eof":
-            raise self.Unsupported(f"trailing '{self._peek()[1]}'")
-        return out
+        return self._closed_bool(self._compile(self._parse(), self.ctx))
 
-    def _or(self) -> str:
-        parts = [self._and()]
-        while self._peek() == ("path", "or"):
-            self._take(); parts.append(self._and())
-        return parts[0] if len(parts) == 1 else "(" + " || ".join(parts) + ")"
+    def _compile(self, e, ctx):
+        tag = e[0]
+        if tag == 'bool':
+            _, op, a, b = e
+            x, y = self._closed_bool(self._compile(a, ctx)), self._closed_bool(self._compile(b, ctx))
+            return ('bool', [], f"({x} {'&&' if op == 'and' else '||'} {y})")
+        if tag == 'cmp':
+            return self._comparison(e[1], e[2], e[3], ctx)
+        if tag == 'arith':
+            _, op, a, b = e
+            pa, x = self._number_of(self._compile(a, ctx))
+            pb, y = self._number_of(self._compile(b, ctx))
+            if op == 'mod':
+                expr = f"({x} - {y} * <{XSD_NS}integer>({x} / {y}))"
+            else:
+                expr = f"({x} {'/' if op == 'div' else op} {y})"
+            return ('num', pa + pb, expr)
+        if tag == 'neg':
+            p, x = self._number_of(self._compile(e[1], ctx))
+            return ('num', p, f"(-{x})")
+        if tag == 'lit':
+            return ('str', [], self._q(e[1]))
+        if tag == 'num':
+            return ('num', [], f"{float(e[1])!r}" if '.' in e[1] else e[1])
+        if tag == 'union':
+            return self._union_nodes(e, ctx)
+        if tag == 'path':
+            return self._path_nodes(e, ctx)
+        if tag == 'filter':
+            v = self._compile(e[1], ctx)
+            if v[0] != 'ns':
+                raise self.Unsupported("predicate on a non-node-set")
+            return self._apply_predicates(v[1], v[2], e[2])
+        if tag == 'call':
+            return self._call(e[1], e[2], ctx)
+        raise self.Unsupported(f"expression {tag}")
 
-    def _and(self) -> str:
-        parts = [self._unary()]
-        while self._peek() == ("path", "and"):
-            self._take(); parts.append(self._unary())
-        return parts[0] if len(parts) == 1 else "(" + " && ".join(parts) + ")"
+    # ------------------------------------------------------------------ node-sets
+    def _path_nodes(self, e, ctx):
+        _, absolute, base, steps = e
+        pats: List[str] = []
+        if base is not None:
+            v = self._compile(base, ctx)
+            if v[0] != 'ns':
+                raise self.Unsupported("path step after a non-node-set")
+            pats, node = list(v[1]), v[2]
+        elif absolute:
+            if not steps:
+                raise self.Unsupported("the root node")
+            axis, test, preds = steps[0]
+            if axis != 'child' or test[0] != 'name':
+                raise self.Unsupported("absolute path must start with a name")
+            hit = self.env.root(test[1], test[2])
+            if hit is None:
+                raise self.Unsupported(f"absolute path /{test[2]} not resolvable")
+            cls, cpath = hit
+            var = self._var()
+            pats, node = [f"{var} a <{cls}> ."], XNode(var, None, cpath, name=test[2])
+            pats, node = self._apply_predicates(pats, node, preds)[1:]
+            steps = steps[1:]
+        else:
+            node = ctx
+        for axis, test, preds in steps:
+            pats, node = self._step_from(pats, node, axis, test)
+            pats, node = self._apply_predicates(pats, node, preds)[1:]
+        return ('ns', pats, node)
 
-    def _unary(self) -> str:
-        if self._peek() == ("path", "not") and self._peek(1) == ("punc", "("):
-            self._take(); self._take("(")
-            inner = self._or()
-            self._take(")")
-            return f"!({inner})"
-        return self._comparison()
+    def _step_from(self, pats, node, axis, test):
+        if axis == 'self':
+            if test[0] in ('node', 'text') or (test[0] == 'name' and test[2] == node.name):
+                return pats, node
+            raise self.Unsupported("self:: with a name test")
+        if axis == 'parent':
+            if test[0] != 'node' and not (test[0] == 'name'):
+                raise self.Unsupported("parent:: node test")
+            up = self._parent(pats, node)
+            if test[0] == 'name' and up[1].name not in (None, test[2]):
+                raise self.Unsupported(f"parent is not {test[2]}")
+            return up
+        if axis in ('ancestor', 'ancestor-or-self'):
+            if test[0] != 'name':
+                raise self.Unsupported(f"{axis}:: node test")
+            cur_pats, cur = pats, node
+            if axis == 'ancestor-or-self' and not cur.leaf and cur.name == test[2]:
+                return cur_pats, cur
+            for _ in range(64):
+                cur_pats, cur = self._parent(cur_pats, cur)
+                if cur.name == test[2]:
+                    return cur_pats, cur
+            raise self.Unsupported(f"no ancestor {test[2]}")
+        if axis == 'child':
+            if test[0] == 'text':
+                if not node.leaf:
+                    raise self.Unsupported("text() of a non-leaf")
+                return pats, node
+            if test[0] != 'name':
+                raise self.Unsupported(f"child::{test[0]}")
+            if node.leaf:
+                raise self.Unsupported("a child of a leaf")
+            hit = self.env.child(node.cpath, test[2], test[1])
+            if hit is None:
+                raise self.Unsupported(f"'{test[2]}' not found")
+            var = self._var()
+            if hit[0] == 'down':
+                return pats + [f"{node.val} <{hit[1]}> {var} ."], XNode(var, node.val, hit[2], name=test[2])
+            return pats + [f"{node.val} <{hit[1]}> {var} ."], XNode(var, node.val, hit[2], True, hit[1], test[2])
+        raise self.Unsupported(f"{axis}:: axis")
 
-    # operands: ('path', step) | ('cur',) | ('lit', sparql literal) | ('bool', expr)
-    def _operand(self):
-        kind, val = self._peek()
-        if (kind, val) == ("punc", "("):
-            self._take(); inner = self._or(); self._take(")")
-            return ("bool", inner)
-        if kind == "str":
-            self._take(); return ("lit", '"' + val[1:-1].replace('"', '\\"') + '"')
-        if kind == "num":
-            self._take(); return ("lit", val)
-        if kind == "path" and self._peek(1) == ("punc", "("):
-            return self._function()
-        if kind == "path":
-            self._take()
-            if val in (".",):
-                return ("cur",)
-            steps = val.replace(" ", "")
-            if self.resolver is not None:
-                return ("rpath", steps)
-            if steps.startswith("../") and steps.count("../") == 1 and "/" not in steps[3:]:
-                return ("path", steps[3:].split(":")[-1])
-            raise self.Unsupported(f"path '{val}'")
-        raise self.Unsupported(f"unexpected '{val}'")
+    def _parent(self, pats, node):
+        if node.leaf:
+            return pats, XNode(node.parent, None, node.cpath, name=self.env.name_of(node.cpath))
+        if node.parent is not None:
+            hit = self.env.parent(node.cpath)
+            pc = hit[1] if hit else None
+            return pats, XNode(node.parent, None, pc, name=self.env.name_of(pc) if pc is not None else None)
+        hit = self.env.parent(node.cpath)
+        if hit is None:
+            raise self.Unsupported("'..' not resolvable")
+        link, pcpath = hit
+        var = self._var()
+        return pats + [f"{var} <{link}> {node.val} ."], XNode(var, None, pcpath, name=self.env.name_of(pcpath))
 
-    def _function(self):
-        name = self._take()[1]
-        self._take("(")
-        if name == "current":
-            self._take(")")
-            return ("cur",)
-        if name in ("derived-from", "derived-from-or-self"):
-            target = self._operand(); self._take(",")
-            kind, ident = self._take()
-            if kind != "str": raise self.Unsupported("identity argument")
-            self._take(")")
+    def _apply_predicates(self, pats, node, preds):
+        for p in preds:
+            v = self._compile(p, node)
+            if v[0] == 'num':
+                raise self.Unsupported("positional predicate")
+            pats = pats + [f"FILTER({self._closed_bool(v)})"]
+        return ('ns', pats, node)
+
+    def _union_nodes(self, e, ctx):
+        """A union of node-sets: each branch binds the same variable (only its value can be used)."""
+        branches = []
+        def collect(x):
+            if x[0] == 'union':
+                collect(x[1]); collect(x[2])
+            else:
+                branches.append(x)
+        collect(e)
+        var = self._var()
+        parts, leaf, prop = [], True, None
+        for b in branches:
+            v = self._compile(b, ctx)
+            if v[0] != 'ns':
+                raise self.Unsupported("union of non-node-sets")
+            node = v[2]
+            if node.val is None:
+                raise self.Unsupported("union of dereferenced nodes")
+            parts.append("{ " + " ".join(v[1] + [f"BIND({node.val} AS {var})" if node.val != var else ""]) + " }")
+            leaf = leaf and node.leaf
+            prop = node.prop if prop is None else prop
+        return ('ns', [" UNION ".join(parts)], XNode(var, None, None, leaf, prop if leaf else None))
+
+    # ------------------------------------------------------------------ comparisons
+    def _comparison(self, op, a, b, ctx):
+        for x, y, flip in ((a, b, False), (b, a, True)):
+            if x[0] == 'call' and x[1] == 'count':
+                return self._count_cmp(op, x, y, ctx, flip)
+        va, vb = self._compile(a, ctx), self._compile(b, ctx)
+        if op in ('=', '!='):
+            kinds = {va[0], vb[0]}
+            if 'bool' in kinds:
+                pa, x = self._bool_of(va); pb, y = self._bool_of(vb)
+                x, y = self._close(pa, x), self._close(pb, y)
+                return ('bool', [], f"({x} {op} {y})")
+            if 'num' in kinds:
+                pa, x = self._number_of(va); pb, y = self._number_of(vb)
+                return ('bool', pa + pb, f"({x} {op} {y})")
+            for n, s in ((va, vb), (vb, va)):
+                special = self._object_equals(n, s, b if n is va else a)
+                if special is not None:
+                    pats, expr = special
+                    return ('bool', pats, expr if op == '=' else f"!({expr})")
+            pa, x = self._string_of(va); pb, y = self._string_of(vb)
+            return ('bool', pa + pb, f"({x} {op} {y})")
+        pa, x = self._number_of(va); pb, y = self._number_of(vb)
+        return ('bool', pa + pb, f"({x} {op} {y})")
+
+    def _object_equals(self, n, s, s_ast):
+        """node = 'literal' where the node holds an IRI (enum individual or identity): match the identity the
+        literal names, or the individual's label (enum name / identity name)."""
+        if n[0] != 'ns' or s_ast[0] != 'lit' or n[2].prop is None or not self.env.is_object(n[2].prop):
+            return None
+        lit = s_ast[1]
+        pats, sv = self._string_of(n)
+        alts = [f"{sv} = {self._q(lit)}", f"{sv} = {self._q(lit.split(':')[-1])}"]
+        try:
+            alts.insert(0, f"{n[2].val} = <{self.env.identity(lit)}>")
+        except XPathToSparql.Unsupported:
+            pass
+        return pats, "(" + " || ".join(alts) + ")"
+
+    def _count_cmp(self, op, count_ast, other_ast, ctx, flip):
+        if len(count_ast[2]) != 1:
+            raise self.Unsupported("count() takes one node-set")
+        if other_ast[0] != 'num':
+            raise self.Unsupported("count() compared with a non-constant")
+        n = float(other_ast[1])
+        if flip:
+            op = {'<': '>', '<=': '>=', '>': '<', '>=': '<='}.get(op, op)
+        import math
+        def ge(k):
+            if k <= 0:
+                return "true"
+            if k > self.MAX_COUNT:
+                raise self.Unsupported(f"count() bound {k}")
+            pats, vals = [], []
+            for _ in range(k):
+                v = self._compile(count_ast[2][0], ctx)
+                if v[0] != 'ns' or v[2].val is None:
+                    raise self.Unsupported("count() of a non-node-set")
+                pats += v[1]; vals.append(v[2].val)
+            distinct = " && ".join(f"{x} != {y}" for i, x in enumerate(vals) for y in vals[i + 1:])
+            return self._close(pats, distinct or "true")
+        if op == '>':
+            out = ge(math.floor(n) + 1)
+        elif op == '>=':
+            out = ge(math.ceil(n))
+        elif op == '<':
+            out = f"!({ge(math.ceil(n))})"
+        elif op == '<=':
+            out = f"!({ge(math.floor(n) + 1)})"
+        else:
+            eq = f"({ge(int(n))} && !({ge(int(n) + 1)}))" if n == int(n) else "false"
+            out = eq if op == '=' else f"!({eq})"
+        return ('bool', [], out)
+
+    # ------------------------------------------------------------------ functions
+    def _call(self, name, args, ctx):
+        def arity(lo, hi=None):
+            if not (lo <= len(args) <= (lo if hi is None else hi)):
+                raise self.Unsupported(f"{name}() with {len(args)} arguments")
+        def s(i):
+            return self._string_of(self._compile(args[i], ctx)) if i < len(args) else self._string_of(('ns', [], ctx))
+        def num(i):
+            return self._number_of(self._compile(args[i], ctx))
+        def nodes(i):
+            v = self._compile(args[i], ctx)
+            if v[0] != 'ns':
+                raise self.Unsupported(f"{name}() needs a node-set")
+            return v
+        if name == 'current':
+            arity(0)
+            return ('ns', [], self.ctx)
+        if name in ('true', 'false'):
+            arity(0)
+            return ('bool', [], name)
+        if name == 'not':
+            arity(1)
+            return ('bool', [], f"!({self._closed_bool(self._compile(args[0], ctx))})")
+        if name == 'boolean':
+            arity(1)
+            return ('bool', [], self._closed_bool(self._compile(args[0], ctx)))
+        if name == 'string':
+            arity(0, 1); p, x = s(0); return ('str', p, x)
+        if name == 'number':
+            arity(0, 1)
+            p, x = num(0) if args else self._number_of(('ns', [], ctx))
+            return ('num', p, x)
+        if name == 'concat':
+            if len(args) < 2:
+                raise self.Unsupported("concat() needs two arguments")
+            parts = [s(i) for i in range(len(args))]
+            return ('str', [p for ps, _ in parts for p in ps], "CONCAT(" + ", ".join(x for _, x in parts) + ")")
+        if name in ('starts-with', 'contains', 'substring-before', 'substring-after'):
+            arity(2)
+            (pa, x), (pb, y) = s(0), s(1)
+            fn = {'starts-with': 'STRSTARTS', 'contains': 'CONTAINS', 'substring-before': 'STRBEFORE',
+                  'substring-after': 'STRAFTER'}[name]
+            return ('bool' if name in ('starts-with', 'contains') else 'str', pa + pb, f"{fn}({x}, {y})")
+        if name == 'substring':
+            arity(2, 3)
+            (pa, x), (pb, st) = s(0), num(1)
+            # XPath 1.0 substring: characters at positions p with round(start) <= p < round(start) + round(len)
+            start = f"ROUND({st})"
+            if len(args) == 3:
+                pc, ln = num(2)
+                end = f"({start} + ROUND({ln}))"
+                lo = f"IF({start} < 1, 1, {start})"
+                return ('str', pa + pb + pc, f"IF({end} <= {lo}, \"\", SUBSTR({x}, <{XSD_NS}integer>({lo}), <{XSD_NS}integer>({end} - {lo})))")
+            return ('str', pa + pb, f"SUBSTR({x}, <{XSD_NS}integer>(IF({start} < 1, 1, {start})))")
+        if name == 'string-length':
+            arity(0, 1); p, x = s(0); return ('num', p, f"STRLEN({x})")
+        if name == 'normalize-space':
+            arity(0, 1); p, x = s(0)
+            return ('str', p, f'REPLACE(REPLACE({x}, "^[ \\\\t\\\\n\\\\r]+|[ \\\\t\\\\n\\\\r]+$", ""), "[ \\\\t\\\\n\\\\r]+", " ")')
+        if name == 'translate':
+            arity(3)
+            if args[1][0] != 'lit' or args[2][0] != 'lit':
+                raise self.Unsupported("translate() with non-literal character maps")
+            p, x = s(0)
+            src, dst, seen = args[1][1], args[2][1], []
+            for ch in src:
+                if ch not in seen:
+                    seen.append(ch)
+            # simultaneous mapping: first to private-use placeholders, then to the targets
+            for k, ch in enumerate(seen):
+                x = f"REPLACE({x}, {self._q(re.escape(ch))}, {self._q(chr(0xE000 + k))})"
+            for k, ch in enumerate(seen):
+                to = dst[src.index(ch)] if src.index(ch) < len(dst) else ""
+                x = f"REPLACE({x}, {self._q(chr(0xE000 + k))}, {self._q(to.replace('$', '$$'))})"
+            return ('str', p, x)
+        if name in ('floor', 'ceiling', 'round'):
+            arity(1); p, x = num(0)
+            return ('num', p, f"{ {'floor': 'FLOOR', 'ceiling': 'CEIL', 'round': 'ROUND'}[name] }({x})")
+        if name in ('local-name', 'name'):
+            arity(0, 1)
+            v = nodes(0) if args else ('ns', [], ctx)
+            if v[2].name is None:
+                raise self.Unsupported(f"{name}() of an unnamed node")
+            return ('str', v[1], self._q(v[2].name))
+        if name == 're-match':
+            arity(2)
+            if args[1][0] != 'lit':
+                raise self.Unsupported("re-match() with a non-literal pattern")
+            p, x = s(0)
+            return ('bool', p, f"REGEX({x}, {self._q('^(?:' + args[1][1] + ')$')})")
+        if name in ('derived-from', 'derived-from-or-self'):
+            arity(2)
+            if args[1][0] != 'lit':
+                raise self.Unsupported(f"{name}() with a non-literal identity")
+            v = nodes(0)
+            if v[2].val is None:
+                raise self.Unsupported(f"{name}() of a dereferenced node")
             path = "*" if name.endswith("or-self") else "+"
-            pat, term = self._bind(target, self._var())
-            return ("bool", f"EXISTS {{ {pat} {term} {self._SUBCLASS}{path} <{self.identity(ident[1:-1])}> . }}")
-        if name == "count":
-            target = self._operand(); self._take(")")
-            return ("count", target)
+            return ('bool', v[1] + [f"{v[2].val} {RDFS_SUBCLASS}{path} <{self.env.identity(args[1][1])}> ."], "true")
+        if name == 'enum-value':
+            arity(1)
+            v = nodes(0)
+            if self.env.enum_value_prop is None or v[2].val is None:
+                raise self.Unsupported("enum-value() without enum values")
+            n = self._var()
+            return ('num', v[1] + [f"{v[2].val} <{self.env.enum_value_prop}> {n} ."], n)
+        if name == 'bit-is-set':
+            arity(2)
+            v = nodes(0)
+            (pb, bit) = s(1)
+            p, x = self._string_of(v)
+            return ('bool', p + pb, f'REGEX({x}, CONCAT("(^| )", {bit}, "( |$)"))')
+        if name == 'deref':
+            arity(1)
+            v = nodes(0)
+            node = v[2]
+            target = self.env.leafref_target(node.prop) if node.prop is not None else None
+            if target is None:
+                raise self.Unsupported("deref() of a non-leafref")
+            # a leafref value is the referenced entry; the referenced leaf is one of its children
+            return ('ns', v[1], XNode(None, node.val, target, True, None, None))
+        if name == 'count':
+            raise self.Unsupported("count() outside a comparison with a constant")
         raise self.Unsupported(f"function {name}()")
 
-    def _bind(self, operand, var: str) -> Tuple[str, str]:
-        """(graph pattern, term) giving the operand's value(s). current() is ?cur itself: no BIND, since
-        some engines (rdflib/pyshacl) don't substitute outer variables into a BIND inside EXISTS."""
-        if operand[0] == "cur":
-            if not self.has_current: raise self.Unsupported("current() outside a leaf")
-            return "", "?cur"
-        if operand[0] == "path":
-            prop = self.sibling(operand[1])
-            if prop is None: raise self.Unsupported(f"sibling '{operand[1]}' not found")
-            return f"{self.subject} <{prop}> {var} .", var
-        if operand[0] == "rpath":
-            ops = self.resolver(operand[1])
-            if not ops: raise self.Unsupported(f"path '{operand[1]}' not resolvable")
-            cur, pats = self.subject, []
-            for op, uri in ops:
-                v = self._var()
-                if op == "root":
-                    pats.append(f"{v} a <{uri}> .")
-                elif op == "up":
-                    pats.append(f"{v} <{uri}> {cur} .")
-                else:  # down / leaf
-                    pats.append(f"{cur} <{uri}> {v} .")
-                cur = v
-            return " ".join(pats), cur
-        raise self.Unsupported("not a node-set")
 
-    def _comparison(self) -> str:
-        left = self._operand()
-        kind, op = self._peek()
-        if kind != "op":
-            if left[0] == "bool": return left[1]
-            if left[0] == "cur": return "true"
-            if left[0] in ("path", "rpath"):
-                return f"EXISTS {{ {self._bind(left, self._var())[0]} }}"
-            raise self.Unsupported("bare value")
-        self._take()
-        right = self._operand()
-        if left[0] == "count":
-            if right[0] != "lit" or not right[1].isdigit(): raise self.Unsupported("count comparison")
-            n = int(right[1])
-            if op != "<" or not 1 <= n <= 3: raise self.Unsupported(f"count {op} {n}")
-            vs = [self._var() for _ in range(n)]
-            binds = " ".join(self._bind(left[1], v)[0] for v in vs)
-            distinct = " && ".join(f"{a} != {b}" for k, a in enumerate(vs) for b in vs[k + 1:]) or "true"
-            return f"NOT EXISTS {{ {binds} FILTER({distinct}) }}"
-        pats, terms = [], []
-        for side in (left, right):
-            if side[0] == "lit":
-                terms.append(side[1])
-            else:
-                pat, term = self._bind(side, self._var())
-                pats.append(pat); terms.append(term)
-        a, b = terms
-        if (left[0] == "lit" or right[0] == "lit") and op in ("=", "!="):
-            a, b = f"STR({a})", f"STR({b})"   # YANG compares string values ('true' vs xsd:boolean true)
-        return f"EXISTS {{ {' '.join(p for p in pats if p)} FILTER({a} {op} {b}) }}"
+class ClassTreeXPathEnv(XPathEnv):
+    """XPath names resolved over the converter's class tree (class paths, Step 8 containment links, leaf
+    properties by rdfs:domain); unprefixed names belong to the module that defines the expression."""
+
+    def __init__(self, conv: Any, stmt: Any):
+        self.conv, self.stmt = conv, stmt
+        self.enum_value_prop = conv.ex.enumValue
+
+    def _declared(self, link: URIRef) -> bool:
+        return (link, RDF.type, OWL.ObjectProperty) in self.conv.graph
+
+    def child(self, cpath, name, prefix):
+        c = self.conv
+        if not isinstance(cpath, str):
+            return None
+        child_path = f"{cpath}/{name}"
+        if child_path in c.class_paths:
+            link = c._child_link(cpath, child_path)
+            return ('down', link, child_path) if self._declared(link) else None
+        cls = c.class_paths.get(cpath)
+        hits = [c.ex[n] for n in (name, f"{name}-ref", f"{name}-value")
+                if cls is not None and (c.ex[n], RDFS.domain, cls) in c.graph]
+        return ('leaf', hits[0], cpath) if len(hits) == 1 else None
+
+    def parent(self, cpath):
+        c = self.conv
+        if not isinstance(cpath, str) or cpath.count('/') < 2:
+            return None
+        parent = cpath.rsplit('/', 1)[0]
+        link = c._child_link(parent, cpath)
+        return (link, parent) if parent in c.class_paths and self._declared(link) else None
+
+    def root(self, prefix, name):
+        c = self.conv
+        mod = c._get_target_module_from_prefix(self.stmt, prefix) if prefix else c._get_typedef_module(self.stmt)
+        path = f"/{mod}/{name}"
+        return (c.class_paths[path], path) if path in c.class_paths else None
+
+    def name_of(self, cpath):
+        return cpath.rsplit('/', 1)[-1] if isinstance(cpath, str) else None
+
+    def identity(self, name):
+        return self.conv._xpath_identity(self.stmt, name)
+
+    def is_object(self, prop):
+        return (prop, RDF.type, OWL.ObjectProperty) in self.conv.graph
+
+    def leafref_target(self, prop):
+        for rng in self.conv.graph.objects(prop, RDFS.range):
+            path = self.conv._class_path_of(rng)
+            if path is not None:
+                return path
+        return None
+
+
+class SiblingXPathEnv(ClassTreeXPathEnv):
+    """Before the class tree is complete (and for grouping classes, which have no class path): only the
+    constrained node's siblings are known. cpath 'CTX' is a container/list context, 'PARENT' its parent."""
+
+    def __init__(self, conv: Any, node_stmt: Any, must_stmt: Any):
+        super().__init__(conv, must_stmt)
+        self.node_stmt = node_stmt
+
+    def child(self, cpath, name, prefix):
+        if cpath != 'PARENT':
+            return None
+        prop = self.conv._sibling_property(self.node_stmt, name)
+        return ('leaf', prop, 'PARENT') if prop is not None else None
+
+    def parent(self, cpath):
+        return (None, 'PARENT') if cpath == 'CTX' else None
+
+    def root(self, prefix, name):
+        return None
+
+    def name_of(self, cpath):
+        return None
+
+    def leafref_target(self, prop):
+        return None
 
 
 class YANGTypeResolver:
@@ -995,66 +1556,17 @@ class YANGToOWL:
                 owner=owner, note_on=owner,
                 message=f"YANG when on {kind} {stmt.arg}: its nodes exist only when {expr}"))
 
-    def _xpath_hops(self, ctx_path: str, leaf_ctx: bool, raw: str, stmt: Any) -> Optional[List[Tuple[str, URIRef]]]:
-        """Walk an XPath location path over the class tree. ctx_path is the context node's class (for a leaf
-        context, its parent class; the leaf's first '..' stays there). Returns [(op, uri)]: 'root' class for
-        an absolute path, 'up'/'down' containment links, and a final 'leaf' property; None if not resolvable."""
-        parts = [p for p in raw.replace(' ', '').split('/')]
-        ops: List[Tuple[str, URIRef]] = []
-        cur = ctx_path
-        if raw.startswith('/'):
-            first = parts[1]
-            pfx, name = (first.split(':', 1) if ':' in first else (None, first))
-            mod = self._get_target_module_from_prefix(stmt, pfx) if pfx else self.current_module_name
-            cur = f"/{mod}/{name}"
-            if cur not in self.class_paths:
-                return None
-            ops.append(('root', self.class_paths[cur]))
-            parts = parts[2:]
-            leaf_ctx = False
-        steps = [p for p in parts if p not in ('', '.')]
-        for i, step in enumerate(steps):
-            if step == '..':
-                if leaf_ctx:
-                    leaf_ctx = False
-                    continue
-                parent = cur.rsplit('/', 1)[0]
-                link = self._child_link(parent, cur)
-                if parent not in self.class_paths or (link, RDF.type, OWL.ObjectProperty) not in self.graph:
-                    return None
-                ops.append(('up', link))
-                cur = parent
-                continue
-            if leaf_ctx:
-                return None                      # a child of a leaf
-            name = step.split(':')[-1]
-            child = f"{cur}/{name}"
-            if child in self.class_paths:
-                link = self._child_link(cur, child)
-                if (link, RDF.type, OWL.ObjectProperty) not in self.graph:
-                    return None
-                ops.append(('down', link))
-                cur = child
-            elif i == len(steps) - 1:
-                cls = self.class_paths.get(cur)
-                hits = [self.ex[n] for n in (name, f"{name}-ref", f"{name}-value")
-                        if cls is not None and (self.ex[n], RDFS.domain, cls) in self.graph]
-                if len(hits) != 1:
-                    return None
-                ops.append(('leaf', hits[0]))
-            else:
-                return None
-        return ops
-
     def _resolve_pending_xpath(self) -> None:
         """Translate the queued must/when (needs the full class tree and Step 8 links); annotate the rest."""
         for item in self.pending_xpath:
             cond = None
             try:
-                cond = XPathToSparql(
-                    item['expr'], "$this", lambda n: None,
-                    lambda ident, st=item['stmt']: self._xpath_identity(st, ident), item['leaf_ctx'],
-                    resolver=lambda raw, it=item: self._xpath_hops(it['ctx_path'], it['leaf_ctx'], raw, it['stmt'])).translate()
+                env = ClassTreeXPathEnv(self, item['stmt'])
+                if item['leaf_ctx']:
+                    ctx = XNode("?cur", "$this", item['ctx_path'], True, item.get('prop'), item.get('name'))
+                else:
+                    ctx = XNode("$this", None, item['ctx_path'], name=env.name_of(item['ctx_path']))
+                cond = XPathToSparql(item['expr'], env, ctx).translate()
             except XPathToSparql.Unsupported as e:
                 log.debug(f"  {item['kw']} '{item['expr']}' not translated: {e}")
             if cond is not None:
@@ -1108,19 +1620,21 @@ class YANGToOWL:
             message = err.arg if err is not None else (
                 f"YANG {kw} on {stmt.arg}: " + ("must hold" if kw == 'must' else "node exists only when") + f" {expr}")
             if is_leaf and parent_uri is not None:
-                subject, guard, owner = "$this", f"$this <{uri}> ?cur .", self._ensure_node_shape(parent_uri)
+                guard, owner = f"$this <{uri}> ?cur .", self._ensure_node_shape(parent_uri)
                 # leafref leaves have no named property shape; annotate the parent's NodeShape instead
                 note_on = prop_shape if prop_shape is not None and (prop_shape, RDF.type, SH.PropertyShape) in self.shacl_graph else owner
             elif not is_leaf and parent_uri is not None and link_uri is not None:
-                subject, guard, owner = "?p", f"?p <{link_uri}> $this .", self._ensure_node_shape(uri)
+                guard, owner = f"?p <{link_uri}> $this .", self._ensure_node_shape(uri)
                 note_on = owner
             else:
-                subject = guard = owner = note_on = None
+                guard = owner = note_on = None
             cond = None
             if owner is not None:
                 try:
-                    cond = XPathToSparql(expr, subject, lambda n: self._sibling_property(stmt, n),
-                                         lambda ident: self._xpath_identity(sub, ident), is_leaf).translate()
+                    env = SiblingXPathEnv(self, stmt, sub)
+                    ctx = (XNode("?cur", "$this", 'PARENT', True, uri, stmt.arg) if is_leaf
+                           else XNode("$this", "?p", 'CTX', name=stmt.arg))
+                    cond = XPathToSparql(expr, env, ctx).translate()
                 except XPathToSparql.Unsupported as e:
                     log.debug(f"  {kw} '{expr}' on {stmt.arg}: retry with path resolution at the end ({e})")
             if cond is None and owner is not None:
@@ -1129,6 +1643,7 @@ class YANGToOWL:
                 if ctx_path is not None:
                     self.pending_xpath.append(dict(
                         kw=kw, expr=expr, stmt=sub, message=message, ctx_path=ctx_path, leaf_ctx=is_leaf,
+                        prop=uri if is_leaf else None, name=stmt.arg,
                         guard=f"$this <{uri}> ?cur ." if is_leaf else "",
                         owner=owner if is_leaf else self._ensure_node_shape(uri), note_on=note_on))
                     if kw == 'when' and not is_leaf:
@@ -2036,6 +2551,7 @@ SELECT $this WHERE {{
             "isStateData": "YANG config false: state data (on classes per path; on a shared leaf property only if every leaf using it is state).",
             "isInstanceIdentifier": "The YANG leaf is an instance-identifier.",
             "yangPayload": "Name of a top-level node in the payload (input/output/notification content) of a YANG rpc or notification.",
+            "enumValue": "YANG enum value of an enumeration individual (explicit 'value', else assigned as in RFC 7950 9.6.4.2); used by XPath enum-value().",
         }
         for local, comment in notes.items():
             p = self.ex[local]
@@ -3029,6 +3545,27 @@ SELECT $this WHERE {{
                                     self._create_enumeration_class(typedef_name, sub, self.current_module_name)
                                 break
 
+    def _enum_values(self, type_stmt: Any) -> Dict[str, int]:
+        """Enum name -> value (RFC 7950 9.6.4.2): an explicit 'value', else one more than the highest value
+        so far (0 for the first). A restricted enumeration (YANG 1.1) keeps its base type's values."""
+        base_values: Dict[str, int] = {}
+        td = self._lookup_typedef(type_stmt) if getattr(type_stmt, 'arg', None) != 'enumeration' else None
+        if td is not None and td[2].search_one('type') is not None:
+            base_values = self._enum_values(td[2].search_one('type'))
+        out: Dict[str, int] = {}
+        highest = None
+        for e in type_stmt.search('enum'):
+            v = e.search_one('value')
+            if v is not None:
+                val = int(v.arg)
+            elif e.arg in base_values:
+                val = base_values[e.arg]
+            else:
+                val = 0 if highest is None else highest + 1
+            out[e.arg] = val
+            highest = val if highest is None else max(highest, val)
+        return out
+
     def _create_enumeration_class(self, enum_type_name: str, type_stmt: Any, module_name: str) -> int:
         enum_count = 0
         enum_type_uri = self.ex[f"types/{module_name}/{enum_type_name}"]
@@ -3036,6 +3573,7 @@ SELECT $this WHERE {{
         self.graph.add((enum_type_uri, RDFS.label, Literal(enum_type_name)))
 
         if hasattr(type_stmt, 'substmts'):
+            values = self._enum_values(type_stmt)
             for enum_sub in type_stmt.substmts:
                 if hasattr(enum_sub, 'keyword') and enum_sub.keyword == 'enum':
                     enum_val = enum_sub.arg if hasattr(enum_sub, 'arg') else ''
@@ -3044,6 +3582,7 @@ SELECT $this WHERE {{
                         self.graph.add((individual_uri, RDF.type, OWL.NamedIndividual))
                         self.graph.add((individual_uri, RDF.type, enum_type_uri))
                         self.graph.add((individual_uri, RDFS.label, Literal(enum_val)))
+                        self.graph.add((individual_uri, self.ex.enumValue, Literal(values[enum_val], datatype=XSD.integer)))
                         enum_count += 1
                         if hasattr(enum_sub, 'substmts'):
                             for enum_detail in enum_sub.substmts:

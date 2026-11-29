@@ -24,20 +24,20 @@
 @prefix hwUsageSt: <http://www.huawei.com/ontology/types/ietf-hardware/usage-state/> .
 @prefix ianaHw: <http://www.huawei.com/ontology/identity/iana-hardware/> .
 @prefix ianaIfId: <http://www.huawei.com/ontology/identity/iana-if-type/> .
-@prefix ieeeDoTy: <http://www.huawei.com/ontology/identity/ieee802-dot1q-types/> .
-@prefix ieeeDoTy2: <http://www.huawei.com/ontology/grouping/ieee802-dot1q-types/> .
+@prefix ieeeDoTy: <http://www.huawei.com/ontology/grouping/ieee802-dot1q-types/> .
+@prefix ieeeDoTy2: <http://www.huawei.com/ontology/identity/ieee802-dot1q-types/> .
 @prefix ieeeDoTy3: <http://www.huawei.com/ontology/types/ieee802-dot1q-types/> .
-@prefix ietfIn: <http://www.huawei.com/ontology/types/ietf-interfaces/> .
-@prefix ietfIn2: <http://www.huawei.com/ontology/ietf-interfaces/> .
-@prefix ietfIn3: <http://www.huawei.com/ontology/identity/ietf-interfaces/> .
+@prefix ietfIn: <http://www.huawei.com/ontology/identity/ietf-interfaces/> .
+@prefix ietfIn2: <http://www.huawei.com/ontology/types/ietf-interfaces/> .
+@prefix ietfIn3: <http://www.huawei.com/ontology/ietf-interfaces/> .
 @prefix ietfNeSt: <http://www.huawei.com/ontology/grouping/ietf-network-state/> .
 @prefix ietfNeSt2: <http://www.huawei.com/ontology/ietf-network-state/> .
 @prefix ietfNeToSt: <http://www.huawei.com/ontology/grouping/ietf-network-topology-state/> .
 @prefix inetIpVer: <http://www.huawei.com/ontology/types/ietf-inet-types/ip-version/> .
 @prefix inetTypes: <http://www.huawei.com/ontology/types/ietf-inet-types/> .
-@prefix inte: <http://www.huawei.com/ontology/ietf-interfaces/interfaces/> .
+@prefix inte: <http://www.huawei.com/ontology/ietf-interfaces/interfaces-state/interface/> .
 @prefix inte2: <http://www.huawei.com/ontology/ietf-interfaces/interfaces/interface/> .
-@prefix inte3: <http://www.huawei.com/ontology/ietf-interfaces/interfaces-state/interface/> .
+@prefix inte3: <http://www.huawei.com/ontology/ietf-interfaces/interfaces/> .
 @prefix inteSt: <http://www.huawei.com/ontology/ietf-interfaces/interfaces-state/> .
 @prefix l2TePoAt: <http://www.huawei.com/ontology/ietf-network-state/networks/network/node/termination-point/l2-termination-point-attributes/> .
 @prefix l2TePoAt2: <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/l2-termination-point-attributes/> .
@@ -131,7 +131,7 @@ ex:admin-status a owl:ObjectProperty ;
 
 This leaf has the same read semantics as ifAdminStatus.""" ;
     rdfs:domain sharedDomain:admin-status ;
-    rdfs:range ietfIn:admin-status ;
+    rdfs:range ietfIn2:admin-status ;
     prov:wasDerivedFrom "if:interfaces-state?container/if:interface?list/if:admin-status?leaf",
         "if:interfaces?container/if:interface?list/if:admin-status?leaf" .
 
@@ -576,7 +576,7 @@ has been initialized, as described in RFC 2863.
 
 Changes in this leaf in the intended configuration are
 reflected in ifAdminStatus.""" ;
-    rdfs:domain inte:interface ;
+    rdfs:domain inte3:interface ;
     rdfs:range xsd:boolean ;
     prov:wasDerivedFrom "if:interfaces?container/if:interface?list/if:enabled?leaf" .
 
@@ -590,6 +590,10 @@ ex:encapsulation-type a owl:ObjectProperty ;
     prov:wasAttributedTo modu:ietf-l2-topology-state ;
     prov:wasDerivedFrom "nw-s:networks?container/nw-s:network?list/nw-s:node?list/nt-s:termination-point?list/l2t:l2-termination-point-attributes?container/l2t:encapsulation-type?leaf",
         "nw:networks?container/nw:network?list/nw:node?list/nt:termination-point?list/l2t:l2-termination-point-attributes?container/l2t:encapsulation-type?leaf" .
+
+ex:enumValue a owl:AnnotationProperty ;
+    rdfs:label "enumValue" ;
+    rdfs:comment "YANG enum value of an enumeration individual (explicit 'value', else assigned as in RFC 7950 9.6.4.2); used by XPath enum-value()." .
 
 ex:eo-power a owl:DatatypeProperty ;
     rdfs:label "eo-power" ;
@@ -737,79 +741,79 @@ coordinates.""" ;
     prov:wasAttributedTo modu:ietf-ni-location ;
     prov:wasDerivedFrom "nwi:network-inventory?container/nil:locations?container/nil:location?list/geo:geo-location?container/geo:reference-frame?container/geo:geodetic-system?container/geo:geodetic-datum?leaf" .
 
-ieeeDoTy2:base-gate-control-entries a owl:Class ;
+ieeeDoTy:base-gate-control-entries a owl:Class ;
     rdfs:label "base-gate-control-entries" ;
     rdfs:comment "Grouping definition: base-gate-control-entries",
         "Grouping of gate control entries." .
 
-ieeeDoTy2:bridge-port-statistics-grouping a owl:Class ;
+ieeeDoTy:bridge-port-statistics-grouping a owl:Class ;
     rdfs:label "bridge-port-statistics-grouping" ;
     rdfs:comment "Grouping definition: bridge-port-statistics-grouping",
         "Grouping of bridge port statistics." .
 
-ieeeDoTy2:dot1q-tag-classifier-grouping a owl:Class ;
+ieeeDoTy:dot1q-tag-classifier-grouping a owl:Class ;
     rdfs:label "dot1q-tag-classifier-grouping" ;
     rdfs:comment """A grouping which represents an 802.1Q VLAN, matching both the
 EtherType and a single VLAN ID.""",
         "Grouping definition: dot1q-tag-classifier-grouping" .
 
-ieeeDoTy2:dot1q-tag-or-any-classifier-grouping a owl:Class ;
+ieeeDoTy:dot1q-tag-or-any-classifier-grouping a owl:Class ;
     rdfs:label "dot1q-tag-or-any-classifier-grouping" ;
     rdfs:comment """A grouping which represents an 802.1Q VLAN, matching both the
 EtherType and a single VLAN ID or 'any' to match on any VLAN ID.""",
         "Grouping definition: dot1q-tag-or-any-classifier-grouping" .
 
-ieeeDoTy2:dot1q-tag-ranges-classifier-grouping a owl:Class ;
+ieeeDoTy:dot1q-tag-ranges-classifier-grouping a owl:Class ;
     rdfs:label "dot1q-tag-ranges-classifier-grouping" ;
     rdfs:comment """A grouping which represents an 802.1Q VLAN that matches a range of
 VLAN IDs.""",
         "Grouping definition: dot1q-tag-ranges-classifier-grouping" .
 
-ieeeDoTy2:dot1q-tag-ranges-or-any-classifier-grouping a owl:Class ;
+ieeeDoTy:dot1q-tag-ranges-or-any-classifier-grouping a owl:Class ;
     rdfs:label "dot1q-tag-ranges-or-any-classifier-grouping" ;
     rdfs:comment """A grouping which represents an 802.1Q VLAN, matching both the
 EtherType and a single VLAN ID, ordered list of ranges, or 'any' to
 match on any VLAN ID.""",
         "Grouping definition: dot1q-tag-ranges-or-any-classifier-grouping" .
 
-ieeeDoTy2:pcp-decoding-table-grouping a owl:Class ;
+ieeeDoTy:pcp-decoding-table-grouping a owl:Class ;
     rdfs:label "pcp-decoding-table-grouping" ;
     rdfs:comment "Grouping definition: pcp-decoding-table-grouping",
         """The Priority Code Point decoding table enables the decoding of the
 priority and drop-eligible parameters from the PCP.""" .
 
-ieeeDoTy2:pcp-encoding-table-grouping a owl:Class ;
+ieeeDoTy:pcp-encoding-table-grouping a owl:Class ;
     rdfs:label "pcp-encoding-table-grouping" ;
     rdfs:comment "Grouping definition: pcp-encoding-table-grouping",
         """The Priority Code Point encoding table encodes the priority and
 drop-eligible parameters in the PCP field of the VLAN tag.""" .
 
-ieeeDoTy2:port-map-grouping a owl:Class ;
+ieeeDoTy:port-map-grouping a owl:Class ;
     rdfs:label "port-map-grouping" ;
     rdfs:comment """A set of control indicators, one for each Port. A Port Map,
 containing a control element for each outbound Port""",
         "Grouping definition: port-map-grouping" .
 
-ieeeDoTy2:priority-regeneration-table-grouping a owl:Class ;
+ieeeDoTy:priority-regeneration-table-grouping a owl:Class ;
     rdfs:label "priority-regeneration-table-grouping" ;
     rdfs:comment "Grouping definition: priority-regeneration-table-grouping",
         """The priority regeneration table provides the ability to map incoming
 priority values on a per-Port basis, under management control.""" .
 
-ieeeDoTy2:service-access-priority-table-grouping a owl:Class ;
+ieeeDoTy:service-access-priority-table-grouping a owl:Class ;
     rdfs:label "service-access-priority-table-grouping" ;
     rdfs:comment "Grouping definition: service-access-priority-table-grouping",
         """The Service Access Priority Table associates a received priority with
 a service access priority.""" .
 
-ieeeDoTy2:traffic-class-table-grouping a owl:Class ;
+ieeeDoTy:traffic-class-table-grouping a owl:Class ;
     rdfs:label "traffic-class-table-grouping" ;
     rdfs:comment "Grouping definition: traffic-class-table-grouping",
         """The Traffic Class Table models the operations that can be
 performed on, or can inquire about, the current contents of the
 Traffic Class Table (8.6.6) for a given Port.""" .
 
-ieeeDoTy2:transmission-selection-table-grouping a owl:Class ;
+ieeeDoTy:transmission-selection-table-grouping a owl:Class ;
     rdfs:label "transmission-selection-table-grouping" ;
     rdfs:comment "Grouping definition: transmission-selection-table-grouping",
         """The Transmission Selection Algorithm Table models the operations that
@@ -3575,67 +3579,67 @@ ianaIfId:xboxWireless a ianaIfId:iana-interface-type,
     rdfs:subClassOf ianaIfId:iana-interface-type ;
     prov:wasDerivedFrom "ianaift:xboxWireless?identity" .
 
-ieeeDoTy:asynchronous-traffic-shaping a ieeeDoTy:transmission-selection-algorithm,
+ieeeDoTy2:asynchronous-traffic-shaping a ieeeDoTy2:transmission-selection-algorithm,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "asynchronous-traffic-shaping" ;
     rdfs:comment "Indicates the asynchronous transmission selection algorithm." ;
-    rdfs:subClassOf ieeeDoTy:transmission-selection-algorithm ;
+    rdfs:subClassOf ieeeDoTy2:transmission-selection-algorithm ;
     prov:wasDerivedFrom "dot1q-types:asynchronous-traffic-shaping?identity" .
 
-ieeeDoTy:c-vlan a ieeeDoTy:dot1q-vlan-type,
+ieeeDoTy2:c-vlan a ieeeDoTy2:dot1q-vlan-type,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "c-vlan" ;
     rdfs:comment "An 802.1Q Customer VLAN, using the 81-00 EtherType." ;
-    rdfs:subClassOf ieeeDoTy:dot1q-vlan-type ;
+    rdfs:subClassOf ieeeDoTy2:dot1q-vlan-type ;
     prov:wasDerivedFrom "dot1q-types:c-vlan?identity" .
 
-ieeeDoTy:credit-based-shaper a ieeeDoTy:transmission-selection-algorithm,
+ieeeDoTy2:credit-based-shaper a ieeeDoTy2:transmission-selection-algorithm,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "credit-based-shaper" ;
     rdfs:comment "Indicates the credit-based shaper transmission selection algorithm." ;
-    rdfs:subClassOf ieeeDoTy:transmission-selection-algorithm ;
+    rdfs:subClassOf ieeeDoTy2:transmission-selection-algorithm ;
     prov:wasDerivedFrom "dot1q-types:credit-based-shaper?identity" .
 
-ieeeDoTy:enhanced-transmission-selection a ieeeDoTy:transmission-selection-algorithm,
+ieeeDoTy2:enhanced-transmission-selection a ieeeDoTy2:transmission-selection-algorithm,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "enhanced-transmission-selection" ;
     rdfs:comment "Indicates the enhanced transmission selection algorithm." ;
-    rdfs:subClassOf ieeeDoTy:transmission-selection-algorithm ;
+    rdfs:subClassOf ieeeDoTy2:transmission-selection-algorithm ;
     prov:wasDerivedFrom "dot1q-types:enhanced-transmission-selection?identity" .
 
-ieeeDoTy:s-vlan a ieeeDoTy:dot1q-vlan-type,
+ieeeDoTy2:s-vlan a ieeeDoTy2:dot1q-vlan-type,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "s-vlan" ;
     rdfs:comment """An 802.1Q Service VLAN, using the 88-A8 EtherType originally
 introduced in 802.1ad, and incorporated into 802.1Q (2011)""" ;
-    rdfs:subClassOf ieeeDoTy:dot1q-vlan-type ;
+    rdfs:subClassOf ieeeDoTy2:dot1q-vlan-type ;
     prov:wasDerivedFrom "dot1q-types:s-vlan?identity" .
 
-ieeeDoTy:strict-priority a ieeeDoTy:transmission-selection-algorithm,
+ieeeDoTy2:strict-priority a ieeeDoTy2:transmission-selection-algorithm,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "strict-priority" ;
     rdfs:comment "Indicates the strict priority transmission selection algorithm." ;
-    rdfs:subClassOf ieeeDoTy:transmission-selection-algorithm ;
+    rdfs:subClassOf ieeeDoTy2:transmission-selection-algorithm ;
     prov:wasDerivedFrom "dot1q-types:strict-priority?identity" .
 
-ieeeDoTy:type-of-operation a owl:Class,
+ieeeDoTy2:type-of-operation a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "type-of-operation" ;
     rdfs:comment "Represents the operation type (name)." ;
     prov:wasDerivedFrom "dot1q-types:type-of-operation?identity" .
 
-ieeeDoTy:vendor-specific a ieeeDoTy:transmission-selection-algorithm,
+ieeeDoTy2:vendor-specific a ieeeDoTy2:transmission-selection-algorithm,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "vendor-specific" ;
     rdfs:comment "Indicates a vendor specific transmission selection algorithm." ;
-    rdfs:subClassOf ieeeDoTy:transmission-selection-algorithm ;
+    rdfs:subClassOf ieeeDoTy2:transmission-selection-algorithm ;
     prov:wasDerivedFrom "dot1q-types:vendor-specific?identity" .
 
 l2tId:ethernet a l2tId:eth-encapsulation-type,
@@ -4147,28 +4151,28 @@ hw:hasComponent a owl:ObjectProperty ;
 inteSt:hasInterface a owl:ObjectProperty ;
     rdfs:label "hasInterface" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain ietfIn2:interfaces-state ;
+    rdfs:domain ietfIn3:interfaces-state ;
     rdfs:range inteSt:interface ;
     prov:wasDerivedFrom "if:interfaces-state?container/hasInterface" .
 
-inte3:hasStatistics a owl:ObjectProperty ;
+inte:hasStatistics a owl:ObjectProperty ;
     rdfs:label "hasStatistics" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain inteSt:interface ;
-    rdfs:range inte3:statistics ;
+    rdfs:range inte:statistics ;
     prov:wasDerivedFrom "if:interfaces-state?container/if:interface?list/hasStatistics" .
 
-inte:hasInterface a owl:ObjectProperty ;
+inte3:hasInterface a owl:ObjectProperty ;
     rdfs:label "hasInterface" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain ietfIn2:interfaces ;
-    rdfs:range inte:interface ;
+    rdfs:domain ietfIn3:interfaces ;
+    rdfs:range inte3:interface ;
     prov:wasDerivedFrom "if:interfaces?container/hasInterface" .
 
 inte2:hasStatistics a owl:ObjectProperty ;
     rdfs:label "hasStatistics" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain inte:interface ;
+    rdfs:domain inte3:interface ;
     rdfs:range inte2:statistics ;
     prov:wasDerivedFrom "if:interfaces?container/if:interface?list/hasStatistics" .
 
@@ -4846,7 +4850,7 @@ ex:inner-tpid a owl:ObjectProperty ;
     rdfs:comment "Identifies a specific 802.1Q tag type of inner VLAN tag." ;
     rdfs:domain sharedDomain:inner-tpid ;
     rdfs:isDefinedBy modu:ietf-l2-topology-state ;
-    rdfs:range ieeeDoTy:dot1q-vlan-type ;
+    rdfs:range ieeeDoTy2:dot1q-vlan-type ;
     prov:wasAttributedTo modu:ietf-l2-topology-state ;
     prov:wasDerivedFrom "nw-s:networks?container/nw-s:network?list/nw-s:node?list/nt-s:termination-point?list/l2t:l2-termination-point-attributes?container/l2t:inner-tpid?leaf",
         "nw:networks?container/nw:network?list/nw:node?list/nt:termination-point?list/l2t:l2-termination-point-attributes?container/l2t:inner-tpid?leaf" .
@@ -5012,8 +5016,8 @@ If this node is not configured, the value 'enabled' is
 operationally used by the server for interfaces that do
 not operate on top of any other interface (i.e., there are
 no 'lower-layer-if' entries), and 'disabled' otherwise.""" ;
-    rdfs:domain inte:interface ;
-    rdfs:range ietfIn:link-up-down-trap-enable ;
+    rdfs:domain inte3:interface ;
+    rdfs:range ietfIn2:link-up-down-trap-enable ;
     prov:wasDerivedFrom "if:interfaces?container/if:interface?list/if:link-up-down-trap-enable?leaf" .
 
 ex:location a owl:ObjectProperty ;
@@ -5652,7 +5656,7 @@ ex:outer-tpid a owl:ObjectProperty ;
 tag.""" ;
     rdfs:domain sharedDomain:outer-tpid ;
     rdfs:isDefinedBy modu:ietf-l2-topology-state ;
-    rdfs:range ieeeDoTy:dot1q-vlan-type ;
+    rdfs:range ieeeDoTy2:dot1q-vlan-type ;
     prov:wasAttributedTo modu:ietf-l2-topology-state ;
     prov:wasDerivedFrom "nw-s:networks?container/nw-s:network?list/nw-s:node?list/nt-s:termination-point?list/l2t:l2-termination-point-attributes?container/l2t:outer-tpid?leaf",
         "nw:networks?container/nw:network?list/nw:node?list/nt:termination-point?list/l2t:l2-termination-point-attributes?container/l2t:outer-tpid?leaf" .
@@ -6090,101 +6094,119 @@ name of the interface, the server MUST reject the request.
 A NETCONF server MUST reply with an rpc-error with the
 error-tag 'invalid-value' in this case.""" ;
     rdfs:domain sharedDomain:type-ref ;
-    rdfs:range ietfIn3:interface-type ;
+    rdfs:range ietfIn:interface-type ;
     prov:wasDerivedFrom "if:interfaces-state?container/if:interface?list/if:type?leaf",
         "if:interfaces?container/if:interface?list/if:type?leaf" .
 
 pcpSeTy:5P3D a ieeeDoTy3:pcp-selection-type,
         owl:NamedIndividual ;
     rdfs:label "5P3D" ;
+    ex:enumValue 3 ;
     rdfs:comment "5 priorities, 3 drop eligible" .
 
 pcpSeTy:6P2D a ieeeDoTy3:pcp-selection-type,
         owl:NamedIndividual ;
     rdfs:label "6P2D" ;
+    ex:enumValue 2 ;
     rdfs:comment "6 priorities, 2 drop eligible" .
 
 pcpSeTy:7P1D a ieeeDoTy3:pcp-selection-type,
         owl:NamedIndividual ;
     rdfs:label "7P1D" ;
+    ex:enumValue 1 ;
     rdfs:comment "7 priorities, 1 drop eligible" .
 
 pcpSeTy:8P0D a ieeeDoTy3:pcp-selection-type,
         owl:NamedIndividual ;
     rdfs:label "8P0D" ;
+    ex:enumValue 0 ;
     rdfs:comment "8 priorities, 0 drop eligible" .
 
 protFrFoTy:Ethernet a ieeeDoTy3:protocol-frame-format-type,
         owl:NamedIndividual ;
     rdfs:label "Ethernet" ;
+    ex:enumValue 0 ;
     rdfs:comment "Ethernet frame format" .
 
 protFrFoTy:llcOther a ieeeDoTy3:protocol-frame-format-type,
         owl:NamedIndividual ;
     rdfs:label "llcOther" ;
+    ex:enumValue 4 ;
     rdfs:comment "Other LLC frame format" .
 
 protFrFoTy:rfc1042 a ieeeDoTy3:protocol-frame-format-type,
         owl:NamedIndividual ;
     rdfs:label "rfc1042" ;
+    ex:enumValue 1 ;
     rdfs:comment "RFC 1042 frame format" .
 
 protFrFoTy:snap8021H a ieeeDoTy3:protocol-frame-format-type,
         owl:NamedIndividual ;
     rdfs:label "snap8021H" ;
+    ex:enumValue 2 ;
     rdfs:comment "SNAP 802.1H frame format" .
 
 protFrFoTy:snapOther a ieeeDoTy3:protocol-frame-format-type,
         owl:NamedIndividual ;
     rdfs:label "snapOther" ;
+    ex:enumValue 3 ;
     rdfs:comment "Other SNAP frame format" .
 
 hwAdminSt:locked a hwTypes:admin-state,
         owl:NamedIndividual ;
     rdfs:label "locked" ;
+    ex:enumValue 2 ;
     rdfs:comment "The resource is administratively prohibited from use." .
 
 hwAdminSt:shutting-down a hwTypes:admin-state,
         owl:NamedIndividual ;
     rdfs:label "shutting-down" ;
+    ex:enumValue 3 ;
     rdfs:comment """The resource usage is administratively limited to current
 instances of use.""" .
 
 hwAdminSt:unknown a hwTypes:admin-state,
         owl:NamedIndividual ;
     rdfs:label "unknown" ;
+    ex:enumValue 1 ;
     rdfs:comment "The resource is unable to report administrative state." .
 
 hwAdminSt:unlocked a hwTypes:admin-state,
         owl:NamedIndividual ;
     rdfs:label "unlocked" ;
+    ex:enumValue 4 ;
     rdfs:comment """The resource is not administratively prohibited from
 use.""" .
 
 hwOperSt:disabled a hwTypes:oper-state,
         owl:NamedIndividual ;
     rdfs:label "disabled" ;
+    ex:enumValue 2 ;
     rdfs:comment "The resource is totally inoperable." .
 
 hwOperSt:enabled a hwTypes:oper-state,
         owl:NamedIndividual ;
     rdfs:label "enabled" ;
+    ex:enumValue 3 ;
     rdfs:comment "The resource is partially or fully operable." .
 
 hwOperSt:testing a hwTypes:oper-state,
         owl:NamedIndividual ;
     rdfs:label "testing" ;
+    ex:enumValue 4 ;
     rdfs:comment """The resource is currently being tested and cannot
 therefore report whether or not it is operational.""" .
 
 hwOperSt:unknown a hwTypes:oper-state,
         owl:NamedIndividual ;
     rdfs:label "unknown" ;
+    ex:enumValue 1 ;
     rdfs:comment "The resource is unable to report its operational state." .
 
 hwSensorSt:nonoperational a hwTypes:sensor-status,
         owl:NamedIndividual ;
     rdfs:label "nonoperational" ;
+    ex:enumValue 3 ;
     rdfs:comment """Indicates that the server believes the sensor is broken.
 The sensor could have a hard failure (disconnected wire)
 or a soft failure such as out-of-range, jittery, or wildly
@@ -6193,162 +6215,194 @@ fluctuating readings.""" .
 hwSensorSt:ok a hwTypes:sensor-status,
         owl:NamedIndividual ;
     rdfs:label "ok" ;
+    ex:enumValue 1 ;
     rdfs:comment "Indicates that the server can obtain the sensor value." .
 
 hwSensorSt:unavailable a hwTypes:sensor-status,
         owl:NamedIndividual ;
     rdfs:label "unavailable" ;
+    ex:enumValue 2 ;
     rdfs:comment """Indicates that the server presently cannot obtain the
 sensor value.""" .
 
 hwSensorVSc:atto a hwTypes:sensor-value-scale,
         owl:NamedIndividual ;
     rdfs:label "atto" ;
+    ex:enumValue 3 ;
     rdfs:comment "Data scaling factor of 10^-18." .
 
 hwSensorVSc:exa a hwTypes:sensor-value-scale,
         owl:NamedIndividual ;
     rdfs:label "exa" ;
+    ex:enumValue 15 ;
     rdfs:comment "Data scaling factor of 10^18." .
 
 hwSensorVSc:femto a hwTypes:sensor-value-scale,
         owl:NamedIndividual ;
     rdfs:label "femto" ;
+    ex:enumValue 4 ;
     rdfs:comment "Data scaling factor of 10^-15." .
 
 hwSensorVSc:giga a hwTypes:sensor-value-scale,
         owl:NamedIndividual ;
     rdfs:label "giga" ;
+    ex:enumValue 12 ;
     rdfs:comment "Data scaling factor of 10^9." .
 
 hwSensorVSc:kilo a hwTypes:sensor-value-scale,
         owl:NamedIndividual ;
     rdfs:label "kilo" ;
+    ex:enumValue 10 ;
     rdfs:comment "Data scaling factor of 10^3." .
 
 hwSensorVSc:mega a hwTypes:sensor-value-scale,
         owl:NamedIndividual ;
     rdfs:label "mega" ;
+    ex:enumValue 11 ;
     rdfs:comment "Data scaling factor of 10^6." .
 
 hwSensorVSc:micro a hwTypes:sensor-value-scale,
         owl:NamedIndividual ;
     rdfs:label "micro" ;
+    ex:enumValue 7 ;
     rdfs:comment "Data scaling factor of 10^-6." .
 
 hwSensorVSc:milli a hwTypes:sensor-value-scale,
         owl:NamedIndividual ;
     rdfs:label "milli" ;
+    ex:enumValue 8 ;
     rdfs:comment "Data scaling factor of 10^-3." .
 
 hwSensorVSc:nano a hwTypes:sensor-value-scale,
         owl:NamedIndividual ;
     rdfs:label "nano" ;
+    ex:enumValue 6 ;
     rdfs:comment "Data scaling factor of 10^-9." .
 
 hwSensorVSc:peta a hwTypes:sensor-value-scale,
         owl:NamedIndividual ;
     rdfs:label "peta" ;
+    ex:enumValue 14 ;
     rdfs:comment "Data scaling factor of 10^15." .
 
 hwSensorVSc:pico a hwTypes:sensor-value-scale,
         owl:NamedIndividual ;
     rdfs:label "pico" ;
+    ex:enumValue 5 ;
     rdfs:comment "Data scaling factor of 10^-12." .
 
 hwSensorVSc:tera a hwTypes:sensor-value-scale,
         owl:NamedIndividual ;
     rdfs:label "tera" ;
+    ex:enumValue 13 ;
     rdfs:comment "Data scaling factor of 10^12." .
 
 hwSensorVSc:units a hwTypes:sensor-value-scale,
         owl:NamedIndividual ;
     rdfs:label "units" ;
+    ex:enumValue 9 ;
     rdfs:comment "Data scaling factor of 10^0." .
 
 hwSensorVSc:yocto a hwTypes:sensor-value-scale,
         owl:NamedIndividual ;
     rdfs:label "yocto" ;
+    ex:enumValue 1 ;
     rdfs:comment "Data scaling factor of 10^-24." .
 
 hwSensorVSc:yotta a hwTypes:sensor-value-scale,
         owl:NamedIndividual ;
     rdfs:label "yotta" ;
+    ex:enumValue 17 ;
     rdfs:comment "Data scaling factor of 10^24." .
 
 hwSensorVSc:zepto a hwTypes:sensor-value-scale,
         owl:NamedIndividual ;
     rdfs:label "zepto" ;
+    ex:enumValue 2 ;
     rdfs:comment "Data scaling factor of 10^-21." .
 
 hwSensorVSc:zetta a hwTypes:sensor-value-scale,
         owl:NamedIndividual ;
     rdfs:label "zetta" ;
+    ex:enumValue 16 ;
     rdfs:comment "Data scaling factor of 10^21." .
 
 hwSensorVTy:amperes a hwTypes:sensor-value-type,
         owl:NamedIndividual ;
     rdfs:label "amperes" ;
+    ex:enumValue 5 ;
     rdfs:comment "A measure of electric current." .
 
 hwSensorVTy:celsius a hwTypes:sensor-value-type,
         owl:NamedIndividual ;
     rdfs:label "celsius" ;
+    ex:enumValue 8 ;
     rdfs:comment "A measure of temperature." .
 
 hwSensorVTy:cmm a hwTypes:sensor-value-type,
         owl:NamedIndividual ;
     rdfs:label "cmm" ;
+    ex:enumValue 11 ;
     rdfs:comment "A measure of cubic meters per minute (airflow)." .
 
 hwSensorVTy:hertz a hwTypes:sensor-value-type,
         owl:NamedIndividual ;
     rdfs:label "hertz" ;
+    ex:enumValue 7 ;
     rdfs:comment "A measure of frequency." .
 
 hwSensorVTy:other a hwTypes:sensor-value-type,
         owl:NamedIndividual ;
     rdfs:label "other" ;
+    ex:enumValue 1 ;
     rdfs:comment "A measure other than those listed below." .
 
 hwSensorVTy:percent-RH a hwTypes:sensor-value-type,
         owl:NamedIndividual ;
     rdfs:label "percent-RH" ;
+    ex:enumValue 9 ;
     rdfs:comment "A measure of percent relative humidity." .
 
 hwSensorVTy:rpm a hwTypes:sensor-value-type,
         owl:NamedIndividual ;
     rdfs:label "rpm" ;
+    ex:enumValue 10 ;
     rdfs:comment "A measure of shaft revolutions per minute." .
 
 hwSensorVTy:truth-value a hwTypes:sensor-value-type,
         owl:NamedIndividual ;
     rdfs:label "truth-value" ;
+    ex:enumValue 12 ;
     rdfs:comment "Value is one of 1 (true) or 2 (false)" .
 
 hwSensorVTy:unknown a hwTypes:sensor-value-type,
         owl:NamedIndividual ;
     rdfs:label "unknown" ;
+    ex:enumValue 2 ;
     rdfs:comment "An unknown measurement or arbitrary, relative numbers" .
 
 hwSensorVTy:volts-AC a hwTypes:sensor-value-type,
         owl:NamedIndividual ;
     rdfs:label "volts-AC" ;
+    ex:enumValue 3 ;
     rdfs:comment "A measure of electric potential (alternating current)." .
 
 hwSensorVTy:volts-DC a hwTypes:sensor-value-type,
         owl:NamedIndividual ;
     rdfs:label "volts-DC" ;
+    ex:enumValue 4 ;
     rdfs:comment "A measure of electric potential (direct current)." .
 
 hwSensorVTy:watts a hwTypes:sensor-value-type,
         owl:NamedIndividual ;
     rdfs:label "watts" ;
+    ex:enumValue 6 ;
     rdfs:comment "A measure of power." .
 
 hwStandbySt:cold-standby a hwTypes:standby-state,
         owl:NamedIndividual ;
     rdfs:label "cold-standby" ;
+    ex:enumValue 3 ;
     rdfs:comment """The resource is to back up another resource, but it will
 not be immediately able to take over the role of a
 resource to be backed up and will require some
@@ -6357,6 +6411,7 @@ initialization activity.""" .
 hwStandbySt:hot-standby a hwTypes:standby-state,
         owl:NamedIndividual ;
     rdfs:label "hot-standby" ;
+    ex:enumValue 2 ;
     rdfs:comment """The resource is not providing service, but it will be
 immediately able to take over the role of the resource to
 be backed up, without the need for initialization
@@ -6366,139 +6421,165 @@ resource to be backed up.""" .
 hwStandbySt:providing-service a hwTypes:standby-state,
         owl:NamedIndividual ;
     rdfs:label "providing-service" ;
+    ex:enumValue 4 ;
     rdfs:comment "The resource is providing service." .
 
 hwStandbySt:unknown a hwTypes:standby-state,
         owl:NamedIndividual ;
     rdfs:label "unknown" ;
+    ex:enumValue 1 ;
     rdfs:comment "The resource is unable to report standby state." .
 
 hwUsageSt:active a hwTypes:usage-state,
         owl:NamedIndividual ;
     rdfs:label "active" ;
+    ex:enumValue 3 ;
     rdfs:comment """The resource is currently in use, and it has sufficient
 spare capacity to provide for additional users.""" .
 
 hwUsageSt:busy a hwTypes:usage-state,
         owl:NamedIndividual ;
     rdfs:label "busy" ;
+    ex:enumValue 4 ;
     rdfs:comment """The resource is currently in use, but it currently has no
 spare capacity to provide for additional users.""" .
 
 hwUsageSt:idle a hwTypes:usage-state,
         owl:NamedIndividual ;
     rdfs:label "idle" ;
+    ex:enumValue 2 ;
     rdfs:comment "The resource is servicing no users." .
 
 hwUsageSt:unknown a hwTypes:usage-state,
         owl:NamedIndividual ;
     rdfs:label "unknown" ;
+    ex:enumValue 1 ;
     rdfs:comment "The resource is unable to report usage state." .
 
 inetIpVer:ipv4 a inetTypes:ip-version,
         owl:NamedIndividual ;
     rdfs:label "ipv4" ;
+    ex:enumValue 1 ;
     rdfs:comment "The IPv4 protocol as defined in RFC 791." .
 
 inetIpVer:ipv6 a inetTypes:ip-version,
         owl:NamedIndividual ;
     rdfs:label "ipv6" ;
+    ex:enumValue 2 ;
     rdfs:comment "The IPv6 protocol as defined in RFC 2460." .
 
 inetIpVer:unknown a inetTypes:ip-version,
         owl:NamedIndividual ;
     rdfs:label "unknown" ;
+    ex:enumValue 0 ;
     rdfs:comment """An unknown or unspecified version of the Internet
 protocol.""" .
 
-admiSt:down a ietfIn:admin-status,
+admiSt:down a ietfIn2:admin-status,
         owl:NamedIndividual ;
     rdfs:label "down" ;
+    ex:enumValue 2 ;
     rdfs:comment "Not ready to pass packets and not in some test mode." .
 
-admiSt:testing a ietfIn:admin-status,
+admiSt:testing a ietfIn2:admin-status,
         owl:NamedIndividual ;
     rdfs:label "testing" ;
+    ex:enumValue 3 ;
     rdfs:comment "In some test mode." .
 
-admiSt:up a ietfIn:admin-status,
+admiSt:up a ietfIn2:admin-status,
         owl:NamedIndividual ;
     rdfs:label "up" ;
+    ex:enumValue 1 ;
     rdfs:comment "Ready to pass packets." .
 
-linkUpDoTrEn:disabled a ietfIn:link-up-down-trap-enable,
+linkUpDoTrEn:disabled a ietfIn2:link-up-down-trap-enable,
         owl:NamedIndividual ;
     rdfs:label "disabled" ;
+    ex:enumValue 2 ;
     rdfs:comment """The device will not generate linkUp/linkDown SNMP
 notifications for this interface.""" .
 
-linkUpDoTrEn:enabled a ietfIn:link-up-down-trap-enable,
+linkUpDoTrEn:enabled a ietfIn2:link-up-down-trap-enable,
         owl:NamedIndividual ;
     rdfs:label "enabled" ;
+    ex:enumValue 1 ;
     rdfs:comment """The device will generate linkUp/linkDown SNMP
 notifications for this interface.""" .
 
-operSt:dormant a ietfIn:oper-status,
+operSt:dormant a ietfIn2:oper-status,
         owl:NamedIndividual ;
     rdfs:label "dormant" ;
+    ex:enumValue 5 ;
     rdfs:comment "Waiting for some external event." .
 
-operSt:down a ietfIn:oper-status,
+operSt:down a ietfIn2:oper-status,
         owl:NamedIndividual ;
     rdfs:label "down" ;
+    ex:enumValue 2 ;
     rdfs:comment "The interface does not pass any packets." .
 
-operSt:lower-layer-down a ietfIn:oper-status,
+operSt:lower-layer-down a ietfIn2:oper-status,
         owl:NamedIndividual ;
     rdfs:label "lower-layer-down" ;
+    ex:enumValue 7 ;
     rdfs:comment "Down due to state of lower-layer interface(s)." .
 
-operSt:not-present a ietfIn:oper-status,
+operSt:not-present a ietfIn2:oper-status,
         owl:NamedIndividual ;
     rdfs:label "not-present" ;
+    ex:enumValue 6 ;
     rdfs:comment "Some component (typically hardware) is missing." .
 
-operSt:testing a ietfIn:oper-status,
+operSt:testing a ietfIn2:oper-status,
         owl:NamedIndividual ;
     rdfs:label "testing" ;
+    ex:enumValue 3 ;
     rdfs:comment """In some test mode.  No operational packets can
 be passed.""" .
 
-operSt:unknown a ietfIn:oper-status,
+operSt:unknown a ietfIn2:oper-status,
         owl:NamedIndividual ;
     rdfs:label "unknown" ;
+    ex:enumValue 4 ;
     rdfs:comment "Status cannot be determined for some reason." .
 
-operSt:up a ietfIn:oper-status,
+operSt:up a ietfIn2:oper-status,
         owl:NamedIndividual ;
     rdfs:label "up" ;
+    ex:enumValue 1 ;
     rdfs:comment "Ready to pass packets." .
 
 l2tDuplex:full-duplex a l2tTypes:duplex-mode,
         owl:NamedIndividual ;
     rdfs:label "full-duplex" ;
+    ex:enumValue 0 ;
     rdfs:comment "Indicates full-duplex mode." .
 
 l2tDuplex:half-duplex a l2tTypes:duplex-mode,
         owl:NamedIndividual ;
     rdfs:label "half-duplex" ;
+    ex:enumValue 1 ;
     rdfs:comment "Indicates half-duplex mode." .
 
 l2tEvent:addition a l2tTypes:l2-network-event-type,
         owl:NamedIndividual ;
     rdfs:label "addition" ;
+    ex:enumValue 0 ;
     rdfs:comment """A Layer 2 node or link or termination-point
 has been added.""" .
 
 l2tEvent:removal a l2tTypes:l2-network-event-type,
         owl:NamedIndividual ;
     rdfs:label "removal" ;
+    ex:enumValue 1 ;
     rdfs:comment """A Layer 2 node or link or termination-point
 has been removed.""" .
 
 l2tEvent:update a l2tTypes:l2-network-event-type,
         owl:NamedIndividual ;
     rdfs:label "update" ;
+    ex:enumValue 2 ;
     rdfs:comment """A Layer 2 node or link or termination-point
 has been updated.""" .
 
@@ -6877,13 +6958,13 @@ this information.""" ;
         sharedDomain:last-change ;
     prov:wasDerivedFrom "hw:hardware?container" .
 
-ietfIn2:interfaces a owl:Class ;
+ietfIn3:interfaces a owl:Class ;
     rdfs:label "interfaces" ;
     rdfs:comment "Interface parameters." ;
     rdfs:subClassOf sharedDomain:has_interface ;
     prov:wasDerivedFrom "if:interfaces?container" .
 
-ietfIn2:interfaces-state a owl:Class ;
+ietfIn3:interfaces-state a owl:Class ;
     rdfs:label "interfaces-state" ;
     ex:isStateData true ;
     rdfs:comment "Data nodes for the operational state of interfaces." ;
@@ -6891,7 +6972,7 @@ ietfIn2:interfaces-state a owl:Class ;
     owl:deprecated true ;
     prov:wasDerivedFrom "if:interfaces-state?container" .
 
-inte3:statistics a owl:Class ;
+inte:statistics a owl:Class ;
     rdfs:label "statistics" ;
     ex:isStateData true ;
     rdfs:comment "A collection of interface-related statistics objects." ;
@@ -7509,7 +7590,7 @@ paeERoot:energy-objects a owl:Class ;
     rdfs:comment "Energy objects container for power attributes." ;
     prov:wasDerivedFrom "eo:energy-objects?container" .
 
-ietfIn3:interface-type a owl:Class,
+ietfIn:interface-type a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "interface-type" ;
     rdfs:comment """Base identity from which specific interface types are
@@ -8013,7 +8094,7 @@ hwTypes:sensor-status a owl:Class ;
 inetTypes:ip-version a owl:Class ;
     rdfs:label "ip-version" .
 
-ietfIn:link-up-down-trap-enable a owl:Class ;
+ietfIn2:link-up-down-trap-enable a owl:Class ;
     rdfs:label "link-up-down-trap-enable" ;
     rdfs:comment "Inline enumeration of leaf 'link-up-down-trap-enable' in ietf-interfaces" .
 
@@ -8035,7 +8116,7 @@ nwiPassId:connected-device-type a owl:Class,
     rdfs:subClassOf sharedRange:device-type ;
     prov:wasDerivedFrom "nwi-passive:connected-device-type?identity" .
 
-inte:interface a owl:Class ;
+inte3:interface a owl:Class ;
     rdfs:label "interface" ;
     rdfs:comment """The list of interfaces on the device.
 
@@ -8169,7 +8250,7 @@ sharedRange:parent a owl:Class ;
 ieeeDoTy3:pcp-selection-type a owl:Class ;
     rdfs:label "pcp-selection-type" .
 
-ietfIn:admin-status a owl:Class ;
+ietfIn2:admin-status a owl:Class ;
     rdfs:label "admin-status" ;
     rdfs:comment "Inline enumeration of leaf 'admin-status' in ietf-interfaces" .
 
@@ -8251,7 +8332,7 @@ hwTypes:standby-state a owl:Class ;
 hwTypes:usage-state a owl:Class ;
     rdfs:label "usage-state" .
 
-ieeeDoTy:dot1q-vlan-type a owl:Class,
+ieeeDoTy2:dot1q-vlan-type a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "dot1q-vlan-type" ;
     rdfs:comment "Base identity from which all 802.1Q VLAN tag types are derived." ;
@@ -8427,7 +8508,7 @@ sharedDomain:id a owl:Class ;
     rdfs:label "id domain" ;
     rdfs:comment "Generated superclass of the 6 classes that use id; its single rdfs:domain." .
 
-ietfIn:oper-status a owl:Class ;
+ietfIn2:oper-status a owl:Class ;
     rdfs:label "oper-status" ;
     rdfs:comment "Inline enumeration of leaf 'oper-status' in ietf-interfaces" ;
     rdfs:subClassOf sharedRange:oper-status .
@@ -8556,7 +8637,7 @@ sharedDomain:uuid a owl:Class ;
     rdfs:label "uuid domain" ;
     rdfs:comment "Generated superclass of the 8 classes that use uuid; its single rdfs:domain." .
 
-ieeeDoTy:transmission-selection-algorithm a owl:Class,
+ieeeDoTy2:transmission-selection-algorithm a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "transmission-selection-algorithm" ;
     rdfs:comment """Specify the transmission selection algorithms of IEEE Std 802.1Q
@@ -8737,12 +8818,12 @@ modu:ietf-ni-location a owl:Ontology ;
     rdfs:isDefinedBy modu:ietf-ni-location ;
     prov:wasAttributedTo modu:ietf-ni-location .
 
-ianaIfId:iana-interface-type a ietfIn3:interface-type,
+ianaIfId:iana-interface-type a ietfIn:interface-type,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "iana-interface-type" ;
     rdfs:comment """This identity is used as a base for all interface types
 defined in the 'ifType definitions' registry.""" ;
-    rdfs:subClassOf ietfIn3:interface-type ;
+    rdfs:subClassOf ietfIn:interface-type ;
     prov:wasDerivedFrom "ianaift:iana-interface-type?identity" .
 
