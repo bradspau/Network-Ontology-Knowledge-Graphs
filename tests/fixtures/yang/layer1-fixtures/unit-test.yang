@@ -1,0 +1,18 @@
+module unit-test {
+  yang-version 1.1;
+  namespace "urn:test:unit-test";
+  prefix ut;
+  import ietf-routing-types { prefix rt-types; }
+  description
+    "Fixture: units are inherited from the typedef (timer-value-seconds16 has
+     units seconds), a leaf's own units override them, and leaves sharing a
+     name keep their own units.";
+  container a {
+    leaf hold { type rt-types:timer-value-seconds16; }
+    leaf delay { type uint32; units "milliseconds"; }
+  }
+  container b {
+    leaf hold { type rt-types:timer-value-seconds16; units "minutes"; }
+    leaf delay { type uint32; units "milliseconds"; }
+  }
+}

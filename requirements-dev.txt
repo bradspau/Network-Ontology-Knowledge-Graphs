@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8
+pyshacl>=0.26
+pyoxigraph==0.5.13
+pyflakes>=3

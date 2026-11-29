@@ -1,0 +1,27 @@
+# yang4owl conformance tests
+
+Checks that the YANG → OWL/SHACL conversion and the ABox stay correct. The converter runs once per
+session into a temporary directory (nothing is written to `output/`), producing the four committed outputs.
+
+```bash
+source venv/bin/activate && pip install -r requirements-dev.txt
+python -m pytest tests                 # everything (a few minutes)
+python -m pytest tests -k "not behaviour and not readme"   # quicker structural checks
+```
+
+| File | What it guards |
+|---|---|
+| `test_yang_sources.py` | every import resolves, file name = module name, no module in two folders, layering rule, pyang has no errors, hand-corrected modules keep their header |
+| `test_reproducibility.py` | committed `output/*.ttl` / `*.shacl` are reproduced (compared as RDF graphs), SIMAP copy matches, README "Current outputs" counts, clean conversion log |
+| `test_tbox_integrity.py` | no undefined refs, no Object+Datatype properties, one domain/range per property (generated superclasses), one unit, declared annotation terms, identities typed with their base, cable roles, deprecation / state flags on shared properties, augments in the right tree with provenance, no global `owl:hasKey` on nested lists, described notifications |
+| `test_yang_to_tbox.py` | against pyang: identities, every data node, scalar ranges = resolved YANG types, leafref targets, state flags = effective config, a shape per typedef |
+| `test_shacl_integrity.py` | per-class property shapes without conflicts, anchored patterns, no dangling refs, no invalid must/when triples, all must/when translated, SPARQL parses and names existing terms, key shapes use real properties, per-parent key uniqueness, every NodeShape loads in pyshacl |
+| `test_shacl_behaviour.py` | typedef unions/enums/patterns, identityref values, per-class datatypes and units, list keys, targeted must/when cases, and a generic check of every single-EXISTS must/when constraint |
+| `test_xpath_translator.py` | unit tests of `XPathToSparql` |
+| `test_abox_conformance.py` | ABox uses only declared terms, values match property kinds, identityref values valid, must/when and key uniqueness hold, the layer-2 data fully conforms |
+| `test_readme.py` | README SPARQL examples give their documented results |
+| `test_fixture_modules.py` | units inheritance and must comparisons on `fixtures/yang` |
+| `test_lint.py` | pyflakes |
+
+When a test fails after a deliberate model change, fix the converter or data, regenerate the outputs,
+and update README counts; adjust a test only if the invariant it encodes no longer applies.

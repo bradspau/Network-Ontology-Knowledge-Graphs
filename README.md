@@ -138,6 +138,19 @@ The combined TBox has no references to undefined classes, identities or grouping
 
 ---
 
+### Testing the conversion
+
+`tests/` is a pytest conformance suite. It regenerates the four committed outputs in a temporary directory (nothing is written to `output/`) and checks them against the YANG sources, the committed files, the ABox and this README. It covers YANG sources and layering, output reproducibility (compared as RDF graphs), TBox and SHACL invariants, YANG ↔ TBox correspondence, SHACL behaviour with pyshacl (typedef unions and patterns, identityrefs, list keys, must/when), the XPath → SPARQL translator, ABox conformance and the README queries. See [`tests/README.md`](tests/README.md).
+
+```bash
+source venv/bin/activate && pip install -r requirements-dev.txt   # adds pytest, pyshacl, pyoxigraph, pyflakes
+python -m pytest tests                                            # ~3 minutes
+```
+
+After changing `yang4owl.py`, `yang/` or `data-sets/`: regenerate the outputs, update the counts above, and run the suite.
+
+---
+
 ## Current YANG model constraints
 There are a number of issues with the existing YANG data models that inhibited being able to trace a ONT to an actual OLT port in the experiment.
 1. The Passive inventory model is a device connectivity model. This assumes that cables terminate at the enclosures.

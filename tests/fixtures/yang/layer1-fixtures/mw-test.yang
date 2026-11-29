@@ -1,0 +1,12 @@
+module mw-test {
+  yang-version 1.1;
+  namespace "urn:test:mw";
+  prefix mw;
+  description "Fixture: numeric must comparisons against a sibling leaf.";
+  container range {
+    leaf lower-port { type uint16; must ". <= ../upper-port"; }
+    leaf upper-port { type uint16; }
+    leaf prio { type uint8; must "current() < ../classes"; }
+    leaf classes { type uint8; }
+  }
+}

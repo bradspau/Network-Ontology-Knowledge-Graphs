@@ -1,0 +1,95 @@
+"""Shared fixtures for the yang4owl conformance suite.
+
+The converter is run once per test session into a temporary directory (nothing is written to
+output/), producing the four committed outputs. Tests then check those graphs against the YANG
+sources, the committed outputs, the ABox in data-sets/ and the README.
+
+Run from the repository root:  venv/bin/python -m pytest tests
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+import rdflib
+
+from helpers import BASE_URI, DATA_FILES, REPO, SH, load_shapes_for_pyshacl
+
+# name -> (converter arguments, output basename, html basename)
+OUTPUTS = {
+    "combined": (["--layer", "all", "--modules", "ietf-ni-location.yang"], "ietf-model-python2", "ietf-model-python2"),
+    "network-topology": (["--only", "ietf-network-topology@2018-02-26.yang"],
+                         "ietf-network-topology@2018-02-26-python2", "ietf-network-topology@2018-02-26"),
+    "simap-topology": (["--only", "ietf-simap-topology.yang"], "ietf-simap-topology-04-python2", "ietf-simap-topology-04"),
+    "simap-features": (["--only", "ietf-simap-features.yang"], "ietf-simap-features-01-python2", "ietf-simap-features-01"),
+}
+
+
+def run_converter(args, out_dir: Path, basename: str, yang_root: Path = REPO / "yang", html: str = None):
+    """Run yang4owl.py; return (ttl path, shacl path, combined stdout/stderr log)."""
+    ttl = out_dir / f"{basename}.ttl"
+    cmd = [sys.executable, str(REPO / "yang4owl.py"), "--yang-root", str(yang_root), *args,
+           "--base-uri", BASE_URI, "--output", str(ttl)]
+    if html:
+        cmd += ["--html", str(out_dir / f"{html}.html")]
+    proc = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, timeout=900)
+    log = proc.stdout + proc.stderr
+    assert proc.returncode == 0, f"yang4owl.py failed ({' '.join(args)}):\n{log[-3000:]}"
+    return ttl, ttl.with_suffix(".shacl"), log
+
+
+@pytest.fixture(scope="session")
+def generated(tmp_path_factory):
+    """All four outputs, freshly generated. {name: (ttl, shacl, log)}"""
+    out = tmp_path_factory.mktemp("generated")
+    return {name: run_converter(args, out, base, html=html) for name, (args, base, html) in OUTPUTS.items()}
+
+
+@pytest.fixture(scope="session")
+def tbox(generated):
+    return rdflib.Graph().parse(generated["combined"][0])
+
+
+@pytest.fixture(scope="session")
+def shacl(generated):
+    return rdflib.Graph().parse(generated["combined"][1])
+
+
+@pytest.fixture(scope="session")
+def combined_log(generated):
+    return generated["combined"][2]
+
+
+@pytest.fixture(scope="session")
+def pyshacl_shapes(shacl):
+    """The combined SHACL with XSD regex classes made Python-compatible (pyshacl uses Python re)."""
+    return load_shapes_for_pyshacl(shacl)
+
+
+@pytest.fixture(scope="session")
+def abox_store(generated):
+    """pyoxigraph store holding the generated combined TBox and every ABox file (RDF-star capable)."""
+    from pyoxigraph import RdfFormat, Store
+    store = Store()
+    store.load(path=str(generated["combined"][0]), format=RdfFormat.TURTLE)
+    for f in DATA_FILES:
+        store.load(path=str(REPO / "data-sets" / f), format=RdfFormat.TURTLE)
+    return store
+
+
+@pytest.fixture(scope="session")
+def yang_ctx():
+    """pyang context over the folders the combined TBox converts (common + layer*), validated."""
+    from pyang import context, repository
+    dirs = [REPO / "yang" / "common"] + sorted(d for d in (REPO / "yang").iterdir() if d.is_dir() and d.name.startswith("layer"))
+    ctx = context.Context(repository.FileRepository(":".join(str(d) for d in dirs)))
+    for d in dirs:
+        for f in sorted(d.glob("*.yang")):
+            ctx.add_module(str(f), f.read_text())
+    ctx.validate()
+    return ctx
+
+
+@pytest.fixture(scope="session")
+def shape_targets(shacl):
+    return sorted(set(shacl.objects(None, SH.targetClass)), key=str)
