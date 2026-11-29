@@ -6,7 +6,7 @@ import rdflib
 from rdflib import BNode, Literal, URIRef
 from rdflib.namespace import RDF, RDFS, XSD
 
-from helpers import EX, SH, anyuri, must_when_constraints, run_pyshacl, single_constraint_shapes
+from helpers import EX, SH, anyuri, load_shapes_for_pyshacl, must_when_constraints, run_pyshacl, single_constraint_shapes
 
 I = lambda p: URIRef(f"{EX}identity/{p}")
 X = URIRef("urn:test:x")
@@ -54,9 +54,16 @@ TYPEDEF_CASES = [
 ]
 
 
+@pytest.fixture(scope="module")
+def archived_shapes(archived):
+    """pyshacl-compatible shapes + TBox of the archived VPN models (ietf-routing-types is archived with them)."""
+    return load_shapes_for_pyshacl(archived[1]), archived[0]
+
+
 @pytest.mark.parametrize("mod,name,value,expect", TYPEDEF_CASES, ids=lambda v: str(v).rsplit("/", 1)[-1][:24])
-def test_typedef_shapes(pyshacl_shapes, tbox, mod, name, value, expect):
-    assert _typedef_valid(pyshacl_shapes, tbox, mod, name, value) is expect
+def test_typedef_shapes(pyshacl_shapes, tbox, archived_shapes, mod, name, value, expect):
+    shapes, ont = archived_shapes if mod == RT else (pyshacl_shapes, tbox)
+    assert _typedef_valid(shapes, ont, mod, name, value) is expect
 
 
 # ---------------------------------------------------------------- property shapes on one class
@@ -195,19 +202,22 @@ MW_CASES = [
     ("device-id on active device", "nwi-passive:passive-device", _device(I("ietf-nwi-passive-inventory/active-device")), False),
     ("optical-cable on optical fibre", "optical-fiber", _cable(I("ietf-nwi-passive-inventory/optical-fiber")), True),
     ("optical-cable on coaxial", "optical-fiber", _cable(I("ietf-nwi-passive-inventory/coaxial-cable")), False),
-    ("vpn-type vpws", "l3vpn", _vpn_type(I("ietf-vpn-common/vpws")), True),
-    ("vpn-type l3vpn", "l3vpn", _vpn_type(I("ietf-vpn-common/l3vpn")), False),
+    ("vpn-type vpws", "l3vpn", _vpn_type(I("ietf-vpn-common/vpws")), True, "archived"),
+    ("vpn-type l3vpn", "l3vpn", _vpn_type(I("ietf-vpn-common/l3vpn")), False, "archived"),
     ("member-link-tp with lag true", "../lag", _lag(True), True),
     ("member-link-tp with lag false", "../lag", _lag(False), False),
     ("member-link-tp without lag", "../lag", _lag(None), False),
-    ("tag-1 without pop", "not(../pop)", _tag1(False), True),
-    ("tag-1 with pop", "not(../pop)", _tag1(True), False),
+    ("tag-1 without pop", "not(../pop)", _tag1(False), True, "archived"),
+    ("tag-1 with pop", "not(../pop)", _tag1(True), False, "archived"),
 ]
 
 
-@pytest.mark.parametrize("label,expr_part,build,expect", MW_CASES, ids=[c[0] for c in MW_CASES])
-def test_must_when_targeted(shacl, tbox, label, expr_part, build, expect):
-    assert _run_constraint(shacl, tbox, expr_part, build) is expect
+@pytest.mark.parametrize("case", MW_CASES, ids=[c[0] for c in MW_CASES])
+def test_must_when_targeted(shacl, tbox, archived, case):
+    """Cases marked 'archived' use constraints of the archived VPN models (RFC 9291 / RFC 9181)."""
+    label, expr_part, build, expect, *src = case
+    g, ont = (archived[1], archived[0]) if src == ["archived"] else (shacl, tbox)
+    assert _run_constraint(g, ont, expr_part, build) is expect
 
 
 # ---------------------------------------------------------------- must / when: every single-EXISTS constraint

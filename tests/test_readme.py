@@ -38,12 +38,11 @@ def test_readme_query(store, line, heading, query, expected):
         assert got == want, f"{heading}: rows differ\n got {got[:5]}\nwant {want[:5]}"
 
 
-def test_readme_cross_layer_queries_keep_their_results(store):
-    """The cross-layer queries have no expected-output block; pin their current row counts."""
-    expected = {"Which customer service does an ONT belong to": 1,
-                "What VPN services and physical cables serve a given customer service": 8,
-                "Are there any ONTs whose E-TREE VPN node has no physical cable": 2}
-    for _, heading, query, _ in readme_sparql_blocks():
-        for k, n in expected.items():
-            if heading.startswith(k):
-                assert len(list(store.query(query))) == n, heading
+def test_readme_svlan_queries_present():
+    """The S-VLAN service queries are documented with their expected results (checked by test_readme_query)."""
+    want = ("Which ports carry S-VLAN 1000", "Which physical cables carry S-VLAN 1000",
+            "Where does the customer C-VLAN enter the S-VLAN")
+    blocks = {heading: expected for _, heading, _, expected in readme_sparql_blocks()}
+    for w in want:
+        hit = [e for h, e in blocks.items() if h.startswith(w)]
+        assert hit and hit[0], f"README query '{w}' missing or without a csv result block"

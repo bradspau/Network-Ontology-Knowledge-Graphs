@@ -1,6 +1,6 @@
 # YANG → OWL Knowledge Graph: Fibre Access Network — Physical, Topology, and Service Layers
 
-> **Translating IETF YANG models into a semantically enriched OWL/RDF knowledge graph spanning physical fibre infrastructure (OSP), L2 network topology (RFC 8345 / RFC 8944), L2VPN network management (RFC 9291), and customer service delivery (RFC 8466) — enabling single-line SPARQL traversal from customer service down to physical cable, and from ONT devices upstream to ODF endpoints.**
+> **Translating IETF YANG models into a semantically enriched OWL/RDF knowledge graph spanning physical fibre infrastructure (OSP) and L2 network topology (RFC 8345 / RFC 8944) — enabling SPARQL traversal from an IEEE 802.1ad S-VLAN service down to the physical cables that carry it, and from ONT devices upstream to ODF endpoints.**
 
 > **Data contained within the project is real valid data from a network build. Rather than made up or synthesised data. The issues and problems associated with modelling with YANG are there for real world issues.**
 
@@ -20,21 +20,26 @@ pip install -r requirements.txt   # pyang (YANG parser) + rdflib (RDF graph/Turt
 
 ### Generate the TBox
 
-YANG sources live in `yang/`, organised by the four layers plus an extension folder:
+YANG sources live in `yang/`, organised in layer folders plus an extension folder:
 
 ```
 yang/
-├── common/                    # shared modules: yang-types, inet-types, routing-types, ietf-interfaces, iana-if-type,
-│                              #   iana-hardware, geo-location, RFC 8519 packet-fields + ethertypes
+├── common/                    # shared modules: yang-types, inet-types, ietf-interfaces, iana-if-type,
+│   │                          #   iana-hardware, geo-location
+│   └── archive/               # routing-types, RFC 8519 packet-fields + ethertypes (used only by the archived VPN models)
 ├── layer1-physical/           # inventory, passive inventory, location, hardware, power & energy
-├── layer2-topology/           # RFC 8345 network/topology (+ -state), RFC 8944 L2 topology (+ -state), dot1q types
-├── layer3-network-service/    # RFC 9291 l2vpn-ntw, vpn-common, ethernet-segment, iana-*, netconf-acm
-├── layer4-customer-service/   # RFC 8466 l2vpn-svc
+├── layer2-topology/           # RFC 8345 network/topology (+ -state), RFC 8944 L2 topology (+ -state), IEEE 802.1Q types
+├── layer3-network-service/
+│   └── archive/               # RFC 9291 l2vpn-ntw, vpn-common, ethernet-segment, iana-*, netconf-acm
+├── layer4-customer-service/
+│   └── archive/               # RFC 8466 l2vpn-svc
 └── simap/                     # SIMAP drafts (extension): ietf-simap-topology (draft-havel-nmop-simap-yang-04),
                                #   ietf-simap-features (draft-havel-nmop-simap-features-yang-01)
 ```
 
-Layers are a bundling convention: the YANG `import` statements do not link layer 4 to layers 1–3 (that link is made in the data via `prov:wasDerivedFrom`).
+Layers are a bundling convention. A module may import only from its own or a lower layer.
+
+**Archived models.** `archive/` folders hold modules that the ontology and the ABox no longer use. The broadband service is an IEEE 802.1ad S-VLAN delivered to the BNG (an RFC 8944 L2 topology concern), not an L2VPN, so the RFC 9291 / RFC 8466 VPN models and the common modules only they imported were archived. Module discovery is one folder deep, so `--layer` and `--only` never see archived files: layers 3 and 4 are currently empty and `--layer 3` / `--layer 4` give the same ontology as `--layer 2`. The test suite still converts the archived models from a temporary root (`tests/conftest.py`, `archived` fixture), because they exercise converter features the active models don't. To bring a module back, move it up out of `archive/` (the layering test checks its imports).
 
 `--yang-root yang` selects the layered repository, and one of `--layer` / `--only` selects what to convert:
 
@@ -82,7 +87,7 @@ Layer outputs are close to, but not strictly, additive: leaf properties are name
 
 #### SIMAP ontology
 
-The SIMAP modules are IETF drafts held in `yang/simap/`, outside the four layers, so `--layer` never includes them. Generate a SIMAP ontology explicitly with `--only`; its imports (`ietf-network`, `ietf-network-topology`, `ietf-yang-types`, `ietf-inet-types`) are found automatically in the other folders:
+The SIMAP modules are IETF drafts held in `yang/simap/`, outside the layer folders, so `--layer` never includes them. Generate a SIMAP ontology explicitly with `--only`; its imports (`ietf-network`, `ietf-network-topology`, `ietf-yang-types`, `ietf-inet-types`) are found automatically in the other folders:
 
 ```bash
 # SIMAP core topology (draft-havel-nmop-simap-yang-04)  ->  568 triples
@@ -121,10 +126,10 @@ Committed in `output/`; every `.ttl`/`.shacl` pair is reproduced exactly by the 
 
 | Output | Source | Triples (TBox / SHACL) |
 |---|---|---|
-| `ietf-model-python2.*` | all layers + `common/` | 15,362 / 9,692 |
-| `ietf-network-topology@2018-02-26-python2.*` | RFC 8345 network-topology + imports | 415 / 411 |
-| `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 653 / 567 |
-| `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 581 / 630 |
+| `ietf-model-python2.*` | all layers + `common/` | 6,642 / 3,437 |
+| `ietf-network-topology@2018-02-26-python2.*` | RFC 8345 network-topology + imports | 415 / 387 |
+| `ietf-simap-topology-04-python2.*` | SIMAP core topology (draft -04) + imports | 653 / 535 |
+| `ietf-simap-features-01-python2.*` | SIMAP features (draft -01) + imports | 581 / 594 |
 | `simap-ontology-python.ttl` | same as the SIMAP topology TBox | 653 |
 
 The combined TBox has no references to undefined classes, identities or groupings in the ontology namespace.
@@ -134,7 +139,7 @@ The combined TBox has no references to undefined classes, identities or grouping
 - **Overlay references in partial TBoxes (by design).** The `ex:` pragmatics overlay always refers to the inventory classes it connects (`network-element`, `component`, `passive-device` and the cable `a-end` / `z-end` classes). A TBox built from only part of the YANG (network-topology only, SIMAP) therefore contains 7 references to inventory classes that are defined only in the combined TBox. They are defined in the combined TBox (and in any TBox that includes the inventory modules), which has no such references.
 - **Shared leaf properties.** Leaf properties are named by leaf name (`ex:name`, `ex:id`, ...), not by YANG path, so one property can come from many leaves. Several `rdfs:domain`/`rdfs:range` values would mean their *intersection* in OWL, so a property used in more than one class gets a single generated superclass instead (`sharedDomain:<prop>`, `sharedRange:<prop>`), and each original class is `rdfs:subClassOf` it. This uses only named classes, which Stardog's SL reasoner supports (no `owl:unionOf`). Several datatype ranges are widened to `rdfs:Literal`; SHACL keeps the exact constraints per class, with one property shape per class and property (`<class>/shape.<prop>`), so different leaves that share a property name don't merge their constraints. If a leaf name is used by both object-valued leaves (leafref, identityref, enumeration, or a union whose members are all identityrefs) and literal-valued ones, `ex:<name>` keeps the literal meaning and the object leaves use `ex:<name>-ref`, except names listed in `SHARED_LEAF_PROPERTY_KIND` in `yang4owl.py`, which keep the object meaning (their literal leaves use `ex:<name>-value`). The split follows how the ABox uses each property. Per-path flags stay with the path's class: `owl:deprecated` and `ex:isStateData` (YANG `config false`, inherited from parent containers/lists as in YANG) are set on a container/list class for its own path, and on a shared leaf property only if *every* leaf using it is deprecated / state. Units work the same way: each class's SHACL property shape carries its leaf's YANG `units` (inherited from the typedef if the leaf has none) as `ex:unit`, e.g. `nwiGeo:shape.height ex:unit "meters"` and `niLocRack:shape.height ex:unit "millimeter"`, and the shared property has `ex:unit` only if all its leaves agree.
 - **Type restrictions (RFC 7950 §9).** SHACL enforces every level of a typedef chain (a derived type narrows its base, §7.3.4), so a leaf's property shape carries the intersection of all `range`/`length` restrictions down to the built-in type. Several intervals (`1..4094 | 4096..max`, single values `1 | 2`) become an `sh:or` of one interval each; `min`/`max` are the built-in type's bounds. `length` counts characters for strings and octets for `binary` (base64, `xsd:base64Binary`), enforced on the encoded form by a pattern. All `pattern`s must match; `modifier invert-match` becomes `sh:not`. `decimal64` gets the value bounds implied by `fraction-digits` and a pattern allowing at most that many significant fraction digits. A `bits` value must be a space-separated set of the type's bit names (no repeats), using the most derived level that lists bits. Constructs the real models don't use are tested on `tests/fixtures/yang` (`tests/test_rfc7950_types.py`).
-- **YANG `must` / `when`.** Translated to SHACL `sh:sparql` constraints that report a node present while its condition is false: on leaves and containers/lists, on `augment` statements (the augmenting nodes exist only when it holds) and on `case` statements (context: the closest ancestor data node). Supported XPath: relative and absolute location paths over the class tree (`..` climbs through the parent's `has<Child>` link, names descend into child classes or end on a leaf property), `current()` / `.`, `derived-from(-or-self)(…, 'identity')`, `count(…) < N`, comparisons with literals or other paths, `not` / `and` / `or`. Anything else would be kept as an `ex:yangMust` / `ex:yangWhen` annotation (not enforced). Combined TBox: all 59 conditions enforced, 0 annotations. Each constraint carries the YANG text as `ex:yangExpression`. An unprefixed identity in an XPath that its module doesn't define is looked up among the module's imports (RFC 9291 writes `'pbb-evpn'` for `vpn-common:pbb-evpn`).
+- **YANG `must` / `when`.** Translated to SHACL `sh:sparql` constraints that report a node present while its condition is false: on leaves and containers/lists, on `augment` statements (the augmenting nodes exist only when it holds) and on `case` statements (context: the closest ancestor data node). Supported XPath: relative and absolute location paths over the class tree (`..` climbs through the parent's `has<Child>` link, names descend into child classes or end on a leaf property), `current()` / `.`, `derived-from(-or-self)(…, 'identity')`, `count(…) < N`, comparisons with literals or other paths, `not` / `and` / `or`. Anything else would be kept as an `ex:yangMust` / `ex:yangWhen` annotation (not enforced). Combined TBox: all 28 conditions enforced, 0 annotations (the archived VPN models, converted by the test suite, likewise translate all of theirs). Each constraint carries the YANG text as `ex:yangExpression`. An unprefixed identity in an XPath that its module doesn't define is looked up among the module's imports (RFC 9291 writes `'pbb-evpn'` for `vpn-common:pbb-evpn`).
 - The `yang/simap/` modules are corrected copies of the draft YANG (see the SIMAP note above and the comment header in each file); re-check them when newer draft revisions are published.
 
 ---
@@ -186,7 +191,7 @@ There are a number of issues with the existing YANG data models that inhibited b
 
 1. [Running the TBox Converter](#running-the-tbox-converter)
 2. [Project Overview](#project-overview)
-3. [Four-Layer Service Architecture](#four-layer-service-architecture)
+3. [Service Architecture: an 802.1ad S-VLAN to the BNG](#service-architecture-an-8021ad-s-vlan-to-the-bng)
 4. [Q-in-Q VLAN Stitching](#q-in-q-vlan-stitching)
 5. [yang4owl.py — Generic YANG to OWL Conversion](#yang4owlpy--generic-yang-to-owl-conversion)
 6. [The Traversal Problem: Direct YANG→OWL vs YANG](#the-traversal-problem-direct-yangowl-vs-yang)
@@ -202,83 +207,69 @@ There are a number of issues with the existing YANG data models that inhibited b
 
 ## Project Overview
 
-This project converts a set of IETF YANG data models describing a broadband fibre access network into an OWL 2 ontology and an enriched RDF instance graph. The modelled network spans four layers: physical fibre infrastructure (cables, enclosures, ODFs, racks), L2 network topology (termination points and links), L2VPN network implementation (E-TREE aggregation and E-LINE core services), and the customer-facing broadband E-LINE service from ONT to BNG.
+This project converts a set of IETF YANG data models describing a broadband fibre access network into an OWL 2 ontology and an enriched RDF instance graph. The modelled network spans physical fibre infrastructure (cables, enclosures, ODFs, racks) and L2 network topology (nodes, termination points and links with their VLAN tagging).
 
-The target use case is a residential broadband network where ONTs connect via PON to OLTs, OLTs aggregate over an E-TREE (hub-and-spoke) service to a Switch, the Switch connects via an E-LINE (point-to-point) service to a BNG, and the end-to-end customer experience is a single logical E-LINE from the ONT UNI to the BNG. The graph links all four layers through `prov:wasDerivedFrom` relationships, enabling cross-layer SPARQL queries such as: *"which physical cables carry traffic for customer service CUSTOMER-BB-ELINE-001?"*
+The target use case is a residential broadband network where ONTs connect via PON to OLTs, and the subscriber's traffic is delivered to a BNG as an IEEE 802.1ad (Q-in-Q) S-VLAN: the ONT sends C-VLAN 100, the OLT pushes S-VLAN 1000, a Switch bridges the S-VLAN and the BNG terminates it. The service is described entirely with the RFC 8345 / RFC 8944 L2 topology (tags and tag types on termination points, links between them) and tied to the physical fibre through the termination points' inventory mapping, enabling cross-layer SPARQL queries such as: *"which physical cables carry S-VLAN 1000?"*
 
 A secondary engineering challenge is enabling **efficient graph traversal** from any ONT upstream to its ODF endpoint through the passive fibre plant, with full cable-by-cable path detail. Standard YANG-to-OWL conversion leaves this traversal impossible with a single SPARQL property path expression. This project documents that problem, the semantic solution, and why the resulting enriched knowledge graph outperforms raw YANG as a data substrate for AI reasoning and network intelligence applications.
 
 ---
 
-## Four-Layer Service Architecture
+## Service Architecture: an 802.1ad S-VLAN to the BNG
 
-The knowledge graph models the network across four distinct layers, each grounded in IETF YANG RFCs. Each layer augments or references the one below it.
+The broadband service is not an L2VPN: it is an IEEE 802.1ad S-VLAN delivered to the BNG, which RFC 8944 (`ietf-l2-topology`) describes directly on the RFC 8345 topology. No VPN service model is involved (the RFC 9291 / RFC 8466 L2VPN models are archived, see [Generate the TBox](#generate-the-tbox)).
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│  Layer 4 — Customer Service (RFC 8466 / ietf-l2vpn-svc)            │
-│  Customer E-LINE: ONT UNI ──────────────────────────────► BNG       │
-│  vpnSe:vpn-service  •  l2svcSites:site  •  l2svcTps:site-network-  │
-│  access  •  cvlan-id-to-svc-map (C-VLAN 100 → S-VLAN 1000)         │
-│                    prov:wasDerivedFrom ↓                             │
+│  Layer 2 — L2 Network Topology                                      │
+│  RFC 8345 (ietf-network / ietf-network-topology)                    │
+│    nodes, termination points, links (source / destination)          │
+│  RFC 8944 (ietf-l2-topology) + IEEE 802.1Q types                    │
+│    TP attributes: encapsulation-type (vlan / qinq), outer-/inner-   │
+│    tag, outer-/inner-tpid (c-vlan 0x8100 / s-vlan 0x88a8)           │
+│  S-VLAN 1000 path:  OLT uplink ──► Switch p1 … Switch p24 ──► BNG   │
+│  ietf-network-inventory-topology: TP port-ref → physical port       │
+│                    port-ref = cable end ne-ref ↓                    │
 ├─────────────────────────────────────────────────────────────────────┤
-│  Layer 3 — Network Implementation (RFC 9291 / ietf-l2vpn-ntw)      │
-│  Access drop:  OLT PON ──────────────────────► OLT Uplink           │
-│  E-TREE:       OLT Uplink ─(hub-spoke)────────► Switch              │
-│  E-LINE:       Switch ────(point-to-point)────► BNG                 │
-│  l2nmVpns:vpn-service  •  l2nmNodes:vpn-node                        │
-│                    ex:source-tp ↓                                    │
-├─────────────────────────────────────────────────────────────────────┤
-│  Layer 2 — L2 Network Topology                                       │
-│  RFC 8345 (ietf-network / ietf-network-topology)                     │
-│    Termination points, links — base topology model                   │
-│  RFC 8944 (ietf-l2-topology)                                         │
-│    Augments RFC 8345 TPs with L2 attributes: outer-tag, inner-tag   │
-│  nw-node:termination-point  •  nw-tp:l2-termination-point-          │
-│  attributes  •  ex:outer-tag  •  ex:inner-tag                        │
-│                    ex:ne-ref / cab:hasAEnd / cab:hasZEnd ↓           │
-├─────────────────────────────────────────────────────────────────────┤
-│  Layer 1 — Physical Infrastructure                                   │
-│  ietf-nwi-passive-inventory  •  ietf-network-inventory               │
-│  ietf-ni-location  •  ietf-hardware                                  │
-│  cab:optical-cable  •  cab:hasAEnd / cab:hasZEnd                     │
-│  Racks, locations, ODF, ATB, enclosures, fibre cables                │
+│  Layer 1 — Physical Infrastructure                                  │
+│  ietf-nwi-passive-inventory  •  ietf-network-inventory              │
+│  ietf-ni-location  •  ietf-hardware                                 │
+│  cab:optical-cable  •  cab:hasAEnd / cab:hasZEnd                    │
+│  Racks, locations, ODF, ATB, enclosures, fibre cables               │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-### Why all four layers are needed
+### What each layer answers
 
 | Layer | Answers the question |
 |---|---|
 | Layer 1 — Physical | Where is the wire? What cable connects which enclosure? |
-| Layer 2 — L2 Topology | Which port does it connect to? What VLAN is on that port? |
-| Layer 3 — Network Service | What VPN service runs over it? Is it E-TREE or E-LINE? |
-| Layer 4 — Customer Service | What did the customer order? Which UNI is theirs? |
+| Layer 2 — L2 Topology | Which port does it connect to? Which VLANs (and tag types) are on that port? Which links carry the S-VLAN? |
 
-Without all four layers in the same graph, cross-layer questions require coordinating multiple separate datastores. With all four in one OWL graph, a single SPARQL query can traverse from a customer service record down to the physical cable carrying their traffic.
+With both layers in one OWL graph, a single SPARQL query traverses from the S-VLAN's termination points to the physical cables carrying it. Should the service later be sold as an L2VPN, the attachment-circuit models (RFC 9833–9836: `ietf-ac-common`, `ietf-ac-svc`, `ietf-ac-ntw`, `ietf-ac-glue`) describe the S-VLAN access as an attachment circuit bound to an RFC 8466 / RFC 9291 VPN service.
 
 ### RFC 8944 augments RFC 8345
 
 The relationship between RFC 8345 and RFC 8944 is itself an example of the YANG `augment` mechanism: RFC 8944 (`ietf-l2-topology`) augments RFC 8345's `termination-point` node to add L2-specific attributes. In the generated TBox, nodes created by this augmentation carry `rdfs:isDefinedBy` and `prov:wasAttributedTo` triples pointing to the `ietf-l2-topology` module — provenance tracking introduced in v4.7.35.
 
-### prov:wasDerivedFrom as the inter-layer link
+### Termination point to cable: inventory mapping
 
-The customer service (Layer 4) carries `prov:wasDerivedFrom` triples pointing to the three RFC 9291 network services (Layer 3) that together implement it:
+`ietf-network-inventory-topology` augments each termination point with `inventory-mapping-attributes`, whose `port-ref` names the physical port (`require-instance false`: the port need not be in the inventory). The fibre cable ends name the same port with `ne-ref`, so a termination point joins its cable by equality:
 
 ```turtle
-ex:CustomerELINE_BB_001 a vpnSe:vpn-service ;
-    ex:vpn-id "CUSTOMER-BB-ELINE-001" ;
-    ex:vpn-svc-type l2svcId:vpws ;
-    prov:wasDerivedFrom ex:ACCESS_100_VPN ,   # access drop
-                        ex:ETREE_1000_VPN ,   # OLT → Switch
-                        ex:ELINE_1000_VPN .   # Switch → BNG
+ex:TP_OLT_Uplink nw-tp:hasInventoryMappingAttributes ex:TP_OLT_Uplink_Inventory .
+ex:TP_OLT_Uplink_Inventory a nw-tp:inventory-mapping-attributes ;
+    ex:port-ref inv-ne:OLT_MF2_1_nt1_uplink_1 .
+
+cab:Cable_OLT_Switch_1 cab:hasAEnd cab:Cable_OLT_Switch_1_EndA .
+cab:Cable_OLT_Switch_1_EndA ex:ne-ref inv-ne:OLT_MF2_1_nt1_uplink_1 .
 ```
 
 ---
 
 ## Q-in-Q VLAN Stitching
 
-The broadband architecture uses 802.1ad Q-in-Q double tagging to carry multiple customer VLANs (C-TAGs) across a shared operator VLAN (S-TAG) trunk. The OLT is the translation point.
+The broadband architecture uses IEEE 802.1ad Q-in-Q double tagging to carry customer VLANs (C-TAGs) inside an operator S-VLAN (S-TAG) to the BNG. The OLT is the translation point.
 
 ```
 ONT            OLT PON port      OLT Uplink       Switch        BNG
@@ -287,39 +278,26 @@ ONT            OLT PON port      OLT Uplink       Switch        BNG
                                   (Q-in-Q)                     (terminated)
 ```
 
-- **ONT UNI** — sends traffic tagged with C-VLAN 100 (customer VLAN)
+- **ONT UNI** — sends traffic tagged with C-VLAN 100 (customer VLAN, 802.1Q, TPID 0x8100)
 - **OLT PON port** — receives the C-VLAN 100 frame
-- **OLT uplink** — pushes S-VLAN 1000 on top, forwarding a double-tagged (Q-in-Q) frame to the Switch
-- **Switch** — operates only on the outer S-VLAN 1000; the inner C-VLAN is transparent
-- **BNG** — strips S-VLAN 1000 and discriminates subscriber sessions on C-VLAN 100 (or PPPoE/IPoE above)
+- **OLT uplink** — pushes S-VLAN 1000 (802.1ad, TPID 0x88a8) on top, forwarding a double-tagged frame to the Switch
+- **Switch** — bridges on the outer S-VLAN 1000; the inner C-VLAN is carried transparently
+- **BNG** — terminates S-VLAN 1000; S-TAG 1000 + C-TAG 100 identify the subscriber (PPPoE/IPoE above)
 
 ### How Q-in-Q is modelled in the graph
 
-**At the topology layer (Layer 2):** The OLT uplink termination point carries both tags on its L2 attributes. All other TPs carry only a single tag.
+Each termination point carries the RFC 8944 L2 attributes: `encapsulation-type` (`l2tId:vlan` for single-tagged, `l2tId:qinq` for 802.1ad), the tags, and their tag types (`dot1qId:c-vlan` / `dot1qId:s-vlan`, the IEEE 802.1Q identities):
 
 ```turtle
-ex:TP_OLT_Uplink a nw-node:termination-point ;
-    ex:tp-id "nt1_uplink_1"^^xsd:anyURI ;
-    nw-tp:hasL2TerminationPointAttributes ex:TP_OLT_Uplink_L2_Attributes .
-
 ex:TP_OLT_Uplink_L2_Attributes a nw-tp:l2-termination-point-attributes ;
-    ex:outer-tag "1000" ;    # S-TAG pushed by OLT
-    ex:inner-tag "100" .     # C-TAG preserved inside
+    ex:encapsulation-type l2tId:qinq ;
+    ex:outer-tag "1000" ;           # S-TAG pushed by OLT
+    ex:outer-tpid dot1qId:s-vlan ;
+    ex:inner-tag "100" ;            # C-TAG preserved inside
+    ex:inner-tpid dot1qId:c-vlan .
 ```
 
-**At the customer service layer (Layer 4):** The customer UNI declares the C-VLAN-to-service mapping via `cvlan-id-to-svc-map`, expressing that C-VLAN 100 maps into the customer E-LINE service:
-
-```turtle
-ex:UNI_ONT_001_Conn a l2svcTp:connection ;
-    ex:has_cvlan-id-to-svc-map ex:QinQ_Map_ONT .
-
-ex:QinQ_Map_ONT a l2svcTpConn:cvlan-id-to-svc-map ;
-    ex:svc-id ex:CustomerELINE_BB_001 ;   # list key: the service C-VLAN 100 maps to
-    ex:has_cvlan-id ex:QinQ_CVLAN_100 .
-
-ex:QinQ_CVLAN_100 a cvlaIdToSvMa:cvlan-id ;
-    ex:vid "100"^^xsd:unsignedShort .
-```
+The links of the L2 access network (RFC 8345 `link` with `source` / `destination`) give the path: ONT UNI → OLT PON (C-VLAN 100 over the PON), OLT uplink → Switch port 1 and Switch port 24 → BNG (S-VLAN 1000).
 
 ---
 
@@ -738,7 +716,7 @@ YANG is an excellent **configuration and operational data schema language**, but
 
 **Schema volatility.** YANG models evolve with IETF drafts. Each new version may restructure paths, rename leaves, or change leafref targets. Any AI system that has learned the schema structure must be retrained or re-prompted when the schema changes.
 
-**No cross-layer linking.** In YANG, the physical inventory (ietf-nwi-passive-inventory), the L2 topology (ietf-l2-topology, RFC 8944), the network service (ietf-l2vpn-ntw, RFC 9291), and the customer service (ietf-l2vpn-svc, RFC 8466) are separate datastores accessed via separate NETCONF sessions. Answering "which physical cables carry traffic for customer service X?" requires orchestrating four protocol sessions with custom join logic.
+**No cross-layer linking.** In YANG, the physical inventory (ietf-nwi-passive-inventory) and the L2 topology (ietf-l2-topology, RFC 8944) are separate datastores accessed via separate NETCONF sessions (as would be any service models layered on top). Answering "which physical cables carry S-VLAN 1000?" requires orchestrating several protocol sessions with custom join logic.
 
 ### OWL + Semantic Enrichment Advantages
 
@@ -752,7 +730,7 @@ The enriched OWL knowledge graph addresses each of these limitations directly.
 
 **Grounded identity.** Cable roles, device types, equipment classes, and service topology types are OWL named individuals with stable IRIs and `rdfs:label`/`rdfs:comment` annotations. An LLM grounded on the TBox understands that `ietfVpCo:hub-spoke` is the service topology for E-TREE, that `ietfVpCo:any-to-any` is used for E-LINE and `l2svcId:vpws` is the E-LINE service type, and that `nwiPassId:trunk-cable` is the highest-tier cable in the hierarchy (`ex:rolePriority 6`).
 
-**Cross-layer federation in a single graph.** Because all four layers (physical, topology, network service, customer service) are loaded into the same OWL graph and linked via `prov:wasDerivedFrom`, `ex:source-tp`, `ex:ne-ref`, and `cab:hasAEnd/hasZEnd`, a single SPARQL query can span all layers. No separate protocol sessions or join orchestration required.
+**Cross-layer federation in a single graph.** Because the physical and topology layers are loaded into the same OWL graph and linked via the termination points' `port-ref`, `ex:ne-ref`, and `cab:hasAEnd/hasZEnd`, a single SPARQL query can span them. No separate protocol sessions or join orchestration required.
 
 **Context-preserving edges (RDF-star).** The RDF-star annotation pattern means that every `ex:hasUpstreamDevice` link carries its full provenance — which cable, which role, what tier. An AI asked "why is ONT_6 classified as a drop-cable customer?" can retrieve the annotated path and reason over both the topology and the semantic properties of each hop. YANG has no equivalent construct for annotating individual data relationships with metadata.
 
@@ -771,7 +749,7 @@ The enriched OWL knowledge graph addresses each of these limitations directly.
 | Edge metadata | ❌ Not supported | ✅ RDF-star annotations |
 | AI/LLM readability | ⚠️ Requires schema + data together | ✅ Self-describing triples |
 | Grounded identity | ⚠️ Identity hierarchy only | ✅ Named individuals + labels |
-| Cross-layer service modelling | ❌ Separate datastores per RFC | ✅ Single graph, prov:wasDerivedFrom links |
+| Cross-layer service modelling | ❌ Separate datastores per RFC | ✅ Single graph, TP `port-ref` = cable end `ne-ref` |
 | Cross-domain federation | ❌ Protocol-level only | ✅ IRI-based graph merge |
 | Consistency checking | ⚠️ YANG `must` / `when` only | ✅ OWL + SHACL |
 | Query language | XPath (schema), RESTCONF (data) | SPARQL 1.1 / SPARQL* |
@@ -794,7 +772,7 @@ Network-Ontology-Knowledge-Graphs/
 ├── yang-ivy-tree/               # pyang tree output for the inventory/topology modules (reference)
 ├── data-sets/                   # ABox instance data (real network build)
 │   ├── ietf-data.ttls           # Main ABox, RDF-star (Turtle-star)
-│   ├── layer2_network_service.ttls  # L2VPN (RFC 9291) / customer service (RFC 8466) data
+│   ├── layer2_network_service.ttls  # 802.1ad S-VLAN service: RFC 8345 / RFC 8944 L2 topology data
 │   ├── chassis-instance-data.ttl
 │   ├── rack-row-data.ttl
 │   └── power-energy-data.ttl
@@ -830,11 +808,9 @@ Load the TBox into a named graph referred to as `ietf:tbox`.
 
 ### 3. Load the ABox
 
-Load the ABox instance data into a named graph referred to as `ietf:abox`. The ABox should cover all four layers:
+Load the ABox instance data into a named graph referred to as `ietf:abox`. The ABox covers both populated layers:
 - **Layer 1:** Physical cables, enclosures, racks (`cab:optical-cable`, `nwi:passive-device`)
-- **Layer 2:** Termination points with L2 attributes (`nw-node:termination-point`, `nw-tp:l2-termination-point-attributes`)
-- **Layer 3:** RFC 9291 VPN services (`l2nmVpns:vpn-service`, `l2nmNodes:vpn-node`)
-- **Layer 4:** RFC 8466 customer services (`vpnSe:vpn-service`, `l2svcSites:site`, `l2svcTps:site-network-access`)
+- **Layer 2:** The L2 access network: nodes, termination points with L2 attributes and inventory mapping, and links (`net:node`, `nw-node:termination-point`, `nw-tp:l2-termination-point-attributes`, `net:link`)
 
 ### Loading into Stardog Cloud Free
 
@@ -1057,82 +1033,100 @@ http://www.huawei.com/instances/network-element/ONT_8,ONT_8,2854,7
 http://www.huawei.com/instances/network-element/ONT_9,ONT_9,2851,7
 ```
 
-### Which customer service does an ONT belong to? (cross-layer: Layer 4 → Layer 3 → Layer 2)
+### Which ports carry S-VLAN 1000, and with which C-VLAN? (802.1ad termination points)
 
 ```sparql
-PREFIX ex:        <http://www.huawei.com/ontology/>
-PREFIX prov:      <http://www.w3.org/ns/prov#>
-PREFIX vpnSe:     <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/>
-PREFIX l2nmVpn:   <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/>
-PREFIX l2nmNodes: <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/vpn-nodes/>
+PREFIX ex:      <http://www.huawei.com/ontology/>
+PREFIX nw-node: <http://www.huawei.com/ontology/ietf-network/networks/network/node/>
+PREFIX nw-tp:   <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/>
+PREFIX l2tId:   <http://www.huawei.com/ontology/identity/ietf-l2-topology/>
+PREFIX dot1qId: <http://www.huawei.com/ontology/identity/ieee802-dot1q-types/>
 
-SELECT ?customerSvc ?vpnId ?networkSvc ?networkVpnId ?vpnNode
+SELECT ?nodeId ?tpId ?sTag ?cTag
 FROM <ietf:abox>
 FROM <ietf:tbox>
 WHERE {
-    ?customerSvc a vpnSe:vpn-service ;
-                 ex:vpn-id ?vpnId ;
-                 prov:wasDerivedFrom ?networkSvc .
-    ?networkSvc ex:vpn-id ?networkVpnId ;
-                l2nmVpn:hasVpnNodes ?vpnNodes .
-    ?vpnNodes ex:has_vpn-node ?vpnNode .
-    ?vpnNode ex:source-tp ?tp .
-    ?tp ex:tp-id ?tpIdent .
-    FILTER(STR(?tpIdent) = "nt1_uplink_1")   # tp-id is xsd:anyURI
+    ?node ex:node-id ?nodeId ;
+          nw-node:hasTerminationPoint ?tp .
+    ?tp ex:tp-id ?tpId ;
+        nw-tp:hasL2TerminationPointAttributes ?l2 .
+    ?l2 ex:encapsulation-type l2tId:qinq ;
+        ex:outer-tpid dot1qId:s-vlan ;
+        ex:outer-tag ?sTag .
+    OPTIONAL { ?l2 ex:inner-tag ?cTag }
 }
 ```
 
-### What VPN services and physical cables serve a given customer service? (full cross-layer traversal)
+```csv
+nodeId,tpId,sTag,cTag
+olt,nt1_uplink_1,1000,100
+switch,port_1,1000,
+switch,port_24,1000,
+bng,port_1,1000,100
+```
+
+### Which physical cables carry S-VLAN 1000? (cross-layer: Layer 2 → Layer 1)
+
+Each S-VLAN link's source termination point names its physical port (`port-ref`); the cable whose end has the same `ne-ref` carries the link.
 
 ```sparql
-PREFIX ex:        <http://www.huawei.com/ontology/>
-PREFIX prov:      <http://www.w3.org/ns/prov#>
-PREFIX vpnSe:     <http://www.huawei.com/ontology/ietf-l2vpn-svc/l2vpn-svc/vpn-services/>
-PREFIX l2nmVpn:   <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/>
-PREFIX cab:       <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/>
+PREFIX ex:      <http://www.huawei.com/ontology/>
+PREFIX net:     <http://www.huawei.com/ontology/ietf-network/networks/network/>
+PREFIX netLink: <http://www.huawei.com/ontology/ietf-network/networks/network/link/>
+PREFIX nw-tp:   <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/>
+PREFIX dot1qId: <http://www.huawei.com/ontology/identity/ieee802-dot1q-types/>
+PREFIX cab:     <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/>
 
-SELECT ?customerSvc ?networkSvc ?vpnNode ?tp ?tpId ?cable
+SELECT ?linkId ?srcTp ?dstTp ?cable
 FROM <ietf:abox>
 FROM <ietf:tbox>
 WHERE {
-    ?customerSvc a vpnSe:vpn-service ;
-                 ex:vpn-id "CUSTOMER-BB-ELINE-001" ;
-                 prov:wasDerivedFrom ?networkSvc .
-    ?networkSvc l2nmVpn:hasVpnNodes / ex:has_vpn-node ?vpnNode .
-    ?vpnNode ex:source-tp ?tp .
-    ?tp ex:tp-id ?tpId .
-    OPTIONAL {
-        { ?cable cab:hasAEnd ?end . } UNION { ?cable cab:hasZEnd ?end . }
-        ?end ex:ne-ref ?neRef .
-        FILTER(CONTAINS(STR(?neRef), STR(?tpId)))   # tp-id is xsd:anyURI; CONTAINS needs strings
-    }
+    ?link a net:link ;
+          ex:link-id ?linkId ;
+          netLink:hasSource / ex:source-tp ?src ;
+          netLink:hasDestination / ex:dest-tp ?dst .
+    ?src ex:tp-id ?srcTp ;
+         nw-tp:hasL2TerminationPointAttributes [ ex:outer-tpid dot1qId:s-vlan ; ex:outer-tag "1000" ] ;
+         nw-tp:hasInventoryMappingAttributes / ex:port-ref ?port .
+    ?dst ex:tp-id ?dstTp ;
+         nw-tp:hasL2TerminationPointAttributes [ ex:outer-tpid dot1qId:s-vlan ; ex:outer-tag "1000" ] .
+    ?cable cab:hasAEnd | cab:hasZEnd ?end .
+    ?end ex:ne-ref ?port .
 }
 ```
 
-### Are there any ONTs whose E-TREE VPN node has no physical cable on the uplink port?
+```csv
+linkId,srcTp,dstTp,cable
+link-olt-switch-svlan1000,nt1_uplink_1,port_1,http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/Cable_OLT_Switch_1
+link-switch-bng-svlan1000,port_24,port_1,http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/Cable_Switch_BNG_1
+```
+
+### Where does the customer C-VLAN enter the S-VLAN? (802.1ad tag push)
+
+A node with a single-tagged (802.1Q) termination point and a double-tagged (802.1ad) one whose inner tag is that C-VLAN pushes the S-TAG.
 
 ```sparql
-PREFIX ex:        <http://www.huawei.com/ontology/>
-PREFIX l2nmVpns:  <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/>
-PREFIX l2nmVpn:   <http://www.huawei.com/ontology/ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/vpn-service/>
-PREFIX ietfVpCo:  <http://www.huawei.com/ontology/identity/ietf-vpn-common/>
-PREFIX cab:       <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/>
+PREFIX ex:      <http://www.huawei.com/ontology/>
+PREFIX nw-node: <http://www.huawei.com/ontology/ietf-network/networks/network/node/>
+PREFIX nw-tp:   <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/>
+PREFIX l2tId:   <http://www.huawei.com/ontology/identity/ietf-l2-topology/>
 
-SELECT ?vpnNode ?tp ?tpId
+SELECT ?nodeId ?customerTp ?cTag ?uplinkTp ?sTag
 FROM <ietf:abox>
 FROM <ietf:tbox>
 WHERE {
-    ?svc a l2nmVpns:vpn-service ;
-         ex:vpn-service-topology ietfVpCo:hub-spoke ;
-         l2nmVpn:hasVpnNodes / ex:has_vpn-node ?vpnNode .
-    ?vpnNode ex:source-tp ?tp .
-    ?tp ex:tp-id ?tpId .
-    FILTER NOT EXISTS {
-        { ?cable cab:hasAEnd ?end . } UNION { ?cable cab:hasZEnd ?end . }
-        ?end ex:ne-ref ?neRef .
-        FILTER(CONTAINS(STR(?neRef), STR(?tpId)))   # tp-id is xsd:anyURI; CONTAINS needs strings
-    }
+    ?node ex:node-id ?nodeId ;
+          nw-node:hasTerminationPoint ?c , ?s .
+    ?c ex:tp-id ?customerTp ;
+       nw-tp:hasL2TerminationPointAttributes [ ex:encapsulation-type l2tId:vlan ; ex:outer-tag ?cTag ] .
+    ?s ex:tp-id ?uplinkTp ;
+       nw-tp:hasL2TerminationPointAttributes [ ex:encapsulation-type l2tId:qinq ; ex:outer-tag ?sTag ; ex:inner-tag ?cTag ] .
 }
+```
+
+```csv
+nodeId,customerTp,cTag,uplinkTp,sTag
+olt,lt1_pon_1,100,nt1_uplink_1,1000
 ```
 
 ---
@@ -1168,46 +1162,22 @@ WHERE {
 |---|---|---|
 | `nw-node:` | `.../ietf-network/networks/network/node/` | RFC 8345 |
 | `net:` | `.../ietf-network/networks/network/` | RFC 8345 |
-| `netLink:` | `.../ietf-network/networks/network/link/` | RFC 8345 |
+| `netLink:` / `nw-link:` | `.../ietf-network/networks/network/link/` | RFC 8345 |
 | `nw-tp:` | `.../ietf-network/networks/network/node/termination-point/` | RFC 8345 (L2 attributes from RFC 8944) |
 | `nw-s-tp:` | `.../ietf-network-state/networks/network/node/termination-point/` | RFC 8345 state tree (`-state` modules) |
 | `nw-s-node:` | `.../ietf-network-state/networks/network/node/` | RFC 8345 state tree (`-state` modules) |
 | `grpL2t:` | `.../grouping/ietf-l2-topology/` | RFC 8944 |
-
-### Layer 3 — L2VPN Network Management (RFC 9291)
-
-| Prefix | Namespace URI | Source RFC |
-|---|---|---|
-| `l2nmVpns:` | `.../ietf-l2vpn-ntw/l2vpn-ntw/vpn-services/` | RFC 9291 |
-| `l2nmVpn:` | `.../l2vpn-ntw/vpn-services/vpn-service/` | RFC 9291 |
-| `l2nmNodes:` | `.../vpn-services/vpn-service/vpn-nodes/` | RFC 9291 |
-| `l2nmNode:` | `.../vpn-services/vpn-service/vpn-nodes/vpn-node/` | RFC 9291 |
-| `l2nmId:` | `.../identity/ietf-l2vpn-ntw/` | RFC 9291 |
-
-### Layer 4 — L2VPN Customer Service Delivery (RFC 8466)
-
-| Prefix | Namespace URI | Source RFC |
-|---|---|---|
-| `l2svc:` | `http://www.huawei.com/ontology/ietf-l2vpn-svc/` | RFC 8466 |
-| `l2vpSv:` | `.../ietf-l2vpn-svc/l2vpn-svc/` | RFC 8466 |
-| `vpnSe:` | `.../l2vpn-svc/vpn-services/` | RFC 8466 |
-| `l2svcSites:` | `.../l2vpn-svc/sites/` | RFC 8466 |
-| `l2svcSite:` | `.../l2vpn-svc/sites/site/` | RFC 8466 |
-| `l2svcTps:` | `.../sites/site/site-network-accesses/` | RFC 8466 |
-| `l2svcTp:` | `.../sites/site/site-network-accesses/site-network-access/` | RFC 8466 |
-| `l2svcTpConn:` | `.../site-network-access/connection/` | RFC 8466 |
-| `cvlaIdToSvMa:` | `.../connection/cvlan-id-to-svc-map/` | RFC 8466 |
-| `l2svcId:` | `.../identity/ietf-l2vpn-svc/` | RFC 8466 |
+| `l2tId:` | `.../identity/ietf-l2-topology/` | RFC 8944 (`eth-encapsulation-type`: `ethernet`, `vlan`, `qinq`) |
+| `dot1qId:` | `.../identity/ieee802-dot1q-types/` | IEEE 802.1Q tag types (`c-vlan`, `s-vlan`) |
 
 ### Key Identity Values
 
 | Identity | Prefix | Meaning |
 |---|---|---|
-| `l2svcId:vpws` | RFC 8466 | E-LINE (point-to-point) customer service type (`vpn-svc-type`) |
-| `ietfVpCo:hub-spoke` | RFC 9181 | E-TREE service topology (`vpn-service-topology`, RFC 9291) |
-| `l2svcId:hub-role` | RFC 8466 | Root/hub node role (Switch in E-TREE) |
-| `l2svcId:spoke-role` | RFC 8466 | Leaf/spoke node role (OLT in E-TREE) |
-| `ietfVpCo:any-to-any` | RFC 9181 | Any-to-any topology (used for point-to-point E-LINE in RFC 9291) |
+| `l2tId:qinq` | RFC 8944 | 802.1ad double-tagged termination point (`encapsulation-type`) |
+| `l2tId:vlan` | RFC 8944 | 802.1Q single-tagged termination point (`encapsulation-type`) |
+| `dot1qId:s-vlan` | IEEE 802.1Q | S-TAG type, TPID 0x88a8 (`outer-tpid`) |
+| `dot1qId:c-vlan` | IEEE 802.1Q | C-TAG type, TPID 0x8100 (`outer-tpid` / `inner-tpid`) |
 | `nwiPassId:ODF` | ietf-nwi-passive | Optical Distribution Frame device type |
 | `nwiPassId:aggregation-cable` | ietf-nwi-passive (overlay) | Cable tier 4 — OLT to Switch |
 | `nwiPassId:trunk-cable` | ietf-nwi-passive (overlay) | Cable tier 6 — Switch to BNG |

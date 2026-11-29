@@ -61,7 +61,7 @@ import shutil
 import tempfile
 
 try:
-    from pyang import context, repository
+    from pyang import context, repository, statements as pyang_statements
 except ImportError:
     print("ERROR: pyang not found. Install with: pip install pyang")
     sys.exit(1)
@@ -621,35 +621,10 @@ class EnhancedLeafrefResolver:
                 return (candidate_path, self.class_paths[candidate_path])
         return None
 
-class RefineResolver:
-    def __init__(self):
-        self.refines: Dict[str, Dict[str, Any]] = {}
-
-    def extract_refines(self, uses_stmt: Any) -> Dict[str, Dict[str, Any]]:
-        refines = {}
-        if not hasattr(uses_stmt, 'substmts'): return refines
-        for sub in uses_stmt.substmts:
-            if not hasattr(sub, 'keyword'): continue
-            if sub.keyword == 'refine':
-                node_path = sub.arg if hasattr(sub, 'arg') else ''
-                refine_props = self._extract_refine_properties(sub)
-                refines[node_path] = refine_props
-        return refines
-
-    def _extract_refine_properties(self, refine_stmt: Any) -> Dict[str, Any]:
-        props = {}
-        if not hasattr(refine_stmt, 'substmts'): return props
-        for sub in refine_stmt.substmts:
-            if not hasattr(sub, 'keyword'): continue
-            if sub.keyword in ('mandatory', 'min-elements', 'max-elements', 'presence', 'description'):
-                props[sub.keyword] = sub.arg if hasattr(sub, 'arg') else None
-        return props
-
 class GroupingResolver:
     def __init__(self, modules: Dict[str, Any]):
         self.modules = modules
         self.groupings: Dict[str, Any] = {}
-        self.refine_resolver = RefineResolver()
         self._collect_all_groupings()
 
     def _collect_all_groupings(self) -> None:
@@ -771,6 +746,15 @@ class YANGToOWL:
         self.feature_classes: Dict[str, URIRef] = {}
         
         self.constraint_count = 0
+        # choice/case semantics (RFC 7950 7.9): (class path, choice name) -> {class, name, mandatory, outer, cases}
+        self.choice_registry: Dict[Tuple[str, str], Dict[str, Any]] = {}
+        self._case_stack: List[Tuple[Tuple[str, str], str, URIRef]] = []   # open (choice key, case, class)
+        # child requirements that hold only while a case is present: (choice key, case, class, pred, min, label)
+        self.case_requirements: List[Tuple[Tuple[str, str], str, URIRef, URIRef, int, str]] = []
+        # classes with an unconditional mandatory child (a non-presence container holding one is mandatory itself)
+        self.mandatory_classes: Set[URIRef] = set()
+        # classes currently receiving nodes from a uses/augment with 'when': those nodes exist only when it holds
+        self._when_stack: List[URIRef] = []
         self.typedef_restrictions: Dict[str, URIRef] = {}
         self.leaf_type_map: Dict[str, str] = {}
         self.enumeration_count = 0
@@ -780,7 +764,7 @@ class YANGToOWL:
         self.leafref_unresolved_count = 0
         self.identityref_resolved_count = 0
         self.prov_paths: Dict[str, str] = {}
-        self.pending_leafrefs: List[Tuple[URIRef, Any, str, Optional[URIRef], str]] = []
+        self.pending_leafrefs: List[List[Any]] = []
         self.deferred_augments: List[Tuple[str, Any]] = []
         self._used_auto_prefixes: Set[str] = set()
 
@@ -815,6 +799,81 @@ class YANGToOWL:
 
     def _is_enumeration_type(self, type_stmt: Any) -> bool:
         return getattr(type_stmt, 'arg', None) == 'enumeration'
+
+    def _case_context(self, parent_uri: Optional[URIRef]) -> Optional[Tuple[Tuple[str, str], str, URIRef]]:
+        """The case being converted, if its nodes land on parent_uri (a container/list inside the case starts
+        a new class, whose children are not case-conditional)."""
+        if parent_uri is not None and self._case_stack and self._case_stack[-1][2] == parent_uri:
+            return self._case_stack[-1]
+        return None
+
+    def _require_child(self, parent_uri: URIRef, pred: URIRef, min_count: int, label: str, stmt: Any = None) -> int:
+        """A child's minimum count on its parent class. Inside a case it is required only while that case is
+        present (7.6.5, 7.9): recorded for a conditional constraint and 0 is returned (no sh:minCount).
+        A node with its own 'when', or contributed by a uses/augment with 'when', exists only while that
+        holds (7.21.5), so it is not required unconditionally either (0, not recorded).
+        Otherwise the parent is marked as having a mandatory child and min_count is returned."""
+        if parent_uri in self._when_stack or (stmt is not None and stmt.search_one('when') is not None):
+            return 0
+        ctx = self._case_context(parent_uri)
+        if ctx is not None:
+            self.case_requirements.append((ctx[0], ctx[1], parent_uri, pred, min_count, label))
+            return 0
+        self.mandatory_classes.add(parent_uri)
+        return min_count
+
+    def _require_instance(self, type_stmt: Any) -> bool:
+        """leafref require-instance (9.9.3), from the most derived level of the typedef chain; default true."""
+        for t in self._type_chain(type_stmt):
+            r = t.search_one('require-instance')
+            if r is not None:
+                return r.arg != 'false'
+        return True
+
+    def _find_schema_child(self, node: Any, name: str) -> Optional[Any]:
+        """The schema child called `name` of node (data node, choice or case), looking through choice/case
+        and uses -> grouping; None if not found."""
+        seen = set()
+        def search(n: Any) -> Optional[Any]:
+            if id(n) in seen:
+                return None
+            seen.add(id(n))
+            for sub in getattr(n, 'substmts', []) or []:
+                kw = getattr(sub, 'keyword', None)
+                if kw in ('leaf', 'leaf-list', 'container', 'list', 'choice', 'case', 'anydata', 'anyxml') \
+                        and sub.arg.split(':')[-1] == name:
+                    return sub
+                if kw in ('choice', 'case'):
+                    hit = search(sub)
+                    if hit is not None: return hit
+                if kw == 'uses':
+                    grp = getattr(sub, 'i_grouping', None) or self._resolve_uses_grouping(sub)
+                    if grp is not None:
+                        hit = search(grp)
+                        if hit is not None: return hit
+            return None
+        return search(node)
+
+    def _descendant_property_path(self, node: Any, class_path: str, nodeid: str) -> Optional[str]:
+        """SPARQL property path from an instance of node's class to a descendant leaf named by a descendant
+        schema node identifier (e.g. 'a/b/leaf'): containment links for containers/lists, nothing for
+        choice/case steps (flattened), the leaf property last."""
+        steps = [s.split(':')[-1] for s in nodeid.split('/') if s]
+        path, cur, cur_path = [], node, class_path
+        for i, step in enumerate(steps):
+            child = self._find_schema_child(cur, step)
+            if child is None:
+                return None
+            if i == len(steps) - 1:
+                info = self._leaf_type_info(child) if child.keyword in ('leaf', 'leaf-list') else None
+                if info is None:
+                    return None
+                path.append(f"<{self.ex[self._leaf_property_name(child.arg, self._leaf_kind(info))]}>")
+            elif child.keyword in ('container', 'list'):
+                path.append(f"<{self._child_link(cur_path, cur_path + '/' + step)}>")
+                cur_path = f"{cur_path}/{step}"
+            cur = child
+        return "/".join(path)
 
     def _find_leaf_in(self, node: Any, name: str) -> Optional[Any]:
         """The leaf/leaf-list called `name` among the data children of node (through choice/case and
@@ -1246,6 +1305,9 @@ class YANGToOWL:
         log.info("[Step 12] Resolving Pending Leafrefs (Pass 2)...")
         self._resolve_pending_leafrefs()
 
+        log.info("[Step 12b] Choice/case constraints...")
+        self._emit_choice_constraints()
+
     def _finish(self, output_file: str) -> None:
         """Steps 13-14 (pragmatics overlay unless --raw), whole-graph fix-ups, and output."""
         # ==========================================
@@ -1522,8 +1584,9 @@ class YANGToOWL:
         sparql_bn = BNode()
         self.shacl_graph.add((shape_uri, SH.sparql, sparql_bn))
 
-        where_self = "\n".join([f"  $this <{kp}> ?k{i} ." for i, kp in enumerate(key_prop_uris, start=1)])
-        where_other = "\n".join([f"  ?other <{kp}> ?k{i} ." for i, kp in enumerate(key_prop_uris, start=1)])
+        paths = [kp if isinstance(kp, str) and not isinstance(kp, URIRef) else f"<{kp}>" for kp in key_prop_uris]
+        where_self = "\n".join([f"  $this {kp} ?k{i} ." for i, kp in enumerate(paths, start=1)])
+        where_other = "\n".join([f"  ?other {kp} ?k{i} ." for i, kp in enumerate(paths, start=1)])
         scope = f"\n  ?parent <{parent_link}> $this .\n  ?parent <{parent_link}> ?other ." if parent_link else ""
 
         query = f"""
@@ -1735,56 +1798,101 @@ SELECT $this WHERE {{
                     # the class-level subClassOf alone never matched.
                     self.graph.add((uri, RDF.type, base_uri))
 
-    def _process_choice(self, choice_stmt: Any, parent_path: str, 
+    def _process_choice(self, choice_stmt: Any, parent_path: str,
                     parent_uri: URIRef, parent_prov: str = "") -> None:
-        """
-        YANG choice/case flattening: case alternatives are NOT emitted as
-        OWL classes. All children inside a case are promoted directly to
-        the parent class level. Disjoint pairs are noted via rdfs:comment only.
-        """
+        """YANG choice/case (7.9): cases are not classes; their nodes are promoted to the parent class. Each
+        choice is registered with the predicates each case contributes, so that _emit_choice_constraints can
+        require at most one case present, at least one for a mandatory choice, and a case's mandatory nodes
+        only while that case is present. A choice nested in a case depends on that case."""
         if not hasattr(choice_stmt, 'substmts'):
             return
-
+        key = (parent_path, choice_stmt.arg.split(':')[-1])
+        outer = self._case_context(parent_uri)
+        mand = choice_stmt.search_one('mandatory')
+        entry = self.choice_registry.setdefault(key, {'class': parent_uri, 'name': key[1], 'cases': {},
+                                                      'mandatory': False, 'outer': None})
+        conditional = parent_uri in self._when_stack or choice_stmt.search_one('when') is not None
+        entry['mandatory'] = mand is not None and mand.arg == 'true' and not conditional
+        entry['outer'] = outer[:2] if outer else None
+        if entry['mandatory'] and outer is None:
+            self.mandatory_classes.add(parent_uri)
         for sub in choice_stmt.substmts:
-            if not hasattr(sub, 'keyword'):
-                continue
-            if sub.keyword not in ('case', 'container', 'leaf', 'list',
-                                    'leaf-list', 'anydata', 'uses', 'choice'):
-                continue
+            kw = getattr(sub, 'keyword', None)
+            if kw == 'case':
+                self._process_case(key, sub.arg, list(sub.substmts or []), sub, parent_path, parent_uri, parent_prov)
+            elif kw in ('container', 'leaf', 'list', 'leaf-list', 'anydata', 'anyxml', 'choice', 'uses'):
+                # shorthand: the node is its own case, named after it (7.9.2)
+                self._process_case(key, sub.arg.split(':')[-1], [sub], None, parent_path, parent_uri, parent_prov)
 
-            is_case = sub.keyword == 'case'
-            # Unwrap the case wrapper — get its actual content children
-            children_to_process = (
-                sub.substmts if (is_case and hasattr(sub, 'substmts')) else [sub]
-            )
-            case_before = self._contribution_snapshot(parent_path, parent_uri) if is_case and sub.search('when') else None
-
-            for child in children_to_process:
-                if not hasattr(child, 'keyword'):
-                    continue
-                keyword = child.keyword
-                # Path goes DIRECTLY under parent — no case-{name} segment
-                child_path = (
-                    self._normalize_path(f"{parent_path}/{child.arg}")
-                    if hasattr(child, 'arg') else parent_path
-                )
-                if keyword == 'leaf':
+    def _process_case(self, key: Tuple[str, str], case_name: str, children: List[Any], case_stmt: Any,
+                      parent_path: str, parent_uri: URIRef, parent_prov: str = "") -> None:
+        """Convert a case's nodes onto the parent class and record what they contribute to the case."""
+        entry = self.choice_registry[key]
+        before = self._contribution_snapshot(parent_path, parent_uri)
+        self._case_stack.append((key, case_name, parent_uri))
+        try:
+            for child in children:
+                kw = getattr(child, 'keyword', None)
+                child_path = self._normalize_path(f"{parent_path}/{child.arg}") if getattr(child, 'arg', None) else parent_path
+                if kw == 'leaf':
                     self._process_leaf(child, child_path, parent_uri, parent_prov)
-                elif keyword == 'leaf-list':
+                elif kw == 'leaf-list':
                     self._process_leaf_list(child, child_path, parent_uri, parent_prov)
-                elif keyword == 'container':
+                elif kw == 'container':
                     self._process_container(child, child_path, parent_uri, parent_prov)
-                elif keyword == 'list':
+                elif kw == 'list':
                     self._process_list(child, child_path, parent_uri, parent_prov)
-                elif keyword == 'uses':
+                elif kw == 'uses':
                     self._process_uses_in_container(child, parent_path, parent_uri)
-                elif keyword == 'choice':
+                elif kw == 'choice':
                     self._process_choice(child, parent_path, parent_uri, parent_prov)
+        finally:
+            self._case_stack.pop()
+        kids, props = self._contribution_snapshot(parent_path, parent_uri)
+        preds = {self._child_link(parent_path, k) for k in kids - before[0]} | (props - before[1])
+        entry['cases'].setdefault(case_name, set()).update(preds)
+        if case_stmt is not None and case_stmt.search('when'):
+            # 'when' on a case: context node is the closest ancestor data node, i.e. the parent class
+            self._queue_contributed_when(case_stmt, 'case', parent_path, parent_path, parent_uri, before)
 
-            if case_before is not None:
-                # 'when' on a case: context node is the closest ancestor data node, i.e. the parent class
-                self._queue_contributed_when(sub, 'case', parent_path, parent_path, parent_uri, case_before)
+    def _case_present(self, key: Tuple[str, str], case_name: str) -> Optional[str]:
+        """SPARQL condition: some node of the case exists on $this (None for a case without data nodes)."""
+        preds = sorted(self.choice_registry[key]['cases'].get(case_name, ()), key=str)
+        if not preds:
+            return None
+        return "EXISTS { $this " + "|".join(f"<{p}>" for p in preds) + " ?caseNode }"
 
+    def _emit_choice_constraints(self) -> None:
+        """SHACL-SPARQL for every registered choice: nodes from at most one case (7.9), a mandatory choice
+        has a case present (7.9.4) unless it sits in a case that is absent, and a case's mandatory nodes /
+        min-elements hold while that case is present (7.6.5, 7.7.5)."""
+        def add(cls: URIRef, filt: str, message: str) -> None:
+            c = BNode()
+            self.shacl_graph.add((self._ensure_node_shape(cls), SH.sparql, c))
+            self.shacl_graph.add((c, RDF.type, SH.SPARQLConstraint))
+            self.shacl_graph.add((c, SH.message, Literal(message)))
+            self.shacl_graph.add((c, SH.select, Literal(f"SELECT $this WHERE {{\n  $this a <{cls}> .\n  FILTER({filt})\n}}")))
+        for key, e in sorted(self.choice_registry.items()):
+            present = [(c, self._case_present(key, c)) for c in sorted(e['cases'])]
+            present = [(c, x) for c, x in present if x]
+            cond = self._case_present(*e['outer']) if e['outer'] else None
+            if len(present) > 1:
+                total = " + ".join(f"IF({x}, 1, 0)" for _, x in present)
+                add(e['class'], f"({total}) > 1",
+                    f"Choice '{e['name']}': nodes from more than one case ({', '.join(c for c, _ in present)})")
+            if e['mandatory'] and (e['outer'] is None or cond):
+                none = "!(" + " || ".join(x for _, x in present) + ")" if present else "true"
+                add(e['class'], none + (f" && {cond}" if cond else ""),
+                    f"Mandatory choice '{e['name']}': no case is present")
+        for key, case, cls, pred, n, label in self.case_requirements:
+            cond = self._case_present(key, case)
+            if cond is None:
+                continue
+            vs = [f"?v{i}" for i in range(1, n + 1)]
+            distinct = " && ".join(f"{a} != {b}" for i, a in enumerate(vs) for b in vs[i + 1:])
+            have = f"EXISTS {{ $this <{pred}> {', '.join(vs)} ." + (f" FILTER({distinct})" if distinct else "") + " }"
+            add(cls, f"{cond} && !({have})",
+                f"'{label}' is required ({n}) when case '{case}' of choice '{key[1]}' is present")
 
     def _process_container(self, stmt: Any, path: str, parent_uri: Optional[URIRef] = None, parent_prov: str = "") -> URIRef:
         if not hasattr(stmt, 'arg'): return URIRef("")
@@ -1845,6 +1953,12 @@ SELECT $this WHERE {{
         if parent_uri is not None and parent_path in self.class_paths:
             # the Step 8 containment property <parent-path>/has<Child> that links the parent to this class
             link_uri = self.ex[parent_path.lstrip('/') + '/has' + ''.join(w.capitalize() for w in name.split('-'))]
+        # A non-presence container with a mandatory child is itself mandatory (RFC 7950 3, 7.6.5): it exists
+        # whenever its parent does. A presence container is optional.
+        if link_uri is not None and stmt.search_one('presence') is None and uri in self.mandatory_classes:
+            if self._require_child(parent_uri, link_uri, 1, name, stmt):
+                self._add_property_shape(parent_uri, link_uri, min_count=1,
+                                         message=f"Container {name} holds mandatory nodes, so it must exist")
         self._process_xpath_constraints(stmt, uri, parent_uri, link_uri=link_uri)
         return uri
 
@@ -2017,6 +2131,9 @@ SELECT $this WHERE {{
                 elif sub.keyword == 'uses':
                     self._process_uses_in_container(sub, full_path, uri)
 
+        parent_path = full_path.rsplit('/', 1)[0]
+        parent_link = self._child_link(parent_path, full_path) if (parent_uri is not None and parent_path in self.class_paths) else None
+
         if key_names:
             # The key leaves' actual properties: leaf properties are flat (ex:<name>, or the -ref/-value
             # split), not path-based. (<list path>/<key> was never declared, so every instance failed the
@@ -2030,9 +2147,6 @@ SELECT $this WHERE {{
                     key_uris.append(self.ex[k.split(':')[-1]])
                 else:
                     key_uris.append(self.ex[self._leaf_property_name(leaf.arg, self._leaf_kind(info))])
-            parent_path = full_path.rsplit('/', 1)[0]
-            parent_link = self._child_link(parent_path, full_path) if (parent_uri is not None and parent_path in self.class_paths) else None
-
             # 1. OWL key: owl:hasKey is global (equal key values => same individual), but a YANG key is unique
             #    only within one parent entry (tp-id "port_1" on two nodes is fine). Only top-level lists get it.
             if parent_link is None:
@@ -2065,11 +2179,28 @@ SELECT $this WHERE {{
                 message=f"Duplicate key combination in list {name}"
             )
 
+        # unique (7.8.3): the combined values of the named descendant leaves are unique among the entries
+        # (of one parent entry) that have all of them
+        for u in stmt.search('unique'):
+            paths = [self._descendant_property_path(stmt, full_path, nid) for nid in u.arg.split()]
+            if None in paths:
+                log.warning(f"  ⚠ unique '{u.arg}' of list {name}: a node was not found; not enforced")
+                continue
+            self._add_key_uniqueness_sparql(uri, paths, parent_link=parent_link,
+                                            message=f"Duplicate unique ({' '.join(u.arg.split())}) values in list {name}")
+
+        # min-elements / max-elements (7.7.5-6) count the entries under one parent
+        if parent_link is not None:
+            mine = int(stmt.search_one('min-elements').arg) if stmt.search_one('min-elements') is not None else 0
+            maxs = stmt.search_one('max-elements')
+            maxe = int(maxs.arg) if maxs is not None and maxs.arg != 'unbounded' else 0
+            need = self._require_child(parent_uri, parent_link, mine, name, stmt) if mine else 0
+            if need or maxe:
+                self._add_property_shape(parent_uri, parent_link, min_count=need or None, max_count=maxe or None,
+                                         message=f"List {name}: {mine} to {maxe or 'unbounded'} entries")
+
         # must/when on the list itself (same handling as containers)
-        list_parent_path = full_path.rsplit('/', 1)[0]
-        list_link = (self._child_link(list_parent_path, full_path)
-                     if parent_uri is not None and list_parent_path in self.class_paths else None)
-        self._process_xpath_constraints(stmt, uri, parent_uri, link_uri=list_link)
+        self._process_xpath_constraints(stmt, uri, parent_uri, link_uri=parent_link)
 
 
     def _process_leaf(self, stmt: Any, path: str, parent_uri: Optional[URIRef] = None, parent_prov: str = "", is_leaf_list: bool = False) -> None:
@@ -2111,7 +2242,8 @@ SELECT $this WHERE {{
 
         elif self.leafref_resolver.is_leafref(resolved_type_stmt):
             # Defer to Pass 2 for leafrefs
-            self.pending_leafrefs.append((uri, resolved_type_stmt, full_path, parent_uri, prop_name))
+            leafref_pending = [uri, resolved_type_stmt, full_path, parent_uri, prop_name]
+            self.pending_leafrefs.append(leafref_pending)
             range_uri = None 
 
         elif is_union and self._union_identity_bases(resolved_type_stmt):
@@ -2186,6 +2318,16 @@ SELECT $this WHERE {{
                             if sub.arg != 'unbounded': max_elements = int(sub.arg)
                         except: pass
 
+        # Cardinality (7.6.5 mandatory, 7.7.5 min-elements): unconditional on the parent, or only while the
+        # enclosing case is present when the leaf is in a choice.
+        need = max(1, min_elements) if (is_mandatory or min_elements > 0) else 0
+        if parent_uri is not None and need:
+            need = self._require_child(parent_uri, uri, need, name, stmt)
+        if self.leafref_resolver.is_leafref(resolved_type_stmt) and self.pending_leafrefs \
+                and self.pending_leafrefs[-1][0] == uri and len(self.pending_leafrefs[-1]) == 5:
+            self.pending_leafrefs[-1].extend([None, None, bool(need), need, max_elements, is_leaf_list,
+                                              self._require_instance(type_stmt)])
+
         # Recorded per contributing leaf; the shared property is flagged only if all are state (_apply_leaf_state).
         leaf_state = self._is_state_node(not is_config, parent_uri)
         if leaf_state is not None:
@@ -2221,8 +2363,8 @@ SELECT $this WHERE {{
                     self.shacl_graph.add((shape_uri, SH.nodeKind, SH.IRI))
             
             # Apply Cardinality
-            if is_mandatory or min_elements > 0:
-                self.shacl_graph.add((shape_uri, SH.minCount, Literal(max(1, min_elements))))
+            if need:
+                self.shacl_graph.add((shape_uri, SH.minCount, Literal(need)))
             if not is_leaf_list:
                 self.shacl_graph.add((shape_uri, SH.maxCount, Literal(1)))
             elif max_elements > 0:
@@ -2280,43 +2422,21 @@ SELECT $this WHERE {{
     def _process_augment(self, stmt: Any) -> None:
         if not hasattr(stmt, 'arg'):
             return
-
-        target_path, _exists = self._augment_target_path(stmt)
-
+        target_path, exists = self._augment_target_path(stmt)
+        choice_target = None
+        if not exists:
+            hit = self._augment_choice_target(stmt)
+            if hit:
+                target_path, choice_target = hit
         target_uri = self.ex[target_path.lstrip('/')]
-
         if target_path not in self.class_paths:
             self.graph.add((target_uri, RDF.type, OWL.Class))
             self.class_paths[target_path] = target_uri
-        
-        parent_prov = self.prov_paths.get(target_path, "")
+        target_uri = self.class_paths[target_path]
 
         # Snapshot subjects before processing so we can stamp new ones with provenance
         before_subjects = set(self.graph.subjects())
-        before_contrib = self._contribution_snapshot(target_path, target_uri)
-
-        if hasattr(stmt, 'substmts'):
-            for sub in stmt.substmts:
-                if not hasattr(sub, 'keyword'): continue
-
-                keyword = sub.keyword
-                child_name = sub.arg if hasattr(sub, 'arg') else "unknown"
-                child_path = f"{target_path}/{child_name}"
-
-                if keyword == 'leaf':
-                    self._process_leaf(sub, child_path, target_uri, parent_prov)
-                elif keyword == 'uses':
-                    self._process_uses_in_container(sub, target_path, target_uri)
-                elif keyword == 'container':
-                    self._process_container(sub, child_path, target_uri, parent_prov)
-                elif keyword == 'list':
-                    # lists need _process_list (keys, key constraints), not container handling
-                    self._process_list(sub, child_path, target_uri, parent_prov)
-                elif keyword == 'choice':
-                    self._process_choice(sub, target_path, target_uri, parent_prov)
-
-        # 'when' on the augment: the augmenting nodes exist only when it holds (context = the target node)
-        self._queue_contributed_when(stmt, 'augment', target_path, target_path, target_uri, before_contrib)
+        self._augment_into(stmt, target_path, target_uri, choice_target)
 
         # Stamp newly-created subjects with augmenting-module provenance
         aug_module_uri = self.ex[f"module/{self.current_module_name}"]
@@ -2326,6 +2446,53 @@ SELECT $this WHERE {{
             if isinstance(new_uri, URIRef):
                 self.graph.add((new_uri, RDFS.isDefinedBy, aug_module_uri))
                 self.graph.add((new_uri, PROV.wasAttributedTo, aug_module_uri))
+
+    DATA_KEYWORDS = ('leaf', 'leaf-list', 'container', 'list', 'choice', 'uses', 'anydata', 'anyxml')
+
+    def _augment_into(self, stmt: Any, target_path: str, target_uri: URIRef,
+                      choice_target: Optional[Tuple[Tuple[str, str], Optional[str]]] = None) -> None:
+        """Add an augment's nodes to the target class (7.17). A choice target gains cases (a 'case', or a
+        data node as a shorthand case); a case target gains nodes in that case."""
+        parent_prov = self.prov_paths.get(target_path, "")
+        before_contrib = self._contribution_snapshot(target_path, target_uri)
+        has_when = stmt.search_one('when') is not None
+        if has_when:
+            self._when_stack.append(target_uri)
+        try:
+            self._augment_nodes(stmt, target_path, target_uri, choice_target, parent_prov)
+        finally:
+            if has_when:
+                self._when_stack.pop()
+
+        # 'when' on the augment: the augmenting nodes exist only when it holds (context = the target node)
+        self._queue_contributed_when(stmt, 'augment', target_path, target_path, target_uri, before_contrib)
+
+    def _augment_nodes(self, stmt: Any, target_path: str, target_uri: URIRef,
+                       choice_target: Optional[Tuple[Tuple[str, str], Optional[str]]], parent_prov: str) -> None:
+        subs = [x for x in (stmt.substmts or []) if getattr(x, 'keyword', None) in self.DATA_KEYWORDS + ('case',)]
+        if choice_target is not None and choice_target[1] is None:
+            for sub in subs:
+                if sub.keyword == 'case':
+                    self._process_case(choice_target[0], sub.arg, list(sub.substmts or []), sub, target_path, target_uri, parent_prov)
+                else:
+                    self._process_case(choice_target[0], sub.arg.split(':')[-1], [sub], None, target_path, target_uri, parent_prov)
+        elif choice_target is not None:
+            self._process_case(choice_target[0], choice_target[1], subs, None, target_path, target_uri, parent_prov)
+        else:
+            for sub in subs:
+                keyword = sub.keyword
+                child_path = f"{target_path}/{sub.arg}"
+                if keyword in ('leaf', 'leaf-list'):
+                    self._process_leaf(sub, child_path, target_uri, parent_prov, is_leaf_list=(keyword == 'leaf-list'))
+                elif keyword == 'uses':
+                    self._process_uses_in_container(sub, target_path, target_uri)
+                elif keyword == 'container':
+                    self._process_container(sub, child_path, target_uri, parent_prov)
+                elif keyword == 'list':
+                    # lists need _process_list (keys, key constraints), not container handling
+                    self._process_list(sub, child_path, target_uri, parent_prov)
+                elif keyword == 'choice':
+                    self._process_choice(sub, target_path, target_uri, parent_prov)
 
     def _process_rpc(self, stmt: Any) -> None:
         if not hasattr(stmt, 'arg'): return
@@ -2385,22 +2552,28 @@ SELECT $this WHERE {{
         self.graph.add((target_uri, RDFS.subClassOf, grouping_uri))
         
         if not self.grouping_resolver: return
-        refine_resolver = RefineResolver()
-        refines = refine_resolver.extract_refines(uses_stmt)
-        
         target_mod = self._grouping_scope_module or self.current_module_name
         if ':' in grouping_name:
             prefix = grouping_name.split(':')[0]
             target_mod = self._get_target_module_from_prefix(uses_stmt, prefix)
-            
+
         grouping_children = self.grouping_resolver.get_grouping_children(grouping_name, target_mod)
 
         if not grouping_children:
             log.warning(f" Could not resolve grouping: {grouping_name}")
             return
 
-        # Ensure the target class has a NodeShape to hold refinements
+        # Ensure the target class has a NodeShape to hold the grouping's constraints
         self._ensure_node_shape(target_uri)
+
+        # refine (7.13.2) edits the copied nodes before they are converted, so refined mandatory /
+        # min-elements / presence / must / default / config ... take effect through the normal code paths.
+        refines = [([st.split(':')[-1] for st in r.arg.split('/') if st], r) for r in uses_stmt.search('refine')]
+        direct = {n.split(':')[-1] for n, _, kw in grouping_children if kw != 'uses'}
+        before = self._contribution_snapshot(target_path, target_uri)
+        has_when = uses_stmt.search_one('when') is not None
+        if has_when:
+            self._when_stack.append(target_uri)
 
         # Unprefixed 'uses' inside a grouping (including inside nested containers)
         # must be LOOKED UP in the module that DEFINES the grouping. Only the lookup
@@ -2410,65 +2583,118 @@ SELECT $this WHERE {{
         try:
             for child_name, child_stmt, keyword in grouping_children:
                 if keyword == 'uses':
+                    pushed = [(st, r) for st, r in refines if st[0] not in direct]
+                    if pushed:
+                        child_stmt = child_stmt.copy()
+                        for st, r in pushed:
+                            self._add_synthetic_refine(child_stmt, st, r)
                     self._process_uses_in_container(child_stmt, target_path, target_uri)
                     continue
 
+                mine = [(st[1:], r) for st, r in refines if st[0] == child_name.split(':')[-1]]
+                if mine:
+                    child_stmt = child_stmt.copy()
+                    for st, r in mine:
+                        self._push_refine(child_stmt, st, r)
+
                 child_path = f"{target_path}/{child_name}"
-                child_uri = self.ex[child_path.lstrip('/')]
-                refine_props = refines.get(child_name, {})
                 parent_prov = self.prov_paths.get(target_path, "")
-
-                # Determine the correct valid SHACL property URI for the constraint
-                if keyword in ('container', 'list'):
-                    clean_child_name = child_name[5:] if child_name.startswith('case-') else child_name
-                    prop_name = 'has' + ''.join(word.capitalize() for word in clean_child_name.split('-'))
-                    property_uri = self.ex[f"{target_path.lstrip('/')}/{prop_name}"]
-                else:
-                    property_uri = child_uri
-
-                # A. Process the child node normally to ensure its URI and type exist
                 if keyword in ('leaf', 'leaf-list'):
                     self._process_leaf(child_stmt, child_path, target_uri, parent_prov, is_leaf_list=(keyword == 'leaf-list'))
-                elif keyword in ('container', 'list'):
-                    if keyword == 'container':
-                        self._process_container(child_stmt, child_path, target_uri, parent_prov)
-                    else:
-                        self._process_list(child_stmt, child_path, target_uri, parent_prov)
+                elif keyword == 'container':
+                    self._process_container(child_stmt, child_path, target_uri, parent_prov)
+                elif keyword == 'list':
+                    self._process_list(child_stmt, child_path, target_uri, parent_prov)
                 elif keyword == 'choice':
                     self._process_choice(child_stmt, target_path, target_uri, parent_prov)
-
-                # B. Apply SHACL Refinements to the correct Property Path
-                min_c = None
-                max_c = None
-
-                if refine_props.get('mandatory') == 'true':
-                    min_c = 1
-                elif refine_props.get('min-elements'):
-                    try:
-                        min_c = int(refine_props.get('min-elements'))
-                    except ValueError: pass
-                
-                if refine_props.get('max-elements'):
-                    try:
-                        val = refine_props.get('max-elements')
-                        if val != 'unbounded':
-                            max_c = int(val)
-                    except ValueError: pass
-
-                # If any refinements exist, add a specific PropertyShape to the target NodeShape
-                if min_c is not None or max_c is not None:
-                    self._add_property_shape(
-                        target_uri,
-                        property_uri,
-                        min_count=min_c,
-                        max_count=max_c,
-                        message=f"Refined constraint for {child_name} in {target_uri.split('/')[-1]}"
-                    )
-                
         finally:
             self._grouping_scope_module = saved_scope
+            if has_when:
+                self._when_stack.pop()
+
+        # augment inside uses (7.17): its target is a descendant of the expanded grouping
+        for aug in uses_stmt.search('augment'):
+            self._augment_in_uses(aug, target_path, target_uri)
+
+        # 'when' on the uses (7.21.5): the grouping's nodes exist only when it holds (context = the parent)
+        self._queue_contributed_when(uses_stmt, 'uses', target_path, target_path, target_uri, before)
 
         self.uses_count += 1
+
+    REFINE_ADDS = ('must', 'if-feature')   # 7.13.2: these are added; the other refinable properties replace
+
+    def _apply_refine(self, node: Any, refine_stmt: Any) -> None:
+        subs = list(refine_stmt.substmts or [])
+        replaced = {x.keyword for x in subs if x.keyword not in self.REFINE_ADDS and not isinstance(x.keyword, tuple)}
+        node.substmts = [x for x in node.substmts if x.keyword not in replaced] + [x for x in subs]
+
+    def _push_refine(self, node: Any, steps: List[str], refine_stmt: Any) -> None:
+        """Apply a refine to the descendant of node named by steps (a descendant schema node identifier;
+        node is a private copy). A shorthand case is the implicit case node named like its data node
+        (choice/x/x). If the target comes from a nested uses, the refine is handed to that uses."""
+        if not steps:
+            self._apply_refine(node, refine_stmt)
+            return
+        step = steps[0]
+        for i, sub in enumerate(node.substmts):
+            kw = getattr(sub, 'keyword', None)
+            if kw in ('leaf', 'leaf-list', 'container', 'list', 'choice', 'case', 'anydata', 'anyxml') \
+                    and sub.arg.split(':')[-1] == step:
+                rest = steps[1:]
+                if node.keyword == 'choice' and kw != 'case' and rest[:1] == [step]:
+                    rest = rest[1:]           # choice/x/x: the implicit case, then the node
+                self._push_refine(sub, rest, refine_stmt)
+                return
+        for sub in node.substmts:
+            if getattr(sub, 'keyword', None) == 'uses':
+                self._add_synthetic_refine(sub, steps, refine_stmt)
+
+    def _add_synthetic_refine(self, uses_stmt: Any, steps: List[str], refine_stmt: Any) -> None:
+        r = pyang_statements.new_statement(uses_stmt.top, uses_stmt, uses_stmt.pos, 'refine', '/'.join(steps))
+        r.substmts = list(refine_stmt.substmts or [])
+        uses_stmt.substmts.append(r)
+
+    def _augment_in_uses(self, aug: Any, target_path: str, target_uri: URIRef) -> None:
+        """'augment' inside 'uses': the path is relative to the uses' parent, through the expanded nodes."""
+        steps = [st.split(':')[-1] for st in aug.arg.split('/') if st]
+        cur_path, choice_target = target_path, None
+        i = 0
+        while i < len(steps):
+            step = steps[i]
+            if f"{cur_path}/{step}" in self.class_paths:
+                cur_path = f"{cur_path}/{step}"
+            elif (cur_path, step) in self.choice_registry:
+                case = steps[i + 1] if i + 1 < len(steps) else None
+                if i + 2 < len(steps):
+                    i += 2                    # through choice/case to a node inside the case
+                    continue
+                choice_target = ((cur_path, step), case)
+                break
+            else:
+                log.warning(f"  ⚠ augment '{aug.arg}' in uses at {target_path}: '{step}' not found")
+                return
+            i += 1
+        self._augment_into(aug, cur_path, self.class_paths.get(cur_path, target_uri), choice_target)
+
+    def _augment_choice_target(self, stmt: Any) -> Optional[Tuple[str, Tuple[Tuple[str, str], Optional[str]]]]:
+        """(class path, (choice key, case or None)) when an augment targets a choice or a case of one."""
+        parts = [p for p in stmt.arg.split('/') if p]
+        module = self.current_module_name
+        if parts and ':' in parts[0]:
+            module = self._get_target_module_from_prefix(stmt, parts[0].split(':')[0])
+        steps = [p.split(':')[-1] for p in parts]
+        root = '/' + module
+        hits = []
+        for (cp, cname), e in self.choice_registry.items():
+            if not (cp == root or cp.startswith(root + '/')):
+                continue
+            rel = cp[len(root):] or '/'
+            if steps[-1] == cname and self._path_is_subsequence('/'.join(steps[:-1]), rel):
+                hits.append((cp, ((cp, cname), None)))
+            elif len(steps) > 1 and steps[-2] == cname and steps[-1] in e['cases'] \
+                    and self._path_is_subsequence('/'.join(steps[:-2]), rel):
+                hits.append((cp, ((cp, cname), steps[-1])))
+        return hits[0] if len(hits) == 1 else None
 
     def _process_deferred_augmentations(self) -> None:
         """Process augments in dependency order: an augment runs once its target class exists, so an augment
@@ -2479,7 +2705,7 @@ SELECT $this WHERE {{
             waiting = []
             for module_name, stmt in pending:
                 self.current_module_name = module_name
-                if self._augment_target_path(stmt)[1]:
+                if self._augment_target_path(stmt)[1] or self._augment_choice_target(stmt):
                     self._process_augment(stmt)
                 else:
                     waiting.append((module_name, stmt))
@@ -2831,9 +3057,9 @@ SELECT $this WHERE {{
         for item in self.pending_leafrefs:
             if len(item) == 5:
                 uri, leafref_type, context_path, parent_uri, name = item
-                desc, full_prov, is_mand, mine, maxe, is_leaf_list = None, None, False, 0, 0, False
+                desc, full_prov, is_mand, mine, maxe, is_leaf_list, require = None, None, False, 0, 0, False, True
             else:
-                uri, leafref_type, context_path, parent_uri, name, desc, full_prov, is_mand, mine, maxe, is_leaf_list = item
+                uri, leafref_type, context_path, parent_uri, name, desc, full_prov, is_mand, mine, maxe, is_leaf_list, require = item
             
             self.graph.add((uri, RDF.type, OWL.ObjectProperty))
             self.graph.add((uri, RDFS.label, Literal(name)))
@@ -2855,13 +3081,15 @@ SELECT $this WHERE {{
                         min_c = max(1, mine) if (is_mand or mine > 0) else None
                         max_c = 1 if not is_leaf_list else (maxe if maxe > 0 else None)
                         
+                        # require-instance false (9.9.3): the referenced node need not exist, so no sh:class
                         self._add_property_shape(
                             parent_uri,
                             uri,
-                            value_class=target_class_uri,
+                            value_class=target_class_uri if require else None,
                             min_count=min_c,
                             max_count=max_c,
-                            message=f"Leafref {name} must target an instance of {target_class_uri.split('/')[-1]}"
+                            message=(f"Leafref {name} must target an instance of {target_class_uri.split('/')[-1]}"
+                                     if require else f"Leafref {name} (require-instance false)")
                         )
                     
                 self.leafref_resolved_count += 1

@@ -1,0 +1,82 @@
+module structure-test {
+  yang-version 1.1;
+  namespace "urn:test:structure";
+  prefix st;
+  description
+    "Fixture: RFC 7950 data-node semantics - unique (7.8.3), list min/max-elements (7.7.5-6),
+     choice/case incl. shorthand and augment-added cases (7.9, 7.17), mandatory nodes and
+     non-presence containers (3, 7.6.5), 'when' making nodes conditional (7.21.5),
+     refine on descendant paths (7.13.2), augment and when inside uses (7.17, 7.21.5),
+     leafref require-instance false (9.9.3).";
+
+  grouping endpoint {
+    leaf id { type string; }
+    leaf mtu { type uint16; }
+    container opts {
+      leaf a { type string; }
+      leaf b { type string; }
+    }
+  }
+
+  container top {
+    list item {
+      key "name";
+      unique "addr port";
+      unique "loc/site";
+      min-elements 1;
+      max-elements 3;
+      leaf name { type string; }
+      leaf addr { type string; }
+      leaf port { type uint16; }
+      container loc { leaf site { type string; } }
+    }
+    choice transport {
+      mandatory true;
+      case tcp {
+        leaf tcp-port { type uint16; mandatory true; }
+        leaf tcp-opt { type string; }
+      }
+      case udp { leaf udp-port { type uint16; } }
+      leaf raw { type empty; }
+    }
+    container settings {
+      leaf level { type uint8; mandatory true; }
+    }
+    container extra {
+      presence "optional";
+      leaf must-have { type string; mandatory true; }
+    }
+    container conditional {
+      when "../raw";
+      leaf need { type string; mandatory true; }
+    }
+    container ep {
+      uses endpoint {
+        refine "id" { mandatory true; }
+        refine "opts/a" { mandatory true; }
+        augment "opts" { leaf c { type string; } }
+      }
+    }
+    container cond-ep {
+      uses endpoint {
+        when "../raw";
+        refine "mtu" { mandatory true; }
+      }
+    }
+    leaf ref {
+      type leafref { path "../item/name"; require-instance false; }
+    }
+    leaf strict-ref {
+      type leafref { path "../item/name"; }
+      mandatory true;
+    }
+  }
+
+  augment "/st:top/st:transport" {
+    case sctp { leaf sctp-port { type uint16; } }
+  }
+
+  augment "/st:top" {
+    leaf-list tags { type string; }
+  }
+}

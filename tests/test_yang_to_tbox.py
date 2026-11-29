@@ -9,7 +9,7 @@ from collections import defaultdict
 import pytest
 from rdflib.namespace import OWL, RDF, RDFS, XSD
 
-from helpers import EX, PROV, pyang_walk
+from helpers import EX, PROV, REPO, pyang_walk
 
 XSD_OF = {"binary": XSD.base64Binary, "boolean": XSD.boolean, "decimal64": XSD.decimal, "empty": XSD.boolean,
           "int8": XSD.byte, "int16": XSD.short, "int32": XSD.int, "int64": XSD.long, "string": XSD.string,
@@ -119,13 +119,33 @@ def test_leafref_ranges_are_target_classes(tbox, modules, by_segment):
     assert not bad, bad[:20]
 
 
+def _leaf_kind(c):
+    """'object' for identityref/leafref/instance-identifier/enumeration leaves (through typedefs), else 'datatype'."""
+    b, _ = base_type(c.search_one("type"))
+    return "object" if b in ("identityref", "leafref", "instance-identifier", "enumeration") else "datatype"
+
+
+def _property_name(name, kind, kinds):
+    """The converter's flat leaf property for a leaf: names with both kinds split into <name>-ref / <name>-value."""
+    import sys
+    sys.path.insert(0, str(REPO))
+    from yang4owl import SHARED_LEAF_PROPERTY_KIND
+    if len(kinds) < 2:
+        return name
+    keep = SHARED_LEAF_PROPERTY_KIND.get(name, "datatype")
+    return name if kind == keep else name + ("-ref" if kind == "object" else "-value")
+
+
 def test_state_flags_follow_effective_config(tbox, modules):
     """A leaf property flagged ex:isStateData has no config-true leaf; an all-state leaf name is flagged."""
+    leaves = [c for m in modules for c in pyang_walk(m)
+              if c.keyword in ("leaf", "leaf-list") and getattr(c, "i_config", None) is not None]
+    kinds = defaultdict(set)
+    for c in leaves:
+        kinds[c.arg].add(_leaf_kind(c))
     cfg = defaultdict(set)
-    for m in modules:
-        for c in pyang_walk(m):
-            if c.keyword in ("leaf", "leaf-list") and getattr(c, "i_config", None) is not None:
-                cfg[c.arg].add(bool(c.i_config))
+    for c in leaves:
+        cfg[_property_name(c.arg, _leaf_kind(c), kinds[c.arg])].add(bool(c.i_config))
     flagged = {str(s).rsplit("/", 1)[-1] for s in tbox.subjects(EX.isStateData, None) if (s, RDF.type, OWL.Class) not in tbox}
     props = {str(p).rsplit("/", 1)[-1] for p in set(tbox.subjects(RDF.type, OWL.DatatypeProperty)) | set(tbox.subjects(RDF.type, OWL.ObjectProperty))}
     wrongly = sorted(n for n in flagged if True in cfg.get(n, set()))
@@ -140,3 +160,85 @@ def test_typedefs_have_shapes(shacl, modules):
     missing = [f"{m.arg}:{t.arg}" for m in modules for t in m.search("typedef")
                if (EX[f"typedef/{m.arg}/{t.arg}"], RDF.type, SH.NodeShape) not in shacl]
     assert not missing, missing[:20]
+
+
+def _conditional(c) -> bool:
+    """The node exists only while a 'when' holds: its own, or that of the uses/augment it came from (7.21.5)."""
+    aug = getattr(c, "i_augment", None)
+    return (c.search_one("when") is not None
+            or any(u.search_one("when") is not None for u in getattr(c, "i_uses", []) or [])
+            or (aug is not None and aug.search_one("when") is not None))
+
+
+def _mandatory(c) -> bool:
+    """RFC 7950 section 3 'mandatory node', counting only nodes required whenever their parent exists."""
+    if _conditional(c):
+        return False
+    if c.keyword in ("leaf", "choice", "anydata", "anyxml"):
+        m = c.search_one("mandatory")
+        return m is not None and m.arg == "true"
+    if c.keyword in ("list", "leaf-list"):
+        m = c.search_one("min-elements")
+        return m is not None and int(m.arg) > 0
+    if c.keyword == "container" and c.search_one("presence") is None:
+        return any(_mandatory(x) for x in c.i_children)
+    return False
+
+
+def _walk_data_parents(modules):
+    """(class path, pyang child, in-case) for every child of a container/list, choice/case flattened."""
+    def walk(node, cpath, in_case):
+        for c in getattr(node, "i_children", []) or []:
+            if c.keyword in ("choice", "case"):
+                yield cpath, c, in_case
+                yield from walk(c, cpath, in_case or c.keyword == "case")
+            elif c.keyword in ("container", "list"):
+                yield cpath, c, in_case
+                yield from walk(c, f"{cpath}/{c.arg}", False)
+            elif c.keyword in ("leaf", "leaf-list"):
+                yield cpath, c, in_case
+    for m in modules:
+        for top in getattr(m, "i_children", []) or []:
+            if top.keyword in ("container", "list"):
+                yield from walk(top, f"/{m.arg}/{top.arg}", False)
+
+
+def _source(which, shacl, modules, archived):
+    """(SHACL, pyang modules) of the ontology, or of the archived VPN conversion (only the modules it converted)."""
+    if which == "active":
+        return shacl, modules
+    tbox = archived[0]
+    segs = {seg for t in tbox for u in t if str(u).startswith(str(EX)) for seg in str(u)[len(str(EX)):].split("/")}
+    return archived[1], [m for m in archived[3] if m.arg in segs]
+
+
+@pytest.mark.parametrize("which", ["active", "archived"])
+def test_mandatory_containers_match_rfc(shacl, modules, archived, which):
+    """A non-presence container with a mandatory child is required on its parent (RFC 7950 3, 7.6.5),
+    unconditionally when it is not in a case and not under a 'when'; same set as an independent pyang walk.
+    Checked on the ontology's models and on the archived VPN models."""
+    from helpers import SH
+    shacl, modules = _source(which, shacl, modules, archived)
+    got = {str(shacl.value(ps, SH.path)) for ps, m in shacl.subject_objects(SH.message) if "holds mandatory nodes" in str(m)}
+    want = {str(EX[cpath.lstrip("/") + "/has" + "".join(w.capitalize() for w in c.arg.split("-"))])
+            for cpath, c, in_case in _walk_data_parents(modules)
+            if c.keyword == "container" and not in_case and _mandatory(c)}
+    assert want or which == "active", "no mandatory containers found in the archived models"
+    assert got == want, {"missing": sorted(want - got)[:10], "extra": sorted(got - want)[:10]}
+
+
+@pytest.mark.parametrize("which", ["active", "archived"])
+def test_mandatory_choices_match_rfc(shacl, modules, archived, which):
+    """Every mandatory choice (7.9.4) not under a 'when' gets a 'no case is present' constraint on its class."""
+    from helpers import SH
+    shacl, modules = _source(which, shacl, modules, archived)
+    got = set()
+    for c, m in shacl.subject_objects(SH.message):
+        mm = re.match(r"Mandatory choice '([^']+)'", str(m))
+        if mm:
+            owner = next(shacl.subjects(SH.sparql, c))
+            got.add((str(shacl.value(owner, SH.targetClass)), mm.group(1)))
+    want = {(str(EX[cpath.lstrip("/")]), c.arg) for cpath, c, _ in _walk_data_parents(modules)
+            if c.keyword == "choice" and _mandatory(c)}
+    assert want or which == "active", "no mandatory choices found in the archived models"
+    assert got == want, {"missing": sorted(want - got), "extra": sorted(got - want)}

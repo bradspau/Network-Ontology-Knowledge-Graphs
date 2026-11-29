@@ -66,7 +66,6 @@ def test_covers_same_modules_as_combined(layer, lyr_tbox, tbox):
 def test_no_higher_layer_terms(layer, lyr_tbox):
     """No module that lives only in a layer above N contributes terms."""
     higher = module_names(excluded(layer[4])) - module_names(included(layer[4]))
-    assert higher or layer[4] == LAYERS[-1]
     assert not sorted(higher & modules_in(lyr_tbox))
 
 

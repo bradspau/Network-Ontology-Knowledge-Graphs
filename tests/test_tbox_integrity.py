@@ -101,7 +101,8 @@ def test_ietf_network_state_tree_is_state_data(tbox):
 
 
 def test_mixed_config_state_properties_not_flagged(tbox):
-    for n in ("description", "last-change", "speed", "status"):
+    """Leaf names used by both config and state leaves (per pyang) keep their property unflagged."""
+    for n in ("description", "name", "node-id", "tp-id", "network-id"):
         assert (EX[n], EX.isStateData, None) not in tbox, f"ex:{n} flagged as state data"
 
 
