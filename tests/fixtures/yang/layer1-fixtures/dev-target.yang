@@ -1,0 +1,28 @@
+module dev-target {
+  yang-version 1.1;
+  namespace "urn:test:dev-target";
+  prefix dt;
+  description "Fixture: the module deviated by dev-dev.";
+
+  grouping g {
+    leaf gl { type string; }
+    leaf gm { type uint8; }
+  }
+
+  container top {
+    leaf gone { type string; }
+    leaf lim { type uint32; }
+    leaf u { type string; units "seconds"; }
+    leaf-list ll { type string; }
+    list items {
+      key id;
+      leaf id { type string; }
+      leaf v { type string; }
+    }
+    container gc { uses g; }
+    choice ch {
+      case a { leaf ca { type string; } }
+      case b { leaf cb { type string; } }
+    }
+  }
+}

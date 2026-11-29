@@ -1248,8 +1248,12 @@ class GroupingContextTracker:
         return any(name == grouping_name for name, _ in self.uses_stack)
 
 class YANGToOWL:
-    def __init__(self, yang_dir: str, base_uri: str = "http://example.org/ontology/", raw_mode: bool = False):
+    def __init__(self, yang_dir: str, base_uri: str = "http://example.org/ontology/", raw_mode: bool = False,
+                 features: Optional[Dict[str, Set[str]]] = None):
         self.yang_dir = Path(yang_dir)
+        # supported features per module (pyang --features semantics); None or an unlisted module: all
+        self.features = features
+        self._feature_cache: Dict[str, bool] = {}
         self.base_uri = base_uri.rstrip('/')
         self.raw_mode = raw_mode
         self.ex = Namespace(self.base_uri + '/')
@@ -1752,7 +1756,7 @@ class YANGToOWL:
         port-ref), which would rename a property the ABox uses. For each such name the kind in
         SHARED_LEAF_PROPERTY_KIND (default datatype) keeps ex:<name>; the other kind gets ex:<name>-ref
         (object) or ex:<name>-value (datatype)."""
-        dry = YANGToOWL(str(self.yang_dir), self.base_uri, raw_mode=self.raw_mode)
+        dry = YANGToOWL(str(self.yang_dir), self.base_uri, raw_mode=self.raw_mode, features=self.features)
         dry.leaf_kind_split = {}
         was_disabled = log.disabled
         log.disabled = True
@@ -1779,6 +1783,10 @@ class YANGToOWL:
         log.info("\n[Step 1] Loading YANG modules...")
         self.resolver.load_all_modules([main_module])
 
+        log.info("[Step 1b] Applying features (if-feature) and deviations...")
+        self._apply_features()
+        self._apply_deviations()
+
         log.info("[Step 2] Initializing resolvers...")
         self.identity_resolver = IdentityResolver(self.resolver.modules)
         self.leafref_resolver = EnhancedLeafrefResolver(self.resolver.modules, self.class_paths, self.ex)
@@ -1787,6 +1795,7 @@ class YANGToOWL:
 
         log.info("[Step 3] Registering module namespaces...")
         self._register_module_namespaces()
+        self._record_features()
         self._register_all_typedefs()
 
         log.info("[Step 4] ⭐ Processing grouping definitions as OWL abstract classes...")
@@ -2286,6 +2295,7 @@ SELECT $this WHERE {{
         self.graph.add((uri, RDF.type, OWL.Class))
         self.graph.add((uri, RDFS.label, Literal(name)))
         self.graph.add((uri, RDF.type, OWL.NamedIndividual))
+        self._annotate_if_feature(stmt, uri)
 
         if name in CABLE_RANK_MAP:
             rank_value = CABLE_RANK_MAP[name]
@@ -2319,7 +2329,7 @@ SELECT $this WHERE {{
         choice is registered with the predicates each case contributes, so that _emit_choice_constraints can
         require at most one case present, at least one for a mandatory choice, and a case's mandatory nodes
         only while that case is present. A choice nested in a case depends on that case."""
-        if not hasattr(choice_stmt, 'substmts'):
+        if not hasattr(choice_stmt, 'substmts') or self._feature_disabled(choice_stmt):
             return
         key = (parent_path, choice_stmt.arg.split(':')[-1])
         outer = self._case_context(parent_uri)
@@ -2343,6 +2353,8 @@ SELECT $this WHERE {{
                       parent_path: str, parent_uri: URIRef, parent_prov: str = "") -> None:
         """Convert a case's nodes onto the parent class and record what they contribute to the case."""
         entry = self.choice_registry[key]
+        if case_stmt is not None and self._feature_disabled(case_stmt):
+            return
         before = self._contribution_snapshot(parent_path, parent_uri)
         self._case_stack.append((key, case_name, parent_uri))
         try:
@@ -2410,7 +2422,7 @@ SELECT $this WHERE {{
                 f"'{label}' is required ({n}) when case '{case}' of choice '{key[1]}' is present")
 
     def _process_container(self, stmt: Any, path: str, parent_uri: Optional[URIRef] = None, parent_prov: str = "") -> URIRef:
-        if not hasattr(stmt, 'arg'): return URIRef("")
+        if not hasattr(stmt, 'arg') or self._feature_disabled(stmt): return URIRef("")
         name = stmt.arg
         full_path = path
         uri = self.ex[full_path.lstrip('/')]
@@ -2443,6 +2455,7 @@ SELECT $this WHERE {{
 
         self.class_paths[full_path] = uri
         self.processed.add(full_path)
+        self._annotate_if_feature(stmt, uri)
 
         if hasattr(stmt, 'substmts'):
             for sub in stmt.substmts:
@@ -2551,6 +2564,8 @@ SELECT $this WHERE {{
             "isStateData": "YANG config false: state data (on classes per path; on a shared leaf property only if every leaf using it is state).",
             "isInstanceIdentifier": "The YANG leaf is an instance-identifier.",
             "yangPayload": "Name of a top-level node in the payload (input/output/notification content) of a YANG rpc or notification.",
+            "ifFeature": "YANG if-feature expression the node (class, SHACL property shape or identity) depends on; with --features, nodes whose expression is false are not converted.",
+            "featureSupported": "Whether a YANG feature is supported in this conversion (--features; a feature's own if-features must hold).",
             "enumValue": "YANG enum value of an enumeration individual (explicit 'value', else assigned as in RFC 7950 9.6.4.2); used by XPath enum-value().",
         }
         for local, comment in notes.items():
@@ -2591,7 +2606,7 @@ SELECT $this WHERE {{
         log.info(f"  ✓ Leaf properties marked owl:deprecated (all contributing leaves deprecated): {count}")
 
     def _process_list(self, stmt: Any, path: str, parent_uri: Optional[URIRef] = None, parent_prov: str = "") -> None:
-        if not hasattr(stmt, 'arg'): return
+        if not hasattr(stmt, 'arg') or self._feature_disabled(stmt): return
         name = stmt.arg
         full_path = path
         uri = self.ex[full_path.lstrip('/')]
@@ -2605,6 +2620,7 @@ SELECT $this WHERE {{
 
         self.class_paths[full_path] = uri
         self.prov_paths[full_path] = full_prov
+        self._annotate_if_feature(stmt, uri)
         key_names = []
         is_config = True
 
@@ -2720,7 +2736,7 @@ SELECT $this WHERE {{
 
 
     def _process_leaf(self, stmt: Any, path: str, parent_uri: Optional[URIRef] = None, parent_prov: str = "", is_leaf_list: bool = False) -> None:
-        if not hasattr(stmt, 'arg'): return
+        if not hasattr(stmt, 'arg') or self._feature_disabled(stmt): return
         name = stmt.arg
         full_path = path
         current_segment = self._get_prov_segment(stmt)
@@ -2861,6 +2877,7 @@ SELECT $this WHERE {{
             shape_uri = self._property_shape_uri(parent_uri, prop_name)
             self.shacl_graph.add((shape_uri, RDF.type, SH.PropertyShape))
             self.shacl_graph.add((shape_uri, SH.path, uri))
+            self._annotate_if_feature(stmt, shape_uri, self.shacl_graph)
             if units_val:
                 self.shacl_graph.add((shape_uri, self.ex.unit, Literal(units_val)))
             
@@ -2936,7 +2953,7 @@ SELECT $this WHERE {{
         return all(any(h == w for h in have) for w in want)
 
     def _process_augment(self, stmt: Any) -> None:
-        if not hasattr(stmt, 'arg'):
+        if not hasattr(stmt, 'arg') or self._feature_disabled(stmt):
             return
         target_path, exists = self._augment_target_path(stmt)
         choice_target = None
@@ -3060,7 +3077,7 @@ SELECT $this WHERE {{
         Processes 'uses' statements by creating subClassOf links to groupings 
         and mapping 'refine' constraints to SHACL shapes on the target class.
         """
-        if not hasattr(uses_stmt, 'arg'): return
+        if not hasattr(uses_stmt, 'arg') or self._feature_disabled(uses_stmt): return
         grouping_name = uses_stmt.arg
         
         # 1. Maintain semantic link to the grouping class
@@ -3084,7 +3101,10 @@ SELECT $this WHERE {{
 
         # refine (7.13.2) edits the copied nodes before they are converted, so refined mandatory /
         # min-elements / presence / must / default / config ... take effect through the normal code paths.
-        refines = [([st.split(':')[-1] for st in r.arg.split('/') if st], r) for r in uses_stmt.search('refine')]
+        edits = [([st.split(':')[-1] for st in r.arg.split('/') if st], ('refine', list(r.substmts or [])))
+                 for r in uses_stmt.search('refine')]
+        edits += [([st for st in e.arg.split('/') if st], e.x_edit) for e in uses_stmt.substmts
+                  if getattr(e, 'keyword', None) == '_edit']
         direct = {n.split(':')[-1] for n, _, kw in grouping_children if kw != 'uses'}
         before = self._contribution_snapshot(target_path, target_uri)
         has_when = uses_stmt.search_one('when') is not None
@@ -3099,19 +3119,23 @@ SELECT $this WHERE {{
         try:
             for child_name, child_stmt, keyword in grouping_children:
                 if keyword == 'uses':
-                    pushed = [(st, r) for st, r in refines if st[0] not in direct]
+                    pushed = [(st, ed) for st, ed in edits if st[0] not in direct]
                     if pushed:
                         child_stmt = child_stmt.copy()
-                        for st, r in pushed:
-                            self._add_synthetic_refine(child_stmt, st, r)
+                        for st, ed in pushed:
+                            self._add_synthetic_edit(child_stmt, st, ed)
                     self._process_uses_in_container(child_stmt, target_path, target_uri)
                     continue
 
-                mine = [(st[1:], r) for st, r in refines if st[0] == child_name.split(':')[-1]]
+                mine = [(st[1:], ed) for st, ed in edits if st[0] == child_name.split(':')[-1]]
+                if any(not st and ed[0] == 'not-supported' for st, ed in mine):
+                    continue                     # deviate not-supported on the grouping's node itself
                 if mine:
                     child_stmt = child_stmt.copy()
-                    for st, r in mine:
-                        self._push_refine(child_stmt, st, r)
+                    for st, ed in mine:
+                        self._push_edit(child_stmt, st, ed)
+                if self._feature_disabled(child_stmt):
+                    continue                     # an if-feature added by refine is false
 
                 child_path = f"{target_path}/{child_name}"
                 parent_prov = self.prov_paths.get(target_path, "")
@@ -3138,37 +3162,247 @@ SELECT $this WHERE {{
         self.uses_count += 1
 
     REFINE_ADDS = ('must', 'if-feature')   # 7.13.2: these are added; the other refinable properties replace
+    DEVIATE_MULTI = ('must', 'unique')       # 7.20.3.2: may occur several times (default too, on a leaf-list)
 
-    def _apply_refine(self, node: Any, refine_stmt: Any) -> None:
-        subs = list(refine_stmt.substmts or [])
-        replaced = {x.keyword for x in subs if x.keyword not in self.REFINE_ADDS and not isinstance(x.keyword, tuple)}
-        node.substmts = [x for x in node.substmts if x.keyword not in replaced] + [x for x in subs]
+    def _apply_edit(self, node: Any, edit: Tuple[str, List[Any]]) -> None:
+        """Apply a refine (7.13.2) or a deviate add/replace/delete (7.20.3.2) to a node (a private copy, or
+        the module's own statement for a deviation)."""
+        kind, subs = edit
+        def multi(kw: str) -> bool:
+            return kw in self.DEVIATE_MULTI or (kw == 'default' and node.keyword == 'leaf-list') or isinstance(kw, tuple)
+        if kind == 'refine':
+            replaced = {x.keyword for x in subs if x.keyword not in self.REFINE_ADDS and not isinstance(x.keyword, tuple)}
+            node.substmts = [x for x in node.substmts if x.keyword not in replaced] + list(subs)
+        elif kind in ('add', 'replace'):
+            replaced = {x.keyword for x in subs if kind == 'replace' or not multi(x.keyword)}
+            if kind == 'add' and 'default' in replaced and node.keyword == 'leaf-list':
+                replaced.discard('default')
+            node.substmts = [x for x in node.substmts if x.keyword not in replaced] + list(subs)
+        elif kind == 'delete':
+            gone = {(x.keyword, x.arg) for x in subs}
+            node.substmts = [x for x in node.substmts if (x.keyword, x.arg) not in gone]
+        else:
+            raise ValueError(f"unknown schema edit {kind}")
 
-    def _push_refine(self, node: Any, steps: List[str], refine_stmt: Any) -> None:
-        """Apply a refine to the descendant of node named by steps (a descendant schema node identifier;
-        node is a private copy). A shorthand case is the implicit case node named like its data node
-        (choice/x/x). If the target comes from a nested uses, the refine is handed to that uses."""
+    SCHEMA_NODE_KEYWORDS = ('leaf', 'leaf-list', 'container', 'list', 'choice', 'case', 'anydata', 'anyxml',
+                            'input', 'output', 'action', 'notification', 'rpc')
+
+    def _direct_schema_child(self, node: Any, name: str) -> Optional[Any]:
+        for sub in getattr(node, 'substmts', []) or []:
+            if getattr(sub, 'keyword', None) in self.SCHEMA_NODE_KEYWORDS and (sub.arg or '').split(':')[-1] == name:
+                return sub
+        return None
+
+    def _push_edit(self, node: Any, steps: List[str], edit: Tuple[str, List[Any]]) -> None:
+        """Apply an edit to the descendant of node named by steps (a descendant schema node identifier; node
+        is a private copy). A shorthand case is the implicit case node named like its data node (choice/x/x).
+        If the target comes from a nested uses, the edit is handed to that uses."""
         if not steps:
-            self._apply_refine(node, refine_stmt)
+            self._apply_edit(node, edit)
             return
         step = steps[0]
-        for i, sub in enumerate(node.substmts):
-            kw = getattr(sub, 'keyword', None)
-            if kw in ('leaf', 'leaf-list', 'container', 'list', 'choice', 'case', 'anydata', 'anyxml') \
-                    and sub.arg.split(':')[-1] == step:
-                rest = steps[1:]
-                if node.keyword == 'choice' and kw != 'case' and rest[:1] == [step]:
-                    rest = rest[1:]           # choice/x/x: the implicit case, then the node
-                self._push_refine(sub, rest, refine_stmt)
-                return
+        sub = self._direct_schema_child(node, step)
+        if sub is not None:
+            rest = steps[1:]
+            if node.keyword == 'choice' and sub.keyword != 'case' and rest[:1] == [step]:
+                rest = rest[1:]           # choice/x/x: the implicit case, then the node
+            if not rest and edit[0] == 'not-supported':
+                node.substmts = [x for x in node.substmts if x is not sub]
+            else:
+                self._push_edit(sub, rest, edit)
+            return
         for sub in node.substmts:
             if getattr(sub, 'keyword', None) == 'uses':
-                self._add_synthetic_refine(sub, steps, refine_stmt)
+                self._add_synthetic_edit(sub, steps, edit)
 
-    def _add_synthetic_refine(self, uses_stmt: Any, steps: List[str], refine_stmt: Any) -> None:
-        r = pyang_statements.new_statement(uses_stmt.top, uses_stmt, uses_stmt.pos, 'refine', '/'.join(steps))
-        r.substmts = list(refine_stmt.substmts or [])
-        uses_stmt.substmts.append(r)
+    def _add_synthetic_edit(self, uses_stmt: Any, steps: List[str], edit: Tuple[str, List[Any]]) -> None:
+        """Hand an edit for a node of a uses' grouping to that uses (the shared grouping is not changed)."""
+        e = pyang_statements.new_statement(uses_stmt.top, uses_stmt, uses_stmt.pos, '_edit', '/'.join(steps))
+        e.x_edit = edit
+        uses_stmt.substmts.append(e)
+
+    # ------------------------------------------------------------------ features (7.20.1-2)
+    def _module_stmt(self, name: str) -> Optional[Any]:
+        for key, m in self.resolver.modules.items():
+            if extract_module_name(key) == name:
+                return m
+        return None
+
+    def _feature_supported(self, module: str, name: str, seen: Tuple[str, ...] = ()) -> bool:
+        """A feature is supported if --features doesn't exclude it and its own if-features hold."""
+        key = f"{module}:{name}"
+        if key in self._feature_cache:
+            return self._feature_cache[key]
+        if key in seen:
+            return False
+        m = self._module_stmt(module)
+        f = m.search_one('feature', name) if m is not None else None
+        if f is None:
+            ok = False
+        elif self.features is not None and module in self.features and name not in self.features[module]:
+            ok = False
+        else:
+            ok = all(self._if_feature_true(x, seen + (key,)) for x in f.search('if-feature'))
+        self._feature_cache[key] = ok
+        return ok
+
+    def _if_feature_true(self, if_stmt: Any, seen: Tuple[str, ...] = ()) -> bool:
+        """Evaluate an if-feature expression (7.20.2): identifiers, not, and, or, parentheses."""
+        toks = re.findall(r"\(|\)|[^\s()]+", if_stmt.arg or '')
+        pos = 0
+        def peek():
+            return toks[pos] if pos < len(toks) else None
+        def take():
+            nonlocal pos
+            pos += 1
+            return toks[pos - 1]
+        def expr():
+            v = term()
+            while peek() == 'or':
+                take(); v = term() or v
+            return v
+        def term():
+            v = factor()
+            while peek() == 'and':
+                take(); v = factor() and v
+            return v
+        def factor():
+            t = take()
+            if t == 'not':
+                return not factor()
+            if t == '(':
+                v = expr(); take()
+                return v
+            pfx, _, name = t.rpartition(':')
+            mod = self._get_target_module_from_prefix(if_stmt, pfx) if pfx else self._get_typedef_module(if_stmt)
+            return self._feature_supported(mod, name, seen)
+        return bool(toks) and expr()
+
+    def _feature_disabled(self, stmt: Any) -> bool:
+        return any(not self._if_feature_true(x) for x in (stmt.search('if-feature') if hasattr(stmt, 'search') else []))
+
+    def _apply_features(self) -> None:
+        """Remove every statement whose if-feature is false (data nodes, uses, augments, identities, enums,
+        bits, ...): the server does not implement it. A refine's if-feature applies to its target, so it is
+        evaluated after refinement (_process_uses_in_container)."""
+        removed = 0
+        def walk(node: Any) -> None:
+            nonlocal removed
+            keep = []
+            for sub in getattr(node, 'substmts', []) or []:
+                if getattr(sub, 'keyword', None) not in ('refine', 'feature') and self._feature_disabled(sub):
+                    removed += 1
+                    continue
+                keep.append(sub)
+                walk(sub)
+            node.substmts = keep
+        for _, m in sorted(self.resolver.modules.items()):
+            walk(m)
+        if self.features is not None or removed:
+            off = sorted(k for k, v in self._feature_cache.items() if not v)
+            log.info(f"  ✓ Features not supported: {', '.join(off) or 'none'}; statements removed: {removed}")
+
+    def _record_features(self) -> None:
+        """Each feature as an individual with ex:featureSupported (and its description)."""
+        for key, m in sorted(self.resolver.modules.items()):
+            mod = extract_module_name(key)
+            for f in m.search('feature'):
+                uri = self.ex[f"feature/{mod}/{f.arg}"]
+                self.graph.add((uri, RDF.type, OWL.NamedIndividual))
+                self.graph.add((uri, RDFS.label, Literal(f.arg)))
+                self.graph.add((uri, RDFS.isDefinedBy, self.ex[f"module/{mod}"]))
+                self.graph.add((uri, self.ex.featureSupported, Literal(self._feature_supported(mod, f.arg), datatype=XSD.boolean)))
+                d = f.search_one('description')
+                if d is not None and d.arg:
+                    self.graph.add((uri, RDFS.comment, Literal(d.arg)))
+
+    def _annotate_if_feature(self, stmt: Any, subject: Any, graph: Optional[Graph] = None) -> None:
+        for x in (stmt.search('if-feature') if hasattr(stmt, 'search') else []):
+            (graph if graph is not None else self.graph).add((subject, self.ex.ifFeature, Literal(x.arg)))
+
+    # ------------------------------------------------------------------ deviations (7.20.3)
+    def _apply_deviations(self) -> None:
+        """Apply every loaded module's deviations to their targets before conversion: not-supported removes
+        the node, add/replace/delete edit its properties (7.20.3.2). Targets inside a uses are handed to that
+        uses; targets added by an augment are edited in the augment."""
+        applied = 0
+        for _, m in sorted(self.resolver.modules.items()):
+            for dev in m.search('deviation'):
+                for d in dev.search('deviate'):
+                    if self._apply_deviate(dev, (d.arg, list(d.substmts or []))):
+                        applied += 1
+        if applied:
+            log.info(f"  ✓ Deviations applied: {applied}")
+
+    def _apply_deviate(self, dev: Any, edit: Tuple[str, List[Any]]) -> bool:
+        parts = [p for p in dev.arg.split('/') if p]
+        if not parts:
+            return False
+        pfx = parts[0].split(':')[0] if ':' in parts[0] else None
+        mod = self._get_target_module_from_prefix(dev, pfx) if pfx else self._get_typedef_module(dev)
+        node = self._module_stmt(mod)
+        steps = [p.split(':')[-1] for p in parts]
+        names: List[str] = []
+        i = 0
+        while node is not None and i < len(steps):
+            step = steps[i]
+            holder, child = node, self._direct_schema_child(node, step)
+            if child is None:
+                for u in (x for x in node.substmts if getattr(x, 'keyword', None) == 'uses'):
+                    grp = self._grouping_of_uses(u)
+                    if grp is not None and self._find_schema_child(grp, step) is not None:
+                        self._add_synthetic_edit(u, steps[i:], edit)
+                        return True
+                for aug in self._augments_of(names):
+                    holder, child = aug, self._direct_schema_child(aug, step)
+                    if child is not None:
+                        break
+                    for u in (x for x in aug.substmts if getattr(x, 'keyword', None) == 'uses'):
+                        grp = self._grouping_of_uses(u)
+                        if grp is not None and self._find_schema_child(grp, step) is not None:
+                            self._add_synthetic_edit(u, steps[i:], edit)
+                            return True
+            if child is None:
+                log.warning(f"  ⚠ deviation '{dev.arg}': target '{step}' not found; not applied")
+                return False
+            nxt = i + 1
+            if node.keyword == 'choice' and child.keyword != 'case' and steps[nxt:nxt + 1] == [step]:
+                nxt += 1                          # choice/x/x: implicit case
+            if nxt >= len(steps):
+                if edit[0] == 'not-supported':
+                    holder.substmts = [x for x in holder.substmts if x is not child]
+                else:
+                    self._apply_edit(child, edit)
+                return True
+            names.append(step)
+            node, i = child, nxt
+        return False
+
+    def _grouping_of_uses(self, uses_stmt: Any) -> Optional[Any]:
+        """The grouping a uses names, by YANG scoping (enclosing statements, then the module named by the
+        prefix); works before the resolvers exist."""
+        pfx, _, name = (uses_stmt.arg or '').rpartition(':')
+        if not pfx:
+            node = getattr(uses_stmt, 'parent', None)
+            while node is not None:
+                g = node.search_one('grouping', name) if hasattr(node, 'search_one') else None
+                if g is not None:
+                    return g
+                node = getattr(node, 'parent', None)
+            mod = self._get_typedef_module(uses_stmt)
+        else:
+            mod = self._get_target_module_from_prefix(uses_stmt, pfx)
+        m = self._module_stmt(mod)
+        return m.search_one('grouping', name) if m is not None else None
+
+    def _augments_of(self, names: List[str]) -> List[Any]:
+        """Top-level augment statements whose target (local names, choice/case included) is names."""
+        out = []
+        for _, m in sorted(self.resolver.modules.items()):
+            for aug in m.search('augment'):
+                if [p.split(':')[-1] for p in aug.arg.split('/') if p] == names:
+                    out.append(aug)
+        return out
 
     def _augment_in_uses(self, aug: Any, target_path: str, target_uri: URIRef) -> None:
         """'augment' inside 'uses': the path is relative to the uses' parent, through the expanded nodes."""
@@ -4361,6 +4595,10 @@ def main():
     parser.add_argument('--modules',      default='simap-yang.yang', help='Main YANG module to process')
     parser.add_argument('--base-uri',     default='http://example.org/ontology', help='Base URI (namespace) for the generated ontology; must match the namespace used by your ABox data')
     parser.add_argument('--verbose',      action='store_true', help='Enable verbose debug logging')
+    parser.add_argument('--features', action='append', default=None, metavar='MODULE:FEATURE[,FEATURE...]',
+                        help='Supported features of a module (as pyang --features); repeatable. A listed module supports '
+                             'only the features named (MODULE: for none); unlisted modules support all. Nodes whose '
+                             'if-feature is false are not converted.')
     parser.add_argument('--raw',          action='store_true', dest='raw_mode', help='Skip custom TBox semantic overlays for a raw YANG-to-OWL conversion')
     parser.add_argument('--html',         dest='html_output', default=None,
                         help='Optional: output path for HTML parse-tree visualisation')
@@ -4435,7 +4673,13 @@ def main():
     log.info(f" Raw Mode       : {args.raw_mode}")
     log.info("")
 
-    converter = YANGToOWL(yang_dir, args.base_uri, raw_mode=args.raw_mode)
+    features = None
+    if args.features:
+        features = {}
+        for spec in args.features:
+            mod, _, names = spec.partition(':')
+            features.setdefault(mod, set()).update(n for n in names.split(',') if n)
+    converter = YANGToOWL(yang_dir, args.base_uri, raw_mode=args.raw_mode, features=features)
     converter.convert(args.modules, output_file)
 
     if args.html_output:

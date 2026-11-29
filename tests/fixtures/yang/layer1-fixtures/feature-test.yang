@@ -1,0 +1,36 @@
+module feature-test {
+  yang-version 1.1;
+  namespace "urn:test:feature";
+  prefix ft;
+  description
+    "Fixture: features and if-feature (RFC 7950 7.20.1-2): YANG 1.1 if-feature expressions, a feature
+     depending on another, and if-feature on data nodes, identities, enums and refine.";
+
+  feature fast { description "Fast path."; }
+  feature slow;
+  feature turbo { if-feature fast; }
+
+  identity base-id;
+  identity fancy { base base-id; if-feature turbo; }
+
+  grouping g {
+    leaf gx { type string; }
+  }
+
+  container c {
+    leaf always { type string; }
+    leaf f1 { if-feature fast; type string; }
+    leaf f2 { if-feature "fast and not slow"; type string; }
+    leaf f3 { if-feature "slow or turbo"; type string; }
+    container fc { if-feature slow; leaf x { type string; } }
+    leaf mode {
+      type enumeration {
+        enum a;
+        enum b { if-feature slow; }
+      }
+    }
+    container rc {
+      uses g { refine "gx" { if-feature slow; } }
+    }
+  }
+}

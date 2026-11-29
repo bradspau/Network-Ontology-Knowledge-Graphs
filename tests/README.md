@@ -23,6 +23,7 @@ python -m pytest tests -k "not behaviour and not readme"   # quicker structural 
 | `test_readme.py` | README SPARQL examples give their documented results |
 | `test_rfc7950_types.py` | RFC 7950 type restrictions on the synthetic `facets-test.yang`: typedef-chain ranges/lengths with `min`/`max` and several intervals, `invert-match`, `decimal64` fraction-digits, `bits` (incl. YANG 1.1 restriction), `binary` octet length, union members; `YangFacets` unit tests |
 | `test_rfc7950_structure.py` | RFC 7950 data-node semantics on the synthetic `structure-test.yang`: `unique`, list min/max-elements, choice (mandatory, one case, shorthand and augment-added cases), case-conditional mandatory leaves, mandatory non-presence containers, refine on descendant paths, `augment`/`when` inside `uses`, `require-instance false`, mandatory leafref |
+| `test_rfc7950_features.py` | features / `if-feature` under several `--features` sets (data nodes, identities, enums, refine, feature depending on a feature) and deviations (`not-supported` inline / in a uses / in a case, `replace` type, `add` mandatory / max-elements / unique, `delete` units; target converted alone is untouched) on synthetic fixtures |
 | `test_archive.py` | `yang/*/archive/`: archived modules stay out of the ontology, no active module imports one, and the archived VPN models still convert cleanly |
 | `test_fixture_modules.py` | units inheritance and must comparisons on `fixtures/yang` |
 | `test_lint.py` | pyflakes |

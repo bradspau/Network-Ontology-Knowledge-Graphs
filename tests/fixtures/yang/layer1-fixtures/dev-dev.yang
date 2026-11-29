@@ -1,0 +1,21 @@
+module dev-dev {
+  yang-version 1.1;
+  namespace "urn:test:dev-dev";
+  prefix dd;
+  import dev-target { prefix dt; }
+  description
+    "Fixture: deviations (RFC 7950 7.20.3) of dev-target: not-supported (inline, inside a uses, in a
+     case), replace, add, delete.";
+
+  deviation "/dt:top/dt:gone" { deviate not-supported; }
+  deviation "/dt:top/dt:lim" {
+    deviate replace { type uint8; }
+    deviate add { mandatory true; }
+  }
+  deviation "/dt:top/dt:u" { deviate delete { units "seconds"; } }
+  deviation "/dt:top/dt:ll" { deviate add { max-elements 2; } }
+  deviation "/dt:top/dt:items" { deviate add { unique "v"; } }
+  deviation "/dt:top/dt:gc/dt:gm" { deviate not-supported; }
+  deviation "/dt:top/dt:gc/dt:gl" { deviate add { mandatory true; } }
+  deviation "/dt:top/dt:ch/dt:b/dt:cb" { deviate not-supported; }
+}
