@@ -1,0 +1,318 @@
+<title>Yang4owl Pipeline Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a single reading column (brief), with wide tables and pipeline diagrams scrolling in their own boxes. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --fg: #1b2330;
+  --muted: #5a6577;
+  --line: #d9dee6;
+  --accent: #1f5f8b;
+  --accent-soft: #e4eef6;
+  --good: #1d7a4f;
+  --good-soft: #e3f3ea;
+  --warn: #9a5b00;
+  --warn-soft: #fbf0dc;
+  --code-bg: #eef1f5;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161d; --surface: #1a2029; --fg: #e3e8ef; --muted: #9aa5b5; --line: #2c3542;
+    --accent: #7ab8e3; --accent-soft: #1c2e3d; --good: #6fd1a0; --good-soft: #17302a;
+    --warn: #e9b35c; --warn-soft: #33281a; --code-bg: #222a35; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161d; --surface: #1a2029; --fg: #e3e8ef; --muted: #9aa5b5; --line: #2c3542;
+  --accent: #7ab8e3; --accent-soft: #1c2e3d; --good: #6fd1a0; --good-soft: #17302a;
+  --warn: #e9b35c; --warn-soft: #33281a; --code-bg: #222a35; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 16px/1.6 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2.5rem 4rem;
+}
+main { max-width: 46rem; margin: 0 auto; display: grid; gap: 2.75rem; }
+main > * { min-width: 0; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: 2.1rem; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.45rem; font-weight: 600; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+p, ul, ol { margin: 0; }
+section { display: grid; gap: 1rem; }
+section > * { min-width: 0; }
+ul, ol { padding-left: 1.3rem; display: grid; gap: 0.4rem; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: 0.88em; background: var(--code-bg); padding: 0.05em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.12rem; color: var(--muted); max-width: 40rem; }
+header { display: grid; gap: 0.8rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.88rem; color: var(--muted); }
+.meta span strong { color: var(--fg); font-weight: 500; }
+
+.verdict { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; display: grid; gap: 0.5rem; }
+.verdict p strong { color: var(--fg); }
+
+.cmd { position: relative; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; }
+.cmd pre { margin: 0; padding: 1rem 1.1rem; overflow-x: auto; font: 0.86rem/1.55 var(--font-mono); }
+.cmd button { position: absolute; top: 0.5rem; right: 0.5rem; font: 500 0.78rem var(--font-body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0.25rem 0.6rem; cursor: pointer; }
+.cmd button:hover { border-color: var(--accent); }
+.cmt { color: var(--muted); }
+
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.options { display: grid; gap: 1.25rem; }
+.option { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem 1.3rem; display: grid; gap: 0.85rem; }
+.option > * { min-width: 0; }
+.option-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.75rem; }
+.tag { font: 500 0.72rem var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 999px; background: var(--code-bg); color: var(--muted); }
+.tag.rec { background: var(--good-soft); color: var(--good); }
+.tag.decide { background: var(--warn-soft); color: var(--warn); }
+.flow { font: 0.82rem/1.5 var(--font-mono); color: var(--muted); background: var(--code-bg); border-radius: 6px; padding: 0.55rem 0.75rem; overflow-x: auto; white-space: nowrap; }
+.flow b { color: var(--fg); font-weight: 500; }
+.pc { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.pc > div { min-width: 0; display: grid; gap: 0.4rem; align-content: start; }
+.pc h4 { margin: 0; font: 600 0.8rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.pc .plus h4 { color: var(--good); }
+.pc .minus h4 { color: var(--warn); }
+.pc ul { font-size: 0.93rem; }
+
+.steps { counter-reset: step; list-style: none; padding: 0; gap: 1rem; }
+.steps > li { counter-increment: step; display: grid; grid-template-columns: 2rem 1fr; gap: 0 0.75rem; }
+.steps > li::before { content: counter(step); font: 600 0.95rem var(--font-display); color: var(--accent); background: var(--accent-soft); border-radius: 50%; width: 2rem; height: 2rem; display: grid; place-items: center; }
+.steps > li > div { min-width: 0; display: grid; gap: 0.35rem; }
+.steps .done { font-size: 0.9rem; color: var(--muted); }
+
+.prompts { display: grid; gap: 0.75rem; }
+.prompt { border: 1px dashed var(--line); border-radius: 8px; padding: 0.8rem 1rem; background: var(--surface); font-size: 0.95rem; display: grid; gap: 0.25rem; }
+.prompt .eyebrow { font-size: 0.7rem; }
+footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1rem; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow">Study notes · project brief</div>
+    <h1>Yang4owl Pipeline Options</h1>
+    <p class="lede">A brief for a new Claude project that starts from a clone of Network-Ontology-Knowledge-Graphs. It reviews how <code>yang4owl.py</code> turns YANG into OWL and SHACL today, compares other ways to build that pipeline, and sets out a staged plan to try the most promising one against the existing test suite.</p>
+    <div class="meta">
+      <span>Baseline commit <strong><code>76824b5</code></strong></span>
+      <span>Converter <strong>~4,900 lines</strong></span>
+      <span>Suite <strong>441 passed, 1 expected failure</strong></span>
+      <span>Written <strong>29 Nov 2026</strong></span>
+    </div>
+  </header>
+
+  <div class="verdict">
+    <p><strong>Recommendation.</strong> Don't rewrite. Walk pyang's validated schema tree instead of the raw statements, and delete the converter's own YANG resolution code. If a declarative mapping is wanted after that, emit the resolved tree as an RDF schema graph and generate the OWL and SHACL from it with SPARQL CONSTRUCT rules. SHACL-first fits in there, as the starting point for those rules.</p>
+    <p>The 441 tests pin down the current output (graph-isomorphic outputs, SHACL behaviour, ABox conformance), so every step can be measured against them.</p>
+  </div>
+
+  <section id="setup">
+    <h2>Start the project</h2>
+    <p>Clone the repository into its own folder and work on a branch, so the study never touches <code>main</code>. Then confirm the baseline before changing anything.</p>
+    <div class="cmd">
+      <button type="button" data-copy="clone">Copy</button>
+      <pre id="clone"><span class="cmt"># clone into a separate folder and branch off</span>
+git clone https://github.com/bradspau/Network-Ontology-Knowledge-Graphs.git yang4owl-study
+cd yang4owl-study
+git switch -c study/pipeline-options
+
+<span class="cmt"># environment (Python 3.12+; pyang 2.7, rdflib 7, pyshacl, pyoxigraph 0.5.13)</span>
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements-dev.txt
+
+<span class="cmt"># baseline: expect 441 passed, 1 xfailed in about a minute</span>
+python -m pytest tests -q</pre>
+    </div>
+    <ul>
+      <li>Read <code>CLAUDE.md</code> and <code>README.md</code> ("Running the TBox Converter") first. The gotchas list there covers most traps, such as always passing <code>--yang-root yang</code> and comparing outputs as graphs, never as text.</li>
+      <li>The clone brings the beads issue database (<code>.beads/</code>) and its sync ref on the same remote. Record study work as issues there with a <code>study</code> label, or run <code>bd init</code> fresh if the study should keep its own tracker.</li>
+      <li>Push only the study branch. Merging anything back into <code>main</code> is a separate decision.</li>
+    </ul>
+  </section>
+
+  <section id="today">
+    <h2>How the converter works today</h2>
+    <p><code>yang4owl.py</code> parses the modules with pyang, then walks the parsed statements once (Steps 1–14 in <code>YANGToOWL.convert()</code>) and writes the OWL TBox and the SHACL shapes side by side.</p>
+    <div class="flow"><b>YANG files</b> → pyang parse (no validation) → own resolution of uses / refine / augment / deviation / if-feature → <b>OWL TBox</b> + <b>SHACL shapes</b> + HTML view</div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Part</th><th>Lines</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>YANG resolution</td><td class="num">~700</td><td>Groupings and <code>uses</code>, <code>refine</code>, <code>augment</code>, deviations, <code>if-feature</code>: <code>GroupingResolver</code>, <code>_augment_into</code>, <code>_apply_edit</code> / <code>_push_edit</code>, <code>_apply_features</code>, <code>_apply_deviations</code></td></tr>
+          <tr><td>XPath → SPARQL</td><td class="num">~700</td><td><code>XPathToSparql</code> and its schema environments, for <code>must</code> / <code>when</code></td></tr>
+          <tr><td>Types and facets</td><td class="num">~400</td><td>Typedef chains, range / length intersection, patterns, <code>decimal64</code>, <code>bits</code></td></tr>
+          <tr><td>OWL and SHACL output</td><td class="num">~2,000</td><td>Containers, lists, leaves, choices, identities, keys, the <code>ex:</code> overlay, RDF-star shortcut properties</td></tr>
+          <tr><td>Prefixes and HTML</td><td class="num">~500</td><td>About 230 curated prefixes plus auto-binding; the parse-tree HTML</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Two design choices cause most of the awkwardness:</p>
+    <ol>
+      <li><strong>Pyang validation is never run.</strong> So the converter re-implements YANG's schema rules itself, while the tests use pyang's resolved tree (<code>i_children</code>) as the independent reference to check them against.</li>
+      <li><strong>Leaf properties are flat by leaf name</strong> (<code>ex:tp-id</code>, not a per-path property). In OWL, <code>rdfs:domain</code> and <code>rdfs:range</code> cause inference rather than act as checks, so a name used in several places needs generated <code>sharedDomain:</code> / <code>sharedRange:</code> superclasses, and object-versus-literal clashes are split into <code>-ref</code> / <code>-value</code>.</li>
+    </ol>
+  </section>
+
+  <section id="options">
+    <h2>Options</h2>
+    <div class="options">
+
+      <article class="option">
+        <div class="option-head"><h3>1. SHACL first, then derive the OWL</h3><span class="tag">Partial win</span></div>
+        <div class="flow"><b>YANG</b> → resolve → <b>SHACL shapes</b> (primary) → SPARQL CONSTRUCT rules → <b>OWL TBox</b></div>
+        <div class="pc">
+          <div class="plus"><h4>Better</h4>
+            <ul>
+              <li>SHACL matches YANG more closely than OWL: both are closed-world, and each node shape scopes its own properties, as a YANG path does.</li>
+              <li>Mandatory nodes, cardinality, patterns, enumerations, <code>must</code> / <code>when</code> and list keys all fit naturally.</li>
+              <li>Leaf-name clashes disappear in the shapes and only reappear when projecting to OWL.</li>
+              <li>The OWL becomes readable CONSTRUCT rules that run in Stardog or pyshacl.</li>
+            </ul>
+          </div>
+          <div class="minus"><h4>Not better</h4>
+            <ul>
+              <li>The YANG still has to be resolved and the XPath still translated: about 1,400 lines, whatever the output order.</li>
+              <li>Some OWL content isn't a constraint (identity hierarchies and punning, provenance, <code>owl:hasKey</code>, the <code>ex:</code> overlay), so it would go through the SHACL as annotations just to be read back.</li>
+              <li>It adds an intermediate format that must stay faithful.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="option">
+        <div class="option-head"><h3>2. YANG schema as a graph, transformed by rules</h3><span class="tag">Needs option 3 first</span></div>
+        <div class="flow"><b>YANG</b> → statements as RDF → SHACL-AF / SPARQL rules → <b>OWL</b> + <b>SHACL</b></div>
+        <div class="pc">
+          <div class="plus"><h4>Better</h4>
+            <ul>
+              <li>Fully declarative: ontology engineers can change the mapping without touching Python.</li>
+              <li>Provenance from YANG statement to OWL term falls out of the graph.</li>
+            </ul>
+          </div>
+          <div class="minus"><h4>Not better</h4>
+            <ul>
+              <li>Expanding groupings with <code>refine</code>, augments and deviations are recursive, order-dependent edits that are awkward as rules.</li>
+              <li>In practice you would expand with pyang first and load the resolved tree, which is option 3 plus a rule layer.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="option">
+        <div class="option-head"><h3>3. Build on pyang's validated tree</h3><span class="tag rec">Recommended</span></div>
+        <div class="flow"><b>YANG</b> → pyang validate (features, deviation modules) → walk <code>i_children</code> → <b>OWL</b> + <b>SHACL</b></div>
+        <div class="pc">
+          <div class="plus"><h4>Better</h4>
+            <ul>
+              <li>pyang's resolved tree already applies groupings, <code>refine</code>, augments, features (<code>--features</code>) and deviations (<code>--deviation-module</code>).</li>
+              <li>It could replace most of the ~700 lines of YANG resolution.</li>
+              <li>The converter would agree with the test reference by construction.</li>
+              <li><code>test_yang_sources.py</code> already requires pyang to report no errors on every module.</li>
+            </ul>
+          </div>
+          <div class="minus"><h4>Check first</h4>
+            <ul>
+              <li>That pyang's deviation handling covers all four deviate kinds (<code>not-supported</code>, <code>add</code>, <code>replace</code>, <code>delete</code>) as the converter does.</li>
+              <li>How unprefixed typedef and identity references inside groupings resolve (a CLAUDE.md gotcha: they resolve in the defining module).</li>
+              <li>That the <code>--features</code> semantics match (a listed module supports only the features named).</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="option">
+        <div class="option-head"><h3>4. Drop OWL domains on shared leaf names</h3><span class="tag decide">Owner's decision</span></div>
+        <p>If SHACL does the validation, the OWL may not need <code>rdfs:domain</code> on leaf names used in several places. That would remove the generated <code>sharedDomain:</code> superclasses and some <code>-ref</code> / <code>-value</code> splits. It changes the ABox and the README queries, so it is a modelling decision, independent of options 1–3.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="plan">
+    <h2>Staged plan</h2>
+    <ol class="steps">
+      <li><div>
+        <h3>Spike: compare the two trees</h3>
+        <p>Write a script that walks pyang's validated <code>i_children</code> for the combined model and the synthetic fixtures (<code>tests/fixtures/yang/layer1-fixtures/</code>), and lists every data node with its effective type, mandatory, config, min/max-elements and <code>when</code>. Diff that against what the converter emits today.</p>
+        <p class="done">Done when the list of differences is known and each is explained: a converter bug, a pyang gap, or a deliberate choice.</p>
+      </div></li>
+      <li><div>
+        <h3>Switch the front end</h3>
+        <p>Run <code>ctx.validate()</code> with the features and deviation modules, walk <code>i_children</code>, and delete the duplicate resolution code one piece at a time.</p>
+        <p class="done">Done when all 441 tests pass and the five committed outputs are reproduced as graphs, with the converter noticeably shorter.</p>
+      </div></li>
+      <li><div>
+        <h3>Optional: declarative rule layer</h3>
+        <p>Emit the resolved tree as an RDF schema graph, then generate SHACL and OWL from it with SPARQL CONSTRUCT rules, starting with the simplest mappings (containers and leaves). The XPath translator stays in Python.</p>
+        <p class="done">Done when the rule-built outputs are graph-isomorphic to the Python-built ones for the same input.</p>
+      </div></li>
+      <li><div>
+        <h3>Optional: shared-name domains</h3>
+        <p>Prototype option 4 on the branch and measure what changes in the ABox and README queries, to support the decision.</p>
+        <p class="done">Done when the cost of the change is written down, whatever is decided.</p>
+      </div></li>
+    </ol>
+  </section>
+
+  <section id="prompts">
+    <h2>Opening prompts for the new project</h2>
+    <div class="prompts">
+      <div class="prompt"><span class="eyebrow">First session</span>Read CLAUDE.md, README.md and tests/README.md, run the full suite to confirm the baseline, then do stage 1 of study_notes/yang4owl-pipeline-options.html: compare pyang's validated tree with the converter's output and explain each difference.</div>
+      <div class="prompt"><span class="eyebrow">After the spike</span>Replace GroupingResolver and the augment, refine, feature and deviation code with a walk over pyang's validated tree, keeping all 441 tests passing and the committed outputs graph-isomorphic.</div>
+    </div>
+  </section>
+
+  <section id="files">
+    <h2>Where to look</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Path</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td><code>yang4owl.py</code></td><td>The whole converter; Steps 1–14 in <code>YANGToOWL.convert()</code></td></tr>
+          <tr><td><code>tests/test_yang_to_tbox.py</code></td><td>The independent RFC 7950 walk over pyang's <code>i_children</code>: the model for option 3</td></tr>
+          <tr><td><code>tests/conftest.py</code></td><td><code>OUTPUTS</code> (exact converter arguments for the five committed outputs) and the <code>archived</code> fixture</td></tr>
+          <tr><td><code>tests/fixtures/yang/layer1-fixtures/</code></td><td>Synthetic modules for RFC 7950 statements the real models don't use</td></tr>
+          <tr><td><code>yang/&lt;folder&gt;/archive/</code></td><td>Archived VPN models, still converted by the tests as a regression set</td></tr>
+          <tr><td><code>output/</code></td><td>Committed TBox, SHACL and HTML outputs the suite reproduces</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>Generated from a review of the converter at commit 76824b5. The line counts are approximate, from the layout of <code>yang4owl.py</code> at that commit.</footer>
+</main>
+
+<script>
+document.querySelectorAll("button[data-copy]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var el = document.getElementById(btn.dataset.copy);
+    var text = el.innerText;
+    function selectIt() {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = "Selected";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = "Copied"; }, selectIt);
+    } else { selectIt(); }
+    setTimeout(function () { btn.textContent = "Copy"; }, 2000);
+  });
+});
+</script>
