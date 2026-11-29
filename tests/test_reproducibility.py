@@ -3,6 +3,8 @@ import re
 
 import pytest
 import rdflib
+from rdflib import BNode
+from rdflib.namespace import RDFS
 from rdflib.compare import graph_diff, to_isomorphic
 
 from conftest import OUTPUTS
@@ -31,6 +33,18 @@ def test_simap_ontology_copy_matches_topology():
     a = rdflib.Graph().parse(REPO / "output" / "simap-ontology-python.ttl")
     b = rdflib.Graph().parse(REPO / "output" / "ietf-simap-topology-04-python2.ttl")
     assert to_isomorphic(a) == to_isomorphic(b)
+
+
+def test_combined_simap_is_union_of_simap_modules(generated):
+    """README: the combined SIMAP TBox is the union of the topology and features TBoxes (non-blank triples),
+    except the generated sharedDomain: superclass comments, which count the classes of both modules."""
+    def triples(name):
+        g = rdflib.Graph().parse(generated[name][0])
+        return {t for t in g if not any(isinstance(x, BNode) for x in t)
+                and not (t[1] == RDFS.comment and "/shared-domain/" in str(t[0]))}
+    union = triples("simap-topology") | triples("simap-features")
+    combined = triples("simap")
+    assert combined == union, (sorted(combined - union)[:5], sorted(union - combined)[:5])
 
 
 def test_readme_current_outputs_counts(generated):

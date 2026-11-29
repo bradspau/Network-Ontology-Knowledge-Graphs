@@ -23,6 +23,7 @@ OUTPUTS = {
                          "ietf-network-topology@2018-02-26-python2", "ietf-network-topology@2018-02-26"),
     "simap-topology": (["--only", "ietf-simap-topology.yang"], "ietf-simap-topology-04-python2", "ietf-simap-topology-04"),
     "simap-features": (["--only", "ietf-simap-features.yang"], "ietf-simap-features-01-python2", "ietf-simap-features-01"),
+    "simap": (["--only", "ietf-simap-topology.yang", "ietf-simap-features.yang"], "ietf-simap-python2", "ietf-simap"),
 }
 
 

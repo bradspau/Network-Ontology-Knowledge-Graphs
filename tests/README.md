@@ -1,7 +1,7 @@
 # yang4owl conformance tests
 
 Checks that the YANG → OWL/SHACL conversion and the ABox stay correct. The converter runs once per
-session into a temporary directory (nothing is written to `output/`), producing the four committed outputs. The archived models (`yang/*/archive/`) are converted too (`archived` fixture), from a temporary root, because they exercise converter features the active models don't.
+session into a temporary directory (nothing is written to `output/`), producing the five committed outputs. The archived models (`yang/*/archive/`) are converted too (`archived` fixture), from a temporary root, because they exercise converter features the active models don't.
 
 ```bash
 source venv/bin/activate && pip install -r requirements-dev.txt
@@ -12,7 +12,7 @@ python -m pytest tests -k "not behaviour and not readme"   # quicker structural 
 | File | What it guards |
 |---|---|
 | `test_yang_sources.py` | every import resolves, file name = module name, no module in two folders, layering rule, pyang has no errors, hand-corrected modules keep their header |
-| `test_reproducibility.py` | committed `output/*.ttl` / `*.shacl` are reproduced (compared as RDF graphs), SIMAP copy matches, README "Current outputs" counts, clean conversion log |
+| `test_reproducibility.py` | committed `output/*.ttl` / `*.shacl` are reproduced (compared as RDF graphs), SIMAP copy matches, combined SIMAP = union of the two SIMAP TBoxes, README "Current outputs" counts, clean conversion log |
 | `test_tbox_integrity.py` | no undefined refs (partial TBoxes: only the 3 inventory classes the overlay links to), no Object+Datatype properties, one domain/range per property (generated superclasses), one unit, declared annotation terms, identities typed with their base, cable roles, deprecation / state flags on shared properties, augments in the right tree with provenance, no global `owl:hasKey` on nested lists, described notifications |
 | `test_yang_to_tbox.py` | against pyang: identities, every data node, scalar ranges = resolved YANG types, leafref targets, state flags = effective config, a shape per typedef, mandatory containers and choices = an independent RFC 7950 walk (on the ontology's models and the archived VPN models) |
 | `test_shacl_integrity.py` | per-class property shapes without conflicts, anchored patterns, no dangling refs, no invalid must/when triples, all must/when translated, SPARQL parses and names existing terms, key shapes use real properties, per-parent key uniqueness, every NodeShape loads in pyshacl |
