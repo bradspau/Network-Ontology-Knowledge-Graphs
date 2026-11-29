@@ -21,6 +21,7 @@ python -m pytest tests -k "not behaviour and not readme"   # quicker structural 
 | `test_abox_conformance.py` | ABox uses only declared terms, values match property kinds, identityref values valid, must/when and key uniqueness hold, the layer-2 data fully conforms |
 | `test_layers.py` | each `--layer 1`..`4` run: clean log, same layer≤N modules as combined, no higher-layer terms, no undefined refs, terms/subclass axioms a subset of combined, SHACL refs resolve and load, ABox must/when and keys hold, layer-2 data conforms; the top layer reproduces the `--layer all` graphs |
 | `test_readme.py` | README SPARQL examples give their documented results |
+| `test_rfc7950_types.py` | RFC 7950 type restrictions on the synthetic `facets-test.yang`: typedef-chain ranges/lengths with `min`/`max` and several intervals, `invert-match`, `decimal64` fraction-digits, `bits` (incl. YANG 1.1 restriction), `binary` octet length, union members; `YangFacets` unit tests |
 | `test_fixture_modules.py` | units inheritance and must comparisons on `fixtures/yang` |
 | `test_lint.py` | pyflakes |
 

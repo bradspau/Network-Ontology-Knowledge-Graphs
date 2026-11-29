@@ -54,6 +54,7 @@ import sys
 import argparse
 from pathlib import Path
 from typing import Dict, List, Optional, Any, Set, Tuple
+from decimal import Decimal
 import logging
 import re
 import shutil
@@ -114,71 +115,97 @@ def extract_module_name(filename: str) -> str:
     return name
 
 
-class YANGConstraintExtractor:
-    def __init__(self):
-        self.constraints_found = 0
-        self.typedef_usage = {}
+class YangFacets:
+    """RFC 7950 type restrictions as value sets, independent of rdflib/pyang statement plumbing.
 
-    def extract_constraints(self, type_stmt: Any) -> Dict[str, Any]:
-        constraints = {}
-        if not hasattr(type_stmt, 'substmts'):
-            return constraints
-        for sub in type_stmt.substmts:
-            if not hasattr(sub, 'keyword'):
-                continue
-            keyword = sub.keyword
-            if keyword == 'range':
-                constraints['range'] = self._parse_range(sub.arg if hasattr(sub, 'arg') else '')
-                self.constraints_found += 1
-            elif keyword == 'pattern':
-                if 'patterns' not in constraints:
-                    constraints['patterns'] = []
-                constraints['patterns'].append(sub.arg if hasattr(sub, 'arg') else '')
-                self.constraints_found += 1
-            elif keyword == 'length':
-                constraints['length'] = self._parse_length(sub.arg if hasattr(sub, 'arg') else '')
-                self.constraints_found += 1
-            elif keyword == 'type':
-                base_constraints = self.extract_constraints(sub)
-                if base_constraints:
-                    constraints.update(base_constraints)
-        return constraints
+    Ranges (9.2.4) and lengths (9.4.4) are '|'-separated parts, each a single value or 'lo..hi', where
+    'min'/'max' stand for the lowest/highest value allowed by the type being restricted. Restrictions on
+    derived types narrow their base (7.3.4), so a value must satisfy every level of a typedef chain: the
+    effective set is the intersection of every level's intervals."""
 
-    def _parse_range(self, range_str: str) -> Dict[str, Any]:
-        result = {}
-        if not range_str: return result
-        ranges = range_str.split('|')
-        for r in ranges:
-            r = r.strip()
-            if '..' in r:
-                parts = r.split('..')
-                if len(parts) == 2:
-                    try:
-                        min_val = int(parts[0].strip())
-                        max_val = int(parts[1].strip())
-                        if 'min' not in result or min_val < result['min']: result['min'] = min_val
-                        if 'max' not in result or max_val > result['max']: result['max'] = max_val
-                    except ValueError:
-                        pass
-        return result
+    INT_BOUNDS = {
+        'int8': (-2**7, 2**7 - 1), 'int16': (-2**15, 2**15 - 1), 'int32': (-2**31, 2**31 - 1),
+        'int64': (-2**63, 2**63 - 1), 'uint8': (0, 2**8 - 1), 'uint16': (0, 2**16 - 1),
+        'uint32': (0, 2**32 - 1), 'uint64': (0, 2**64 - 1),
+    }
+    LENGTH_BOUNDS = (0, 2**64 - 1)
+    B64 = "[A-Za-z0-9+/]"
 
-    def _parse_length(self, length_str: str) -> Dict[str, Any]:
-        result = {}
-        if not length_str: return result
-        ranges = length_str.split('|')
-        for r in ranges:
-            r = r.strip()
-            if '..' in r:
-                parts = r.split('..')
-                if len(parts) == 2:
-                    try:
-                        min_len = int(parts[0].strip())
-                        max_len = int(parts[1].strip())
-                        if 'minLength' not in result or min_len < result['minLength']: result['minLength'] = min_len
-                        if 'maxLength' not in result or max_len > result['maxLength']: result['maxLength'] = max_len
-                    except ValueError:
-                        pass
-        return result
+    @classmethod
+    def value_bounds(cls, builtin: str, fraction_digits: Optional[int] = None):
+        """(lo, hi) of a numeric built-in type; decimal64 depends on fraction-digits (9.3.4)."""
+        if builtin in cls.INT_BOUNDS:
+            return cls.INT_BOUNDS[builtin]
+        if builtin == 'decimal64' and fraction_digits:
+            return (Decimal(-2**63).scaleb(-fraction_digits), Decimal(2**63 - 1).scaleb(-fraction_digits))
+        return None
+
+    @staticmethod
+    def parse_intervals(arg: str, bounds, decimal: bool = False) -> List[Tuple[Any, Any]]:
+        """'1..4 | 10 | 20..max' -> [(1, 4), (10, 10), (20, hi)]. Raises ValueError on bad syntax."""
+        def num(tok: str):
+            tok = tok.strip()
+            if tok in ('min', 'max'):
+                if bounds is None:
+                    raise ValueError(f"'{tok}' without known type bounds")
+                return bounds[0] if tok == 'min' else bounds[1]
+            return Decimal(tok) if decimal else int(tok)
+        out = []
+        for part in arg.split('|'):
+            lo, sep, hi = part.partition('..')
+            a = num(lo)
+            b = num(hi) if sep else a
+            if a > b:
+                raise ValueError(f"empty interval '{part.strip()}'")
+            out.append((a, b))
+        return out
+
+    @staticmethod
+    def intersect(a: List[Tuple[Any, Any]], b: List[Tuple[Any, Any]]) -> List[Tuple[Any, Any]]:
+        out = [(max(x0, y0), min(x1, y1)) for x0, x1 in a for y0, y1 in b if max(x0, y0) <= min(x1, y1)]
+        return sorted(out)
+
+    @staticmethod
+    def xsd_escape(name: str) -> str:
+        return re.sub(r"([.\-+*?^$\\|()\[\]{}])", r"\\\1", name)
+
+    @classmethod
+    def fraction_digits_pattern(cls, n: int) -> str:
+        """Lexical decimals with at most n significant fraction digits (trailing zeros allowed: 1.50 == 1.5)."""
+        return rf"[+\-]?(?:[0-9]+(?:\.[0-9]{{0,{n}}}0*)?|\.[0-9]{{1,{n}}}0*)"
+
+    @classmethod
+    def bits_pattern(cls, names: List[str]) -> str:
+        """A bits value: space-separated bit names (9.7.2), possibly empty."""
+        alt = "|".join(cls.xsd_escape(n) for n in names)
+        return rf"(?:(?:{alt})(?: +(?:{alt}))*)?"
+
+    @staticmethod
+    def bits_duplicate_pattern() -> str:
+        """Matches a bits value naming the same bit twice (a bits value is a set)."""
+        return r"(?:.* )?([^ ]+) (?:.* )?\1(?: .*)?"
+
+    @classmethod
+    def binary_length_pattern(cls, intervals: List[Tuple[int, int]]) -> str:
+        """base64 (RFC 4648, no whitespace) whose decoded length in octets lies in one of the intervals
+        (9.8.1: the length of a binary is its number of octets). n octets = 3 g + r encode as g full
+        4-character groups plus a tail: r=1 'xx==', r=2 'xxx='."""
+        g4 = f"(?:{cls.B64}{{4}})"
+        tails = {0: "", 1: f"{cls.B64}{{2}}==", 2: f"{cls.B64}{{3}}="}
+        alts = []
+        for lo, hi in intervals:
+            for r, tail in tails.items():
+                gmin = max(0, -(-(lo - r) // 3))
+                if hi >= cls.LENGTH_BOUNDS[1]:
+                    q = f"{{{gmin},}}"
+                else:
+                    gmax = (hi - r) // 3
+                    if gmax < gmin or hi < r:
+                        continue
+                    q = f"{{{gmin},{gmax}}}"
+                alts.append(f"{g4}{q}{tail}")
+        return "|".join(alts) if alts else "(?!)"
+
 
 class XPathToSparql:
     """Translate the subset of YANG must/when XPath that maps onto the flattened graph into a SPARQL
@@ -363,7 +390,7 @@ class XPathToSparql:
 
 class YANGTypeResolver:
     BUILTIN_TYPES = {
-        'binary': XSD.hexBinary, 'bits': RDFS.Literal, 'boolean': XSD.boolean,
+        'binary': XSD.base64Binary, 'bits': RDFS.Literal, 'boolean': XSD.boolean,
         'decimal64': XSD.decimal, 'empty': XSD.boolean, 'enumeration': RDFS.Literal,
         'int8': XSD.byte, 'int16': XSD.short, 'int32': XSD.int, 'int64': XSD.long,
         'string': XSD.string, 'uint8': XSD.unsignedByte, 'uint16': XSD.unsignedShort,
@@ -375,7 +402,6 @@ class YANGTypeResolver:
 
     def __init__(self):
         self.typedefs: Dict[str, Any] = {}
-        self.constraint_extractor = YANGConstraintExtractor()
 
     def register_typedef(self, module_name: str, name: str, typedef: Any) -> None:
         self.typedefs[f"{module_name}:{name}"] = typedef
@@ -789,31 +815,6 @@ class YANGToOWL:
 
     def _is_enumeration_type(self, type_stmt: Any) -> bool:
         return getattr(type_stmt, 'arg', None) == 'enumeration'
-
-    def _add_constraint_triples(self, uri: URIRef, constraints: Dict[str, Any]) -> None:
-        self.shacl_graph.add((uri, RDF.type, SH.PropertyShape))
-        
-        if 'range' in constraints and isinstance(constraints['range'], dict):
-            range_info = constraints['range']
-            if 'min' in range_info:
-                self.shacl_graph.add((uri, SH.minInclusive, Literal(range_info['min'])))
-                self.constraint_count += 1
-            if 'max' in range_info:
-                self.shacl_graph.add((uri, SH.maxInclusive, Literal(range_info['max'])))
-                self.constraint_count += 1
-        if 'length' in constraints and isinstance(constraints['length'], dict):
-            length_info = constraints['length']
-            if 'minLength' in length_info:
-                self.shacl_graph.add((uri, SH.minLength, Literal(length_info['minLength'])))
-                self.constraint_count += 1
-            if 'maxLength' in length_info:
-                self.shacl_graph.add((uri, SH.maxLength, Literal(length_info['maxLength'])))
-                self.constraint_count += 1
-        if 'patterns' in constraints and isinstance(constraints['patterns'], list):
-            for pattern in constraints['patterns']:
-                if pattern:
-                    self._add_pattern(uri, pattern)
-                    self.constraint_count += 1
 
     def _find_leaf_in(self, node: Any, name: str) -> Optional[Any]:
         """The leaf/leaf-list called `name` among the data children of node (through choice/case and
@@ -2227,20 +2228,10 @@ SELECT $this WHERE {{
             elif max_elements > 0:
                 self.shacl_graph.add((shape_uri, SH.maxCount, Literal(max_elements)))
 
-            # Apply String/Numeric Constraints (not for unions: member facets live in the sh:or members,
-            # and applying them all to the leaf would require a value to satisfy every member at once)
+            # range / length / pattern / fraction-digits / bits of the leaf's type and every typedef it
+            # derives from (not for unions: member facets live in the sh:or members).
             if resolved_type_stmt and not is_union:
-                extractor = YANGConstraintExtractor()
-                constraints = extractor.extract_constraints(resolved_type_stmt)
-                if 'range' in constraints and isinstance(constraints['range'], dict):
-                    if 'min' in constraints['range']: self.shacl_graph.add((shape_uri, SH.minInclusive, Literal(constraints['range']['min'])))
-                    if 'max' in constraints['range']: self.shacl_graph.add((shape_uri, SH.maxInclusive, Literal(constraints['range']['max'])))
-                if 'length' in constraints and isinstance(constraints['length'], dict):
-                    if 'minLength' in constraints['length']: self.shacl_graph.add((shape_uri, SH.minLength, Literal(constraints['length']['minLength'])))
-                    if 'maxLength' in constraints['length']: self.shacl_graph.add((shape_uri, SH.maxLength, Literal(constraints['length']['maxLength'])))
-                if 'patterns' in constraints and isinstance(constraints['patterns'], list):
-                    for pattern in constraints['patterns']:
-                        self._add_pattern(shape_uri, pattern)
+                self._add_facets(shape_uri, type_stmt)
 
             parent_node_shape = self._ensure_node_shape(parent_uri)
             self.shacl_graph.add((parent_node_shape, SH.property, shape_uri))
@@ -2589,16 +2580,118 @@ SELECT $this WHERE {{
         td = self.type_resolver.typedefs.get(f"{mod}:{name}")
         return (mod, name, td) if td is not None else None
 
+    YANG_BUILTINS = {'binary', 'bits', 'boolean', 'decimal64', 'empty', 'enumeration', 'identityref',
+                     'instance-identifier', 'int8', 'int16', 'int32', 'int64', 'leafref', 'string', 'union',
+                     'uint8', 'uint16', 'uint32', 'uint64'}
+
+    def _type_chain(self, type_stmt: Any) -> List[Any]:
+        """The type statements from a use down to its built-in type, following typedefs (7.3.4)."""
+        chain, t = [], type_stmt
+        while t is not None and len(chain) < 32:
+            chain.append(t)
+            if getattr(t, 'arg', None) in self.YANG_BUILTINS:
+                break
+            td = self._lookup_typedef(t)
+            t = td[2].search_one('type') if td else None
+        return chain
+
+    def _emit_intervals(self, shape: Any, ivs: List[Tuple[Any, Any]], natural, lo_p: URIRef, hi_p: URIRef) -> None:
+        """One interval -> lo_p/hi_p on the shape; several -> sh:or of one member per interval. Bounds equal
+        to the type's own limits are implied by the datatype and omitted."""
+        def put(target: Any, lo: Any, hi: Any) -> None:
+            if natural is None or lo != natural[0]:
+                self.shacl_graph.add((target, lo_p, Literal(lo)))
+            if natural is None or hi != natural[1]:
+                self.shacl_graph.add((target, hi_p, Literal(hi)))
+        if len(ivs) == 1:
+            put(shape, *ivs[0])
+            return
+        members = []
+        for lo, hi in ivs:
+            m = BNode()
+            put(m, lo, hi)
+            members.append(m)
+        self._add_rdf_list(shape, SH['or'], members)
+
+    def _add_facets(self, shape: Any, type_stmt: Any, own_only: bool = False) -> None:
+        """SHACL for the restrictions of a type: range (9.2.4), length (9.4.4; octets for binary, 9.8.1),
+        pattern incl. invert-match (9.4.5-6), decimal64 fraction-digits (9.3.4) and bits names (9.7).
+        A value must satisfy every level of the typedef chain; own_only restricts to the statement itself
+        (used where the typedef's own NodeShape is already referenced through sh:node)."""
+        chain = self._type_chain(type_stmt)
+        builtin = getattr(chain[-1], 'arg', None) if chain else None
+        if builtin not in self.YANG_BUILTINS:
+            builtin = None
+        levels = chain[:1] if own_only else chain
+        full = not own_only or len(chain) == 1     # the statement is (or reaches) the built-in itself
+        fd = None
+        for t in chain:
+            f = t.search_one('fraction-digits')
+            if f is not None:
+                fd = int(f.arg)
+        bounds = YangFacets.value_bounds(builtin, fd) if builtin else None
+        where = f"{getattr(type_stmt, 'arg', '?')} in {self._get_typedef_module(type_stmt)}"
+
+        def effective(keyword: str, natural, decimal: bool):
+            ivs = None
+            for t in levels:
+                r = t.search_one(keyword)
+                if r is None:
+                    continue
+                try:
+                    level = YangFacets.parse_intervals(r.arg, natural, decimal)
+                except (ValueError, ArithmeticError) as e:
+                    log.warning(f"  ⚠ {keyword} '{r.arg}' of type {where} not enforced: {e}")
+                    continue
+                ivs = level if ivs is None else YangFacets.intersect(ivs, level)
+            return ivs
+
+        # range
+        rng = effective('range', bounds, builtin == 'decimal64')
+        if builtin == 'decimal64' and bounds and full:
+            rng = YangFacets.intersect(rng or [bounds], [bounds])
+            self._emit_intervals(shape, rng, None, SH.minInclusive, SH.maxInclusive)
+        elif rng:
+            # explicit range bounds are always written: not every SHACL engine checks XSD value ranges
+            self._emit_intervals(shape, rng, None, SH.minInclusive, SH.maxInclusive)
+
+        # length (characters for string, octets for binary)
+        lng = effective('length', YangFacets.LENGTH_BOUNDS, False)
+        if lng:
+            if builtin == 'binary':
+                self._add_pattern(shape, YangFacets.binary_length_pattern(lng))
+            else:
+                self._emit_intervals(shape, lng, YangFacets.LENGTH_BOUNDS, SH.minLength, SH.maxLength)
+
+        # pattern(s): all must match; an invert-match pattern must not match
+        for t in levels:
+            for pat in t.search('pattern'):
+                mod = pat.search_one('modifier')
+                if mod is not None and mod.arg == 'invert-match':
+                    neg = BNode()
+                    self._add_pattern(neg, pat.arg)
+                    self.shacl_graph.add((shape, SH['not'], neg))
+                else:
+                    self._add_pattern(shape, pat.arg)
+
+        # decimal64: at most fraction-digits significant fraction digits
+        if builtin == 'decimal64' and fd and full:
+            self._add_pattern(shape, YangFacets.fraction_digits_pattern(fd))
+
+        # bits: a set of the bit names of the most derived level that lists them (9.7.5)
+        if builtin == 'bits':
+            for t in levels:
+                names = [b.arg for b in t.search('bit')]
+                if names:
+                    self._add_pattern(shape, YangFacets.bits_pattern(names))
+                    neg = BNode()
+                    self._add_pattern(neg, YangFacets.bits_duplicate_pattern())
+                    self.shacl_graph.add((shape, SH['not'], neg))
+                    break
+
     def _add_scalar_facets(self, shape: Any, type_stmt: Any) -> None:
-        """range / length / pattern given directly on a (non-union) type statement."""
-        c = YANGConstraintExtractor().extract_constraints(type_stmt)
-        r, ln = c.get('range') or {}, c.get('length') or {}
-        if 'min' in r: self.shacl_graph.add((shape, SH.minInclusive, Literal(r['min'])))
-        if 'max' in r: self.shacl_graph.add((shape, SH.maxInclusive, Literal(r['max'])))
-        if 'minLength' in ln: self.shacl_graph.add((shape, SH.minLength, Literal(ln['minLength'])))
-        if 'maxLength' in ln: self.shacl_graph.add((shape, SH.maxLength, Literal(ln['maxLength'])))
-        for p in c.get('patterns', []):
-            self._add_pattern(shape, p)
+        """Restrictions given directly on a (non-union) type statement."""
+        self._add_facets(shape, type_stmt, own_only=True)
 
     def _add_type_constraints(self, shape: Any, type_stmt: Any, module: str, in_union: bool = False) -> None:
         """SHACL constraints for a YANG type statement, added to shape (a NodeShape, PropertyShape or
@@ -2642,7 +2735,6 @@ SELECT $this WHERE {{
         self._add_scalar_facets(shape, type_stmt)
 
     def _create_shacl_typedef_shapes(self) -> None:
-        constraint_extractor = YANGConstraintExtractor()
         for module_name, module in self.resolver.modules.items():
             self.current_module_name = extract_module_name(module_name)
             if not hasattr(module, 'substmts'): continue
@@ -2675,7 +2767,6 @@ SELECT $this WHERE {{
                         self.typedef_restrictions[typedef_name] = shape_uri
                         continue
 
-                    constraints = constraint_extractor.extract_constraints(stmt)
                     self.shacl_graph.add((shape_uri, RDF.type, SH.NodeShape))
                     self.shacl_graph.add((shape_uri, RDFS.label, Literal(typedef_name)))
 
@@ -2694,18 +2785,7 @@ SELECT $this WHERE {{
                         self.shacl_graph.add((shape_uri, SH['class'], base_type))
                         self.shacl_graph.add((shape_uri, SH.nodeKind, SH.IRI))
 
-                    if constraints:
-                        if 'patterns' in constraints:
-                            for pattern in constraints['patterns']:
-                                self._add_pattern(shape_uri, pattern)
-                        if 'length' in constraints:
-                            l = constraints['length']
-                            if 'minLength' in l: self.shacl_graph.add((shape_uri, SH.minLength, Literal(l['minLength'])))
-                            if 'maxLength' in l: self.shacl_graph.add((shape_uri, SH.maxLength, Literal(l['maxLength'])))
-                        if 'range' in constraints:
-                            r = constraints['range']
-                            if 'min' in r: self.shacl_graph.add((shape_uri, SH.minInclusive, Literal(r['min'])))
-                            if 'max' in r: self.shacl_graph.add((shape_uri, SH.maxInclusive, Literal(r['max'])))
+                    self._add_facets(shape_uri, base_stmt)
                     self.typedef_restrictions[typedef_name] = shape_uri
 
     def _process_enumerations(self) -> None:

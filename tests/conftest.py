@@ -6,6 +6,7 @@ sources, the committed outputs, the ABox in data-sets/ and the README.
 
 Run from the repository root:  venv/bin/python -m pytest tests
 """
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -93,3 +94,23 @@ def yang_ctx():
 @pytest.fixture(scope="session")
 def shape_targets(shacl):
     return sorted(set(shacl.objects(None, SH.targetClass)), key=str)
+
+
+FIXTURES = REPO / "tests" / "fixtures" / "yang"
+
+
+@pytest.fixture(scope="session")
+def fixture_root(tmp_path_factory):
+    """A layered yang root: the fixture modules (tests/fixtures/yang) plus the common modules they import."""
+    root = tmp_path_factory.mktemp("yang-root")
+    (root / "common").mkdir()
+    for name in ("ietf-routing-types@2017-12-04.yang", "ietf-yang-types@2013-07-15.yang", "ietf-inet-types@2013-07-15.yang"):
+        shutil.copy(REPO / "yang" / "common" / name, root / "common" / name)
+    shutil.copytree(FIXTURES / "layer1-fixtures", root / "layer1-fixtures")
+    return root
+
+
+def convert_fixture(fixture_root, out_dir, module):
+    """Convert one fixture module (+ imports); return (tbox, shacl) graphs."""
+    ttl, shacl, _ = run_converter(["--only", module], out_dir, module.split(".")[0], yang_root=fixture_root)
+    return rdflib.Graph().parse(ttl), rdflib.Graph().parse(shacl)

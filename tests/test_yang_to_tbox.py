@@ -11,7 +11,7 @@ from rdflib.namespace import OWL, RDF, RDFS, XSD
 
 from helpers import EX, PROV, pyang_walk
 
-XSD_OF = {"binary": XSD.hexBinary, "boolean": XSD.boolean, "decimal64": XSD.decimal, "empty": XSD.boolean,
+XSD_OF = {"binary": XSD.base64Binary, "boolean": XSD.boolean, "decimal64": XSD.decimal, "empty": XSD.boolean,
           "int8": XSD.byte, "int16": XSD.short, "int32": XSD.int, "int64": XSD.long, "string": XSD.string,
           "uint8": XSD.unsignedByte, "uint16": XSD.unsignedShort, "uint32": XSD.unsignedInt, "uint64": XSD.unsignedLong}
 SPECIAL = {"date-and-time": XSD.dateTime, "uri": XSD.anyURI}
