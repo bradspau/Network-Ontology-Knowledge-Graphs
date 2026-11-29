@@ -1,6 +1,7 @@
 """A partial --layer N run (common + layers 1..N) is a self-contained, consistent slice of the combined TBox."""
 import pytest
 import rdflib
+from rdflib.compare import graph_diff, to_isomorphic
 from rdflib.namespace import OWL, RDF, RDFS
 from rdflib.plugins.sparql import prepareQuery
 
@@ -9,7 +10,7 @@ from helpers import (BASE_URI, DATA_FILES, EX, REPO, SH, as_focus_query, load_sh
                      must_when_constraints, run_pyshacl, undefined_refs)
 
 LAYER_DIRS = sorted(d.name for d in (REPO / "yang").iterdir() if d.is_dir() and d.name.startswith("layer"))
-LAYERS = [1, 2, 3]
+LAYERS = list(range(1, len(LAYER_DIRS) + 1))
 
 
 @pytest.fixture(scope="module", params=LAYERS, ids=lambda n: f"layer{n}")
@@ -65,7 +66,7 @@ def test_covers_same_modules_as_combined(layer, lyr_tbox, tbox):
 def test_no_higher_layer_terms(layer, lyr_tbox):
     """No module that lives only in a layer above N contributes terms."""
     higher = module_names(excluded(layer[4])) - module_names(included(layer[4]))
-    assert higher
+    assert higher or layer[4] == LAYERS[-1]
     assert not sorted(higher & modules_in(lyr_tbox))
 
 
@@ -149,3 +150,12 @@ def test_layer2_data_conforms(lyr_tbox, lyr_shacl):
     data = rdflib.Graph().parse(REPO / "data-sets" / "layer2_network_service.ttls")
     results = run_pyshacl(data, load_shapes_for_pyshacl(lyr_shacl), lyr_tbox)
     assert not results, results[:10]
+
+
+def test_top_layer_reproduces_combined(generated, tmp_path):
+    """--layer <top> converts the same modules as --layer all, so it gives the same TBox and SHACL."""
+    ttl, shacl, _ = run_converter(["--layer", str(LAYERS[-1])], tmp_path, "top")
+    for mine, combined in ((ttl, generated["combined"][0]), (shacl, generated["combined"][1])):
+        _, only_mine, only_combined = graph_diff(to_isomorphic(rdflib.Graph().parse(mine)),
+                                                 to_isomorphic(rdflib.Graph().parse(combined)))
+        assert not (len(only_mine) or len(only_combined)), (mine.name, sorted(only_mine)[:5], sorted(only_combined)[:5])

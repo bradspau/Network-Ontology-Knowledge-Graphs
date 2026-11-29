@@ -19,7 +19,7 @@ python -m pytest tests -k "not behaviour and not readme"   # quicker structural 
 | `test_shacl_behaviour.py` | typedef unions/enums/patterns, identityref values, per-class datatypes and units, list keys, targeted must/when cases, and a generic check of every single-EXISTS must/when constraint |
 | `test_xpath_translator.py` | unit tests of `XPathToSparql` |
 | `test_abox_conformance.py` | ABox uses only declared terms, values match property kinds, identityref values valid, must/when and key uniqueness hold, the layer-2 data fully conforms |
-| `test_layers.py` | each `--layer 1`/`2`/`3` run: clean log, same layer≤N modules as combined, no higher-layer terms, no undefined refs, terms/subclass axioms a subset of combined, SHACL refs resolve and load, ABox must/when and keys hold, layer-2 data conforms |
+| `test_layers.py` | each `--layer 1`..`4` run: clean log, same layer≤N modules as combined, no higher-layer terms, no undefined refs, terms/subclass axioms a subset of combined, SHACL refs resolve and load, ABox must/when and keys hold, layer-2 data conforms; the top layer reproduces the `--layer all` graphs |
 | `test_readme.py` | README SPARQL examples give their documented results |
 | `test_fixture_modules.py` | units inheritance and must comparisons on `fixtures/yang` |
 | `test_lint.py` | pyflakes |
