@@ -255,7 +255,7 @@ python -m pytest tests -q</pre>
       </div></li>
       <li><div>
         <h3>Switch the front end</h3>
-        <p>Run <code>ctx.validate()</code> with the features and deviation modules, walk <code>i_children</code>, and delete the duplicate resolution code one piece at a time.</p>
+        <p>Set <code>ctx.features</code> and load the deviation modules, run <code>ctx.validate()</code>, then call <code>prune()</code> on each module: validation only marks nodes whose <code>if-feature</code> is false (<code>i_not_implemented</code>), and <code>prune()</code> removes them, as the <code>pyang</code> tool does. Walk <code>i_children</code> and delete the duplicate resolution code one piece at a time.</p>
         <p class="done">Done when all 441 tests pass and the five committed outputs are reproduced as graphs, with the converter noticeably shorter.</p>
       </div></li>
       <li><div>
