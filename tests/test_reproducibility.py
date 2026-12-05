@@ -104,3 +104,26 @@ def test_committed_prefixes_are_reproduced(generated, name, ext):
     base = OUTPUTS[name][1]
     fresh = generated[name][0 if ext == "ttl" else 1]
     assert _base_prefixes(REPO / "output" / f"{base}.{ext}") == _base_prefixes(fresh)
+
+
+@pytest.mark.parametrize("name", OUTPUTS)
+def test_auto_prefixes_have_no_counters(generated, name):
+    """Colliding namespaces are named by the path segment that tells them apart, never by a number."""
+    for path in generated[name][:2]:
+        numbered = [p for p in _base_prefixes(path) if re.search(r"[A-Za-z]\d+$", p)]
+        assert not numbered, f"{path.name}: {numbered}"
+
+
+def test_colliding_namespaces_get_path_qualified_prefixes(generated):
+    """Same last segment in two trees: qualified by the nearest ancestor where the paths differ."""
+    ttl, shacl, _ = generated["combined"]
+    p = {**_base_prefixes(ttl), **_base_prefixes(shacl)}
+    expected = {
+        "networkDestination": "ietf-network/networks/network/link/destination/",
+        "networkStateDestination": "ietf-network-state/networks/network/link/destination/",
+        "interfacesInterface": "ietf-interfaces/interfaces/interface/",
+        "linkInventoryMappingAttributes": "ietf-network/networks/network/link/inventory-mapping-attributes/",
+        "nodeInventoryMappingAttributes": "ietf-network/networks/network/node/inventory-mapping-attributes/",
+    }
+    for prefix, path in expected.items():
+        assert p.get(prefix) == f"{BASE_URI}/{path}", prefix

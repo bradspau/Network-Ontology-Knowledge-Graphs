@@ -12,7 +12,7 @@
 @prefix net: <http://www.huawei.com/ontology/ietf-network/networks/network/> .
 @prefix netLink: <http://www.huawei.com/ontology/ietf-network/networks/network/link/> .
 @prefix netNetworks: <http://www.huawei.com/ontology/ietf-network/networks/> .
-@prefix netwHi: <http://www.huawei.com/ontology/ietf-simap-features/networks-history/> .
+@prefix networksHistory: <http://www.huawei.com/ontology/ietf-simap-features/networks-history/> .
 @prefix nw: <http://www.huawei.com/ontology/ietf-network/> .
 @prefix nw-node: <http://www.huawei.com/ontology/ietf-network/networks/network/node/> .
 @prefix nw-tp: <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/> .
@@ -87,7 +87,7 @@ REQ-TOPO-ONLY or REQ-PROPERTIES.""" ;
 ex:file-id a owl:DatatypeProperty ;
     rdfs:label "file-id" ;
     ex:isStateData true ;
-    rdfs:domain netwHi:network-history ;
+    rdfs:domain networksHistory:network-history ;
     rdfs:range xsd:anyURI ;
     prov:wasDerivedFrom "st:networks-history?container/st:network-history?list/st:file-id?leaf" .
 
@@ -132,7 +132,7 @@ ex:has_network a owl:ObjectProperty ;
 ex:has_network-history a owl:ObjectProperty ;
     rdfs:label "has network-history" ;
     rdfs:domain ietfSiFe:networks-history ;
-    rdfs:range netwHi:network-history .
+    rdfs:range networksHistory:network-history .
 
 ex:has_node a owl:ObjectProperty ;
     rdfs:label "has node" ;
@@ -351,11 +351,11 @@ nw-tp:hasSupportingTerminationPoint a owl:ObjectProperty ;
     rdfs:range nw-tp:supporting-termination-point ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list/nt:termination-point?list/hasSupportingTerminationPoint" .
 
-netwHi:hasNetworkHistory a owl:ObjectProperty ;
+networksHistory:hasNetworkHistory a owl:ObjectProperty ;
     rdfs:label "hasNetworkHistory" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain ietfSiFe:networks-history ;
-    rdfs:range netwHi:network-history ;
+    rdfs:range networksHistory:network-history ;
     prov:wasDerivedFrom "st:networks-history?container/hasNetworkHistory" .
 
 ex:importsModule a owl:AnnotationProperty ;
@@ -747,7 +747,7 @@ netLink:supporting-link a owl:Class ;
     prov:wasAttributedTo modu:ietf-network-topology ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/nt:supporting-link?list" .
 
-netwHi:network-history a owl:Class ;
+networksHistory:network-history a owl:Class ;
     rdfs:label "network-history" ;
     ex:isStateData true ;
     rdfs:comment """Historical network. Snapshot is generated for each historical

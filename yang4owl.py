@@ -53,6 +53,7 @@ Date: 2026-06-14
 import sys
 import argparse
 from pathlib import Path
+from collections import defaultdict
 from typing import Dict, List, Optional, Any, Set, Tuple
 from decimal import Decimal
 import logging
@@ -4472,25 +4473,71 @@ SELECT $this WHERE {{
                 if ns not in registered:
                     missing.add(ns)
 
+        names = self._name_namespaces(sorted(missing))
         for ns in sorted(missing):
-            prefix = self._derive_prefix(ns)
             ns_obj = Namespace(ns)
             for gr in (self.graph, self.shacl_graph):
-                gr.bind(prefix, ns_obj, override=False)
+                gr.bind(names[ns], ns_obj, override=False)
 
         log.info(f"  Auto-bound {len(missing)} missing namespace prefixes")
 
-    def _derive_prefix(self, namespace_uri: str) -> str:
+    def _ns_parts(self, namespace_uri: str) -> List[str]:
         rel = namespace_uri[len(self.base_uri):].strip('/')
-        parts = [p for p in rel.split('/') if p]
+        return [p for p in rel.split('/') if p]
+
+    def _kind_suffix(self, parts: List[str]) -> str:
+        return self._KIND_SUFFIXES[parts[0]] if len(parts) == 2 and parts[0] in self._KIND_SUFFIXES else ''
+
+    def _short_prefix(self, parts: List[str]) -> str:
+        """Short form: 'termination-point-attributes' -> 'termPoAt' (+ kind suffix)."""
         if not parts:
-            return self._unique_prefix('p')
-        last = parts[-1]
-        words = last.split('-')
+            return 'p'
+        words = parts[-1].split('-')
         abbrev = words[0][:4] + ''.join(w[:2].capitalize() for w in words[1:])
-        if len(parts) == 2 and parts[0] in self._KIND_SUFFIXES:
-            abbrev += self._KIND_SUFFIXES[parts[0]]
-        return self._unique_prefix(abbrev or 'p')
+        return (abbrev + self._kind_suffix(parts)) or 'p'
+
+    @staticmethod
+    def _camel(segment: str, is_module: bool = False) -> str:
+        """'l2-link-attributes' -> 'l2LinkAttributes'; module segments drop a leading 'ietf-'."""
+        words = [w for w in segment.split('-') if w]
+        if is_module and len(words) > 1 and words[0] == 'ietf':
+            words = words[1:]
+        name = words[0] + ''.join(w[:1].upper() + w[1:] for w in words[1:]) if words else 'p'
+        return name if name[:1].isalpha() else 'p' + name
+
+    def _name_namespaces(self, namespaces: List[str]) -> Dict[str, str]:
+        """Prefix for each namespace. A namespace whose short form is unique keeps it; namespaces whose
+        short forms collide (with each other or a curated prefix) are named in full: by their last
+        segment, and where that is shared, qualified by the nearest ancestor segment that differs
+        ('networkDestination' / 'networkStateDestination'). A counter is only the last resort."""
+        parts = {ns: self._ns_parts(ns) for ns in namespaces}
+        groups: Dict[str, List[str]] = defaultdict(list)
+        for ns in namespaces:
+            groups[self._short_prefix(parts[ns])].append(ns)
+
+        names: Dict[str, str] = {}
+        for short in sorted(groups):
+            members = groups[short]
+            if len(members) == 1 and short not in self._used_auto_prefixes:
+                names[members[0]] = self._unique_prefix(short)
+                continue
+            for ns in members:
+                names[ns] = self._unique_prefix(self._qualified_prefix(parts[ns], [parts[o] for o in members if o != ns]))
+        return names
+
+    def _qualified_prefix(self, parts: List[str], others: List[List[str]]) -> str:
+        if not parts:
+            return 'p'
+        full = lambda ps: self._camel(ps[-1], is_module=len(ps) == 1) + self._kind_suffix(ps)
+        last = full(parts)
+        rivals = [o for o in others if o and full(o) == last]
+        for k in range(1, len(parts)):
+            seg = parts[-1 - k]
+            if all(len(r) <= k or r[-1 - k] != seg for r in rivals):
+                if not rivals:
+                    return last
+                return self._camel(seg, is_module=(k == len(parts) - 1)) + last[:1].upper() + last[1:]
+        return last
 
     def _unique_prefix(self, candidate: str) -> str:
         if candidate not in self._used_auto_prefixes:

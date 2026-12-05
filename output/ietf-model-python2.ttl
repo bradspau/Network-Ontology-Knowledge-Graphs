@@ -39,12 +39,10 @@
 @prefix ietfNeToStGrp: <http://www.huawei.com/ontology/grouping/ietf-network-topology-state/> .
 @prefix inetIpVer: <http://www.huawei.com/ontology/types/ietf-inet-types/ip-version/> .
 @prefix inetTypes: <http://www.huawei.com/ontology/types/ietf-inet-types/> .
-@prefix inte: <http://www.huawei.com/ontology/ietf-interfaces/interfaces-state/interface/> .
-@prefix inte2: <http://www.huawei.com/ontology/ietf-interfaces/interfaces/> .
-@prefix inte3: <http://www.huawei.com/ontology/ietf-interfaces/interfaces/interface/> .
 @prefix inteSt: <http://www.huawei.com/ontology/ietf-interfaces/interfaces-state/> .
-@prefix l2TePoAt: <http://www.huawei.com/ontology/ietf-network-state/networks/network/node/termination-point/l2-termination-point-attributes/> .
-@prefix l2TePoAt2: <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/l2-termination-point-attributes/> .
+@prefix interfaces: <http://www.huawei.com/ontology/ietf-interfaces/interfaces/> .
+@prefix interfacesInterface: <http://www.huawei.com/ontology/ietf-interfaces/interfaces/interface/> .
+@prefix interfacesStateInterface: <http://www.huawei.com/ontology/ietf-interfaces/interfaces-state/interface/> .
 @prefix l2tDuplex: <http://www.huawei.com/ontology/types/ietf-l2-topology/duplex-mode/> .
 @prefix l2tEvent: <http://www.huawei.com/ontology/types/ietf-l2-topology/l2-network-event-type/> .
 @prefix l2tId: <http://www.huawei.com/ontology/identity/ietf-l2-topology/> .
@@ -60,6 +58,8 @@
 @prefix netPortBrk: <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/inventory-mapping-attributes/port-breakout/> .
 @prefix netw: <http://www.huawei.com/ontology/ietf-network-state/networks/> .
 @prefix netwTy: <http://www.huawei.com/ontology/ietf-network-state/networks/network/network-types/> .
+@prefix networkL2TerminationPointAttributes: <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/l2-termination-point-attributes/> .
+@prefix networkStateL2TerminationPointAttributes: <http://www.huawei.com/ontology/ietf-network-state/networks/network/node/termination-point/l2-termination-point-attributes/> .
 @prefix niLocLoc: <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/locations/location/> .
 @prefix niLocRack: <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/locations/racks/rack/> .
 @prefix niLocRacks: <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/locations/racks/> .
@@ -580,7 +580,7 @@ has been initialized, as described in RFC 2863.
 
 Changes in this leaf in the intended configuration are
 reflected in ifAdminStatus.""" ;
-    rdfs:domain inte2:interface ;
+    rdfs:domain interfaces:interface ;
     rdfs:range xsd:boolean ;
     prov:wasDerivedFrom "if:interfaces?container/if:interface?list/if:enabled?leaf" .
 
@@ -4230,25 +4230,25 @@ inteSt:hasInterface a owl:ObjectProperty ;
     rdfs:range inteSt:interface ;
     prov:wasDerivedFrom "if:interfaces-state?container/hasInterface" .
 
-inte:hasStatistics a owl:ObjectProperty ;
+interfacesStateInterface:hasStatistics a owl:ObjectProperty ;
     rdfs:label "hasStatistics" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain inteSt:interface ;
-    rdfs:range inte:statistics ;
+    rdfs:range interfacesStateInterface:statistics ;
     prov:wasDerivedFrom "if:interfaces-state?container/if:interface?list/hasStatistics" .
 
-inte2:hasInterface a owl:ObjectProperty ;
+interfaces:hasInterface a owl:ObjectProperty ;
     rdfs:label "hasInterface" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain ietfIn:interfaces ;
-    rdfs:range inte2:interface ;
+    rdfs:range interfaces:interface ;
     prov:wasDerivedFrom "if:interfaces?container/hasInterface" .
 
-inte3:hasStatistics a owl:ObjectProperty ;
+interfacesInterface:hasStatistics a owl:ObjectProperty ;
     rdfs:label "hasStatistics" ;
     rdfs:comment "Containment relation" ;
-    rdfs:domain inte2:interface ;
-    rdfs:range inte3:statistics ;
+    rdfs:domain interfaces:interface ;
+    rdfs:range interfacesInterface:statistics ;
     prov:wasDerivedFrom "if:interfaces?container/if:interface?list/hasStatistics" .
 
 cabChild:hasAEnd a owl:ObjectProperty ;
@@ -4566,11 +4566,11 @@ nw-s-tp:hasSupportingTerminationPoint a owl:ObjectProperty ;
     rdfs:range nw-s-tp:supporting-termination-point ;
     prov:wasDerivedFrom "nw-s:networks?container/nw-s:network?list/nw-s:node?list/nt-s:termination-point?list/hasSupportingTerminationPoint" .
 
-l2TePoAt:hasVxlan a owl:ObjectProperty ;
+networkStateL2TerminationPointAttributes:hasVxlan a owl:ObjectProperty ;
     rdfs:label "hasVxlan" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain nw-s-tp:l2-termination-point-attributes ;
-    rdfs:range l2TePoAt:vxlan ;
+    rdfs:range networkStateL2TerminationPointAttributes:vxlan ;
     prov:wasDerivedFrom "nw-s:networks?container/nw-s:network?list/nw-s:node?list/nt-s:termination-point?list/l2t:l2-termination-point-attributes?container/hasVxlan" .
 
 netNetworks:hasNetwork a owl:ObjectProperty ;
@@ -4720,11 +4720,11 @@ netPortBrk:hasBreakoutChannel a owl:ObjectProperty ;
     rdfs:range netPortBrk:breakout-channel ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list/nt:termination-point?list/nwit:inventory-mapping-attributes?container/nwit:port-breakout?container/hasBreakoutChannel" .
 
-l2TePoAt2:hasVxlan a owl:ObjectProperty ;
+networkL2TerminationPointAttributes:hasVxlan a owl:ObjectProperty ;
     rdfs:label "hasVxlan" ;
     rdfs:comment "Containment relation" ;
     rdfs:domain nw-tp:l2-termination-point-attributes ;
-    rdfs:range l2TePoAt2:vxlan ;
+    rdfs:range networkL2TerminationPointAttributes:vxlan ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list/nt:termination-point?list/l2t:l2-termination-point-attributes?container/hasVxlan" .
 
 paeEnergy:hasPowerEntry a owl:ObjectProperty ;
@@ -5099,7 +5099,7 @@ If this node is not configured, the value 'enabled' is
 operationally used by the server for interfaces that do
 not operate on top of any other interface (i.e., there are
 no 'lower-layer-if' entries), and 'disabled' otherwise.""" ;
-    rdfs:domain inte2:interface ;
+    rdfs:domain interfaces:interface ;
     rdfs:range ietfInTy:link-up-down-trap-enable ;
     prov:wasDerivedFrom "if:interfaces?container/if:interface?list/if:link-up-down-trap-enable?leaf" .
 
@@ -7091,7 +7091,7 @@ ietfIn:interfaces-state a owl:Class ;
     owl:deprecated true ;
     prov:wasDerivedFrom "if:interfaces-state?container" .
 
-inte:statistics a owl:Class ;
+interfacesStateInterface:statistics a owl:Class ;
     rdfs:label "statistics" ;
     ex:isStateData true ;
     rdfs:comment "A collection of interface-related statistics objects." ;
@@ -7112,7 +7112,7 @@ inte:statistics a owl:Class ;
     owl:deprecated true ;
     prov:wasDerivedFrom "if:interfaces-state?container/if:interface?list/if:statistics?container" .
 
-inte3:statistics a owl:Class ;
+interfacesInterface:statistics a owl:Class ;
     rdfs:label "statistics" ;
     ex:isStateData true ;
     rdfs:comment "A collection of interface-related statistics objects." ;
@@ -7302,7 +7302,7 @@ structure.""" ;
         sharedRange:node-ref ;
     prov:wasDerivedFrom "nw-s:networks?container/nw-s:network?list/nw-s:node?list/nw-s:supporting-node?list" .
 
-l2TePoAt:vxlan a owl:Class ;
+networkStateL2TerminationPointAttributes:vxlan a owl:Class ;
     rdfs:label "vxlan" ;
     ex:ifFeature "VXLAN" ;
     ex:isStateData true ;
@@ -7442,7 +7442,7 @@ structure.""" ;
         sharedRange:node-ref ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nw:node?list/nw:supporting-node?list" .
 
-l2TePoAt2:vxlan a owl:Class ;
+networkL2TerminationPointAttributes:vxlan a owl:Class ;
     rdfs:label "vxlan" ;
     ex:ifFeature "VXLAN" ;
     rdfs:comment "Conditional: exists when derived-from-or-self(../encapsulation-type, 'l2t:vxlan')",
@@ -8396,7 +8396,7 @@ nwiPassId:connected-device-type a owl:Class,
     rdfs:subClassOf sharedRange:device-type ;
     prov:wasDerivedFrom "nwi-passive:connected-device-type?identity" .
 
-inte2:interface a owl:Class ;
+interfaces:interface a owl:Class ;
     rdfs:label "interface" ;
     rdfs:comment """The list of interfaces on the device.
 
