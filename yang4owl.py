@@ -4438,30 +4438,28 @@ SELECT $this WHERE {{
 
         log.info(f"  Bound {bound // 2} curated ontology namespace prefixes")
 
-    _MODULE_ABBREVS: Dict[str, str] = {
-        'ietf-network-inventory': 'nwi', 'ietf-hardware': 'hw',
-        'ietf-network': 'net', 'ietf-network-topology': 'netTopo',
-        'ietf-l2vpn-ntw': 'l2nm', 'ietf-l2vpn-svc': 'l2svc',
-        'ietf-l2-topology': 'l2t', 'ietf-l2-topology-state': 'l2ts',
-        'ietf-ethernet-segment': 'l2es', 'ietf-ni-location': 'niLoc',
-        'ietf-geo-location': 'geo', 'iana-hardware': 'ianaHw',
-        'ietf-power-and-energy': 'pae', 'ietf-nwi-passive-inventory': 'nwiPass',
-        'grouping': 'grp', 'identity': 'id_', 'types': 'ty',
-        'typedef': 'td', 'notification': 'notif', 'shapes': 'shp',
+    # Namespaces <base>/<kind>/<module>/ get the kind as a suffix (ieeeDoTyGrp, ieeeDoTyId), so a module's
+    # grouping/identity/type namespaces are told apart by name rather than by a counter.
+    _KIND_SUFFIXES: Dict[str, str] = {
+        'grouping': 'Grp', 'identity': 'Id', 'types': 'Ty', 'typedef': 'Td',
+        'feature': 'Ft', 'notification': 'Notif', 'shapes': 'Shp', 'module': 'Mod',
     }
 
     def _autobind_missing_prefixes(self) -> None:
-        """Guarantee every URI in the graph serialises as prefix:localName (no full IRIs)."""
+        """Guarantee every URI in the graph serialises as prefix:localName (no full IRIs).
+
+        Namespaces are collected first and named in sorted order, so the same input always gives the
+        same prefix for the same namespace (set iteration order changes with the hash seed)."""
         registered: Dict[str, str] = {}
         for g in (self.graph, self.shacl_graph):
             for pfx, ns in g.namespaces():
                 registered[str(ns)] = str(pfx)
+        self._used_auto_prefixes.update(registered.values())
 
         base = self.base_uri.rstrip('/') + '/'
-        added = 0
+        missing: Set[str] = set()
         for g in (self.graph, self.shacl_graph):
-            terms = set(g.subjects()) | set(g.objects()) | set(g.predicates())
-            for term in terms:
+            for term in set(g.subjects()) | set(g.objects()) | set(g.predicates()):
                 if not isinstance(term, URIRef):
                     continue
                 uri_str = str(term)
@@ -4471,16 +4469,16 @@ SELECT $this WHERE {{
                 if slash_pos < len(base):
                     continue
                 ns = uri_str[:slash_pos + 1]
-                if ns in registered:
-                    continue
-                prefix = self._derive_prefix(ns)
-                ns_obj = Namespace(ns)
-                for gr in (self.graph, self.shacl_graph):
-                    gr.bind(prefix, ns_obj, override=False)
-                registered[ns] = prefix
-                added += 1
+                if ns not in registered:
+                    missing.add(ns)
 
-        log.info(f"  Auto-bound {added} missing namespace prefixes")
+        for ns in sorted(missing):
+            prefix = self._derive_prefix(ns)
+            ns_obj = Namespace(ns)
+            for gr in (self.graph, self.shacl_graph):
+                gr.bind(prefix, ns_obj, override=False)
+
+        log.info(f"  Auto-bound {len(missing)} missing namespace prefixes")
 
     def _derive_prefix(self, namespace_uri: str) -> str:
         rel = namespace_uri[len(self.base_uri):].strip('/')
@@ -4490,6 +4488,8 @@ SELECT $this WHERE {{
         last = parts[-1]
         words = last.split('-')
         abbrev = words[0][:4] + ''.join(w[:2].capitalize() for w in words[1:])
+        if len(parts) == 2 and parts[0] in self._KIND_SUFFIXES:
+            abbrev += self._KIND_SUFFIXES[parts[0]]
         return self._unique_prefix(abbrev or 'p')
 
     def _unique_prefix(self, candidate: str) -> str:

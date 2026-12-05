@@ -7,8 +7,8 @@ from rdflib import BNode
 from rdflib.namespace import RDFS
 from rdflib.compare import graph_diff, to_isomorphic
 
-from conftest import OUTPUTS
-from helpers import REPO
+from conftest import OUTPUTS, run_converter
+from helpers import BASE_URI, REPO
 
 
 def _diff_summary(a, b):
@@ -67,3 +67,40 @@ def test_conversion_log_is_clean(generated, name):
     assert not bad, "\n".join(bad[:20])
     m = re.search(r"Leafref unresolved: (\d+)", log)
     assert m and m.group(1) == "0", "unresolved leafrefs"
+
+
+def _base_prefixes(path):
+    """{prefix: namespace} declared in a Turtle file for namespaces under the base URI."""
+    return {line.split()[1][:-1]: line.split()[2].strip("<>")
+            for line in path.read_text().splitlines()
+            if line.startswith("@prefix ") and BASE_URI in line}
+
+
+def test_auto_prefixes_do_not_depend_on_hash_seed(tmp_path):
+    """Auto-bound prefixes are assigned in a fixed order, so a prefix means the same namespace in every run."""
+    seen = []
+    for seed in map(str, range(8)):  # seeds 0 and 5 used to give different orders
+        out = tmp_path / seed
+        out.mkdir()
+        ttl, shacl, _ = run_converter(["--only", "ieee802-dot1q-types.yang"], out, "m", env={"PYTHONHASHSEED": seed})
+        seen.append((_base_prefixes(ttl), _base_prefixes(shacl)))
+    assert all(s == seen[0] for s in seen), seen
+
+
+def test_kind_namespaces_get_kind_qualified_prefixes(tmp_path):
+    """A module's grouping/identity/types namespaces are told apart by name, not by a counter."""
+    ttl, _, _ = run_converter(["--only", "ieee802-dot1q-types.yang"], tmp_path, "m")
+    p = _base_prefixes(ttl)
+    assert p["ieeeDoTyGrp"] == f"{BASE_URI}/grouping/ieee802-dot1q-types/"
+    assert p["ieeeDoTyId"] == f"{BASE_URI}/identity/ieee802-dot1q-types/"
+    assert p["ieeeDoTyTy"] == f"{BASE_URI}/types/ieee802-dot1q-types/"
+    assert not any(re.fullmatch(r"ieeeDoTy\d*", k) for k in p)
+
+
+@pytest.mark.parametrize("name", OUTPUTS)
+@pytest.mark.parametrize("ext", ["ttl", "shacl"])
+def test_committed_prefixes_are_reproduced(generated, name, ext):
+    """Committed outputs declare the same prefixes the converter generates (prefixes are part of the text)."""
+    base = OUTPUTS[name][1]
+    fresh = generated[name][0 if ext == "ttl" else 1]
+    assert _base_prefixes(REPO / "output" / f"{base}.{ext}") == _base_prefixes(fresh)

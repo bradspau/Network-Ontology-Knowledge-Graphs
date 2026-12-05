@@ -6,6 +6,7 @@ sources, the committed outputs, the ABox in data-sets/ and the README.
 
 Run from the repository root:  venv/bin/python -m pytest tests
 """
+import os
 import shutil
 import subprocess
 import sys
@@ -27,14 +28,16 @@ OUTPUTS = {
 }
 
 
-def run_converter(args, out_dir: Path, basename: str, yang_root: Path = REPO / "yang", html: str = None):
+def run_converter(args, out_dir: Path, basename: str, yang_root: Path = REPO / "yang", html: str = None,
+                  env: dict = None):
     """Run yang4owl.py; return (ttl path, shacl path, combined stdout/stderr log)."""
     ttl = out_dir / f"{basename}.ttl"
     cmd = [sys.executable, str(REPO / "yang4owl.py"), "--yang-root", str(yang_root), *args,
            "--base-uri", BASE_URI, "--output", str(ttl)]
     if html:
         cmd += ["--html", str(out_dir / f"{html}.html")]
-    proc = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, timeout=900)
+    proc = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, timeout=900,
+                          env={**os.environ, **env} if env else None)
     log = proc.stdout + proc.stderr
     assert proc.returncode == 0, f"yang4owl.py failed ({' '.join(args)}):\n{log[-3000:]}"
     return ttl, ttl.with_suffix(".shacl"), log

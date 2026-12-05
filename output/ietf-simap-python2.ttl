@@ -4,10 +4,10 @@
 @prefix grpNet: <http://www.huawei.com/ontology/grouping/ietf-network/> .
 @prefix grpNetTop: <http://www.huawei.com/ontology/grouping/ietf-network-topology/> .
 @prefix ietfSiFe: <http://www.huawei.com/ontology/ietf-simap-features/> .
-@prefix ietfSiFe2: <http://www.huawei.com/ontology/identity/ietf-simap-features/> .
-@prefix ietfSiFe3: <http://www.huawei.com/ontology/grouping/ietf-simap-features/> .
-@prefix ietfSiTo: <http://www.huawei.com/ontology/identity/ietf-simap-topology/> .
-@prefix ietfSiTo2: <http://www.huawei.com/ontology/grouping/ietf-simap-topology/> .
+@prefix ietfSiFeGrp: <http://www.huawei.com/ontology/grouping/ietf-simap-features/> .
+@prefix ietfSiFeId: <http://www.huawei.com/ontology/identity/ietf-simap-features/> .
+@prefix ietfSiToGrp: <http://www.huawei.com/ontology/grouping/ietf-simap-topology/> .
+@prefix ietfSiToId: <http://www.huawei.com/ontology/identity/ietf-simap-topology/> .
 @prefix inetIpVer: <http://www.huawei.com/ontology/types/ietf-inet-types/ip-version/> .
 @prefix inetTypes: <http://www.huawei.com/ontology/types/ietf-inet-types/> .
 @prefix modu: <http://www.huawei.com/ontology/module/> .
@@ -241,59 +241,59 @@ nwiPassId:trunk-cable a owl:Class,
     ex:rolePriority 6 ;
     rdfs:comment "Pragmatic cable role (tier 6 in CABLE_RANK_MAP); refines YANG identity trunk." .
 
-ietfSiFe2:network-category-intended a ietfSiFe2:network-category,
+ietfSiFeId:network-category-intended a ietfSiFeId:network-category,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "network-category-intended" ;
     rdfs:comment """Intended topology, there is optionally 1 instance of
 intended network related to the live network
 instance""" ;
-    rdfs:subClassOf ietfSiFe2:network-category ;
+    rdfs:subClassOf ietfSiFeId:network-category ;
     prov:wasDerivedFrom "st:network-category-intended?identity" .
 
-ietfSiFe2:network-category-live a ietfSiFe2:network-category,
+ietfSiFeId:network-category-live a ietfSiFeId:network-category,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "network-category-live" ;
     rdfs:comment """Live topology, there is only 1 instance of the live
 network""" ;
-    rdfs:subClassOf ietfSiFe2:network-category ;
+    rdfs:subClassOf ietfSiFeId:network-category ;
     prov:wasDerivedFrom "st:network-category-live?identity" .
 
-ietfSiFe2:network-category-none a owl:Class,
+ietfSiFeId:network-category-none a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "network-category-none" ;
     rdfs:comment """This is used when endpoint selection identifies if
 live, potential or intended. This is the default""" ;
     prov:wasDerivedFrom "st:network-category-none?identity" .
 
-ietfSiFe2:network-category-potential a ietfSiFe2:network-category,
+ietfSiFeId:network-category-potential a ietfSiFeId:network-category,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "network-category-potential" ;
     rdfs:comment """Potential topology. There may be optionally one or
 multiple instances of the potential network,
 related to the current network""" ;
-    rdfs:subClassOf ietfSiFe2:network-category ;
+    rdfs:subClassOf ietfSiFeId:network-category ;
     prov:wasDerivedFrom "st:network-category-potential?identity" .
 
-ietfSiTo:link-direction-bi a ietfSiTo:link-direction,
+ietfSiToId:link-direction-bi a ietfSiToId:link-direction,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "link-direction-bi" ;
     rdfs:comment "Bidirectional link" ;
-    rdfs:subClassOf ietfSiTo:link-direction ;
+    rdfs:subClassOf ietfSiToId:link-direction ;
     prov:wasDerivedFrom "st:link-direction-bi?identity" .
 
-ietfSiTo:link-direction-uni a ietfSiTo:link-direction,
+ietfSiToId:link-direction-uni a ietfSiToId:link-direction,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "link-direction-uni" ;
     rdfs:comment "Unidirectional link" ;
-    rdfs:subClassOf ietfSiTo:link-direction ;
+    rdfs:subClassOf ietfSiToId:link-direction ;
     prov:wasDerivedFrom "st:link-direction-uni?identity" .
 
-ietfSiTo:link-type-hybrid a ietfSiTo:link-type,
+ietfSiToId:link-type-hybrid a ietfSiToId:link-type,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "link-type-hybrid" ;
@@ -313,55 +313,55 @@ solution to express a complex arrangement in abstraction without
 needing, for each instance, to lay out the detail. It also
 allows the client application to “understand” the effect
 without having to probe that detail.""" ;
-    rdfs:subClassOf ietfSiTo:link-type ;
+    rdfs:subClassOf ietfSiToId:link-type ;
     prov:wasDerivedFrom "st:link-type-hybrid?identity" .
 
-ietfSiTo:link-type-mp2mp a ietfSiTo:link-type,
+ietfSiToId:link-type-mp2mp a ietfSiToId:link-type,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "link-type-mp2mp" ;
     rdfs:comment "Multi-point to multi-point link" ;
-    rdfs:subClassOf ietfSiTo:link-type ;
+    rdfs:subClassOf ietfSiToId:link-type ;
     prov:wasDerivedFrom "st:link-type-mp2mp?identity" .
 
-ietfSiTo:link-type-p2mp a ietfSiTo:link-type,
+ietfSiToId:link-type-p2mp a ietfSiToId:link-type,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "link-type-p2mp" ;
     rdfs:comment "Point to multi-point link" ;
-    rdfs:subClassOf ietfSiTo:link-type ;
+    rdfs:subClassOf ietfSiToId:link-type ;
     prov:wasDerivedFrom "st:link-type-p2mp?identity" .
 
-ietfSiTo:link-type-p2p a ietfSiTo:link-type,
+ietfSiToId:link-type-p2p a ietfSiToId:link-type,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "link-type-p2p" ;
     rdfs:comment "Point to point link" ;
-    rdfs:subClassOf ietfSiTo:link-type ;
+    rdfs:subClassOf ietfSiToId:link-type ;
     prov:wasDerivedFrom "st:link-type-p2p?identity" .
 
-ietfSiTo:tp-direction-destination a ietfSiTo:tp-direction,
+ietfSiToId:tp-direction-destination a ietfSiToId:tp-direction,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "tp-direction-destination" ;
     rdfs:comment "TP is the destination tp in the link" ;
-    rdfs:subClassOf ietfSiTo:tp-direction ;
+    rdfs:subClassOf ietfSiToId:tp-direction ;
     prov:wasDerivedFrom "st:tp-direction-destination?identity" .
 
-ietfSiTo:tp-direction-source a ietfSiTo:tp-direction,
+ietfSiToId:tp-direction-source a ietfSiToId:tp-direction,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "tp-direction-source" ;
     rdfs:comment "TP is the source tp in the link" ;
-    rdfs:subClassOf ietfSiTo:tp-direction ;
+    rdfs:subClassOf ietfSiToId:tp-direction ;
     prov:wasDerivedFrom "st:tp-direction-source?identity" .
 
-ietfSiTo:tp-direction-symmetric a ietfSiTo:tp-direction,
+ietfSiToId:tp-direction-symmetric a ietfSiToId:tp-direction,
         owl:Class,
         owl:NamedIndividual ;
     rdfs:label "tp-direction-symmetric" ;
     rdfs:comment "TP in the bidirectional link" ;
-    rdfs:subClassOf ietfSiTo:tp-direction ;
+    rdfs:subClassOf ietfSiToId:tp-direction ;
     prov:wasDerivedFrom "st:tp-direction-symmetric?identity" .
 
 cab:a-end rdfs:subClassOf sharedDomain:device-ref,
@@ -519,7 +519,7 @@ direction information, either if not known or for backward
 compatible case.""" ;
     rdfs:domain net:link ;
     rdfs:isDefinedBy modu:ietf-simap-topology ;
-    rdfs:range ietfSiTo:link-direction ;
+    rdfs:range ietfSiToId:link-direction ;
     prov:wasAttributedTo modu:ietf-simap-topology ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/st:link-direction?leaf" .
 
@@ -557,7 +557,7 @@ supports the solution without the link type information,
 either if not known or for backward compatible case.""" ;
     rdfs:domain net:link ;
     rdfs:isDefinedBy modu:ietf-simap-topology ;
-    rdfs:range ietfSiTo:link-type ;
+    rdfs:range ietfSiToId:link-type ;
     prov:wasAttributedTo modu:ietf-simap-topology ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/st:link-type?leaf" .
 
@@ -600,7 +600,7 @@ ex:network-category a owl:ObjectProperty ;
 Default is live.""" ;
     rdfs:domain netNetworks:network ;
     rdfs:isDefinedBy modu:ietf-simap-features ;
-    rdfs:range ietfSiFe2:network-category ;
+    rdfs:range ietfSiFeId:network-category ;
     prov:wasAttributedTo modu:ietf-simap-features ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/st:network-category?leaf" .
 
@@ -708,7 +708,7 @@ ex:tp-direction a owl:ObjectProperty ;
     rdfs:comment "The direction of the point in the link" ;
     rdfs:domain netLink:tp ;
     rdfs:isDefinedBy modu:ietf-simap-topology ;
-    rdfs:range ietfSiTo:tp-direction ;
+    rdfs:range ietfSiToId:tp-direction ;
     prov:wasAttributedTo modu:ietf-simap-topology ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/st:tp?list/st:tp-direction?leaf" .
 
@@ -744,7 +744,7 @@ ex:tp-role a owl:ObjectProperty ;
 link-type spec.""" ;
     rdfs:domain netLink:tp ;
     rdfs:isDefinedBy modu:ietf-simap-topology ;
-    rdfs:range ietfSiTo:tp-role ;
+    rdfs:range ietfSiToId:tp-role ;
     prov:wasAttributedTo modu:ietf-simap-topology ;
     prov:wasDerivedFrom "nw:networks?container/nw:network?list/nt:link?list/st:tp?list/st:tp-role?leaf" .
 
@@ -787,7 +787,7 @@ ex:hasUpstreamDevice a owl:ObjectProperty ;
     rdfs:label "has upstream device" ;
     rdfs:comment "Materialised shortcut: device at Z-end of a cable -> device at A-end (upstream). Annotated via RDF-star with ex:viaCable and ex:cableRole. Enables: ?device ex:hasUpstreamDevice+ ?odf ." .
 
-ietfSiTo:tp-role a owl:Class,
+ietfSiToId:tp-role a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "tp-role" ;
     rdfs:comment """Base identity from which all tp roles in the link are
@@ -1015,14 +1015,14 @@ sharedRange:node-ref a owl:Class ;
 inetTypes:ip-version a owl:Class ;
     rdfs:label "ip-version" .
 
-ietfSiFe3:simap-common a owl:Class ;
+ietfSiFeGrp:simap-common a owl:Class ;
     rdfs:label "simap-common" ;
     rdfs:comment """A reusable set of optional extensions for network,
 
 node, termination point and link""",
         "Grouping definition: simap-common" .
 
-ietfSiTo2:simap-common a owl:Class ;
+ietfSiToGrp:simap-common a owl:Class ;
     rdfs:label "simap-common" ;
     rdfs:comment """A reusable set of optional extensions for network,
 node, termination point and link""",
@@ -1049,7 +1049,7 @@ sharedRange:network-ref a owl:Class ;
     rdfs:label "network-ref range" ;
     rdfs:comment "Generated superclass of the 3 classes that network-ref can point to; its single rdfs:range." .
 
-ietfSiTo:link-direction a owl:Class,
+ietfSiToId:link-direction a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "link-direction" ;
     rdfs:comment "Base identity for the directionality of the link" ;
@@ -1083,19 +1083,19 @@ sharedDomain:node-ref a owl:Class ;
     rdfs:label "node-ref domain" ;
     rdfs:comment "Generated superclass of the 5 classes that use node-ref; its single rdfs:domain." .
 
-ietfSiFe2:network-category a owl:Class,
+ietfSiFeId:network-category a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "network-category" ;
     rdfs:comment "Base identity for the network category" ;
     prov:wasDerivedFrom "st:network-category?identity" .
 
-ietfSiTo:tp-direction a owl:Class,
+ietfSiToId:tp-direction a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "tp-direction" ;
     rdfs:comment "Base identity for the directionality of the tp" ;
     prov:wasDerivedFrom "st:tp-direction?identity" .
 
-ietfSiTo:link-type a owl:Class,
+ietfSiToId:link-type a owl:Class,
         owl:NamedIndividual ;
     rdfs:label "link-type" ;
     rdfs:comment "Base identity for the internal structure of the link" ;
@@ -1111,8 +1111,8 @@ nw-node:termination-point a owl:Class ;
 Depending on the type of topology, a termination point
 could, for example, refer to a port or an interface.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
-    rdfs:subClassOf ietfSiFe3:simap-common,
-        ietfSiTo2:simap-common,
+    rdfs:subClassOf ietfSiFeGrp:simap-common,
+        ietfSiToGrp:simap-common,
         sharedDomain:description,
         sharedDomain:extension,
         sharedDomain:label,
@@ -1123,8 +1123,8 @@ could, for example, refer to a port or an interface.""" ;
 net:node a owl:Class ;
     rdfs:label "node" ;
     rdfs:comment "The inventory of nodes of this network." ;
-    rdfs:subClassOf ietfSiFe3:simap-common,
-        ietfSiTo2:simap-common,
+    rdfs:subClassOf ietfSiFeGrp:simap-common,
+        ietfSiToGrp:simap-common,
         sharedDomain:description,
         sharedDomain:extension,
         sharedDomain:label,
@@ -1144,8 +1144,8 @@ would always know to distinguish between links, every link
 is identified by a dedicated link identifier.  Note that a
 link models a point-to-point link, not a multipoint link.""" ;
     rdfs:isDefinedBy modu:ietf-network-topology ;
-    rdfs:subClassOf ietfSiFe3:simap-common,
-        ietfSiTo2:simap-common,
+    rdfs:subClassOf ietfSiFeGrp:simap-common,
+        ietfSiToGrp:simap-common,
         sharedDomain:description,
         sharedDomain:extension,
         sharedDomain:label,
@@ -1189,8 +1189,8 @@ netNetworks:network a owl:Class ;
 A network typically contains an inventory of nodes,
 topological information (augmented through the
 network-topology data model), and layering information.""" ;
-    rdfs:subClassOf ietfSiFe3:simap-common,
-        ietfSiTo2:simap-common,
+    rdfs:subClassOf ietfSiFeGrp:simap-common,
+        ietfSiToGrp:simap-common,
         sharedDomain:description,
         sharedDomain:extension,
         sharedDomain:label,

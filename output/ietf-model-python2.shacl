@@ -5,8 +5,8 @@
 @prefix cabChild: <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/child-cable/> .
 @prefix cabOptical: <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/optical-cable/> .
 @prefix cabZEnd: <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/z-end/> .
-@prefix dest: <http://www.huawei.com/ontology/ietf-network/networks/network/link/destination/> .
-@prefix dest2: <http://www.huawei.com/ontology/ietf-network-state/networks/network/link/destination/> .
+@prefix dest: <http://www.huawei.com/ontology/ietf-network-state/networks/network/link/destination/> .
+@prefix dest2: <http://www.huawei.com/ontology/ietf-network/networks/network/link/destination/> .
 @prefix ex: <http://www.huawei.com/ontology/> .
 @prefix geodSy: <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/locations/location/geo-location/reference-frame/geodetic-system/> .
 @prefix hw: <http://www.huawei.com/ontology/ietf-hardware/hardware/> .
@@ -23,35 +23,35 @@
 @prefix hwTypes: <http://www.huawei.com/ontology/types/ietf-hardware/> .
 @prefix hwUsageSt: <http://www.huawei.com/ontology/types/ietf-hardware/usage-state/> .
 @prefix ianaHw: <http://www.huawei.com/ontology/identity/iana-hardware/> .
-@prefix ieeeDoTy2: <http://www.huawei.com/ontology/identity/ieee802-dot1q-types/> .
-@prefix ieeeDoTy3: <http://www.huawei.com/ontology/types/ieee802-dot1q-types/> .
-@prefix ieeeDoTy4: <http://www.huawei.com/ontology/typedef/ieee802-dot1q-types/> .
-@prefix ietfHa2: <http://www.huawei.com/ontology/typedef/ietf-hardware/> .
-@prefix ietfIn: <http://www.huawei.com/ontology/types/ietf-interfaces/> .
-@prefix ietfIn3: <http://www.huawei.com/ontology/identity/ietf-interfaces/> .
-@prefix ietfIn4: <http://www.huawei.com/ontology/ietf-interfaces/> .
-@prefix ietfIn5: <http://www.huawei.com/ontology/typedef/ietf-interfaces/> .
-@prefix ietfInTy: <http://www.huawei.com/ontology/typedef/ietf-inet-types/> .
-@prefix ietfL2To2: <http://www.huawei.com/ontology/typedef/ietf-l2-topology/> .
-@prefix ietfNe: <http://www.huawei.com/ontology/typedef/ietf-network/> .
-@prefix ietfNeIn: <http://www.huawei.com/ontology/typedef/ietf-network-inventory/> .
-@prefix ietfNeSt2: <http://www.huawei.com/ontology/ietf-network-state/> .
-@prefix ietfNeTo: <http://www.huawei.com/ontology/typedef/ietf-network-topology/> .
-@prefix ietfNiLo: <http://www.huawei.com/ontology/typedef/ietf-ni-location/> .
-@prefix ietfPoAnEn: <http://www.huawei.com/ontology/typedef/ietf-power-and-energy/> .
-@prefix ietfYaTy: <http://www.huawei.com/ontology/typedef/ietf-yang-types/> .
+@prefix ieeeDoTyId: <http://www.huawei.com/ontology/identity/ieee802-dot1q-types/> .
+@prefix ieeeDoTyTd: <http://www.huawei.com/ontology/typedef/ieee802-dot1q-types/> .
+@prefix ieeeDoTyTy: <http://www.huawei.com/ontology/types/ieee802-dot1q-types/> .
+@prefix ietfHaTd: <http://www.huawei.com/ontology/typedef/ietf-hardware/> .
+@prefix ietfIn: <http://www.huawei.com/ontology/ietf-interfaces/> .
+@prefix ietfInId: <http://www.huawei.com/ontology/identity/ietf-interfaces/> .
+@prefix ietfInTd: <http://www.huawei.com/ontology/typedef/ietf-interfaces/> .
+@prefix ietfInTy: <http://www.huawei.com/ontology/types/ietf-interfaces/> .
+@prefix ietfInTyTd: <http://www.huawei.com/ontology/typedef/ietf-inet-types/> .
+@prefix ietfL2ToTd: <http://www.huawei.com/ontology/typedef/ietf-l2-topology/> .
+@prefix ietfNeInTd: <http://www.huawei.com/ontology/typedef/ietf-network-inventory/> .
+@prefix ietfNeSt: <http://www.huawei.com/ontology/ietf-network-state/> .
+@prefix ietfNeTd: <http://www.huawei.com/ontology/typedef/ietf-network/> .
+@prefix ietfNeToTd: <http://www.huawei.com/ontology/typedef/ietf-network-topology/> .
+@prefix ietfNiLoTd: <http://www.huawei.com/ontology/typedef/ietf-ni-location/> .
+@prefix ietfPoAnEnTd: <http://www.huawei.com/ontology/typedef/ietf-power-and-energy/> .
+@prefix ietfYaTyTd: <http://www.huawei.com/ontology/typedef/ietf-yang-types/> .
 @prefix inetIpVer: <http://www.huawei.com/ontology/types/ietf-inet-types/ip-version/> .
 @prefix inetTypes: <http://www.huawei.com/ontology/types/ietf-inet-types/> .
-@prefix inte: <http://www.huawei.com/ontology/ietf-interfaces/interfaces/interface/> .
+@prefix inte: <http://www.huawei.com/ontology/ietf-interfaces/interfaces-state/interface/> .
 @prefix inte2: <http://www.huawei.com/ontology/ietf-interfaces/interfaces/> .
-@prefix inte3: <http://www.huawei.com/ontology/ietf-interfaces/interfaces-state/interface/> .
+@prefix inte3: <http://www.huawei.com/ontology/ietf-interfaces/interfaces/interface/> .
 @prefix inteSt: <http://www.huawei.com/ontology/ietf-interfaces/interfaces-state/> .
-@prefix inveMaAt: <http://www.huawei.com/ontology/ietf-network/networks/network/node/inventory-mapping-attributes/> .
-@prefix inveMaAt2: <http://www.huawei.com/ontology/ietf-network/networks/network/link/inventory-mapping-attributes/> .
+@prefix inveMaAt: <http://www.huawei.com/ontology/ietf-network/networks/network/link/inventory-mapping-attributes/> .
+@prefix inveMaAt2: <http://www.huawei.com/ontology/ietf-network/networks/network/node/inventory-mapping-attributes/> .
 @prefix l2LiAt: <http://www.huawei.com/ontology/ietf-network-state/networks/network/link/l2-link-attributes/> .
 @prefix l2LiAt2: <http://www.huawei.com/ontology/ietf-network/networks/network/link/l2-link-attributes/> .
-@prefix l2NoAt: <http://www.huawei.com/ontology/ietf-network/networks/network/node/l2-node-attributes/> .
-@prefix l2NoAt2: <http://www.huawei.com/ontology/ietf-network-state/networks/network/node/l2-node-attributes/> .
+@prefix l2NoAt: <http://www.huawei.com/ontology/ietf-network-state/networks/network/node/l2-node-attributes/> .
+@prefix l2NoAt2: <http://www.huawei.com/ontology/ietf-network/networks/network/node/l2-node-attributes/> .
 @prefix l2TePoAt: <http://www.huawei.com/ontology/ietf-network-state/networks/network/node/termination-point/l2-termination-point-attributes/> .
 @prefix l2TePoAt2: <http://www.huawei.com/ontology/ietf-network/networks/network/node/termination-point/l2-termination-point-attributes/> .
 @prefix l2ToAt: <http://www.huawei.com/ontology/ietf-network-state/networks/network/l2-topology-attributes/> .
@@ -153,9 +153,9 @@ hwComp:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path ex:contains-child ],
         [ a sh:PropertyShape ;
-            sh:class hwComp:state ;
-            sh:nodeKind sh:IRI ;
-            sh:path hwComp:hasState ],
+            sh:maxCount 1 ;
+            sh:message "Leafref parent (require-instance false)" ;
+            sh:path ex:parent ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'name' is required" ;
@@ -166,9 +166,9 @@ hwComp:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path hwComp:hasSensorData ],
         [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "Leafref parent (require-instance false)" ;
-            sh:path ex:parent ],
+            sh:class hwComp:state ;
+            sh:nodeKind sh:IRI ;
+            sh:path hwComp:hasState ],
         hwComp:shape.alias,
         hwComp:shape.asset-id,
         hwComp:shape.class,
@@ -218,39 +218,39 @@ hw:shape a sh:NodeShape ;
         hw:shape.last-change ;
     sh:targetClass hwRoot:hardware .
 
-inte3:shape a sh:NodeShape ;
+inte:shape a sh:NodeShape ;
     rdfs:label "Shape for interface" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class inteSt:interface ;
-            sh:message "Leafref lower-layer-if must target an instance of interface" ;
+            sh:class inte:statistics ;
             sh:nodeKind sh:IRI ;
-            sh:path ex:lower-layer-if ],
-        [ a sh:PropertyShape ;
-            sh:class inte3:statistics ;
-            sh:nodeKind sh:IRI ;
-            sh:path inte3:hasStatistics ],
+            sh:path inte:hasStatistics ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'name' is required" ;
             sh:minCount 1 ;
             sh:path ex:name ],
         [ a sh:PropertyShape ;
-            sh:message "Container statistics holds mandatory nodes, so it must exist" ;
-            sh:minCount 1 ;
-            sh:path inte3:hasStatistics ],
+            sh:class inteSt:interface ;
+            sh:message "Leafref lower-layer-if must target an instance of interface" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:lower-layer-if ],
         [ a sh:PropertyShape ;
             sh:class inteSt:interface ;
             sh:message "Leafref higher-layer-if must target an instance of interface" ;
             sh:nodeKind sh:IRI ;
             sh:path ex:higher-layer-if ],
-        inte3:shape.admin-status,
-        inte3:shape.if-index,
-        inte3:shape.last-change,
-        inte3:shape.name,
-        inte3:shape.oper-status,
-        inte3:shape.phys-address,
-        inte3:shape.speed,
-        inte3:shape.type-ref ;
+        [ a sh:PropertyShape ;
+            sh:message "Container statistics holds mandatory nodes, so it must exist" ;
+            sh:minCount 1 ;
+            sh:path inte:hasStatistics ],
+        inte:shape.admin-status,
+        inte:shape.if-index,
+        inte:shape.last-change,
+        inte:shape.name,
+        inte:shape.oper-status,
+        inte:shape.phys-address,
+        inte:shape.speed,
+        inte:shape.type-ref ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list interface" ;
             sh:select """SELECT $this WHERE {
@@ -280,7 +280,7 @@ stat:shape a sh:NodeShape ;
         stat:shape.out-multicast-pkts,
         stat:shape.out-octets,
         stat:shape.out-unicast-pkts ;
-    sh:targetClass inte3:statistics .
+    sh:targetClass inte:statistics .
 
 inteSt:shape a sh:NodeShape ;
     rdfs:label "Shape for interfaces-state" ;
@@ -288,44 +288,44 @@ inteSt:shape a sh:NodeShape ;
             sh:class inteSt:interface ;
             sh:nodeKind sh:IRI ;
             sh:path inteSt:hasInterface ] ;
-    sh:targetClass ietfIn4:interfaces-state .
+    sh:targetClass ietfIn:interfaces-state .
 
-inte:shape a sh:NodeShape ;
+inte3:shape a sh:NodeShape ;
     rdfs:label "Shape for interface" ;
     sh:property [ a sh:PropertyShape ;
-            sh:message "Container statistics holds mandatory nodes, so it must exist" ;
-            sh:minCount 1 ;
-            sh:path inte:hasStatistics ],
-        [ a sh:PropertyShape ;
             sh:class inte2:interface ;
             sh:message "Leafref lower-layer-if must target an instance of interface" ;
             sh:nodeKind sh:IRI ;
             sh:path ex:lower-layer-if ],
         [ a sh:PropertyShape ;
-            sh:class inte:statistics ;
+            sh:class inte2:interface ;
+            sh:message "Leafref higher-layer-if must target an instance of interface" ;
             sh:nodeKind sh:IRI ;
-            sh:path inte:hasStatistics ],
+            sh:path ex:higher-layer-if ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'name' is required" ;
             sh:minCount 1 ;
             sh:path ex:name ],
         [ a sh:PropertyShape ;
-            sh:class inte2:interface ;
-            sh:message "Leafref higher-layer-if must target an instance of interface" ;
+            sh:message "Container statistics holds mandatory nodes, so it must exist" ;
+            sh:minCount 1 ;
+            sh:path inte3:hasStatistics ],
+        [ a sh:PropertyShape ;
+            sh:class inte3:statistics ;
             sh:nodeKind sh:IRI ;
-            sh:path ex:higher-layer-if ],
-        inte:shape.admin-status,
-        inte:shape.description,
-        inte:shape.enabled,
-        inte:shape.if-index,
-        inte:shape.last-change,
-        inte:shape.link-up-down-trap-enable,
-        inte:shape.name,
-        inte:shape.oper-status,
-        inte:shape.phys-address,
-        inte:shape.speed,
-        inte:shape.type-ref ;
+            sh:path inte3:hasStatistics ],
+        inte3:shape.admin-status,
+        inte3:shape.description,
+        inte3:shape.enabled,
+        inte3:shape.if-index,
+        inte3:shape.last-change,
+        inte3:shape.link-up-down-trap-enable,
+        inte3:shape.name,
+        inte3:shape.oper-status,
+        inte3:shape.phys-address,
+        inte3:shape.speed,
+        inte3:shape.type-ref ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list interface" ;
             sh:select """SELECT $this WHERE {
@@ -355,7 +355,7 @@ stat2:shape a sh:NodeShape ;
         stat2:shape.out-multicast-pkts,
         stat2:shape.out-octets,
         stat2:shape.out-unicast-pkts ;
-    sh:targetClass inte:statistics .
+    sh:targetClass inte3:statistics .
 
 inte2:shape a sh:NodeShape ;
     rdfs:label "Shape for interfaces" ;
@@ -363,36 +363,36 @@ inte2:shape a sh:NodeShape ;
             sh:class inte2:interface ;
             sh:nodeKind sh:IRI ;
             sh:path inte2:hasInterface ] ;
-    sh:targetClass ietfIn4:interfaces .
+    sh:targetClass ietfIn:interfaces .
 
 cabAEnd:shape a sh:NodeShape ;
     rdfs:label "Shape for a-end" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class nwiComps:component ;
-            sh:maxCount 1 ;
-            sh:message "Leafref component-ref must target an instance of component" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ex:component-ref ],
-        [ a sh:PropertyShape ;
             sh:class nwiNEs:network-element ;
             sh:maxCount 1 ;
             sh:message "Leafref ne-ref must target an instance of network-element" ;
             sh:nodeKind sh:IRI ;
             sh:path ex:ne-ref ],
+        [ a sh:PropertyShape ;
+            sh:class nwiComps:component ;
+            sh:maxCount 1 ;
+            sh:message "Leafref component-ref must target an instance of component" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:component-ref ],
         cabAEnd:shape.device-id,
         cabAEnd:shape.device-type ;
     sh:sparql [ a sh:SPARQLConstraint ;
-            sh:message "Choice 'connected-device-type': nodes from more than one case (active, passive)" ;
-            sh:select """SELECT $this WHERE {
-  $this a <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/a-end> .
-  FILTER((IF(EXISTS { $this <http://www.huawei.com/ontology/component-ref>|<http://www.huawei.com/ontology/ne-ref> ?caseNode }, 1, 0) + IF(EXISTS { $this <http://www.huawei.com/ontology/device-id> ?caseNode }, 1, 0)) > 1)
-}""" ],
-        [ a sh:SPARQLConstraint ;
             ex:yangExpression "must derived-from-or-self(../device-type, 'nwi-passive:active-device')" ;
             sh:message "YANG must on component-ref: must hold derived-from-or-self(../device-type, 'nwi-passive:active-device')" ;
             sh:select """SELECT $this WHERE {
   $this <http://www.huawei.com/ontology/component-ref> ?cur .
   FILTER(!(EXISTS { $this <http://www.huawei.com/ontology/device-type> ?v1 . ?v1 <http://www.w3.org/2000/01/rdf-schema#subClassOf>* <http://www.huawei.com/ontology/identity/ietf-nwi-passive-inventory/active-device> . }))
+}""" ],
+        [ a sh:SPARQLConstraint ;
+            sh:message "Choice 'connected-device-type': nodes from more than one case (active, passive)" ;
+            sh:select """SELECT $this WHERE {
+  $this a <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/a-end> .
+  FILTER((IF(EXISTS { $this <http://www.huawei.com/ontology/component-ref>|<http://www.huawei.com/ontology/ne-ref> ?caseNode }, 1, 0) + IF(EXISTS { $this <http://www.huawei.com/ontology/device-id> ?caseNode }, 1, 0)) > 1)
 }""" ],
         [ a sh:SPARQLConstraint ;
             ex:yangExpression "must derived-from-or-self(../device-type, 'nwi-passive:passive-device')" ;
@@ -434,9 +434,9 @@ cabChAEnd:shape a sh:NodeShape ;
 }""" ],
         [ a sh:SPARQLConstraint ;
             ex:yangExpression "must derived-from-or-self(../device-type, 'nwi-passive:active-device')" ;
-            sh:message "YANG must on component-ref: must hold derived-from-or-self(../device-type, 'nwi-passive:active-device')" ;
+            sh:message "YANG must on ne-ref: must hold derived-from-or-self(../device-type, 'nwi-passive:active-device')" ;
             sh:select """SELECT $this WHERE {
-  $this <http://www.huawei.com/ontology/component-ref> ?cur .
+  $this <http://www.huawei.com/ontology/ne-ref> ?cur .
   FILTER(!(EXISTS { $this <http://www.huawei.com/ontology/device-type> ?v1 . ?v1 <http://www.w3.org/2000/01/rdf-schema#subClassOf>* <http://www.huawei.com/ontology/identity/ietf-nwi-passive-inventory/active-device> . }))
 }""" ],
         [ a sh:SPARQLConstraint ;
@@ -448,9 +448,9 @@ cabChAEnd:shape a sh:NodeShape ;
 }""" ],
         [ a sh:SPARQLConstraint ;
             ex:yangExpression "must derived-from-or-self(../device-type, 'nwi-passive:active-device')" ;
-            sh:message "YANG must on ne-ref: must hold derived-from-or-self(../device-type, 'nwi-passive:active-device')" ;
+            sh:message "YANG must on component-ref: must hold derived-from-or-self(../device-type, 'nwi-passive:active-device')" ;
             sh:select """SELECT $this WHERE {
-  $this <http://www.huawei.com/ontology/ne-ref> ?cur .
+  $this <http://www.huawei.com/ontology/component-ref> ?cur .
   FILTER(!(EXISTS { $this <http://www.huawei.com/ontology/device-type> ?v1 . ?v1 <http://www.w3.org/2000/01/rdf-schema#subClassOf>* <http://www.huawei.com/ontology/identity/ietf-nwi-passive-inventory/active-device> . }))
 }""" ] ;
     sh:targetClass cabChild:a-end .
@@ -462,14 +462,14 @@ cabChild:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path cabChild:hasZEnd ],
         [ a sh:PropertyShape ;
-            sh:class cabChild:a-end ;
-            sh:nodeKind sh:IRI ;
-            sh:path cabChild:hasAEnd ],
-        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'index' is required" ;
             sh:minCount 1 ;
             sh:path ex:index ],
+        [ a sh:PropertyShape ;
+            sh:class cabChild:a-end ;
+            sh:nodeKind sh:IRI ;
+            sh:path cabChild:hasAEnd ],
         cabChild:shape.id,
         cabChild:shape.index,
         cabChild:shape.length ;
@@ -548,29 +548,29 @@ cabOptical:shape a sh:NodeShape ;
 cab:shape a sh:NodeShape ;
     rdfs:label "Shape for cable" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class cab:z-end ;
+            sh:nodeKind sh:IRI ;
+            sh:path cab:hasZEnd ],
+        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'id' is required" ;
             sh:minCount 1 ;
             sh:path ex:id ],
         [ a sh:PropertyShape ;
+            sh:message "List child-cable: 2 to unbounded entries" ;
+            sh:minCount 2 ;
+            sh:path cab:hasChildCable ],
+        [ a sh:PropertyShape ;
             sh:class cab:a-end ;
             sh:nodeKind sh:IRI ;
             sh:path cab:hasAEnd ],
-        [ a sh:PropertyShape ;
-            sh:class cab:child-cable ;
-            sh:nodeKind sh:IRI ;
-            sh:path cab:hasChildCable ],
-        [ a sh:PropertyShape ;
-            sh:class cab:z-end ;
-            sh:nodeKind sh:IRI ;
-            sh:path cab:hasZEnd ],
         [ a sh:PropertyShape ;
             sh:class cab:optical-cable ;
             sh:nodeKind sh:IRI ;
             sh:path cab:hasOpticalCable ],
         [ a sh:PropertyShape ;
-            sh:message "List child-cable: 2 to unbounded entries" ;
-            sh:minCount 2 ;
+            sh:class cab:child-cable ;
+            sh:nodeKind sh:IRI ;
             sh:path cab:hasChildCable ],
         cab:shape.alias,
         cab:shape.cable-role,
@@ -596,24 +596,25 @@ cab:shape a sh:NodeShape ;
 cabZEnd:shape a sh:NodeShape ;
     rdfs:label "Shape for z-end" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class nwiComps:component ;
-            sh:maxCount 1 ;
-            sh:message "Leafref component-ref must target an instance of component" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ex:component-ref ],
-        [ a sh:PropertyShape ;
             sh:class nwiNEs:network-element ;
             sh:maxCount 1 ;
             sh:message "Leafref ne-ref must target an instance of network-element" ;
             sh:nodeKind sh:IRI ;
             sh:path ex:ne-ref ],
+        [ a sh:PropertyShape ;
+            sh:class nwiComps:component ;
+            sh:maxCount 1 ;
+            sh:message "Leafref component-ref must target an instance of component" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:component-ref ],
         cabZEnd:shape.device-id,
         cabZEnd:shape.device-type ;
     sh:sparql [ a sh:SPARQLConstraint ;
-            sh:message "Choice 'connected-device-type': nodes from more than one case (active, passive)" ;
+            ex:yangExpression "must derived-from-or-self(../device-type, 'nwi-passive:passive-device')" ;
+            sh:message "YANG must on device-id: must hold derived-from-or-self(../device-type, 'nwi-passive:passive-device')" ;
             sh:select """SELECT $this WHERE {
-  $this a <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/z-end> .
-  FILTER((IF(EXISTS { $this <http://www.huawei.com/ontology/component-ref>|<http://www.huawei.com/ontology/ne-ref> ?caseNode }, 1, 0) + IF(EXISTS { $this <http://www.huawei.com/ontology/device-id> ?caseNode }, 1, 0)) > 1)
+  $this <http://www.huawei.com/ontology/device-id> ?cur .
+  FILTER(!(EXISTS { $this <http://www.huawei.com/ontology/device-type> ?v1 . ?v1 <http://www.w3.org/2000/01/rdf-schema#subClassOf>* <http://www.huawei.com/ontology/identity/ietf-nwi-passive-inventory/passive-device> . }))
 }""" ],
         [ a sh:SPARQLConstraint ;
             ex:yangExpression "must derived-from-or-self(../device-type, 'nwi-passive:active-device')" ;
@@ -623,18 +624,17 @@ cabZEnd:shape a sh:NodeShape ;
   FILTER(!(EXISTS { $this <http://www.huawei.com/ontology/device-type> ?v1 . ?v1 <http://www.w3.org/2000/01/rdf-schema#subClassOf>* <http://www.huawei.com/ontology/identity/ietf-nwi-passive-inventory/active-device> . }))
 }""" ],
         [ a sh:SPARQLConstraint ;
+            sh:message "Choice 'connected-device-type': nodes from more than one case (active, passive)" ;
+            sh:select """SELECT $this WHERE {
+  $this a <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/cable/z-end> .
+  FILTER((IF(EXISTS { $this <http://www.huawei.com/ontology/component-ref>|<http://www.huawei.com/ontology/ne-ref> ?caseNode }, 1, 0) + IF(EXISTS { $this <http://www.huawei.com/ontology/device-id> ?caseNode }, 1, 0)) > 1)
+}""" ],
+        [ a sh:SPARQLConstraint ;
             ex:yangExpression "must derived-from-or-self(../device-type, 'nwi-passive:active-device')" ;
             sh:message "YANG must on component-ref: must hold derived-from-or-self(../device-type, 'nwi-passive:active-device')" ;
             sh:select """SELECT $this WHERE {
   $this <http://www.huawei.com/ontology/component-ref> ?cur .
   FILTER(!(EXISTS { $this <http://www.huawei.com/ontology/device-type> ?v1 . ?v1 <http://www.w3.org/2000/01/rdf-schema#subClassOf>* <http://www.huawei.com/ontology/identity/ietf-nwi-passive-inventory/active-device> . }))
-}""" ],
-        [ a sh:SPARQLConstraint ;
-            ex:yangExpression "must derived-from-or-self(../device-type, 'nwi-passive:passive-device')" ;
-            sh:message "YANG must on device-id: must hold derived-from-or-self(../device-type, 'nwi-passive:passive-device')" ;
-            sh:select """SELECT $this WHERE {
-  $this <http://www.huawei.com/ontology/device-id> ?cur .
-  FILTER(!(EXISTS { $this <http://www.huawei.com/ontology/device-type> ?v1 . ?v1 <http://www.w3.org/2000/01/rdf-schema#subClassOf>* <http://www.huawei.com/ontology/identity/ietf-nwi-passive-inventory/passive-device> . }))
 }""" ] ;
     sh:targetClass cab:z-end .
 
@@ -701,20 +701,6 @@ niLocLoc:shape a sh:NodeShape ;
     rdfs:label "Shape for location" ;
     sh:property [ a sh:PropertyShape ;
             sh:class nwiLocs:location ;
-            sh:message "Leafref child must target an instance of location" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ex:child ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'id' is required" ;
-            sh:minCount 1 ;
-            sh:path ex:id ],
-        [ a sh:PropertyShape ;
-            sh:class niLocLoc:physical-address ;
-            sh:nodeKind sh:IRI ;
-            sh:path niLocLoc:hasPhysicalAddress ],
-        [ a sh:PropertyShape ;
-            sh:class nwiLocs:location ;
             sh:maxCount 1 ;
             sh:message "Leafref parent must target an instance of location" ;
             sh:nodeKind sh:IRI ;
@@ -723,6 +709,20 @@ niLocLoc:shape a sh:NodeShape ;
             sh:class niLocLoc:geo-location ;
             sh:nodeKind sh:IRI ;
             sh:path niLocLoc:hasGeoLocation ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'id' is required" ;
+            sh:minCount 1 ;
+            sh:path ex:id ],
+        [ a sh:PropertyShape ;
+            sh:class nwiLocs:location ;
+            sh:message "Leafref child must target an instance of location" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:child ],
+        [ a sh:PropertyShape ;
+            sh:class niLocLoc:physical-address ;
+            sh:nodeKind sh:IRI ;
+            sh:path niLocLoc:hasPhysicalAddress ],
         niLocLoc:shape.alias,
         niLocLoc:shape.description,
         niLocLoc:shape.id,
@@ -792,14 +792,14 @@ niLocRackL:shape a sh:NodeShape ;
 niLocRack:shape a sh:NodeShape ;
     rdfs:label "Shape for rack" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class niLocRack:contained-chassis ;
+            sh:nodeKind sh:IRI ;
+            sh:path niLocRack:hasContainedChassis ],
+        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'id' is required" ;
             sh:minCount 1 ;
             sh:path ex:id ],
-        [ a sh:PropertyShape ;
-            sh:class niLocRack:contained-chassis ;
-            sh:nodeKind sh:IRI ;
-            sh:path niLocRack:hasContainedChassis ],
         [ a sh:PropertyShape ;
             sh:class niLocRack:rack-location ;
             sh:nodeKind sh:IRI ;
@@ -888,13 +888,6 @@ nwiComp:shape a sh:NodeShape ;
   FILTER(!(EXISTS { $this <http://www.huawei.com/ontology/class> ?v1 . ?v1 <http://www.w3.org/2000/01/rdf-schema#subClassOf>* <http://www.huawei.com/ontology/identity/iana-hardware/chassis> . }))
 }""" ],
         [ a sh:SPARQLConstraint ;
-            ex:yangExpression "when count(../parent) < 2" ;
-            sh:message "YANG when on parent-rel-pos: node exists only when count(../parent) < 2" ;
-            sh:select """SELECT $this WHERE {
-  $this <http://www.huawei.com/ontology/parent-rel-pos> ?cur .
-  FILTER(!(!(EXISTS { $this <http://www.huawei.com/ontology/parent> ?v1 . $this <http://www.huawei.com/ontology/parent> ?v2 . FILTER(?v1 != ?v2) })))
-}""" ],
-        [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list component" ;
             sh:select """SELECT $this WHERE {
   $this a <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/network-elements/network-element/components/component> .
@@ -904,6 +897,13 @@ nwiComp:shape a sh:NodeShape ;
   ?parent <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/network-elements/network-element/components/hasComponent> $this .
   ?parent <http://www.huawei.com/ontology/ietf-network-inventory/network-inventory/network-elements/network-element/components/hasComponent> ?other .
   FILTER(?other != $this)
+}""" ],
+        [ a sh:SPARQLConstraint ;
+            ex:yangExpression "when count(../parent) < 2" ;
+            sh:message "YANG when on parent-rel-pos: node exists only when count(../parent) < 2" ;
+            sh:select """SELECT $this WHERE {
+  $this <http://www.huawei.com/ontology/parent-rel-pos> ?cur .
+  FILTER(!(!(EXISTS { $this <http://www.huawei.com/ontology/parent> ?v1 . $this <http://www.huawei.com/ontology/parent> ?v2 . FILTER(?v1 != ?v2) })))
 }""" ] ;
     sh:targetClass nwiComps:component .
 
@@ -965,26 +965,21 @@ nwiComps:shape a sh:NodeShape ;
 niLocNELoc:shape a sh:NodeShape ;
     rdfs:label "Shape for locations" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class nwiLocs:location ;
+            sh:message "Leafref location must target an instance of location" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:location ],
+        [ a sh:PropertyShape ;
             sh:class niLocRacks:rack ;
             sh:maxCount 1 ;
             sh:message "Leafref rack must target an instance of rack" ;
             sh:nodeKind sh:IRI ;
-            sh:path ex:rack ],
-        [ a sh:PropertyShape ;
-            sh:class nwiLocs:location ;
-            sh:message "Leafref location must target an instance of location" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ex:location ] ;
+            sh:path ex:rack ] ;
     sh:targetClass nwiNE:locations .
 
 nwiNE:shape a sh:NodeShape ;
     rdfs:label "Shape for network-element" ;
     sh:property [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'ne-id' is required" ;
-            sh:minCount 1 ;
-            sh:path ex:ne-id ],
-        [ a sh:PropertyShape ;
             sh:class nwiNE:locations ;
             sh:nodeKind sh:IRI ;
             sh:path nwiNE:hasLocations ],
@@ -992,6 +987,11 @@ nwiNE:shape a sh:NodeShape ;
             sh:class nwiNE:software-rev ;
             sh:nodeKind sh:IRI ;
             sh:path nwiNE:hasSoftwareRev ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'ne-id' is required" ;
+            sh:minCount 1 ;
+            sh:path ex:ne-id ],
         [ a sh:PropertyShape ;
             sh:class nwiNE:components ;
             sh:nodeKind sh:IRI ;
@@ -1042,14 +1042,14 @@ nwiSwRevPatch:shape a sh:NodeShape ;
 nwiSwRev:shape a sh:NodeShape ;
     rdfs:label "Shape for software-rev" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class nwiSwRev:patch ;
-            sh:nodeKind sh:IRI ;
-            sh:path nwiSwRev:hasPatch ],
-        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'name' is required" ;
             sh:minCount 1 ;
             sh:path ex:name ],
+        [ a sh:PropertyShape ;
+            sh:class nwiSwRev:patch ;
+            sh:nodeKind sh:IRI ;
+            sh:path nwiSwRev:hasPatch ],
         nwiSwRev:shape.name,
         nwiSwRev:shape.revision ;
     sh:sparql [ a sh:SPARQLConstraint ;
@@ -1103,14 +1103,14 @@ pdevPort:shape a sh:NodeShape ;
 pdev:shape a sh:NodeShape ;
     rdfs:label "Shape for passive-device" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class pdev:passive-port ;
+            sh:nodeKind sh:IRI ;
+            sh:path pdev:hasPassivePort ],
+        [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'id' is required" ;
             sh:minCount 1 ;
             sh:path ex:id ],
-        [ a sh:PropertyShape ;
-            sh:class pdev:passive-port ;
-            sh:nodeKind sh:IRI ;
-            sh:path pdev:hasPassivePort ],
         [ a sh:PropertyShape ;
             sh:class nwiLocs:location ;
             sh:maxCount 1 ;
@@ -1140,10 +1140,6 @@ pdev:shape a sh:NodeShape ;
 nwi:shape a sh:NodeShape ;
     rdfs:label "Shape for network-inventory" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class nwi:network-elements ;
-            sh:nodeKind sh:IRI ;
-            sh:path nwi:hasNetworkElements ],
-        [ a sh:PropertyShape ;
             sh:class nwi:locations ;
             sh:nodeKind sh:IRI ;
             sh:path nwi:hasLocations ],
@@ -1151,6 +1147,10 @@ nwi:shape a sh:NodeShape ;
             sh:class nwi:cable ;
             sh:nodeKind sh:IRI ;
             sh:path nwi:hasCable ],
+        [ a sh:PropertyShape ;
+            sh:class nwi:network-elements ;
+            sh:nodeKind sh:IRI ;
+            sh:path nwi:hasNetworkElements ],
         [ a sh:PropertyShape ;
             sh:class nwi:passive-device ;
             sh:nodeKind sh:IRI ;
@@ -1163,7 +1163,7 @@ l2ToAt:shape a sh:NodeShape ;
         l2ToAt:shape.name ;
     sh:targetClass nws-net:l2-topology-attributes .
 
-dest2:shape a sh:NodeShape ;
+dest:shape a sh:NodeShape ;
     rdfs:label "Shape for destination" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
@@ -1188,17 +1188,9 @@ l2LiAt:shape a sh:NodeShape ;
 nws-link:shape a sh:NodeShape ;
     rdfs:label "Shape for link" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class nws-link:l2-link-attributes ;
-            sh:nodeKind sh:IRI ;
-            sh:path nws-link:hasL2LinkAttributes ],
-        [ a sh:PropertyShape ;
             sh:class nws-link:source ;
             sh:nodeKind sh:IRI ;
             sh:path nws-link:hasSource ],
-        [ a sh:PropertyShape ;
-            sh:class nws-link:supporting-link ;
-            sh:nodeKind sh:IRI ;
-            sh:path nws-link:hasSupportingLink ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'link-id' is required" ;
@@ -1208,8 +1200,23 @@ nws-link:shape a sh:NodeShape ;
             sh:class nws-link:destination ;
             sh:nodeKind sh:IRI ;
             sh:path nws-link:hasDestination ],
+        [ a sh:PropertyShape ;
+            sh:class nws-link:supporting-link ;
+            sh:nodeKind sh:IRI ;
+            sh:path nws-link:hasSupportingLink ],
+        [ a sh:PropertyShape ;
+            sh:class nws-link:l2-link-attributes ;
+            sh:nodeKind sh:IRI ;
+            sh:path nws-link:hasL2LinkAttributes ],
         nws-link:shape.link-id ;
     sh:sparql [ a sh:SPARQLConstraint ;
+            ex:yangExpression "when ../nw-s:network-types/l2t-s:l2-topology" ;
+            sh:message "YANG when on augment /nw-s:networks/nw-s:network/nt-s:link: its nodes exist only when ../nw-s:network-types/l2t-s:l2-topology" ;
+            sh:select """SELECT $this WHERE {
+  { $this <http://www.huawei.com/ontology/ietf-network-state/networks/network/link/hasL2LinkAttributes> ?contributed }
+  FILTER(!(EXISTS { ?v1 <http://www.huawei.com/ontology/ietf-network-state/networks/network/hasLink> $this . ?v1 <http://www.huawei.com/ontology/ietf-network-state/networks/network/hasNetworkTypes> ?v2 . ?v2 <http://www.huawei.com/ontology/ietf-network-state/networks/network/network-types/hasL2Topology> ?v3 . }))
+}""" ],
+        [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list link" ;
             sh:select """SELECT $this WHERE {
   $this a <http://www.huawei.com/ontology/ietf-network-state/networks/network/link> .
@@ -1219,13 +1226,6 @@ nws-link:shape a sh:NodeShape ;
   ?parent <http://www.huawei.com/ontology/ietf-network-state/networks/network/hasLink> $this .
   ?parent <http://www.huawei.com/ontology/ietf-network-state/networks/network/hasLink> ?other .
   FILTER(?other != $this)
-}""" ],
-        [ a sh:SPARQLConstraint ;
-            ex:yangExpression "when ../nw-s:network-types/l2t-s:l2-topology" ;
-            sh:message "YANG when on augment /nw-s:networks/nw-s:network/nt-s:link: its nodes exist only when ../nw-s:network-types/l2t-s:l2-topology" ;
-            sh:select """SELECT $this WHERE {
-  { $this <http://www.huawei.com/ontology/ietf-network-state/networks/network/link/hasL2LinkAttributes> ?contributed }
-  FILTER(!(EXISTS { ?v1 <http://www.huawei.com/ontology/ietf-network-state/networks/network/hasLink> $this . ?v1 <http://www.huawei.com/ontology/ietf-network-state/networks/network/hasNetworkTypes> ?v2 . ?v2 <http://www.huawei.com/ontology/ietf-network-state/networks/network/network-types/hasL2Topology> ?v3 . }))
 }""" ] ;
     sh:targetClass nws-net:link .
 
@@ -1245,8 +1245,9 @@ suppLi:shape a sh:NodeShape ;
     rdfs:label "Shape for supporting-link" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "Leafref link-ref (require-instance false)" ;
-            sh:path ex:link-ref ],
+            sh:message "List key 'network-ref' is required" ;
+            sh:minCount 1 ;
+            sh:path ex:network-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'link-ref' is required" ;
@@ -1254,12 +1255,11 @@ suppLi:shape a sh:NodeShape ;
             sh:path ex:link-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "Leafref network-ref (require-instance false)" ;
-            sh:path ex:network-ref ],
+            sh:message "Leafref link-ref (require-instance false)" ;
+            sh:path ex:link-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "List key 'network-ref' is required" ;
-            sh:minCount 1 ;
+            sh:message "Leafref network-ref (require-instance false)" ;
             sh:path ex:network-ref ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list supporting-link" ;
@@ -1284,14 +1284,14 @@ netwTy:shape a sh:NodeShape ;
             sh:path netwTy:hasL2Topology ] ;
     sh:targetClass nws-net:network-types .
 
-l2NoAt2:shape a sh:NodeShape ;
+l2NoAt:shape a sh:NodeShape ;
     rdfs:label "Shape for l2-node-attributes" ;
-    sh:property l2NoAt2:shape.bridge-id,
-        l2NoAt2:shape.flags,
-        l2NoAt2:shape.management-address,
-        l2NoAt2:shape.management-mac,
-        l2NoAt2:shape.management-vlan,
-        l2NoAt2:shape.name ;
+    sh:property l2NoAt:shape.bridge-id,
+        l2NoAt:shape.flags,
+        l2NoAt:shape.management-address,
+        l2NoAt:shape.management-mac,
+        l2NoAt:shape.management-vlan,
+        l2NoAt:shape.name ;
     sh:targetClass nw-s-node:l2-node-attributes .
 
 nw-s-node:shape a sh:NodeShape ;
@@ -1338,21 +1338,21 @@ suppNo:shape a sh:NodeShape ;
     rdfs:label "Shape for supporting-node" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "Leafref node-ref (require-instance false)" ;
-            sh:path ex:node-ref ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
             sh:message "List key 'network-ref' is required" ;
             sh:minCount 1 ;
             sh:path ex:network-ref ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'node-ref' is required" ;
+            sh:minCount 1 ;
+            sh:path ex:node-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "Leafref network-ref (require-instance false)" ;
             sh:path ex:network-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "List key 'node-ref' is required" ;
-            sh:minCount 1 ;
+            sh:message "Leafref node-ref (require-instance false)" ;
             sh:path ex:node-ref ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list supporting-node" ;
@@ -1372,14 +1372,14 @@ suppNo:shape a sh:NodeShape ;
 l2TePoAt:shape a sh:NodeShape ;
     rdfs:label "Shape for l2-termination-point-attributes" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class l2TePoAt:vxlan ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2TePoAt:hasVxlan ],
-        [ a sh:PropertyShape ;
             sh:class nw-s-node:termination-point ;
             sh:message "Leafref member-link-tp must target an instance of termination-point" ;
             sh:nodeKind sh:IRI ;
             sh:path ex:member-link-tp ],
+        [ a sh:PropertyShape ;
+            sh:class l2TePoAt:vxlan ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2TePoAt:hasVxlan ],
         l2TePoAt:shape.encapsulation-type,
         l2TePoAt:shape.inner-tag,
         l2TePoAt:shape.inner-tpid,
@@ -1414,18 +1414,18 @@ vxla:shape a sh:NodeShape ;
 nw-s-tp:shape a sh:NodeShape ;
     rdfs:label "Shape for termination-point" ;
     sh:property [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'tp-id' is required" ;
-            sh:minCount 1 ;
-            sh:path ex:tp-id ],
+            sh:class nw-s-tp:supporting-termination-point ;
+            sh:nodeKind sh:IRI ;
+            sh:path nw-s-tp:hasSupportingTerminationPoint ],
         [ a sh:PropertyShape ;
             sh:class nw-s-tp:l2-termination-point-attributes ;
             sh:nodeKind sh:IRI ;
             sh:path nw-s-tp:hasL2TerminationPointAttributes ],
         [ a sh:PropertyShape ;
-            sh:class nw-s-tp:supporting-termination-point ;
-            sh:nodeKind sh:IRI ;
-            sh:path nw-s-tp:hasSupportingTerminationPoint ],
+            sh:maxCount 1 ;
+            sh:message "List key 'tp-id' is required" ;
+            sh:minCount 1 ;
+            sh:path ex:tp-id ],
         nw-s-tp:shape.tp-id ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list termination-point" ;
@@ -1451,6 +1451,23 @@ suppTePo:shape a sh:NodeShape ;
     rdfs:label "Shape for supporting-termination-point" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
+            sh:message "List key 'node-ref' is required" ;
+            sh:minCount 1 ;
+            sh:path ex:node-ref ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "Leafref tp-ref (require-instance false)" ;
+            sh:path ex:tp-ref ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "Leafref network-ref (require-instance false)" ;
+            sh:path ex:network-ref ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "Leafref node-ref (require-instance false)" ;
+            sh:path ex:node-ref ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
             sh:message "List key 'network-ref' is required" ;
             sh:minCount 1 ;
             sh:path ex:network-ref ],
@@ -1458,23 +1475,6 @@ suppTePo:shape a sh:NodeShape ;
             sh:maxCount 1 ;
             sh:message "List key 'tp-ref' is required" ;
             sh:minCount 1 ;
-            sh:path ex:tp-ref ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "Leafref node-ref (require-instance false)" ;
-            sh:path ex:node-ref ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "Leafref network-ref (require-instance false)" ;
-            sh:path ex:network-ref ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'node-ref' is required" ;
-            sh:minCount 1 ;
-            sh:path ex:node-ref ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "Leafref tp-ref (require-instance false)" ;
             sh:path ex:tp-ref ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list supporting-termination-point" ;
@@ -1496,17 +1496,22 @@ suppTePo:shape a sh:NodeShape ;
 nws-net:shape a sh:NodeShape ;
     rdfs:label "Shape for network" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class nws-net:network-types ;
+            sh:class nws-net:supporting-network ;
             sh:nodeKind sh:IRI ;
-            sh:path nws-net:hasNetworkTypes ],
+            sh:path nws-net:hasSupportingNetwork ],
         [ a sh:PropertyShape ;
             sh:class nws-net:l2-topology-attributes ;
             sh:nodeKind sh:IRI ;
             sh:path nws-net:hasL2TopologyAttributes ],
         [ a sh:PropertyShape ;
-            sh:class nws-net:supporting-network ;
+            sh:maxCount 1 ;
+            sh:message "List key 'network-id' is required" ;
+            sh:minCount 1 ;
+            sh:path ex:network-id ],
+        [ a sh:PropertyShape ;
+            sh:class nws-net:network-types ;
             sh:nodeKind sh:IRI ;
-            sh:path nws-net:hasSupportingNetwork ],
+            sh:path nws-net:hasNetworkTypes ],
         [ a sh:PropertyShape ;
             sh:class nws-net:node ;
             sh:nodeKind sh:IRI ;
@@ -1515,20 +1520,8 @@ nws-net:shape a sh:NodeShape ;
             sh:class nws-net:link ;
             sh:nodeKind sh:IRI ;
             sh:path nws-net:hasLink ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'network-id' is required" ;
-            sh:minCount 1 ;
-            sh:path ex:network-id ],
         nws-net:shape.network-id ;
     sh:sparql [ a sh:SPARQLConstraint ;
-            ex:yangExpression "when nw-s:network-types/l2t-s:l2-topology" ;
-            sh:message "YANG when on augment /nw-s:networks/nw-s:network: its nodes exist only when nw-s:network-types/l2t-s:l2-topology" ;
-            sh:select """SELECT $this WHERE {
-  { $this <http://www.huawei.com/ontology/ietf-network-state/networks/network/hasL2TopologyAttributes> ?contributed }
-  FILTER(!(EXISTS { $this <http://www.huawei.com/ontology/ietf-network-state/networks/network/hasNetworkTypes> ?v1 . ?v1 <http://www.huawei.com/ontology/ietf-network-state/networks/network/network-types/hasL2Topology> ?v2 . }))
-}""" ],
-        [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list network" ;
             sh:select """SELECT $this WHERE {
   $this a <http://www.huawei.com/ontology/ietf-network-state/networks/network> .
@@ -1538,6 +1531,13 @@ nws-net:shape a sh:NodeShape ;
   ?parent <http://www.huawei.com/ontology/ietf-network-state/networks/hasNetwork> $this .
   ?parent <http://www.huawei.com/ontology/ietf-network-state/networks/hasNetwork> ?other .
   FILTER(?other != $this)
+}""" ],
+        [ a sh:SPARQLConstraint ;
+            ex:yangExpression "when nw-s:network-types/l2t-s:l2-topology" ;
+            sh:message "YANG when on augment /nw-s:networks/nw-s:network: its nodes exist only when nw-s:network-types/l2t-s:l2-topology" ;
+            sh:select """SELECT $this WHERE {
+  { $this <http://www.huawei.com/ontology/ietf-network-state/networks/network/hasL2TopologyAttributes> ?contributed }
+  FILTER(!(EXISTS { $this <http://www.huawei.com/ontology/ietf-network-state/networks/network/hasNetworkTypes> ?v1 . ?v1 <http://www.huawei.com/ontology/ietf-network-state/networks/network/network-types/hasL2Topology> ?v2 . }))
 }""" ] ;
     sh:targetClass netw:network .
 
@@ -1545,12 +1545,12 @@ suppNe:shape a sh:NodeShape ;
     rdfs:label "Shape for supporting-network" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "List key 'network-ref' is required" ;
-            sh:minCount 1 ;
+            sh:message "Leafref network-ref (require-instance false)" ;
             sh:path ex:network-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "Leafref network-ref (require-instance false)" ;
+            sh:message "List key 'network-ref' is required" ;
+            sh:minCount 1 ;
             sh:path ex:network-ref ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list supporting-network" ;
@@ -1571,7 +1571,7 @@ netw:shape a sh:NodeShape ;
             sh:class netw:network ;
             sh:nodeKind sh:IRI ;
             sh:path netw:hasNetwork ] ;
-    sh:targetClass ietfNeSt2:networks .
+    sh:targetClass ietfNeSt:networks .
 
 l2ToAt2:shape a sh:NodeShape ;
     rdfs:label "Shape for l2-topology-attributes" ;
@@ -1579,21 +1579,21 @@ l2ToAt2:shape a sh:NodeShape ;
         l2ToAt2:shape.name ;
     sh:targetClass net:l2-topology-attributes .
 
-dest:shape a sh:NodeShape ;
+dest2:shape a sh:NodeShape ;
     rdfs:label "Shape for destination" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "Leafref dest-node (require-instance false)" ;
-            sh:path ex:dest-node ],
+            sh:message "Leafref dest-tp (require-instance false)" ;
+            sh:path ex:dest-tp ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "Leafref dest-tp (require-instance false)" ;
-            sh:path ex:dest-tp ] ;
+            sh:message "Leafref dest-node (require-instance false)" ;
+            sh:path ex:dest-node ] ;
     sh:targetClass netLink:destination .
 
-inveMaAt2:shape a sh:NodeShape ;
+inveMaAt:shape a sh:NodeShape ;
     rdfs:label "Shape for inventory-mapping-attributes" ;
-    sh:property inveMaAt2:shape.link-type ;
+    sh:property inveMaAt:shape.link-type ;
     sh:targetClass netLink:inventory-mapping-attributes .
 
 l2LiAt2:shape a sh:NodeShape ;
@@ -1613,9 +1613,17 @@ netLink:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path netLink:hasL2LinkAttributes ],
         [ a sh:PropertyShape ;
+            sh:class netLink:source ;
+            sh:nodeKind sh:IRI ;
+            sh:path netLink:hasSource ],
+        [ a sh:PropertyShape ;
             sh:class netLink:supporting-link ;
             sh:nodeKind sh:IRI ;
             sh:path netLink:hasSupportingLink ],
+        [ a sh:PropertyShape ;
+            sh:class netLink:destination ;
+            sh:nodeKind sh:IRI ;
+            sh:path netLink:hasDestination ],
         [ a sh:PropertyShape ;
             sh:class netLink:inventory-mapping-attributes ;
             sh:nodeKind sh:IRI ;
@@ -1625,14 +1633,6 @@ netLink:shape a sh:NodeShape ;
             sh:message "List key 'link-id' is required" ;
             sh:minCount 1 ;
             sh:path ex:link-id ],
-        [ a sh:PropertyShape ;
-            sh:class netLink:source ;
-            sh:nodeKind sh:IRI ;
-            sh:path netLink:hasSource ],
-        [ a sh:PropertyShape ;
-            sh:class netLink:destination ;
-            sh:nodeKind sh:IRI ;
-            sh:path netLink:hasDestination ],
         netLink:shape.link-id ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list link" ;
@@ -1670,9 +1670,9 @@ netSuppLink:shape a sh:NodeShape ;
     rdfs:label "Shape for supporting-link" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "List key 'network-ref' is required" ;
+            sh:message "List key 'link-ref' is required" ;
             sh:minCount 1 ;
-            sh:path ex:network-ref ],
+            sh:path ex:link-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "Leafref link-ref (require-instance false)" ;
@@ -1683,9 +1683,9 @@ netSuppLink:shape a sh:NodeShape ;
             sh:path ex:network-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "List key 'link-ref' is required" ;
+            sh:message "List key 'network-ref' is required" ;
             sh:minCount 1 ;
-            sh:path ex:link-ref ] ;
+            sh:path ex:network-ref ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list supporting-link" ;
             sh:select """SELECT $this WHERE {
@@ -1709,7 +1709,7 @@ nw-types:shape a sh:NodeShape ;
             sh:path nw-types:hasL2Topology ] ;
     sh:targetClass net:network-types .
 
-inveMaAt:shape a sh:NodeShape ;
+inveMaAt2:shape a sh:NodeShape ;
     rdfs:label "Shape for inventory-mapping-attributes" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
@@ -1717,14 +1717,14 @@ inveMaAt:shape a sh:NodeShape ;
             sh:path ex:ne-ref ] ;
     sh:targetClass nw-node:inventory-mapping-attributes .
 
-l2NoAt:shape a sh:NodeShape ;
+l2NoAt2:shape a sh:NodeShape ;
     rdfs:label "Shape for l2-node-attributes" ;
-    sh:property l2NoAt:shape.bridge-id,
-        l2NoAt:shape.flags,
-        l2NoAt:shape.management-address,
-        l2NoAt:shape.management-mac,
-        l2NoAt:shape.management-vlan,
-        l2NoAt:shape.name ;
+    sh:property l2NoAt2:shape.bridge-id,
+        l2NoAt2:shape.flags,
+        l2NoAt2:shape.management-address,
+        l2NoAt2:shape.management-mac,
+        l2NoAt2:shape.management-vlan,
+        l2NoAt2:shape.name ;
     sh:targetClass nw-node:l2-node-attributes .
 
 nw-node:shape a sh:NodeShape ;
@@ -1735,6 +1735,10 @@ nw-node:shape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path ex:node-id ],
         [ a sh:PropertyShape ;
+            sh:class nw-node:l2-node-attributes ;
+            sh:nodeKind sh:IRI ;
+            sh:path nw-node:hasL2NodeAttributes ],
+        [ a sh:PropertyShape ;
             sh:class nw-node:supporting-node ;
             sh:nodeKind sh:IRI ;
             sh:path nw-node:hasSupportingNode ],
@@ -1743,15 +1747,18 @@ nw-node:shape a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path nw-node:hasInventoryMappingAttributes ],
         [ a sh:PropertyShape ;
-            sh:class nw-node:l2-node-attributes ;
-            sh:nodeKind sh:IRI ;
-            sh:path nw-node:hasL2NodeAttributes ],
-        [ a sh:PropertyShape ;
             sh:class nw-node:termination-point ;
             sh:nodeKind sh:IRI ;
             sh:path nw-node:hasTerminationPoint ],
         nw-node:shape.node-id ;
     sh:sparql [ a sh:SPARQLConstraint ;
+            ex:yangExpression "when /nw:networks/nw:network/nw:network-types/l2t:l2-topology" ;
+            sh:message "YANG when on augment /nw:networks/nw:network/nw:node: its nodes exist only when /nw:networks/nw:network/nw:network-types/l2t:l2-topology" ;
+            sh:select """SELECT $this WHERE {
+  { $this <http://www.huawei.com/ontology/ietf-network/networks/network/node/hasL2NodeAttributes> ?contributed }
+  FILTER(!(EXISTS { ?v1 a <http://www.huawei.com/ontology/ietf-network/networks> . ?v1 <http://www.huawei.com/ontology/ietf-network/networks/hasNetwork> ?v2 . ?v2 <http://www.huawei.com/ontology/ietf-network/networks/network/hasNetworkTypes> ?v3 . ?v3 <http://www.huawei.com/ontology/ietf-network/networks/network/network-types/hasL2Topology> ?v4 . }))
+}""" ],
+        [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list node" ;
             sh:select """SELECT $this WHERE {
   $this a <http://www.huawei.com/ontology/ietf-network/networks/network/node> .
@@ -1761,13 +1768,6 @@ nw-node:shape a sh:NodeShape ;
   ?parent <http://www.huawei.com/ontology/ietf-network/networks/network/hasNode> $this .
   ?parent <http://www.huawei.com/ontology/ietf-network/networks/network/hasNode> ?other .
   FILTER(?other != $this)
-}""" ],
-        [ a sh:SPARQLConstraint ;
-            ex:yangExpression "when /nw:networks/nw:network/nw:network-types/l2t:l2-topology" ;
-            sh:message "YANG when on augment /nw:networks/nw:network/nw:node: its nodes exist only when /nw:networks/nw:network/nw:network-types/l2t:l2-topology" ;
-            sh:select """SELECT $this WHERE {
-  { $this <http://www.huawei.com/ontology/ietf-network/networks/network/node/hasL2NodeAttributes> ?contributed }
-  FILTER(!(EXISTS { ?v1 a <http://www.huawei.com/ontology/ietf-network/networks> . ?v1 <http://www.huawei.com/ontology/ietf-network/networks/hasNetwork> ?v2 . ?v2 <http://www.huawei.com/ontology/ietf-network/networks/network/hasNetworkTypes> ?v3 . ?v3 <http://www.huawei.com/ontology/ietf-network/networks/network/network-types/hasL2Topology> ?v4 . }))
 }""" ] ;
     sh:targetClass net:node .
 
@@ -1775,12 +1775,13 @@ netSuppNode:shape a sh:NodeShape ;
     rdfs:label "Shape for supporting-node" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "Leafref network-ref (require-instance false)" ;
+            sh:message "List key 'network-ref' is required" ;
+            sh:minCount 1 ;
             sh:path ex:network-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "Leafref node-ref (require-instance false)" ;
-            sh:path ex:node-ref ],
+            sh:message "Leafref network-ref (require-instance false)" ;
+            sh:path ex:network-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'node-ref' is required" ;
@@ -1788,9 +1789,8 @@ netSuppNode:shape a sh:NodeShape ;
             sh:path ex:node-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "List key 'network-ref' is required" ;
-            sh:minCount 1 ;
-            sh:path ex:network-ref ] ;
+            sh:message "Leafref node-ref (require-instance false)" ;
+            sh:path ex:node-ref ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
             sh:message "Duplicate key combination in list supporting-node" ;
             sh:select """SELECT $this WHERE {
@@ -1854,14 +1854,14 @@ netInvMap:shape a sh:NodeShape ;
 l2TePoAt2:shape a sh:NodeShape ;
     rdfs:label "Shape for l2-termination-point-attributes" ;
     sh:property [ a sh:PropertyShape ;
+            sh:class l2TePoAt2:vxlan ;
+            sh:nodeKind sh:IRI ;
+            sh:path l2TePoAt2:hasVxlan ],
+        [ a sh:PropertyShape ;
             sh:class nw-s-node:termination-point ;
             sh:message "Leafref member-link-tp must target an instance of termination-point" ;
             sh:nodeKind sh:IRI ;
             sh:path ex:member-link-tp ],
-        [ a sh:PropertyShape ;
-            sh:class l2TePoAt2:vxlan ;
-            sh:nodeKind sh:IRI ;
-            sh:path l2TePoAt2:hasVxlan ],
         l2TePoAt2:shape.encapsulation-type,
         l2TePoAt2:shape.inner-tag,
         l2TePoAt2:shape.inner-tpid,
@@ -1896,11 +1896,6 @@ vxla2:shape a sh:NodeShape ;
 nw-tp:shape a sh:NodeShape ;
     rdfs:label "Shape for termination-point" ;
     sh:property [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "List key 'tp-id' is required" ;
-            sh:minCount 1 ;
-            sh:path ex:tp-id ],
-        [ a sh:PropertyShape ;
             sh:class nw-tp:supporting-termination-point ;
             sh:nodeKind sh:IRI ;
             sh:path nw-tp:hasSupportingTerminationPoint ],
@@ -1908,6 +1903,11 @@ nw-tp:shape a sh:NodeShape ;
             sh:class nw-tp:inventory-mapping-attributes ;
             sh:nodeKind sh:IRI ;
             sh:path nw-tp:hasInventoryMappingAttributes ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'tp-id' is required" ;
+            sh:minCount 1 ;
+            sh:path ex:tp-id ],
         [ a sh:PropertyShape ;
             sh:class nw-tp:l2-termination-point-attributes ;
             sh:nodeKind sh:IRI ;
@@ -1937,17 +1937,17 @@ netSuppTP:shape a sh:NodeShape ;
     rdfs:label "Shape for supporting-termination-point" ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "List key 'node-ref' is required" ;
+            sh:message "Leafref network-ref (require-instance false)" ;
+            sh:path ex:network-ref ],
+        [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:message "List key 'tp-ref' is required" ;
             sh:minCount 1 ;
-            sh:path ex:node-ref ],
+            sh:path ex:tp-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "Leafref tp-ref (require-instance false)" ;
             sh:path ex:tp-ref ],
-        [ a sh:PropertyShape ;
-            sh:maxCount 1 ;
-            sh:message "Leafref network-ref (require-instance false)" ;
-            sh:path ex:network-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'network-ref' is required" ;
@@ -1955,9 +1955,9 @@ netSuppTP:shape a sh:NodeShape ;
             sh:path ex:network-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
-            sh:message "List key 'tp-ref' is required" ;
+            sh:message "List key 'node-ref' is required" ;
             sh:minCount 1 ;
-            sh:path ex:tp-ref ],
+            sh:path ex:node-ref ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "Leafref node-ref (require-instance false)" ;
@@ -1982,10 +1982,6 @@ netSuppTP:shape a sh:NodeShape ;
 net:shape a sh:NodeShape ;
     rdfs:label "Shape for network" ;
     sh:property [ a sh:PropertyShape ;
-            sh:class net:node ;
-            sh:nodeKind sh:IRI ;
-            sh:path net:hasNode ],
-        [ a sh:PropertyShape ;
             sh:class net:network-types ;
             sh:nodeKind sh:IRI ;
             sh:path net:hasNetworkTypes ],
@@ -1993,10 +1989,6 @@ net:shape a sh:NodeShape ;
             sh:class net:supporting-network ;
             sh:nodeKind sh:IRI ;
             sh:path net:hasSupportingNetwork ],
-        [ a sh:PropertyShape ;
-            sh:class net:link ;
-            sh:nodeKind sh:IRI ;
-            sh:path net:hasLink ],
         [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "List key 'network-id' is required" ;
@@ -2006,6 +1998,14 @@ net:shape a sh:NodeShape ;
             sh:class net:l2-topology-attributes ;
             sh:nodeKind sh:IRI ;
             sh:path net:hasL2TopologyAttributes ],
+        [ a sh:PropertyShape ;
+            sh:class net:node ;
+            sh:nodeKind sh:IRI ;
+            sh:path net:hasNode ],
+        [ a sh:PropertyShape ;
+            sh:class net:link ;
+            sh:nodeKind sh:IRI ;
+            sh:path net:hasLink ],
         net:shape.network-id ;
     sh:sparql [ a sh:SPARQLConstraint ;
             ex:yangExpression "when /nw:networks/nw:network/nw:network-types/l2t:l2-topology" ;
@@ -2100,95 +2100,95 @@ paeEnergy:shape a sh:NodeShape ;
             sh:path paeEnergy:hasPowerEntry ] ;
     sh:targetClass paeERoot:energy-objects .
 
-ieeeDoTy4:dot1q-tag-type a sh:NodeShape ;
+ieeeDoTyTd:dot1q-tag-type a sh:NodeShape ;
     rdfs:label "dot1q-tag-type" ;
-    sh:class ieeeDoTy2:dot1q-vlan-type ;
+    sh:class ieeeDoTyId:dot1q-vlan-type ;
     sh:nodeKind sh:IRI .
 
-ieeeDoTy4:ethertype-type a sh:NodeShape ;
+ieeeDoTyTd:ethertype-type a sh:NodeShape ;
     rdfs:label "ethertype-type" ;
     sh:datatype xsd:string ;
     sh:pattern "^(?:[0-9a-fA-F]{2}-[0-9a-fA-F]{2})$" .
 
-ieeeDoTy4:isid-type a sh:NodeShape ;
+ieeeDoTyTd:isid-type a sh:NodeShape ;
     rdfs:label "isid-type" ;
     sh:datatype xsd:unsignedInt ;
     sh:or ( [ sh:maxInclusive 1 ;
                 sh:minInclusive 1 ] [ sh:maxInclusive 16777214 ;
                 sh:minInclusive 255 ] ) .
 
-ieeeDoTy4:mstid-type a sh:NodeShape ;
+ieeeDoTyTd:mstid-type a sh:NodeShape ;
     rdfs:label "mstid-type" ;
     sh:datatype xsd:unsignedInt ;
     sh:maxInclusive 4094 ;
     sh:minInclusive 1 .
 
-ieeeDoTy4:name-type a sh:NodeShape ;
+ieeeDoTyTd:name-type a sh:NodeShape ;
     rdfs:label "name-type" ;
     sh:datatype xsd:string ;
     sh:maxLength 32 .
 
-ieeeDoTy4:num-traffic-class-type a sh:NodeShape ;
+ieeeDoTyTd:num-traffic-class-type a sh:NodeShape ;
     rdfs:label "num-traffic-class-type" ;
     sh:datatype xsd:unsignedByte ;
     sh:maxInclusive 8 ;
     sh:minInclusive 1 .
 
-ieeeDoTy4:pcp-selection-type a sh:NodeShape ;
+ieeeDoTyTd:pcp-selection-type a sh:NodeShape ;
     rdfs:label "pcp-selection-type" ;
-    sh:class ieeeDoTy3:pcp-selection-type ;
+    sh:class ieeeDoTyTy:pcp-selection-type ;
     sh:in ( pcpSeTy:8P0D pcpSeTy:7P1D pcpSeTy:6P2D pcpSeTy:5P3D ) ;
     sh:nodeKind sh:IRI .
 
-ieeeDoTy4:port-number-type a sh:NodeShape ;
+ieeeDoTyTd:port-number-type a sh:NodeShape ;
     rdfs:label "port-number-type" ;
     sh:datatype xsd:unsignedInt ;
     sh:maxInclusive 4095 ;
     sh:minInclusive 1 .
 
-ieeeDoTy4:priority-type a sh:NodeShape ;
+ieeeDoTyTd:priority-type a sh:NodeShape ;
     rdfs:label "priority-type" ;
     sh:datatype xsd:unsignedByte ;
     sh:maxInclusive 7 ;
     sh:minInclusive 0 .
 
-ieeeDoTy4:protocol-frame-format-type a sh:NodeShape ;
+ieeeDoTyTd:protocol-frame-format-type a sh:NodeShape ;
     rdfs:label "protocol-frame-format-type" ;
-    sh:class ieeeDoTy3:protocol-frame-format-type ;
+    sh:class ieeeDoTyTy:protocol-frame-format-type ;
     sh:in ( protFrFoTy:Ethernet protFrFoTy:rfc1042 protFrFoTy:snap8021H protFrFoTy:snapOther protFrFoTy:llcOther ) ;
     sh:nodeKind sh:IRI .
 
-ieeeDoTy4:traffic-class-type a sh:NodeShape ;
+ieeeDoTyTd:traffic-class-type a sh:NodeShape ;
     rdfs:label "traffic-class-type" ;
     sh:datatype xsd:unsignedByte ;
     sh:maxInclusive 7 ;
     sh:minInclusive 0 .
 
-ieeeDoTy4:vid-range-type a sh:NodeShape ;
+ieeeDoTyTd:vid-range-type a sh:NodeShape ;
     rdfs:label "vid-range-type" ;
     sh:datatype xsd:string ;
     sh:pattern "^(?:([1-9][0-9]{0,3}(-[1-9][0-9]{0,3})?(,[1-9][0-9]{0,3}(-[1-9][0-9]{0,3})?)*))$" .
 
-ieeeDoTy4:vlan-index-type a sh:NodeShape ;
+ieeeDoTyTd:vlan-index-type a sh:NodeShape ;
     rdfs:label "vlan-index-type" ;
     sh:datatype xsd:unsignedInt ;
     sh:or ( [ sh:maxInclusive 4094 ;
                 sh:minInclusive 1 ] [ sh:maxInclusive 4294967295 ;
                 sh:minInclusive 4096 ] ) .
 
-ieeeDoTy4:vlanid a sh:NodeShape ;
+ieeeDoTyTd:vlanid a sh:NodeShape ;
     rdfs:label "vlanid" ;
     sh:datatype xsd:unsignedShort ;
     sh:maxInclusive 4094 ;
     sh:minInclusive 1 .
 
-ietfHa2:admin-state a sh:NodeShape ;
+ietfHaTd:admin-state a sh:NodeShape ;
     rdfs:label "admin-state" ;
     sh:class hwTypes:admin-state ;
     sh:in ( hwAdminSt:unknown hwAdminSt:locked hwAdminSt:shutting-down hwAdminSt:unlocked ) ;
     sh:nodeKind sh:IRI .
 
-ietfHa2:alarm-state a sh:NodeShape ;
+ietfHaTd:alarm-state a sh:NodeShape ;
     rdfs:label "alarm-state" ;
     ex:bitPosition "critical 2",
         "indeterminate 6",
@@ -2201,250 +2201,250 @@ ietfHa2:alarm-state a sh:NodeShape ;
     sh:not [ sh:pattern "^(?:(?:.* )?([^ ]+) (?:.* )?\\1(?: .*)?)$" ] ;
     sh:pattern "^(?:(?:(?:unknown|under\\-repair|critical|major|minor|warning|indeterminate)(?: +(?:unknown|under\\-repair|critical|major|minor|warning|indeterminate))*)?)$" .
 
-ietfHa2:oper-state a sh:NodeShape ;
+ietfHaTd:oper-state a sh:NodeShape ;
     rdfs:label "oper-state" ;
     sh:class hwTypes:oper-state ;
     sh:in ( hwOperSt:unknown hwOperSt:disabled hwOperSt:enabled hwOperSt:testing ) ;
     sh:nodeKind sh:IRI .
 
-ietfHa2:sensor-status a sh:NodeShape ;
+ietfHaTd:sensor-status a sh:NodeShape ;
     rdfs:label "sensor-status" ;
     sh:class hwTypes:sensor-status ;
     sh:in ( hwSensorSt:ok hwSensorSt:unavailable hwSensorSt:nonoperational ) ;
     sh:nodeKind sh:IRI .
 
-ietfHa2:sensor-value a sh:NodeShape ;
+ietfHaTd:sensor-value a sh:NodeShape ;
     rdfs:label "sensor-value" ;
     sh:datatype xsd:int ;
     sh:maxInclusive 1000000000 ;
     sh:minInclusive -1000000000 .
 
-ietfHa2:sensor-value-precision a sh:NodeShape ;
+ietfHaTd:sensor-value-precision a sh:NodeShape ;
     rdfs:label "sensor-value-precision" ;
     sh:datatype xsd:byte ;
     sh:maxInclusive 9 ;
     sh:minInclusive -8 .
 
-ietfHa2:sensor-value-scale a sh:NodeShape ;
+ietfHaTd:sensor-value-scale a sh:NodeShape ;
     rdfs:label "sensor-value-scale" ;
     sh:class hwTypes:sensor-value-scale ;
     sh:in ( hwSensorVSc:yocto hwSensorVSc:zepto hwSensorVSc:atto hwSensorVSc:femto hwSensorVSc:pico hwSensorVSc:nano hwSensorVSc:micro hwSensorVSc:milli hwSensorVSc:units hwSensorVSc:kilo hwSensorVSc:mega hwSensorVSc:giga hwSensorVSc:tera hwSensorVSc:peta hwSensorVSc:exa hwSensorVSc:zetta hwSensorVSc:yotta ) ;
     sh:nodeKind sh:IRI .
 
-ietfHa2:sensor-value-type a sh:NodeShape ;
+ietfHaTd:sensor-value-type a sh:NodeShape ;
     rdfs:label "sensor-value-type" ;
     sh:class hwTypes:sensor-value-type ;
     sh:in ( hwSensorVTy:other hwSensorVTy:unknown hwSensorVTy:volts-AC hwSensorVTy:volts-DC hwSensorVTy:amperes hwSensorVTy:watts hwSensorVTy:hertz hwSensorVTy:celsius hwSensorVTy:percent-RH hwSensorVTy:rpm hwSensorVTy:cmm hwSensorVTy:truth-value ) ;
     sh:nodeKind sh:IRI .
 
-ietfHa2:standby-state a sh:NodeShape ;
+ietfHaTd:standby-state a sh:NodeShape ;
     rdfs:label "standby-state" ;
     sh:class hwTypes:standby-state ;
     sh:in ( hwStandbySt:unknown hwStandbySt:hot-standby hwStandbySt:cold-standby hwStandbySt:providing-service ) ;
     sh:nodeKind sh:IRI .
 
-ietfHa2:usage-state a sh:NodeShape ;
+ietfHaTd:usage-state a sh:NodeShape ;
     rdfs:label "usage-state" ;
     sh:class hwTypes:usage-state ;
     sh:in ( hwUsageSt:unknown hwUsageSt:idle hwUsageSt:active hwUsageSt:busy ) ;
     sh:nodeKind sh:IRI .
 
-ietfInTy:as-number a sh:NodeShape ;
+ietfInTyTd:as-number a sh:NodeShape ;
     rdfs:label "as-number" ;
     sh:datatype xsd:unsignedInt .
 
-ietfInTy:dscp a sh:NodeShape ;
+ietfInTyTd:dscp a sh:NodeShape ;
     rdfs:label "dscp" ;
     sh:datatype xsd:unsignedByte ;
     sh:maxInclusive 63 ;
     sh:minInclusive 0 .
 
-ietfInTy:host a sh:NodeShape ;
+ietfInTyTd:host a sh:NodeShape ;
     rdfs:label "host" ;
-    sh:or ( [ sh:node ietfInTy:ip-address ] [ sh:node ietfInTy:domain-name ] ) .
+    sh:or ( [ sh:node ietfInTyTd:ip-address ] [ sh:node ietfInTyTd:domain-name ] ) .
 
-ietfInTy:ip-address-no-zone a sh:NodeShape ;
+ietfInTyTd:ip-address-no-zone a sh:NodeShape ;
     rdfs:label "ip-address-no-zone" ;
-    sh:or ( [ sh:node ietfInTy:ipv4-address-no-zone ] [ sh:node ietfInTy:ipv6-address-no-zone ] ) .
+    sh:or ( [ sh:node ietfInTyTd:ipv4-address-no-zone ] [ sh:node ietfInTyTd:ipv6-address-no-zone ] ) .
 
-ietfInTy:ip-prefix a sh:NodeShape ;
+ietfInTyTd:ip-prefix a sh:NodeShape ;
     rdfs:label "ip-prefix" ;
-    sh:or ( [ sh:node ietfInTy:ipv4-prefix ] [ sh:node ietfInTy:ipv6-prefix ] ) .
+    sh:or ( [ sh:node ietfInTyTd:ipv4-prefix ] [ sh:node ietfInTyTd:ipv6-prefix ] ) .
 
-ietfInTy:ip-version a sh:NodeShape ;
+ietfInTyTd:ip-version a sh:NodeShape ;
     rdfs:label "ip-version" ;
     sh:class inetTypes:ip-version ;
     sh:in ( inetIpVer:unknown inetIpVer:ipv4 inetIpVer:ipv6 ) ;
     sh:nodeKind sh:IRI .
 
-ietfInTy:ipv6-flow-label a sh:NodeShape ;
+ietfInTyTd:ipv6-flow-label a sh:NodeShape ;
     rdfs:label "ipv6-flow-label" ;
     sh:datatype xsd:unsignedInt ;
     sh:maxInclusive 1048575 ;
     sh:minInclusive 0 .
 
-ietfInTy:port-number a sh:NodeShape ;
+ietfInTyTd:port-number a sh:NodeShape ;
     rdfs:label "port-number" ;
     sh:datatype xsd:unsignedShort ;
     sh:maxInclusive 65535 ;
     sh:minInclusive 0 .
 
-ietfInTy:uri a sh:NodeShape ;
+ietfInTyTd:uri a sh:NodeShape ;
     rdfs:label "uri" ;
     sh:datatype xsd:string .
 
-ietfIn5:interface-ref a sh:NodeShape ;
+ietfInTd:interface-ref a sh:NodeShape ;
     rdfs:label "interface-ref" ;
     sh:datatype xsd:string .
 
-ietfIn5:interface-state-ref a sh:NodeShape ;
+ietfInTd:interface-state-ref a sh:NodeShape ;
     rdfs:label "interface-state-ref" ;
     sh:datatype xsd:string .
 
-ietfL2To2:duplex-mode a sh:NodeShape ;
+ietfL2ToTd:duplex-mode a sh:NodeShape ;
     rdfs:label "duplex-mode" ;
     sh:class l2tTypes:duplex-mode ;
     sh:in ( l2tDuplex:full-duplex l2tDuplex:half-duplex ) ;
     sh:nodeKind sh:IRI .
 
-ietfL2To2:l2-flag-type a sh:NodeShape ;
+ietfL2ToTd:l2-flag-type a sh:NodeShape ;
     rdfs:label "l2-flag-type" ;
     sh:class l2tId:flag-identity ;
     sh:nodeKind sh:IRI .
 
-ietfL2To2:l2-network-event-type a sh:NodeShape ;
+ietfL2ToTd:l2-network-event-type a sh:NodeShape ;
     rdfs:label "l2-network-event-type" ;
     sh:class l2tTypes:l2-network-event-type ;
     sh:in ( l2tEvent:addition l2tEvent:removal l2tEvent:update ) ;
     sh:nodeKind sh:IRI .
 
-ietfL2To2:link-flag-type a sh:NodeShape ;
+ietfL2ToTd:link-flag-type a sh:NodeShape ;
     rdfs:label "link-flag-type" ;
     sh:class l2tId:flag-identity ;
     sh:nodeKind sh:IRI .
 
-ietfL2To2:node-flag-type a sh:NodeShape ;
+ietfL2ToTd:node-flag-type a sh:NodeShape ;
     rdfs:label "node-flag-type" ;
     sh:class l2tId:flag-identity ;
     sh:nodeKind sh:IRI .
 
-ietfL2To2:vni a sh:NodeShape ;
+ietfL2ToTd:vni a sh:NodeShape ;
     rdfs:label "vni" ;
     sh:datatype xsd:unsignedInt ;
     sh:maxInclusive 16777215 ;
     sh:minInclusive 0 .
 
-ietfNeIn:ne-ref a sh:NodeShape ;
+ietfNeInTd:ne-ref a sh:NodeShape ;
     rdfs:label "ne-ref" ;
     sh:datatype xsd:string .
 
-ietfNeTo:link-id a sh:NodeShape ;
+ietfNeToTd:link-id a sh:NodeShape ;
     rdfs:label "link-id" ;
     sh:datatype xsd:anyURI .
 
-ietfNeTo:tp-id a sh:NodeShape ;
+ietfNeToTd:tp-id a sh:NodeShape ;
     rdfs:label "tp-id" ;
     sh:datatype xsd:anyURI .
 
-ietfNe:network-id a sh:NodeShape ;
+ietfNeTd:network-id a sh:NodeShape ;
     rdfs:label "network-id" ;
     sh:datatype xsd:anyURI .
 
-ietfNe:node-id a sh:NodeShape ;
+ietfNeTd:node-id a sh:NodeShape ;
     rdfs:label "node-id" ;
     sh:datatype xsd:anyURI .
 
-ietfNiLo:ni-location-ref a sh:NodeShape ;
+ietfNiLoTd:ni-location-ref a sh:NodeShape ;
     rdfs:label "ni-location-ref" ;
     sh:datatype xsd:string .
 
-ietfPoAnEn:power-factor a sh:NodeShape ;
+ietfPoAnEnTd:power-factor a sh:NodeShape ;
     rdfs:label "power-factor" ;
     sh:datatype xsd:unsignedByte ;
     sh:maxInclusive 100 ;
     sh:minInclusive 0 .
 
-ietfYaTy:counter32 a sh:NodeShape ;
+ietfYaTyTd:counter32 a sh:NodeShape ;
     rdfs:label "counter32" ;
     sh:datatype xsd:unsignedInt .
 
-ietfYaTy:counter64 a sh:NodeShape ;
+ietfYaTyTd:counter64 a sh:NodeShape ;
     rdfs:label "counter64" ;
     sh:datatype xsd:unsignedLong .
 
-ietfYaTy:date-and-time a sh:NodeShape ;
+ietfYaTyTd:date-and-time a sh:NodeShape ;
     rdfs:label "date-and-time" ;
     sh:datatype xsd:string ;
     sh:pattern "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2}))$" .
 
-ietfYaTy:dotted-quad a sh:NodeShape ;
+ietfYaTyTd:dotted-quad a sh:NodeShape ;
     rdfs:label "dotted-quad" ;
     sh:datatype xsd:string ;
     sh:pattern "^(?:(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5]))$" .
 
-ietfYaTy:gauge32 a sh:NodeShape ;
+ietfYaTyTd:gauge32 a sh:NodeShape ;
     rdfs:label "gauge32" ;
     sh:datatype xsd:unsignedInt .
 
-ietfYaTy:gauge64 a sh:NodeShape ;
+ietfYaTyTd:gauge64 a sh:NodeShape ;
     rdfs:label "gauge64" ;
     sh:datatype xsd:unsignedLong .
 
-ietfYaTy:hex-string a sh:NodeShape ;
+ietfYaTyTd:hex-string a sh:NodeShape ;
     rdfs:label "hex-string" ;
     sh:datatype xsd:string ;
     sh:pattern "^(?:([0-9a-fA-F]{2}(:[0-9a-fA-F]{2})*)?)$" .
 
-ietfYaTy:mac-address a sh:NodeShape ;
+ietfYaTyTd:mac-address a sh:NodeShape ;
     rdfs:label "mac-address" ;
     sh:datatype xsd:string ;
     sh:pattern "^(?:[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5})$" .
 
-ietfYaTy:object-identifier a sh:NodeShape ;
+ietfYaTyTd:object-identifier a sh:NodeShape ;
     rdfs:label "object-identifier" ;
     sh:datatype xsd:string ;
     sh:pattern "^(?:(([0-1](\\.[1-3]?[0-9]))|(2\\.(0|([1-9]\\d*))))(\\.(0|([1-9]\\d*)))*)$" .
 
-ietfYaTy:object-identifier-128 a sh:NodeShape ;
+ietfYaTyTd:object-identifier-128 a sh:NodeShape ;
     rdfs:label "object-identifier-128" ;
     sh:datatype xsd:string ;
     sh:pattern "^(?:(([0-1](\\.[1-3]?[0-9]))|(2\\.(0|([1-9]\\d*))))(\\.(0|([1-9]\\d*)))*)$",
         "^(?:\\d*(\\.\\d*){1,127})$" .
 
-ietfYaTy:phys-address a sh:NodeShape ;
+ietfYaTyTd:phys-address a sh:NodeShape ;
     rdfs:label "phys-address" ;
     sh:datatype xsd:string ;
     sh:pattern "^(?:([0-9a-fA-F]{2}(:[0-9a-fA-F]{2})*)?)$" .
 
-ietfYaTy:timestamp a sh:NodeShape ;
+ietfYaTyTd:timestamp a sh:NodeShape ;
     rdfs:label "timestamp" ;
     sh:datatype xsd:unsignedInt .
 
-ietfYaTy:timeticks a sh:NodeShape ;
+ietfYaTyTd:timeticks a sh:NodeShape ;
     rdfs:label "timeticks" ;
     sh:datatype xsd:unsignedInt .
 
-ietfYaTy:uuid a sh:NodeShape ;
+ietfYaTyTd:uuid a sh:NodeShape ;
     rdfs:label "uuid" ;
     sh:datatype xsd:string ;
     sh:pattern "^(?:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$" .
 
-ietfYaTy:xpath1.0 a sh:NodeShape ;
+ietfYaTyTd:xpath1.0 a sh:NodeShape ;
     rdfs:label "xpath1.0" ;
     sh:datatype xsd:string .
 
-ietfYaTy:yang-identifier a sh:NodeShape ;
+ietfYaTyTd:yang-identifier a sh:NodeShape ;
     rdfs:label "yang-identifier" ;
     sh:datatype xsd:string ;
     sh:minLength 1 ;
     sh:pattern "^(?:.|..|[^xX].*|.[^mM].*|..[^lL].*)$",
         "^(?:[a-zA-Z_][a-zA-Z0-9\\-_.]*)$" .
 
-ietfYaTy:zero-based-counter32 a sh:NodeShape ;
+ietfYaTyTd:zero-based-counter32 a sh:NodeShape ;
     rdfs:label "zero-based-counter32" ;
     sh:datatype xsd:unsignedInt .
 
-ietfYaTy:zero-based-counter64 a sh:NodeShape ;
+ietfYaTyTd:zero-based-counter64 a sh:NodeShape ;
     rdfs:label "zero-based-counter64" ;
     sh:datatype xsd:unsignedLong .
 
@@ -2640,15 +2640,15 @@ hw:shape.last-change a sh:PropertyShape ;
     sh:path ex:last-change ;
     sh:pattern "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2}))$" .
 
-inte3:shape.admin-status a sh:PropertyShape ;
+inte:shape.admin-status a sh:PropertyShape ;
     ex:ifFeature "if-mib" ;
-    sh:class ietfIn:admin-status ;
+    sh:class ietfInTy:admin-status ;
     sh:maxCount 1 ;
     sh:minCount 1 ;
     sh:nodeKind sh:IRI ;
     sh:path ex:admin-status .
 
-inte3:shape.if-index a sh:PropertyShape ;
+inte:shape.if-index a sh:PropertyShape ;
     ex:ifFeature "if-mib" ;
     sh:datatype xsd:int ;
     sh:maxCount 1 ;
@@ -2657,38 +2657,38 @@ inte3:shape.if-index a sh:PropertyShape ;
     sh:minInclusive 1 ;
     sh:path ex:if-index .
 
-inte3:shape.last-change a sh:PropertyShape ;
+inte:shape.last-change a sh:PropertyShape ;
     sh:datatype xsd:dateTime ;
     sh:maxCount 1 ;
     sh:path ex:last-change ;
     sh:pattern "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2}))$" .
 
-inte3:shape.name a sh:PropertyShape ;
+inte:shape.name a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:name .
 
-inte3:shape.oper-status a sh:PropertyShape ;
-    sh:class ietfIn:oper-status ;
+inte:shape.oper-status a sh:PropertyShape ;
+    sh:class ietfInTy:oper-status ;
     sh:maxCount 1 ;
     sh:minCount 1 ;
     sh:nodeKind sh:IRI ;
     sh:path ex:oper-status .
 
-inte3:shape.phys-address a sh:PropertyShape ;
+inte:shape.phys-address a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:phys-address ;
     sh:pattern "^(?:([0-9a-fA-F]{2}(:[0-9a-fA-F]{2})*)?)$" .
 
-inte3:shape.speed a sh:PropertyShape ;
+inte:shape.speed a sh:PropertyShape ;
     ex:unit "bits/second" ;
     sh:datatype xsd:unsignedLong ;
     sh:maxCount 1 ;
     sh:path ex:speed .
 
-inte3:shape.type-ref a sh:PropertyShape ;
-    sh:class ietfIn3:interface-type ;
+inte:shape.type-ref a sh:PropertyShape ;
+    sh:class ietfInId:interface-type ;
     sh:maxCount 1 ;
     sh:minCount 1 ;
     sh:nodeKind sh:IRI ;
@@ -2766,26 +2766,26 @@ stat:shape.out-unicast-pkts a sh:PropertyShape ;
     sh:maxCount 1 ;
     sh:path ex:out-unicast-pkts .
 
-inte:shape.admin-status a sh:PropertyShape ;
+inte3:shape.admin-status a sh:PropertyShape ;
     ex:ifFeature "if-mib" ;
-    sh:class ietfIn:admin-status ;
+    sh:class ietfInTy:admin-status ;
     sh:maxCount 1 ;
     sh:minCount 1 ;
     sh:nodeKind sh:IRI ;
     sh:path ex:admin-status .
 
-inte:shape.description a sh:PropertyShape ;
+inte3:shape.description a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:description .
 
-inte:shape.enabled a sh:PropertyShape ;
+inte3:shape.enabled a sh:PropertyShape ;
     sh:datatype xsd:boolean ;
     sh:defaultValue true ;
     sh:maxCount 1 ;
     sh:path ex:enabled .
 
-inte:shape.if-index a sh:PropertyShape ;
+inte3:shape.if-index a sh:PropertyShape ;
     ex:ifFeature "if-mib" ;
     sh:datatype xsd:int ;
     sh:maxCount 1 ;
@@ -2794,45 +2794,45 @@ inte:shape.if-index a sh:PropertyShape ;
     sh:minInclusive 1 ;
     sh:path ex:if-index .
 
-inte:shape.last-change a sh:PropertyShape ;
+inte3:shape.last-change a sh:PropertyShape ;
     sh:datatype xsd:dateTime ;
     sh:maxCount 1 ;
     sh:path ex:last-change ;
     sh:pattern "^(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[\\+\\-]\\d{2}:\\d{2}))$" .
 
-inte:shape.link-up-down-trap-enable a sh:PropertyShape ;
+inte3:shape.link-up-down-trap-enable a sh:PropertyShape ;
     ex:ifFeature "if-mib" ;
-    sh:class ietfIn:link-up-down-trap-enable ;
+    sh:class ietfInTy:link-up-down-trap-enable ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
     sh:path ex:link-up-down-trap-enable .
 
-inte:shape.name a sh:PropertyShape ;
+inte3:shape.name a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:name .
 
-inte:shape.oper-status a sh:PropertyShape ;
-    sh:class ietfIn:oper-status ;
+inte3:shape.oper-status a sh:PropertyShape ;
+    sh:class ietfInTy:oper-status ;
     sh:maxCount 1 ;
     sh:minCount 1 ;
     sh:nodeKind sh:IRI ;
     sh:path ex:oper-status .
 
-inte:shape.phys-address a sh:PropertyShape ;
+inte3:shape.phys-address a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:phys-address ;
     sh:pattern "^(?:([0-9a-fA-F]{2}(:[0-9a-fA-F]{2})*)?)$" .
 
-inte:shape.speed a sh:PropertyShape ;
+inte3:shape.speed a sh:PropertyShape ;
     ex:unit "bits/second" ;
     sh:datatype xsd:unsignedLong ;
     sh:maxCount 1 ;
     sh:path ex:speed .
 
-inte:shape.type-ref a sh:PropertyShape ;
-    sh:class ietfIn3:interface-type ;
+inte3:shape.type-ref a sh:PropertyShape ;
+    sh:class ietfInId:interface-type ;
     sh:maxCount 1 ;
     sh:minCount 1 ;
     sh:nodeKind sh:IRI ;
@@ -3604,32 +3604,32 @@ nws-link:shape.link-id a sh:PropertyShape ;
     sh:maxCount 1 ;
     sh:path ex:link-id .
 
-l2NoAt2:shape.bridge-id a sh:PropertyShape ;
+l2NoAt:shape.bridge-id a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:path ex:bridge-id ;
     sh:pattern "^(?:[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){7})$" .
 
-l2NoAt2:shape.flags a sh:PropertyShape ;
+l2NoAt:shape.flags a sh:PropertyShape ;
     sh:class l2tId:flag-identity ;
     sh:nodeKind sh:IRI ;
     sh:path ex:flags .
 
-l2NoAt2:shape.management-address a sh:PropertyShape ;
-    sh:or ( [ sh:node ietfInTy:ipv4-address ] [ sh:node ietfInTy:ipv6-address ] ) ;
+l2NoAt:shape.management-address a sh:PropertyShape ;
+    sh:or ( [ sh:node ietfInTyTd:ipv4-address ] [ sh:node ietfInTyTd:ipv6-address ] ) ;
     sh:path ex:management-address .
 
-l2NoAt2:shape.management-mac a sh:PropertyShape ;
+l2NoAt:shape.management-mac a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:management-mac ;
     sh:pattern "^(?:[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5})$" .
 
-l2NoAt2:shape.management-vlan a sh:PropertyShape ;
+l2NoAt:shape.management-vlan a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:management-vlan .
 
-l2NoAt2:shape.name a sh:PropertyShape ;
+l2NoAt:shape.name a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:name .
@@ -3654,7 +3654,7 @@ l2TePoAt:shape.inner-tag a sh:PropertyShape ;
 
 l2TePoAt:shape.inner-tpid a sh:PropertyShape ;
     ex:ifFeature "QinQ" ;
-    sh:class ieeeDoTy2:dot1q-vlan-type ;
+    sh:class ieeeDoTyId:dot1q-vlan-type ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
     sh:path ex:inner-tpid .
@@ -3685,7 +3685,7 @@ l2TePoAt:shape.outer-tag a sh:PropertyShape ;
 
 l2TePoAt:shape.outer-tpid a sh:PropertyShape ;
     ex:ifFeature "QinQ" ;
-    sh:class ieeeDoTy2:dot1q-vlan-type ;
+    sh:class ieeeDoTyId:dot1q-vlan-type ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
     sh:path ex:outer-tpid .
@@ -3725,7 +3725,7 @@ l2ToAt2:shape.name a sh:PropertyShape ;
     sh:maxCount 1 ;
     sh:path ex:name .
 
-inveMaAt2:shape.link-type a sh:PropertyShape ;
+inveMaAt:shape.link-type a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:link-type .
@@ -3769,32 +3769,32 @@ netLink:shape.link-id a sh:PropertyShape ;
     sh:maxCount 1 ;
     sh:path ex:link-id .
 
-l2NoAt:shape.bridge-id a sh:PropertyShape ;
+l2NoAt2:shape.bridge-id a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:path ex:bridge-id ;
     sh:pattern "^(?:[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){7})$" .
 
-l2NoAt:shape.flags a sh:PropertyShape ;
+l2NoAt2:shape.flags a sh:PropertyShape ;
     sh:class l2tId:flag-identity ;
     sh:nodeKind sh:IRI ;
     sh:path ex:flags .
 
-l2NoAt:shape.management-address a sh:PropertyShape ;
-    sh:or ( [ sh:node ietfInTy:ipv4-address ] [ sh:node ietfInTy:ipv6-address ] ) ;
+l2NoAt2:shape.management-address a sh:PropertyShape ;
+    sh:or ( [ sh:node ietfInTyTd:ipv4-address ] [ sh:node ietfInTyTd:ipv6-address ] ) ;
     sh:path ex:management-address .
 
-l2NoAt:shape.management-mac a sh:PropertyShape ;
+l2NoAt2:shape.management-mac a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:management-mac ;
     sh:pattern "^(?:[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5})$" .
 
-l2NoAt:shape.management-vlan a sh:PropertyShape ;
+l2NoAt2:shape.management-vlan a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:management-vlan .
 
-l2NoAt:shape.name a sh:PropertyShape ;
+l2NoAt2:shape.name a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:maxCount 1 ;
     sh:path ex:name .
@@ -3824,7 +3824,7 @@ l2TePoAt2:shape.inner-tag a sh:PropertyShape ;
 
 l2TePoAt2:shape.inner-tpid a sh:PropertyShape ;
     ex:ifFeature "QinQ" ;
-    sh:class ieeeDoTy2:dot1q-vlan-type ;
+    sh:class ieeeDoTyId:dot1q-vlan-type ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
     sh:path ex:inner-tpid .
@@ -3855,7 +3855,7 @@ l2TePoAt2:shape.outer-tag a sh:PropertyShape ;
 
 l2TePoAt2:shape.outer-tpid a sh:PropertyShape ;
     ex:ifFeature "QinQ" ;
-    sh:class ieeeDoTy2:dot1q-vlan-type ;
+    sh:class ieeeDoTyId:dot1q-vlan-type ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
     sh:path ex:outer-tpid .
@@ -3927,47 +3927,47 @@ paePwrEntry:shape.object-id a sh:PropertyShape ;
     sh:maxCount 1 ;
     sh:path ex:object-id .
 
-ietfInTy:domain-name a sh:NodeShape ;
+ietfInTyTd:domain-name a sh:NodeShape ;
     rdfs:label "domain-name" ;
     sh:datatype xsd:string ;
     sh:maxLength 253 ;
     sh:minLength 1 ;
     sh:pattern "^(?:((([a-zA-Z0-9_]([a-zA-Z0-9\\-_]){0,61})?[a-zA-Z0-9]\\.)*([a-zA-Z0-9_]([a-zA-Z0-9\\-_]){0,61})?[a-zA-Z0-9]\\.?)|\\.)$" .
 
-ietfInTy:ip-address a sh:NodeShape ;
+ietfInTyTd:ip-address a sh:NodeShape ;
     rdfs:label "ip-address" ;
-    sh:or ( [ sh:node ietfInTy:ipv4-address ] [ sh:node ietfInTy:ipv6-address ] ) .
+    sh:or ( [ sh:node ietfInTyTd:ipv4-address ] [ sh:node ietfInTyTd:ipv6-address ] ) .
 
-ietfInTy:ipv4-address-no-zone a sh:NodeShape ;
+ietfInTyTd:ipv4-address-no-zone a sh:NodeShape ;
     rdfs:label "ipv4-address-no-zone" ;
     sh:datatype xsd:string ;
     sh:pattern "^(?:(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])(%[\\p{N}\\p{L}]+)?)$",
         "^(?:[0-9\\.]*)$" .
 
-ietfInTy:ipv4-prefix a sh:NodeShape ;
+ietfInTyTd:ipv4-prefix a sh:NodeShape ;
     rdfs:label "ipv4-prefix" ;
     sh:datatype xsd:string ;
     sh:pattern "^(?:(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])/(([0-9])|([1-2][0-9])|(3[0-2])))$" .
 
-ietfInTy:ipv6-address-no-zone a sh:NodeShape ;
+ietfInTyTd:ipv6-address-no-zone a sh:NodeShape ;
     rdfs:label "ipv6-address-no-zone" ;
     sh:datatype xsd:string ;
     sh:pattern "^(?:((:|[0-9a-fA-F]{0,4}):)([0-9a-fA-F]{0,4}:){0,5}((([0-9a-fA-F]{0,4}:)?(:|[0-9a-fA-F]{0,4}))|(((25[0-5]|2[0-4][0-9]|[01]?[0-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9]?[0-9])))(%[\\p{N}\\p{L}]+)?)$",
         "^(?:(([^:]+:){6}(([^:]+:[^:]+)|(.*\\..*)))|((([^:]+:)*[^:]+)?::(([^:]+:)*[^:]+)?)(%.+)?)$",
         "^(?:[0-9a-fA-F:\\.]*)$" .
 
-ietfInTy:ipv6-prefix a sh:NodeShape ;
+ietfInTyTd:ipv6-prefix a sh:NodeShape ;
     rdfs:label "ipv6-prefix" ;
     sh:datatype xsd:string ;
     sh:pattern "^(?:((:|[0-9a-fA-F]{0,4}):)([0-9a-fA-F]{0,4}:){0,5}((([0-9a-fA-F]{0,4}:)?(:|[0-9a-fA-F]{0,4}))|(((25[0-5]|2[0-4][0-9]|[01]?[0-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9]?[0-9])))(/(([0-9])|([0-9]{2})|(1[0-1][0-9])|(12[0-8]))))$",
         "^(?:(([^:]+:){6}(([^:]+:[^:]+)|(.*\\..*)))|((([^:]+:)*[^:]+)?::(([^:]+:)*[^:]+)?)(/.+))$" .
 
-ietfInTy:ipv4-address a sh:NodeShape ;
+ietfInTyTd:ipv4-address a sh:NodeShape ;
     rdfs:label "ipv4-address" ;
     sh:datatype xsd:string ;
     sh:pattern "^(?:(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])(%[\\p{N}\\p{L}]+)?)$" .
 
-ietfInTy:ipv6-address a sh:NodeShape ;
+ietfInTyTd:ipv6-address a sh:NodeShape ;
     rdfs:label "ipv6-address" ;
     sh:datatype xsd:string ;
     sh:pattern "^(?:((:|[0-9a-fA-F]{0,4}):)([0-9a-fA-F]{0,4}:){0,5}((([0-9a-fA-F]{0,4}:)?(:|[0-9a-fA-F]{0,4}))|(((25[0-5]|2[0-4][0-9]|[01]?[0-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9]?[0-9])))(%[\\p{N}\\p{L}]+)?)$",
